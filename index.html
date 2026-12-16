@@ -332,6 +332,21 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .mgf.w{background:linear-gradient(#15803d,#14532d)}.mgf.l{background:linear-gradient(#475569,#1e293b)}.mgf.d{background:linear-gradient(#1d4ed8,#1e3a8a)}
 .mgnote{font-size:1.15rem;font-weight:700;color:#c7d2fe;margin:-.5rem 0 .2rem}
 .dpb.two{font-size:1.5rem;letter-spacing:-.1em}
+.mga.s1,.mga.s2,.mga.s3,.mga.s4{background:none}
+.dcs .ppn{font-size:1.5em;font-weight:900;font-variant-numeric:tabular-nums}
+.ppres{display:grid!important;grid-template-columns:repeat(2,1fr)!important;grid-template-rows:none!important;grid-auto-rows:min-content;gap:1rem;align-content:start;overflow:hidden}
+.ppres.n2{grid-template-columns:repeat(3,1fr)!important}.ppres.n3{grid-template-columns:repeat(4,1fr)!important;gap:.6rem}
+.ppres>.empty{grid-column:1/-1;text-align:center}
+.ppw1{display:flex;align-items:center;gap:.9rem;background:#ffffff14;border-radius:1.3rem;padding:.7rem 1rem;min-width:0}
+.ppw1 .avs{width:4.4rem;height:4.4rem;line-height:4.4rem;flex:none}
+.ppw2{display:flex;flex-direction:column;min-width:0}.ppw2 b{font-size:1.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ppw2 span{font-size:1.25rem;opacity:.85;font-weight:700}.ppw2 i{font-style:normal;color:#fde68a}
+.ppres.n3 .ppw2 b{font-size:1.4rem}.ppres.n3 .ppw2 span{font-size:1rem}.ppres.n3 .ppw1 .avs{width:3.2rem;height:3.2rem;line-height:3.2rem}
+.ppw{display:flex;flex-direction:column;gap:.5rem;padding:.6rem .7rem .8rem;height:100vh;height:100dvh;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pps{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center;font-weight:800;font-size:1rem}.pps span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pps span:last-child{text-align:right}.pps b{font-size:1.9rem;font-variant-numeric:tabular-nums}
+.ppcw{flex:1;min-height:0;border-radius:1rem;overflow:hidden;background:#0f766e}.ppcw canvas{width:100%;height:100%;display:block}
+.ppbs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ppb{height:5.6rem;border-radius:1.2rem;font-size:2.6rem;font-weight:900;background:#fff;color:var(--ink);box-shadow:0 .35rem 0 #a5b4fc;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.ppb.on{transform:translateY(.3rem);box-shadow:none;background:#fde68a}
 .mga.s1{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr));gap:1.4rem}
 .mga.s1 .dc{padding:1rem;border-radius:1.8rem}
 .mga.s1 .dcs .avs{width:6rem;height:6rem;line-height:6rem}
@@ -4985,6 +5000,7 @@ function mgFinish(){
   render();beep(SND.win);confetti(26);
 }
 function mgEndMsg(M,p){
+  if(M.game&&M.game.endMsg){sendSafe(p.conn,M.game.endMsg(M,p));return}
   const x=(M.rk||[]).find(r=>r.uid===p.uid),t=H.mgAll.get(p.uid)||{pts:0};
   const so=M.back==='lobby'?1:0;sendSafe(p.conn,x?{t:'mg',k:'end',solo:so,rank:x.rank,of:M.rk.length,w:x.w,d:x.d,l:x.l,pts:x.pts,all:t.pts}:{t:'mg',k:'end',solo:so,none:1,all:t.pts});
 }
@@ -5026,7 +5042,7 @@ function mgGamesHTML(M){
 function mgMenuHTML(M){
   const one=M.gs.length===1,left=Math.max(0,Math.ceil((M.t0+M.dur-Date.now())/1000));
   return `<div class="bq mgb"><div class="bq-top"><span class="pill">🎮 ${M.back==='lobby'?'Mini oyun':'Mini oyun molası'}</span><span class="sp"></span>${M.due?`<span class="pill">⏰ ${H.set.mg} dakika doldu</span>`:''}</div>
-  <div class="mgmid"><div class="mgh">${M.back==='lobby'?'Hazır mısınız?':'Dikkat molası!'}</div><div class="mgsub">${one?'Birazdan başlıyor · telefonlarında yön tuşlarıyla oynanacak 📱':'Telefonundan oyunu seç · en çok oy alan başlar 🗳️'}</div>
+  <div class="mgmid"><div class="mgh">${M.back==='lobby'?'Hazır mısınız?':'Dikkat molası!'}</div><div class="mgsub">${one?'Birazdan başlıyor · telefonlardan oynanacak 📱':'Telefonundan oyunu seç · en çok oy alan başlar 🗳️'}</div>
   <div class="mggs" id="mgg">${mgGamesHTML(M)}</div><div class="mgcd"><b id="mgc">${left}</b></div></div>
   <div class="bq-foot">${M.back==='lobby'?`<button class="btn ghost" data-a="mgskip">← Lobiye dön</button>`:(M.back==='end'?`<button class="btn ghost" data-a="mgskip">← Sonuçlara dön</button>`:(M.due?`<button class="btn ghost" data-a="mgskip">⏭ 5 dk sonra</button>`:(M.back==='teach'?`<button class="btn ghost" data-a="mgskip">☕ Oyunsuz mola</button>`:'')))}${dockHTML()}<span class="sp"></span>${M.back==='rev'?`<button class="btn y" data-a="mgcont">Oynamadan devam et ▶</button>`:''}<button class="btn go" data-a="mgnow">🎮 Şimdi başlat</button></div></div>`;
 }
@@ -5035,8 +5051,8 @@ function mgResultHTML(M){
   const pod=podiumHTML(a.map(x=>({rank:x.rank,av:x.p.av,name:x.p.name,cls:x.p.cls,pts:x.pts})));
   const list=a.slice(0,8).map(x=>{const t=H.mgAll.get(x.uid);return `<div class="lbr"><b>${x.rank}</b>${avImg(x.p.av)}<span class="nm">${esc(x.p.name)}</span><i>🏆${x.w} 🤝${x.d} 💔${x.l}</i><span class="pt">${x.pts}</span>${t&&t.pts>x.pts?`<em>toplam ${t.pts}</em>`:''}</div>`}).join('');
   return `<div class="bq en"><div class="en-t">🏁 ${esc(M.game.n)} bitti!</div>
-  <div class="en-body"><div class="podium">${pod||'<div class="empty">Maç oynanmadı</div>'}</div>
-  <div class="cls2 mgl2"><div class="lb-h">🏆 ${M.back==='lobby'?'Bu oyunun puanları':'Bu molanın puanları'}</div>${M.back==='lobby'?'':'<div class="mgnote">Quiz puanından ayrı tutulur</div>'}${list||'<div class="empty">—</div>'}</div></div>
+  ${M.game.resultBody?M.game.resultBody(M):`<div class="en-body"><div class="podium">${pod||'<div class="empty">Maç oynanmadı</div>'}</div>
+  <div class="cls2 mgl2"><div class="lb-h">🏆 ${M.back==='lobby'?'Bu oyunun puanları':'Bu molanın puanları'}</div>${M.back==='lobby'?'':'<div class="mgnote">Quiz puanından ayrı tutulur</div>'}${list||'<div class="empty">—</div>'}</div></div>`}
   ${M.back==='lobby'?`<div class="bq-foot"><button class="btn ghost" data-a="stop">← Geri</button>${dockHTML('end')}<span class="sp"></span>${repBtnHTML()}<button class="btn ghost" data-a="mgback">Lobiye dön</button><button class="btn go" data-a="msolo">🔁 Yeniden oyna</button></div></div>`:`<div class="bq-foot">${endBtn()}${dockHTML(M.back==='end'?'end':'')}<span class="sp"></span><button class="btn go" data-a="mgback">${M.back==='end'?'Sonuçlara dön ▶':'Derse dön ▶'}</button></div></div>`}`;
 }
 
@@ -5211,6 +5227,166 @@ function duChampHTML(M){
   return a.map(x=>`<div class="lbr"><b>${x.rank}</b>${avImg(x.p.av)}<span class="nm">${esc(x.p.name)}</span><i>🏆${x.w} 🤝${x.d} 💔${x.l}</i><span class="pt">${x.pts}</span></div>`).join('');
 }
 
+// ---------- Ping Pong (ikili maç, 3 olan kazanır; puan tablosuna yazılmaz) ----------
+// Top, kendisine doğru gelen oyuncunun telefonunda hesaplanır (gecikme hissedilmez); tahta yalnızca
+// eşleştirir, vuruşları karşıya aktarır ve skoru tutar. Tek kalan öğrenci telefonundaki botla oynar.
+const PPG={WIN:3,FIN:3600,FF:6000,STALL:7000,GRACE:30000,BOTWAIT:5000};
+const ppName=u=>duOpp(u).n;
+const ppBase=(M,uid,k)=>({t:'mg',g:'pong',k,left:Math.max(0,(M.end-Date.now())/1000),wins:M.d.wn.get(uid)||0});
+function ppEnq(M,uid,why){
+  const e=duEnt(M,uid);e.mid=0;e.wait=Date.now();
+  const p=H.players.get(uid);if(p&&p.online)sendSafe(p.conn,Object.assign(ppBase(M,uid,'wait'),why?{why}:{}));
+  M.d.dirty=true;
+}
+function ppTo(M,m,i,o){
+  const u=m.u[i];if(u==='bot')return;
+  const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,Object.assign(ppBase(M,u,o.k),{mid:m.id,s:m.s,sc:[m.sc[i],m.sc[1-i]]},o));
+}
+function ppServe(M,m,first,w){
+  m.act=Date.now();
+  const vx=(Math.random()*.4+.12)*(rnd(2)?1:-1);
+  [0,1].forEach(i=>ppTo(M,m,i,{k:first?'pong':'ps',opp:duOpp(m.u[1-i]),bot:m.bot?1:0,to:m.to===i?1:0,vx,w:w<0?-1:(w===i?1:0)}));
+}
+function ppNew(M,a,b){
+  const d=M.d,m={id:++d.seq,u:[a,b],sc:[0,0],s:0,to:rnd(2),st:'play',until:0,bot:b==='bot',act:Date.now(),w:-1};
+  d.mt.set(m.id,m);
+  [a,b].forEach(u=>{if(u!=='bot'){const e=duEnt(M,u);e.mid=m.id;e.last=(u===a?b:a)}});
+  ppServe(M,m,true,-1);M.d.dirty=true;
+}
+function ppFin(M,m,w){
+  const d=M.d;m.st='fin';m.w=w;m.until=Date.now()+PPG.FIN;
+  if(w>=0&&m.u[w]!=='bot'){
+    d.res.push({w:m.u[w],wn:ppName(m.u[w]),wa:duOpp(m.u[w]).av,ln:ppName(m.u[1-w]),sc:[m.sc[w],m.sc[1-w]]});
+    d.wn.set(m.u[w],(d.wn.get(m.u[w])||0)+1);
+  }
+  [0,1].forEach(i=>ppTo(M,m,i,{k:'fin',res:w<0?'d':(w===i?'w':'l'),opp:duOpp(m.u[1-i])}));
+  d.dirty=true;
+}
+function ppPoint(M,m,w){
+  m.sc[w]++;m.s++;M.d.dirty=true;
+  if(m.sc[w]>=PPG.WIN)ppFin(M,m,w);else{m.to=1-w;ppServe(M,m,false,w)}
+}
+const ppLead=m=>m.sc[0]===m.sc[1]?-1:(m.sc[0]>m.sc[1]?0:1);
+const PONG={id:'pong',n:'Ping Pong',e:'🏓',dur:180,
+  d:'Rastgele bir rakiple ping pong! ◀ ▶ tuşlarıyla raketini oynat, 3 sayı yapan kazanır.',
+  t:'Telefonda ◀ ▶ tuşlarıyla ikili ping pong · 3 olan kazanır · puan yok, sadece kazananlar',
+  start(M){
+    M.d={mt:new Map(),pl:new Map(),seq:Math.floor(Math.random()*900000)+1000,up:0,dirty:true,res:[],wn:new Map()};
+    plist().forEach(p=>{if(p.online)ppEnq(M,p.uid)});
+  },
+  sync(M,p){
+    const d=M.d,e=duEnt(M,p.uid),m=e.mid&&d.mt.get(e.mid);
+    if(m&&m.u.includes(p.uid)){
+      if(m.st==='play')ppServe(M,m,true,-1);
+      else{const i=m.u.indexOf(p.uid);ppTo(M,m,i,{k:'fin',res:m.w<0?'d':(m.w===i?'w':'l'),opp:duOpp(m.u[1-i])})}
+      return;
+    }
+    if(Date.now()>=M.end){sendSafe(p.conn,ppBase(M,p.uid,'up'));return}
+    ppEnq(M,p.uid);
+  },
+  msg(M,p,m){
+    const d=M.d;if(!d||m.t!=='mgc')return;
+    const e=d.pl.get(p.uid);if(!e||!e.mid)return;
+    const mt=d.mt.get(e.mid);if(!mt||mt.st!=='play'||mt.id!==m.m)return;
+    const i=mt.u.indexOf(p.uid);if(i<0)return;
+    const num=v=>typeof v==='number'&&isFinite(v);
+    if(m.k==='d'){if(num(m.x)&&num(m.d))ppTo(M,mt,1-i,{k:'pd',x:Math.min(1,Math.max(0,m.x)),d:Math.sign(m.d)})}
+    else if(m.k==='hit'){
+      if(m.s!==mt.s||!num(m.x)||!num(m.vx)||!num(m.vy))return;
+      mt.act=Date.now();
+      ppTo(M,mt,1-i,{k:'pb',x:Math.min(1,Math.max(0,m.x)),vx:Math.max(-1,Math.min(1,m.vx)),vy:Math.max(.3,Math.min(1.4,Math.abs(m.vy)))});
+    }else if(m.k==='miss'){
+      if(m.s!==mt.s)return;
+      ppPoint(M,mt,(m.bot&&mt.bot)?i:1-i);
+    }
+  },
+  stop(M){const d=M.d;if(!d)return;d.mt.forEach(m=>{if(m.st==='play')ppFin(M,m,ppLead(m))})},
+  tick(M,now){
+    const d=M.d;
+    d.mt.forEach(m=>{
+      if(m.st==='play'){
+        const gone=[0,1].filter(i=>{const u=m.u[i];if(u==='bot')return false;const p=H.players.get(u);return !p||(!p.online&&now-(p.offAt||0)>PPG.FF)});
+        if(gone.length){
+          d.mt.delete(m.id);
+          [0,1].forEach(i=>{const u=m.u[i];if(u==='bot')return;const e=d.pl.get(u);if(e)e.mid=0;if(!gone.includes(i)){if(now<M.end)ppEnq(M,u,'left');else{const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,ppBase(M,u,'up'))}}});
+          d.dirty=true;return;
+        }
+        if(now-m.act>PPG.STALL)ppServe(M,m,true,-1);
+      }else if(m.st==='fin'&&now>=m.until){
+        d.mt.delete(m.id);
+        m.u.forEach(u=>{
+          if(u==='bot')return;
+          const e=d.pl.get(u);if(e)e.mid=0;
+          if(now<M.end&&duOn(u))ppEnq(M,u);
+          else{const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,ppBase(M,u,'up'))}
+        });
+        d.dirty=true;
+      }
+    });
+    if(now<M.end){
+      const W=[...d.pl.entries()].filter(([u,e])=>!e.mid&&duOn(u)).sort((a,b)=>a[1].wait-b[1].wait);
+      const used=new Set();
+      for(const [u,e] of W){
+        if(used.has(u))continue;
+        let o=W.find(([v,f])=>v!==u&&!used.has(v)&&v!==e.last&&u!==f.last);
+        if(!o)o=W.find(([v,f])=>v!==u&&!used.has(v)&&(now-e.wait>3000||now-f.wait>3000));
+        if(o){used.add(u);used.add(o[0]);if(rnd(2))ppNew(M,u,o[0]);else ppNew(M,o[0],u)}
+        else if(now-e.wait>PPG.BOTWAIT&&W.filter(x=>!used.has(x[0])).length===1){used.add(u);ppNew(M,u,'bot')}
+      }
+    }else{
+      if(!d.up){
+        d.up=now;
+        d.pl.forEach((e,u)=>{if(!e.mid){const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,ppBase(M,u,'up'))}});
+      }
+      if(now-d.up>PPG.GRACE)d.mt.forEach(m=>{if(m.st==='play')ppFin(M,m,ppLead(m))});
+      if(!d.mt.size)return true;
+    }
+    if(d.dirty){d.dirty=false;PONG.boardUpd(M)}
+    return false;
+  },
+  boardUpd(M){
+    const a=$('#mga'),l=$('#mgl'),q=$('#mgq'),t=$('#mgh');
+    if(a){a.innerHTML=ppArenaHTML(M);a.className='mga s'+duScale(M.d.mt.size)}if(l)l.innerHTML=ppWinHTML(M);if(q)q.textContent=ppQTxt(M);
+    if(t)t.textContent=Date.now()>=M.end?'⏰ Süre doldu · son maçlar bitiyor…':'Telefonlarda ◀ ▶ tuşlarıyla oynanıyor 📱';
+  },
+  boardHTML(M){
+    const left=Math.max(0,M.end-Date.now());
+    return `<div class="bq mgb"><div class="bq-top"><span class="pill">🏓 Ping Pong</span><div class="tm"><i id="mgt" style="width:${left/M.dur*100}%"></i></div><span class="tn mgtn" id="mgtn">${mgFmt(left/1000)}</span><span class="pill" id="mgq">${ppQTxt(M)}</span></div>
+    <div class="mgbody"><div class="mga s${duScale(M.d.mt.size)}" id="mga">${ppArenaHTML(M)}</div><div class="mgch"><div class="lb-h">🏆 Kazananlar</div><div id="mgl">${ppWinHTML(M)}</div></div></div>
+    <div class="bq-foot"><button class="btn ghost" data-a="mgstop">${Date.now()-M.endArm<4000?'Emin misin? Tekrar dokun':(M.back==='lobby'?'⏹ Oyunu bitir':'⏹ Molayı bitir')}</button>${dockHTML()}<span class="sp"></span><span class="mghint" id="mgh">Telefonlarda ◀ ▶ tuşlarıyla oynanıyor 📱</span></div></div>`;
+  },
+  // sonuç ekranı: puan yok; kim kimi yendi
+  resultBody(M){
+    const g=new Map();
+    (M.d.res||[]).forEach(r=>{let x=g.get(r.w);if(!x){x={n:r.wn,av:r.wa,l:[]};g.set(r.w,x)}x.l.push(r)});
+    const a=[...g.values()].sort((x,y)=>y.l.length-x.l.length||x.n.localeCompare(y.n,'tr'));
+    if(!a.length)return `<div class="en-body ppres"><div class="empty">Bu sefer kazanan çıkmadı 🏓</div></div>`;
+    return `<div class="en-body ppres n${a.length>12?3:(a.length>6?2:1)}">${a.slice(0,24).map(x=>`<div class="ppw1">${avImg(x.av)}<div class="ppw2"><b>🏆 ${esc(x.n)}</b><span>${x.l.map(r=>`${esc(r.ln)} <i>${r.sc[0]}–${r.sc[1]}</i>`).join(' · ')}</span></div></div>`).join('')}${a.length>24?`<div class="dcx">+${a.length-24} kazanan daha</div>`:''}</div>`;
+  },
+  endMsg(M,p){
+    return{t:'mg',g:'pong',k:'end',solo:M.back==='lobby'?1:0,ws:(M.d.res||[]).filter(r=>r.w===p.uid).map(r=>({n:r.ln,sc:r.sc}))};
+  }};
+MG_GAMES.push(PONG);
+function ppQTxt(M){
+  const d=M.d;if(!d)return '';
+  const w=[...d.pl.entries()].filter(([u,e])=>!e.mid&&duOn(u)).length;
+  return `🏓 ${d.mt.size} maç · ⏳ ${w} bekliyor`;
+}
+function ppSide(m,i){
+  const o=duOpp(m.u[i]),win=m.st==='fin'&&m.w===i;
+  return `<div class="dcs${win?' win':''}">${avImg(o.av)}<b>${esc(o.n)}</b><span class="ppn">${m.sc[i]}</span></div>`;
+}
+function ppArenaHTML(M){
+  const all=[...M.d.mt.values()],ms=all.slice(0,18);
+  if(!ms.length)return `<div class="empty">Maçlar kuruluyor…</div>`;
+  return ms.map(m=>`<div class="dc ${m.st==='fin'?'fin':'pick'}">${ppSide(m,0)}<div class="dcm">${m.st==='fin'?(m.w>=0?'🏆':'🤝'):'🏓'}</div>${ppSide(m,1)}</div>`).join('')+(all.length>18?`<div class="dcx">+${all.length-18} maç daha</div>`:'');
+}
+function ppWinHTML(M){
+  const a=(M.d.res||[]).slice(-8).reverse();
+  if(!a.length)return `<div class="empty">İlk maçlar sürüyor…</div>`;
+  return a.map(r=>`<div class="lbr">${avImg(r.wa)}<span class="nm">${esc(r.wn)}</span><i>${r.sc[0]}–${r.sc[1]} · ${esc(r.ln)}</i></div>`).join('');
+}
+
 // ---------- telefon tarafı ----------
 try{P.mgSeen=localStorage.getItem('dr6q.mgs')==='1'}catch(e){}
 function mgPMsg(m){
@@ -5218,6 +5394,7 @@ function mgPMsg(m){
   if(m.t==='mgm'){
     P.mg={ph:'menu',m,tEnd:now+(m.left||0)*1000,v:m.v!=null?m.v:(P.mg&&P.mg.ph==='menu'?P.mg.v:null)};P.mgSel=null;
   }else{
+    if(m.g==='pong'){if(ppPMsg(m))return}else P.pp=null;
     if(m.k!=='duel'&&m.k!=='rr')P.mgSel=null;
     P.mg={ph:m.k,m,sEnd:now+(m.left||0)*1000,pEnd:now+(m.pl||0)*1000,tEnd:0};
     if(m.k==='duel'||m.k==='rr'){P.mgSeen=true;try{localStorage.setItem('dr6q.mgs','1')}catch(e){}}
@@ -5264,9 +5441,10 @@ function mgPlayHTML(){
   const g=P.mg;
   if(!g)return `<div class="center"><div class="em2">🎮</div><div class="big2">Mini oyun</div></div>`;
   const m=g.m;
+  if(m&&m.g==='pong')return ppPlayHTML(g);
   switch(g.ph){
     case'menu':{
-      if(m.one){const x=m.games[0];return `<div class="center mgmn"><div class="em2">🎮</div><div class="big2">${m.solo?'Mini oyun!':'Mini oyun molası!'}</div><div class="mgone"><span>${x.e}</span><b>${esc(x.n)}</b></div>${mgRules()}<div class="mgcnt">Başlıyor… <b id="mgn">${Math.max(0,Math.ceil((g.tEnd-performance.now())/1000))}</b></div>${emoRow()}${mgExit()}</div>`}
+      if(m.one){const x=m.games[0];return `<div class="center mgmn"><div class="em2">🎮</div><div class="big2">${m.solo?'Mini oyun!':'Mini oyun molası!'}</div><div class="mgone"><span>${x.e}</span><b>${esc(x.n)}</b></div>${x.id==='duel'?mgRules():`<div class="msg2">${esc(x.d)}</div>`}<div class="mgcnt">Başlıyor… <b id="mgn">${Math.max(0,Math.ceil((g.tEnd-performance.now())/1000))}</b></div>${emoRow()}${mgExit()}</div>`}
       return `<div class="center mgmn"><div class="em2">🎮</div><div class="big2">Hangi oyun?</div><div class="msg2">En çok oy alan başlar</div><div class="mgvl">${m.games.map(x=>`<button class="mgv${g.v===x.id?' on':''}" data-a="mgvote" data-g="${esc(x.id)}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`).join('')}</div><div class="mgcnt"><b id="mgn">${Math.max(0,Math.ceil((g.tEnd-performance.now())/1000))}</b></div>${emoRow()}${mgExit()}</div>`;
     }
     case'wait':return `<div class="center mgw">${mgTop(g,'⚔️ Düello')}<div class="em2">⚔️</div><div class="big2">Rakip aranıyor…</div><div class="dots"><i></i><i></i><i></i></div>${P.mgSeen?'':mgRules()}${mgStatTxt(m.tot)}${emoRow()}${mgExit()}</div>`;
@@ -5314,6 +5492,143 @@ function mgDuelHTML(g){
   ${role}<div class="mgbar"><i id="mgpb" style="width:${rr?0:100}%"></i></div>
   <div class="dp ${att?'a':'d'}"><span></span>${cell(0)}<span></span>${cell(3)}<div class="dpc">${cen}</div>${cell(1)}<span></span>${cell(2)}<span></span></div>
   ${msg}</div>`;
+}
+
+// ---------- Ping Pong: telefon tarafı ----------
+const PPC={PW:.26,PS:.95,R:.024,PYM:.905,PYO:.095,V0:.6,VMAX:1.12,BS:.68};
+const ppFold=x=>{const R=PPC.R,w=1-2*R;let u=((x-R)/w)%2;if(u<0)u+=2;if(u>1)u=2-u;return R+u*w};
+const ppClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function ppPos(b,now){const tt=Math.max(0,(now-b.t0)/1000)*b.f;return{x:ppFold(b.x0+b.vx*tt),y:b.y0+b.vy*tt}}
+function ppSetServe(pp,m){
+  pp.mode='cd';pp.ts=performance.now()+1300;pp.sv={to:m.to?1:0,vx:+m.vx||.2};pp.ball=null;pp.j=0;pp.miss=0;pp.be=(Math.random()-.5)*.38;
+}
+function ppPMsg(m){
+  const now=performance.now();let pp=P.pp;
+  if(m.k==='ps'&&(!pp||pp.mid!==m.mid||!P.mg||P.mg.ph!=='pong'))m.k='pong';
+  if(m.k==='pong'){
+    const old=pp&&pp.mid===m.mid?pp:null;
+    pp=P.pp={mid:m.mid,s:m.s,sc:m.sc.slice(),opp:m.opp,bot:!!m.bot,px:old?old.px:.5,ox:old?old.ox:.5,od:0,fl:null,lt:now};
+    ppSetServe(pp,m);P.ppDirs=new Map();P.ppDir=0;
+    if(!P.ppRaf)P.ppRaf=requestAnimationFrame(ppFrame);
+    return false;
+  }
+  if(m.k==='ps'){
+    pp.s=m.s;pp.sc=m.sc.slice();
+    if(m.w>=0){pp.fl={w:m.w,t:now};try{navigator.vibrate&&navigator.vibrate(m.w?[30,40,60]:70)}catch(e){}}
+    ppSetServe(pp,m);
+    const e=$('#ppsc');if(e)e.textContent=pp.sc[0]+' – '+pp.sc[1];
+    return true;
+  }
+  if(m.k==='pb'){
+    if(pp&&pp.mid===m.mid&&pp.s===m.s&&(pp.mode==='out'||pp.mode==='cd')){pp.ball={x0:m.x,y0:PPC.PYO,vx:m.vx,vy:Math.abs(m.vy),t0:now,f:1};pp.mode='in';pp.j=0;pp.miss=0}
+    return true;
+  }
+  if(m.k==='pd'){if(pp&&pp.mid===m.mid){pp.ox=m.x;pp.od=m.d}return true}
+  P.pp=null;return false;
+}
+function ppSend(o){const pp=P.pp;if(!pp)return;sendSafe(P.conn,Object.assign({t:'mgc',m:pp.mid,s:pp.s},o))}
+function ppSetDir(){
+  let d=0;P.ppDirs&&P.ppDirs.forEach(v=>{d=v});
+  if(d===P.ppDir)return;P.ppDir=d;
+  const pp=P.pp;if(pp)ppSend({k:'d',x:pp.px,d});
+  document.querySelectorAll('.ppb').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
+}
+function ppFrame(now){
+  const pp=P.pp;
+  if(MODE!=='play'||P.scr!=='mg'||!P.mg||P.mg.ph!=='pong'||!pp){P.ppRaf=0;return}
+  P.ppRaf=requestAnimationFrame(ppFrame);
+  const C=PPC,dt=Math.min(.05,Math.max(0,(now-pp.lt)/1000));pp.lt=now;
+  const lim=x=>ppClamp(x,C.PW/2,1-C.PW/2);
+  pp.px=lim(pp.px+(P.ppDir||0)*C.PS*dt);
+  let b=null;
+  if(pp.mode==='cd'&&now>=pp.ts){
+    const to=pp.sv.to;
+    pp.ball={x0:.5,y0:.5,vx:pp.sv.vx,vy:to?C.V0:-C.V0,t0:pp.ts,f:(to||pp.bot)?1:.92};pp.mode=to?'in':'out';pp.j=0;pp.miss=0;
+  }
+  if(pp.mode==='in'){
+    b=ppPos(pp.ball,now);
+    if(!pp.j&&b.y>=C.PYM){
+      pp.j=1;
+      if(Math.abs(b.x-pp.px)<=C.PW/2+C.R){
+        const off=ppClamp((b.x-pp.px)/(C.PW/2),-1,1),sp=Math.min(C.VMAX,Math.abs(pp.ball.vy)*1.06),vx=ppClamp(pp.ball.vx*.45+off*.62,-.85,.85);
+        pp.ball={x0:b.x,y0:C.PYM,vx,vy:-sp,t0:now,f:pp.bot?1:.92};pp.mode='out';pp.j=0;pp.be=(Math.random()-.5)*.38;
+        ppSend({k:'hit',x:b.x,vx,vy:sp});
+        try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+        b={x:b.x,y:C.PYM};
+      }else pp.miss=1;
+    }
+    if(pp.miss&&b.y>1.08){ppSend({k:'miss'});pp.mode='w';b=null}
+  }else if(pp.mode==='out'){
+    b=ppPos(pp.ball,now);
+    const B=pp.ball,th=(C.PYO-B.y0)/B.vy,hx=ppFold(B.x0+B.vx*th);
+    if(pp.bot){
+      const tx=hx+pp.be,dx=ppClamp(tx-pp.ox,-C.BS*dt,C.BS*dt);pp.ox=lim(pp.ox+dx);
+      if(!pp.j&&b.y<=C.PYO){
+        pp.j=1;
+        if(Math.abs(b.x-pp.ox)<=C.PW/2+C.R){
+          const sp=Math.min(C.VMAX,Math.abs(B.vy)*1.06),vx=ppClamp(B.vx*.45+(Math.random()*1.6-.8)*.62,-.85,.85);
+          pp.ball={x0:b.x,y0:C.PYO,vx,vy:sp,t0:now,f:1};pp.mode='in';pp.j=0;pp.miss=0;b={x:b.x,y:C.PYO};
+        }else pp.miss=1;
+      }
+      if(pp.mode==='out'&&pp.miss&&b.y<-.08){ppSend({k:'miss',bot:1});pp.mode='w';b=null}
+    }else if(b.y<=C.PYO)b={x:hx,y:C.PYO};
+  }
+  if(pp.bot&&pp.mode!=='out'){const dx=ppClamp(.5-pp.ox,-C.BS*.6*dt,C.BS*.6*dt);pp.ox=lim(pp.ox+dx)}
+  if(!pp.bot)pp.ox=lim(pp.ox+pp.od*C.PS*dt);
+  ppDraw(pp,b,now);
+}
+function ppDraw(pp,b,now){
+  const cv=$('#ppc');if(!cv)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),Hh=Math.round(cv.clientHeight*dpr);
+  if(!W||!Hh)return;
+  if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}
+  const c=cv.getContext('2d'),C=PPC;
+  c.fillStyle='#0f766e';c.fillRect(0,0,W,Hh);
+  c.strokeStyle='#ffffff55';c.lineWidth=Math.max(2,W*.008);c.setLineDash([W*.04,W*.03]);c.beginPath();c.moveTo(0,Hh/2);c.lineTo(W,Hh/2);c.stroke();c.setLineDash([]);
+  c.strokeStyle='#ffffff88';c.strokeRect(c.lineWidth/2,c.lineWidth/2,W-c.lineWidth,Hh-c.lineWidth);
+  const pad=(x,y,col)=>{const w=C.PW*W,h=Math.max(8,Hh*.022),r=h/2,x0=x*W-w/2,y0=y*Hh-h/2;c.fillStyle=col;c.beginPath();c.moveTo(x0+r,y0);c.arcTo(x0+w,y0,x0+w,y0+h,r);c.arcTo(x0+w,y0+h,x0,y0+h,r);c.arcTo(x0,y0+h,x0,y0,r);c.arcTo(x0,y0,x0+w,y0,r);c.fill()};
+  pad(pp.ox,C.PYO-.03,'#f87171');pad(pp.px,C.PYM+.03,'#fde047');
+  c.textAlign='center';c.textBaseline='middle';
+  if(pp.mode==='cd'){
+    const left=Math.max(0,pp.ts-now);
+    c.fillStyle='#fff';c.beginPath();c.arc(W/2,Hh/2,C.R*W*(1+.25*Math.sin(now/90)),0,7);c.fill();
+    c.font=`900 ${Math.round(W*.075)}px system-ui,sans-serif`;c.fillStyle='#ffffffdd';
+    c.fillText(pp.sv.to?'▼ Top sana geliyor':'▲ Top rakibe gidiyor',W/2,Hh*(pp.sv.to?.64:.36));
+    if(pp.fl&&now-pp.fl.t<1300){c.font=`900 ${Math.round(W*.13)}px system-ui,sans-serif`;c.fillStyle=pp.fl.w?'#fde047':'#fecaca';c.fillText(pp.fl.w?'SAYI! 🎉':'Kaçtı 😅',W/2,Hh*(pp.sv.to?.36:.64))}
+    void left;
+  }else if(b){
+    c.fillStyle='#fff';c.beginPath();c.arc(b.x*W,b.y*Hh,C.R*W,0,7);c.fill();
+  }
+}
+const ppDown=(id,d)=>{if(!P.pp||P.scr!=='mg')return;(P.ppDirs||(P.ppDirs=new Map())).delete(id);P.ppDirs.set(id,d);ppSetDir()};
+const ppUp=id=>{if(P.ppDirs&&P.ppDirs.delete(id))ppSetDir()};
+document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('.ppb');if(!b)return;e.preventDefault();ppDown('p'+e.pointerId,+b.dataset.d)},{passive:false});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>ppUp('p'+e.pointerId)));
+document.addEventListener('contextmenu',e=>{if(e.target&&e.target.closest&&e.target.closest('.ppw'))e.preventDefault()});
+window.addEventListener('blur',()=>{if(P.ppDirs&&P.ppDirs.size){P.ppDirs.clear();ppSetDir()}});
+const ppKeys={ArrowLeft:-1,ArrowRight:1,a:-1,d:1};
+document.addEventListener('keydown',e=>{if(MODE!=='play'||P.scr!=='mg'||!P.mg||P.mg.ph!=='pong')return;const k=ppKeys[e.key];if(k==null)return;e.preventDefault();if(!e.repeat)ppDown('k'+e.key,k)});
+document.addEventListener('keyup',e=>{if(ppKeys[e.key]!=null)ppUp('k'+e.key)});
+const ppWinsTxt=n=>n?`<div class="mgstat"><b>🏆 ${n} galibiyet</b></div>`:'';
+function ppPlayHTML(g){
+  const m=g.m,top=mgTop(g,'🏓 Ping Pong');
+  switch(g.ph){
+    case'wait':return `<div class="center mgw">${top}<div class="em2">🏓</div><div class="big2">Rakip aranıyor…</div>${m.why==='left'?'<div class="msg2">Rakibin bağlantısı koptu</div>':''}<div class="dots"><i></i><i></i><i></i></div><div class="mgr"><div><b>◀ ▶</b> tuşlarına basılı tutarak raketini oynat</div><div>Topu kaçıran sayı verir · <b>3 sayı yapan kazanır</b> 🏆</div><div>Senin raketin <b>aşağıdaki sarı</b> raket</div></div>${ppWinsTxt(m.wins)}${emoRow()}${mgExit()}</div>`;
+    case'pong':{
+      const pp=P.pp||{sc:m.sc};
+      return `<div class="ppw">${top}<div class="pps"><span>🟡 ${esc(P.name)}</span><b id="ppsc">${pp.sc[0]} – ${pp.sc[1]}</b><span>${esc(m.opp.n)} 🔴</span></div><div class="ppcw"><canvas id="ppc"></canvas></div><div class="ppbs"><button class="ppb" data-d="-1">◀</button><button class="ppb" data-d="1">▶</button></div></div>`;
+    }
+    case'fin':{
+      const w=m.res==='w',d=m.res==='d';
+      return `<div class="center mgf ${m.res}">${top}<div class="em2">${w?'🏆':(d?'🤝':'😅')}</div><div class="big2">${w?'KAZANDIN!':(d?'Berabere':'Bu sefer olmadı')}</div><div class="mgpts">${m.sc[0]} – ${m.sc[1]}</div><div class="msg2">Rakip: <b>${esc(m.opp.n)}</b></div>${ppWinsTxt(m.wins)}<div class="msg2">Yeni rakip aranıyor…</div>${emoRow()}${mgExit()}</div>`;
+    }
+    case'up':return `<div class="center mgw"><div class="em2">⏰</div><div class="big2">Süre doldu!</div>${ppWinsTxt(m.wins)}<div class="msg2">Son maçlar bitince kazananlar tahtada</div><div class="dots"><i></i><i></i><i></i></div>${emoRow()}${mgExit()}</div>`;
+    case'end':{
+      const ws=m.ws||[],nx=m.solo?'Öğretmen yeni oyunu başlatınca devam…':'Öğretmen dersi başlatınca devam…';
+      return `<div class="center"><div class="em2">${ws.length?'🏆':'🏓'}</div><div class="big2">Ping Pong bitti!</div><div class="msg2">${ws.length?`Yendiğin rakipler: <b>${ws.map(x=>`${esc(x.n)} (${x.sc[0]}–${x.sc[1]})`).join(', ')}</b>`:'Bu sefer maç kazanamadın, bir dahakine! 💪'}</div><div class="msg2">${nx}</div>${emoRow()}${mgExit()}</div>`;
+    }
+  }
+  return '';
 }
 
 // ===== Kütüphane: klasörler ve quizler =====
