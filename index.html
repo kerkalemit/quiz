@@ -211,6 +211,15 @@ html.host .tp{font-size:1.1rem}
 .plst{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0;max-height:62vh;overflow:auto;-webkit-overflow-scrolling:touch}
 .pn2{background:#fff;color:#1e1b4b;border-radius:.9rem;padding:.85rem 1rem;font-weight:800;font-size:1.1rem;text-align:left}.pn2.tk{opacity:.4}.pn2 small{font-weight:600}
 
+.hwa{position:fixed;inset:0;z-index:9998;background:#000b;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.hwa-b{background:#1e1b4b;border:.12rem solid #ffffff38;border-radius:1.4rem;padding:1.2rem 1.4rem;width:100%;max-width:46rem;color:#fff;display:flex;flex-direction:column;gap:.6rem;max-height:96vh;overflow:auto}
+.hwa-h{display:flex;justify-content:space-between;align-items:center;font-size:1.5rem}.hwa-l{font-weight:900;margin-top:.4rem}.hwa-n{font-size:.9rem;opacity:.8}
+.hwa-r{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.hwa-f{margin-top:.5rem}
+.hwa-c,.hwa-all{font:inherit;font-weight:800;color:#fff;background:#ffffff1c;border:.15rem solid transparent;border-radius:.9rem;padding:.5rem .9rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.hwa-all{background:none;border-color:#ffffff38;font-weight:700;opacity:.85}.hwa-c small{font-size:.7rem;font-weight:700;opacity:.85}
+.hwa-c.as{background:#16653488}.hwa-c.on{border-color:#fde68a;background:#b45309}
+.hwa input[type=date]{font:inherit;font-size:1.15rem;font-weight:700;padding:.55rem .8rem;border-radius:.8rem;border:0;color:#111}
+.hwa-m{background:#16a34a;border-radius:.8rem;padding:.6rem;text-align:center;font-weight:800}
 .stu .tp{width:100%;padding-bottom:0}.stu-hi{font-size:1.05rem;opacity:1;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;text-align:center}
 .stu-h{width:100%;max-width:46rem;font-weight:900;font-size:1.5rem;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;margin-top:.4rem}
 .stu-t{background:none;border:0;color:#fff;opacity:.55;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;margin-top:auto;padding:.6rem}
@@ -4513,7 +4522,7 @@ function lobbyHTML(){
   <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b><span class="tchip">${solo?esc(solo.e+' '+solo.n):(TOPICN?esc(TOPICN):'Tüm konular · karışık')}</span></div><div class="roster" id="roster">${rosterHTML()}</div>
   <div class="rinfo">${esc(rosterInfo())}</div>
   ${solo?`<div class="solonote">${esc(solo.t||solo.d||'')}</div>`:''}
-  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${!solo&&H.quiz&&typeof H.quiz.build==='function'?`<button class="btn ghost" data-a="pvopen" title="İçeriğe telefonsuz göz at">👁 Önizleme</button>`:''}${dockHTML('lob')}${!solo&&H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart" title="Telefon yok: sorular tahtada, öğrenciler cevabı deftere yazar">📝 Telefonsuz</button>`:''}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
+  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${!solo&&H.quiz&&typeof H.quiz.build==='function'?`<button class="btn ghost" data-a="pvopen" title="İçeriğe telefonsuz göz at">👁 Önizleme</button>`:''}${!solo&&H.quiz&&H.quiz.hw&&LINKS.some(l=>l.id===H.quiz.hw)?`<button class="btn ghost" data-a="hwasg" title="Bu konunun ev ödevini sınıflara ver">📚 Ev ödevi</button>`:''}${dockHTML('lob')}${!solo&&H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart" title="Telefon yok: sorular tahtada, öğrenciler cevabı deftere yazar">📝 Telefonsuz</button>`:''}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
 }
 function cardHTML(m){
   const o=m.pr;
@@ -5752,6 +5761,7 @@ const QUIZZES=[];
 // Alt klasörler: parent = üst klasörün id'si. İçindeki oyunlar LINKS'ten gelir (ayrı bir HTML sayfası, uygulama içinde açılır).
 const SUBFOLDERS=[{id:'6-mini',parent:'6',n:'Mini games',e:'🎮'}];
 const LINKS=[
+  {id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2 · 20 soru',url:'games/odev-5-u1-d2.html'},
   {id:'odev-deneme',folder:'odev',e:'🧪',n:'Ödev denemesi (test)',d:'3 soruluk deneme · sistemi denemek için',url:'games/odev-deneme.html'},
   {id:'zeit-wetter-kleidung',folder:'6-mini',e:'🕒',n:'Zeit, Wetter & Kleidung',d:'Sınıf meydan okuması · saat, günler, aylar, mevsimler, hava durumu, kıyafet · 40 soru',url:'games/zeit-wetter-kleidung.html'}
 ];
@@ -6404,7 +6414,7 @@ const RS=(()=>{
 })();
 QUIZZES.push(
   {id:'r1-1-menschen',folder:'5',e:'👩',u:1,o:1,ul:'1. Ünite · Ders 1',n:'Frau, Mann, Junge, Mädchen',d:'Rosetta tarzı · resim + Almanca · insanlar, isst/trinkt/rennt/liest, çoğul, er/sie (Seite 1–2)',lesson:1,off:1,topics:null,build:RS.l11},
-  {id:'r1-2-essen-tiere',folder:'5',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,off:1,topics:null,build:RS.l12},
+  {id:'r1-2-essen-tiere',folder:'5',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,off:1,hw:'odev-5-u1-d2',topics:null,build:RS.l12},
   {id:'r1-3-farben-berufe',folder:'5',e:'🎨',u:1,o:3,ul:'1. Ünite · Ders 3',n:'Farben & Berufe',d:'Rosetta tarzı · renkler, meslekler, ich bin / wir sind, Was machen Sie? (Seite 5–7)',lesson:1,topics:null,build:RS.l13},
   {id:'r1-4-zahlen-kleidung',folder:'5',e:'🔢',u:1,o:4,ul:'1. Ünite · Ders 4',n:'Zahlen, Dinge & Kleidung',d:'Rosetta tarzı · 1–6, Hier ist/sind, Wie viele?, eşyalar, giysiler (Seite 7–9)',lesson:1,topics:null,build:RS.l14},
   {id:'r1-5-meilenstein',folder:'5',e:'🏁',u:1,o:5,ul:'1. Ünite · Meilenstein',n:'Meilenstein 1',d:'Rosetta tarzı · 1. ünite genel tekrar + diyaloglar (Seite 10)',lesson:1,topics:null,build:RS.l15}
@@ -7020,9 +7030,59 @@ function hwLogout(){
 }
 const hwPath=id=>'hw/res/'+id+'/'+HW.cls+'/'+HW.no+'/'+HW.tok;
 const hwLinks=()=>LINKS.filter(l=>l.folder==='odev');
+// ---- ödev verme: öğretmen bir ödevi seçtiği sınıflara son günüyle verir ----
+// hw/h/asg/<ödev>/<sınıf> = {due:'2026-12-23', at:zaman}. Bu yolu giriş yapan herkes okur, sadece öğretmen yazar.
+// Öğrenci yalnızca kendi sınıfına verilmiş ödevleri görür.
+const HWA={asg:null,ov:null};
+async function hwAsgLoad(){try{const o=await FBX.get('hw/h/asg');HWA.asg=o&&typeof o==='object'?o:{}}catch(e){if(!HWA.asg)HWA.asg={}}return HWA.asg}
+const hwAsgOf=(id,cls)=>{const a=HWA.asg&&HWA.asg[id]&&HWA.asg[id][cls];return a&&typeof a==='object'?a:null};
+const hwMine=()=>hwLinks().filter(l=>hwAsgOf(l.id,HW.cls));
+const hwDmy=d=>String(d||'').split('-').reverse().join('.');
+function hwAsgOpen(id){
+  const l=LINKS.find(x=>x.id===id);if(!l)return;
+  const d=new Date(Date.now()+7*864e5);
+  HWA.ov={id:id,sel:new Set(),due:d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()),msg:'Yükleniyor…',busy:false};
+  hwAsgDraw();
+  hwAsgLoad().then(()=>{if(HWA.ov&&HWA.ov.id===id){HWA.ov.msg='';hwAsgDraw()}});
+}
+function hwAsgClose(){HWA.ov=null;const o=document.getElementById('hwaOv');if(o)o.remove()}
+function hwAsgDraw(){
+  const v=HWA.ov;if(!v)return;
+  let o=document.getElementById('hwaOv');
+  if(!o){o=document.createElement('div');o.id='hwaOv';o.className='hwa';document.body.appendChild(o)}
+  const l=LINKS.find(x=>x.id===v.id)||{},di=o.querySelector('#hwad');if(di&&di.value)v.due=di.value;
+  const withList=CLASSES.filter(c=>(H.roster[c]||[]).length),cls=withList.length?withList:CLASSES;
+  const g=n=>cls.filter(c=>c[0]===n);
+  const chip=c=>{const a=hwAsgOf(v.id,c);return `<button class="hwa-c${v.sel.has(c)?' on':''}${a?' as':''}" data-a="hwacls" data-c="${c}">${c}${a?`<small>✓ ${esc(hwDmy(a.due))}</small>`:''}</button>`};
+  o.innerHTML=`<div class="hwa-b"><div class="hwa-h"><b>📚 Ev ödevi tanımla</b><button class="btn ghost" data-a="hwaclose">✕</button></div>
+  <div class="hwa-n">${l.e||'📝'} <b>${esc(l.n||v.id)}</b> · ${esc(l.d||'')}</div>
+  <div class="hwa-l">1 · Sınıfları seç</div>
+  ${['5','6','7'].map(n=>g(n).length?`<div class="hwa-r"><button class="hwa-all" data-a="hwaall" data-c="${n}">${n}. sınıflar</button>${g(n).map(chip).join('')}</div>`:'').join('')}
+  <div class="hwa-l">2 · Son gün</div>
+  <div class="hwa-r"><input type="date" id="hwad" value="${esc(v.due)}"><span class="hwa-n">O günün sonuna (23:59) kadar. Sonra yapan raporda "Geç yaptı" görünür.</span></div>
+  <div class="hwa-r hwa-f"><button class="btn go" data-a="hwasave"${v.busy||!v.sel.size?' disabled':''}>✅ Ödevi ver${v.sel.size?' ('+v.sel.size+' sınıf)':''}</button><button class="btn ghost" data-a="hwadel"${v.busy||![...v.sel].some(c=>hwAsgOf(v.id,c))?' disabled':''}>🗑 Seçili sınıflardan kaldır</button></div>
+  ${v.msg?`<div class="hwa-m">${esc(v.msg)}</div>`:''}
+  <div class="hwa-n">✓ işaretli sınıflara bu ödev zaten verilmiş (yanında son günü). Yeniden verirsen son gün güncellenir; öğrencilerin yaptıkları silinmez.</div></div>`;
+}
+async function hwAsgSave(del){
+  const v=HWA.ov;if(!v||v.busy||!v.sel.size)return;
+  const di=document.getElementById('hwad');if(di&&di.value)v.due=di.value;
+  if(!del&&!/^\d{4}-\d{2}-\d{2}$/.test(v.due)){v.msg='Son günü seç.';hwAsgDraw();return}
+  v.busy=true;v.msg=del?'Kaldırılıyor…':'Ödev veriliyor…';hwAsgDraw();
+  const list=[...v.sel].filter(c=>!del||hwAsgOf(v.id,c));
+  try{
+    const rs=await Promise.all(list.map(c=>del?FBX.del('hw/h/asg/'+v.id+'/'+c):FBX.put('hw/h/asg/'+v.id+'/'+c,{due:v.due,at:Date.now()})));
+    if(rs.some(r=>!r.ok))throw new Error('http '+(rs.find(r=>!r.ok)||{}).status);
+    await hwAsgLoad();
+    if(HWA.ov!==v)return;
+    v.msg=del?'Kaldırıldı: '+list.join(', '):'Ödev verildi: '+list.join(', ')+' · son gün '+hwDmy(v.due);v.sel=new Set();
+  }catch(e){if(HWA.ov!==v)return;v.msg='Kaydedilemedi ('+(e&&e.message||e)+'). Öğretmen girişini ve interneti kontrol et.'}
+  v.busy=false;hwAsgDraw();
+}
 async function hwLoadStatus(){
   if(!HW.tok)return;
-  for(const l of hwLinks()){try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}
+  await hwAsgLoad();
+  for(const l of hwMine()){try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}
   if(hwVisible())render();
 }
 // sayfa yenilenince (aynı sekmede oturum sürüyorsa) raporu ve ödev durumunu yeniden al
@@ -7059,7 +7119,7 @@ window.addEventListener('message',e=>{
     hwSave(m).then(r=>{if(r)toast('✅ Ödevin kaydedildi: '+r.last+'/'+r.total)}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
   }catch(x){}
 });
-function hwDue(l){return l&&l.due?new Date(l.due+'T23:59:59+03:00').getTime():0}
+const hwDueT=d=>d?new Date(d+'T23:59:59+03:00').getTime():0;
 const hwFmt=t=>{if(!t)return '';const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
 function hwLoginHTML(){
   return `<div class="tp"><div class="tp-s"><div class="tp-l">Giriş yap</div>
@@ -7070,11 +7130,11 @@ function hwLoginHTML(){
 }
 const hwHelloHTML=()=>`<div class="tp-n stu-hi">Merhaba <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · <button class="btn ghost" data-a="hwout">Çıkış</button></div>`;
 function hwListHTML(){
-  const ls=hwLinks();
+  const ls=hwMine();
   const rows=ls.map(l=>{
-    const r=HW.done[l.id],due=hwDue(l);
+    const r=HW.done[l.id],dd=(hwAsgOf(l.id,HW.cls)||{}).due||'',due=hwDueT(dd);
     const st=r?`✅ Yapıldı · en iyi ${r.best}/${r.total}`:(due&&Date.now()>due?'⏰ Süre geçti':'📝 Yapılacak');
-    return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)}${l.due?' · son gün '+esc(l.due.split('-').reverse().join('.')):''}</span></button>`;
+    return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)}${dd?' · son gün '+esc(hwDmy(dd)):''}</span></button>`;
   }).join('');
   return ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">Şimdilik ödev yok</div><div class="fo-es">Öğretmenin ödev verince burada görünecek.</div></div>`;
 }
@@ -7102,21 +7162,24 @@ function stuHTML(){
 // öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)
 async function hwFetch(id){
   const o=(await FBX.get('hw/res/'+id))||{};
-  const l=LINKS.find(x=>x.id===id)||{},due=hwDue(l);
+  await hwAsgLoad();
+  const l=LINKS.find(x=>x.id===id)||{};
   const rows=[],lines=[];
   CLASSES.forEach(c=>{
     const list=(H.roster[c]||[]).slice();if(!list.length)return;
+    const a=hwAsgOf(id,c);if(!a&&!o[c])return;   // bu sınıfa verilmemiş, yapan da yok
+    const due=hwDueT(a&&a.due);
     let done=0;const miss=[];
     list.forEach(x=>{
       const no=hwNo(x.no),m=(o[c]||{})[no];
       const rec=m?Object.values(m).filter(v=>v&&typeof v==='object').sort((a,b)=>(b.ts||0)-(a.ts||0))[0]:null;
       let durum='Yapmadı';
       if(rec){done++;durum=(due&&rec.first>due)?'Geç yaptı':'Yaptı'}else miss.push(no+' '+x.n);
-      rows.push([c,x.no||'',x.n,durum,rec?rec.best:'',rec?rec.last:'',rec?rec.total:'',rec?rec.n:'',rec?hwFmt(rec.first):'',rec?hwFmt(rec.ts):'']);
+      rows.push([c,x.no||'',x.n,durum,rec?rec.best:'',rec?rec.last:'',rec?rec.total:'',rec?rec.n:'',rec?hwFmt(rec.first):'',rec?hwFmt(rec.ts):'',a?hwDmy(a.due):'']);
     });
-    lines.push(c+': '+done+'/'+list.length+' yaptı'+(miss.length?'\n   Yapmayanlar: '+miss.join(', '):''));
+    lines.push(c+(a?' (son gün '+hwDmy(a.due)+')':' (ödev verilmemiş)')+': '+done+'/'+list.length+' yaptı'+(miss.length?'\n   Yapmayanlar: '+miss.join(', '):''));
   });
-  return{rows:rows,txt:(l.n||id)+(l.due?' · son gün '+l.due.split('-').reverse().join('.'):'')+'\n'+(lines.join('\n')||'Sınıf listesi yok.')};
+  return{rows:rows,txt:(l.n||id)+'\n'+(lines.join('\n')||'Bu ödev henüz hiçbir sınıfa verilmedi. Konunun açılış ekranındaki "📚 Ev ödevi" düğmesinden ver.')};
 }
 function hwTeacherHTML(){
   const ls=hwLinks();
@@ -7144,7 +7207,7 @@ function gameOpen(url,name){
 // ===== olaylar =====
 function act(a,el,ev){
   const d=el.dataset;
-  if(stuView()&&/^(hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin)$/.test(a))return;
+  if(stuView()&&/^(hwasg|hwasave|hwadel|hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin)$/.test(a))return;
   switch(a){
     case'hoststart':MODE='host';hostStart();break;
     case'lopen':LIB.open=d.f;render();break;
@@ -7158,9 +7221,15 @@ function act(a,el,ev){
       HW.busy=true;HW.msg='';render();
       hwLogin(c,n,p).then(()=>{HW.busy=false;render();hwLoadStatus()}).catch(e=>{HW.busy=false;HW.msg=String(e&&e.message||e);render()});break}
     case'hwout':hwLogout();render();break;
+    case'hwasg':if(H.quiz&&H.quiz.hw)hwAsgOpen(H.quiz.hw);break;
+    case'hwaclose':hwAsgClose();break;
+    case'hwacls':{const v=HWA.ov;if(!v||v.busy)break;v.sel.has(d.c)?v.sel.delete(d.c):v.sel.add(d.c);v.msg='';hwAsgDraw();break}
+    case'hwaall':{const v=HWA.ov;if(!v||v.busy)break;const cs=[...document.querySelectorAll('#hwaOv .hwa-c')].map(x=>x.dataset.c).filter(c=>c[0]===d.c);const all=cs.every(c=>v.sel.has(c));cs.forEach(c=>all?v.sel.delete(c):v.sel.add(c));v.msg='';hwAsgDraw();break}
+    case'hwasave':hwAsgSave(false);break;
+    case'hwadel':hwAsgSave(true);break;
     case'hwpub':{TPN.msg='Öğrenci girişi ve raporlar güncelleniyor…';render();hwPublish(H.roster).then(n=>{TPN.msg='Öğrenci girişi ve raporlar hazır: '+n+' öğrenci.';render()}).catch(e=>{TPN.msg='Güncellenemedi: '+(e&&e.message||e);render()});break}
     case'hwrep':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Sonuçlar alınıyor…';render();hwFetch(id).then(r=>{TPN.hwTxt=r.txt;TPN.msg='';render()}).catch(e=>{TPN.msg='Sonuçlar alınamadı: '+(e&&e.message||e);render()});break}
-    case'hwxls':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Excel hazırlanıyor…';render();hwFetch(id).then(r=>{const d=new Date();dlU8(xlsxFromSheets([['Ödev',['Sınıf','No','Ad','Durum','En iyi','Son','Toplam','Deneme','İlk tarih','Son tarih'],r.rows,[8,8,22,12,8,8,8,8,17,17]]]),'Odev '+id+' '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx');TPN.hwTxt=r.txt;TPN.msg='Excel indirildi.';render()}).catch(e=>{TPN.msg='Excel alınamadı: '+(e&&e.message||e);render()});break}
+    case'hwxls':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Excel hazırlanıyor…';render();hwFetch(id).then(r=>{const d=new Date();dlU8(xlsxFromSheets([['Ödev',['Sınıf','No','Ad','Durum','En iyi','Son','Toplam','Deneme','İlk tarih','Son tarih','Son gün'],r.rows,[8,8,22,12,8,8,8,8,17,17,12]]]),'Odev '+id+' '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx');TPN.hwTxt=r.txt;TPN.msg='Excel indirildi.';render()}).catch(e=>{TPN.msg='Excel alınamadı: '+(e&&e.message||e);render()});break}
     case'lquiz':libStart(d.q);break;
     case'pvopen':if(H.quiz)pvOpen(H.quiz.id);break;
     case'pvgo':pvGo(+d.i);break;
@@ -7185,7 +7254,7 @@ function act(a,el,ev){
     case'avsave':{P.av=P.avE.slice();try{localStorage.setItem('dr6q.av',avCode(P.av))}catch(e){}sendSafe(P.conn,{t:'av',a:avCode(P.av)});P.scr='lobby';render();break}
     case'avback':{P.scr='lobby';render();break}
     case'pexit':{P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;clearTimeout(P.retry);try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}P.conn=null;P.peer=null;P.roster=null;P.rid=null;P.no='';P.msg='';P.scr='join';try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}MODE='home';render();break}
-    case'stop':LIB.pv=null;hostStop();MODE='home';render();break;
+    case'stop':hwAsgClose();LIB.pv=null;hostStop();MODE='home';render();break;
     case'full':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
     case'set':{const k=d.k,v=+d.v;H.set[k]=v;saveSet();ST.set.sfx=H.set.sfx;if(k==='adv')advArm();sideRender();if((k==='adv'||k==='mg')&&MODE==='host'&&H.phase==='rev')render();break}
     case'gear':case'beh':sideToggle(a);break;

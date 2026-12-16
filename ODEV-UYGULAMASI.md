@@ -9,9 +9,11 @@ uygulamanın şifre ya da Firebase ile işi yoktur.
 `index.html` içindeki `LINKS` dizisine bir satır ekle (`folder` mutlaka `'odev'`, `id` sadece `a-z 0-9 -`):
 
 ```js
-{id:'zeit-odev-1',folder:'odev',e:'📝',n:'Zeit ödevi 1',d:'Saat ve günler',url:'games/zeit-odev-1.html',due:'2026-12-23'}
+{id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2',url:'games/odev-5-u1-d2.html'}
 ```
-`due` (son gün) isteğe bağlıdır. Süre geçtikten sonra yapılanlar raporda "Geç yaptı" görünür.
+Ödevi bir konuya bağlamak için o konunun `QUIZZES` kaydına `hw:'odev-5-u1-d2'` ekle. Konunun açılış (lobi) ekranında
+**📚 Ev ödevi** düğmesi çıkar: öğretmen sınıfları ve son günü seçip ödevi verir (`hw/h/asg/<ödev>/<sınıf> = {due, at}`).
+Öğrenci sadece kendi sınıfına verilmiş ödevleri görür. Son günden sonra yapılanlar raporda "Geç yaptı" görünür.
 
 ## 2) Uygulama bitince sonucu bildir
 Ödev uygulamasında, çocuk bitirdiğinde:

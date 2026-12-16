@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Essen, Tiere, Dinge · Hausaufgabe</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1026;color:#fff;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:640px;padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex:none}
+#bar{flex:1;height:12px;border-radius:99px;background:#ffffff22;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fde68a,#f97316);border-radius:99px;transition:width .3s}
+#cnt{font-weight:800;font-size:.95rem;opacity:.85;min-width:3.2em;text-align:right}
+#app{width:100%;max-width:640px;flex:1;display:flex;flex-direction:column;padding:10px 14px 18px;gap:12px;min-height:0}
+.task{font-weight:900;font-size:1.25rem;text-align:center;color:#fde68a;min-height:1.6em}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ph{width:min(62vw,36vh,300px);aspect-ratio:1;border-radius:22px;object-fit:cover;background:#1e1b4b;border:3px solid #ffffff33;box-shadow:0 10px 28px #0009}
+.emo{font-size:min(22vw,13vh,6.5rem);line-height:1.15;background:#1e1b4b;border:3px solid #ffffff33;border-radius:22px;padding:.25em .5em;box-shadow:0 10px 28px #0009}
+.word{font-size:1.9rem;font-weight:900;text-align:center;background:#1e1b4b;border:3px solid #ffffff33;border-radius:18px;padding:.5em .8em}
+.gap{font-size:1.7rem;font-weight:900;text-align:center}.gap u{display:inline-block;min-width:3.2em;border-bottom:4px solid #fde68a;text-decoration:none;color:#fde68a}
+.spk{background:#ffffff1f;color:#fff;border:0;border-radius:99px;font-size:1.3rem;padding:.3em .8em;cursor:pointer}
+.opts{display:grid;gap:10px;flex:none}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.pics{grid-template-columns:1fr 1fr;flex:1;min-height:0;align-content:center;justify-items:center}
+button.o{font:inherit;font-weight:800;font-size:1.15rem;color:#fff;background:#4338ca;border:0;border-radius:16px;padding:.85em .7em;cursor:pointer;box-shadow:0 5px 0 #312e81;transition:transform .08s}
+button.o:active{transform:translateY(3px)}
+button.o.big{font-size:1.7rem;padding:.7em}
+button.o.ok{background:#16a34a;box-shadow:0 5px 0 #14532d}
+button.o.bad{background:#dc2626;box-shadow:0 5px 0 #7f1d1d}
+button.o:disabled{cursor:default;opacity:.55}button.o.ok:disabled,button.o.bad:disabled{opacity:1}
+button.po{padding:0;background:none;border:4px solid #ffffff33;border-radius:20px;overflow:hidden;cursor:pointer;width:min(42vw,26vh,230px);aspect-ratio:1}
+button.po img{width:100%;height:100%;object-fit:cover;display:block}
+button.po.ok{border-color:#22c55e;box-shadow:0 0 0 4px #22c55e88}button.po.bad{border-color:#ef4444;opacity:.6}
+.tiles,.built{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:3.4rem}
+.built{background:#ffffff14;border-radius:16px;padding:10px;width:100%;align-items:center}
+.built.ok{background:#16a34a55}.built.bad{background:#dc262655}
+button.t{font:inherit;font-weight:800;font-size:1.2rem;background:#fff;color:#1e1b4b;border:0;border-radius:12px;padding:.5em .8em;cursor:pointer;box-shadow:0 4px 0 #a5b4fc}
+button.t.used{visibility:hidden}
+input.w{font:inherit;font-size:1.5rem;font-weight:800;text-align:center;width:100%;padding:.6em;border-radius:16px;border:0;color:#111}
+.fb{flex:none;min-height:3.2rem;border-radius:16px;padding:.6em .9em;font-weight:900;font-size:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:10px;visibility:hidden}
+.fb.on{visibility:visible}.fb.ok{background:#166534}.fb.bad{background:#991b1b}
+.fb button{font:inherit;font-weight:900;background:#fff;color:#111;border:0;border-radius:12px;padding:.5em 1em;cursor:pointer;flex:none}
+.card{margin:auto;text-align:center;background:#1e1b4b;border-radius:24px;padding:26px 20px;width:100%}
+.card h1{margin:.1em 0;font-size:1.7rem}.card .big{font-size:3.2rem;font-weight:900;color:#fde68a;margin:.2em 0}
+.card .stars{font-size:2.6rem;letter-spacing:.1em}.card p{opacity:.85;font-size:1.05rem;margin:.5em 0}
+.card .o{width:100%;margin-top:12px}
+.list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.list span{background:#ffffff1c;border-radius:99px;padding:.25em .8em;font-weight:700}
+.ico{font-size:3.4rem}
+</style></head><body>
+<div id="top"><div id="bar"><i></i></div><div id="cnt"></div></div>
+<div id="app"></div>
+<script>
+// 5. sınıf · 1. Ünite · Ders 2 "Essen, Tiere, Dinge" ev ödevi. Türkçesiz: resim + Almanca.
+// Sadece derste öğretilen kelime ve cümleler sorulur. Bitince sonucu Herr Hercan Quiz'e bildirir (parent.postMessage).
+const PH=k=>'../img/ph/'+k+'.jpg';
+// [resim, artikel, isim]
+const N=[['sandwich','das','belegte Brot'],['egg','das','Ei'],['apple','der','Apfel'],['bread','das','Brot'],['coffee','der','Kaffee'],['milk','die','Milch'],
+ ['dog','der','Hund'],['cat','die','Katze'],['horse','das','Pferd'],['fish','der','Fisch'],
+ ['car','das','Auto'],['newspaper','die','Zeitung'],['bicycle','das','Fahrrad'],['book','das','Buch'],['pencil','der','Stift']];
+// [resim, ein/eine, isim]
+const EIN=[['dog','ein','Hund'],['cat','eine','Katze'],['horse','ein','Pferd'],['car','ein','Auto'],['newspaper','eine','Zeitung'],['bicycle','ein','Fahrrad'],['apple','ein','Apfel'],['egg','ein','Ei'],['pencil','ein','Stift'],['fish','ein','Fisch']];
+// cümleler: [emoji, cümle], aynı gruptan yanlış şıklar
+const SG=[
+ [['👦🥛','Der Junge trinkt Milch.'],['👩☕','Die Frau trinkt Kaffee.'],['👧🍞','Das Mädchen isst Brot.'],['👨🥚','Der Mann isst ein Ei.'],['👩🍎','Sie isst einen Apfel.']],
+ [['👨🚗','Der Mann fährt Auto.'],['👧🚶','Das Mädchen läuft.'],['👩📰','Sie liest Zeitung.'],['👦🐱','Er hat eine Katze.'],['👧🐶','Sie hat einen Hund.'],['👦🚗','Er hat ein Auto.'],['👧🐟','Sie hat einen Fisch.']],
+ [['🐶🍖','Der Hund frisst.'],['🐴🌿','Das Pferd frisst.'],['🐟🌊','Der Fisch schwimmt.'],['🐱😴','Die Katze schläft.'],['👦😴','Er schläft.']]
+];
+const ORD=[['👧🍞','Das Mädchen isst Brot.'],['👦🥛','Der Junge trinkt Milch.'],['👩☕','Die Frau trinkt Kaffee.'],['👨🚗','Der Mann fährt Auto.'],['👦🐱','Er hat eine Katze.'],['👧🐶','Sie hat einen Hund.']];
+// [emoji, doğru cümle, yanlış cümle]
+const NEG=[['👩🚲','Die Frau fährt.','Die Frau fährt nicht.'],['👦🚲❌','Der Junge fährt nicht.','Der Junge fährt.'],['👨🍳','Der Mann kocht.','Der Mann kocht nicht.'],['👨🍳❌','Der Mann kocht nicht.','Der Mann kocht.'],['👧🏊','Das Mädchen schwimmt.','Das Mädchen schwimmt nicht.'],['👧🏊❌','Das Mädchen schwimmt nicht.','Das Mädchen schwimmt.']];
+const WR=['apple','fish','dog','car','book','bread','egg'];
+
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const full=n=>n[1]+' '+n[2];
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+function build(){
+  const Q=[],ns=sh(N);
+  // (ekmek ile sandviç fotoğrafı karışmasın: biri soruluyorsa diğeri şık olmaz)
+  const oth=n=>sh(N.filter(x=>x!==n&&!(/Brot/.test(n[2])&&/Brot/.test(x[2])))).slice(0,3);
+  // A) resim → kelime (4)
+  ns.slice(0,4).forEach(n=>Q.push({k:'mc',task:'Was ist das?',pic:n[0],ans:full(n),opts:sh([full(n)].concat(oth(n).map(full))),key:full(n)}));
+  // B) kelime → resim (3)
+  ns.slice(4,7).forEach(n=>Q.push({k:'pic',task:'Tippe auf das Bild 👆',word:full(n),ans:n[0],opts:sh([n[0]].concat(oth(n).map(x=>x[0]))),key:full(n)}));
+  // C) ein / eine (3)
+  sh(EIN).slice(0,3).forEach(e=>Q.push({k:'ein',task:'ein oder eine?',pic:e[0],noun:e[2],ans:e[1],opts:['ein','eine'],key:e[1]+' '+e[2]}));
+  // D) Was ist das? → Das ist ein … (2)
+  sh(EIN).slice(0,2).forEach(e=>{const s=x=>'Das ist '+x[1]+' '+x[2]+'.';Q.push({k:'mc',task:'Was ist das?',pic:e[0],ans:s(e),opts:sh([s(e)].concat(sh(EIN.filter(x=>x[0]!==e[0])).slice(0,2).map(s))),key:s(e)})});
+  // E) emoji → cümle (3, her gruptan bir tane)
+  SG.forEach(g=>{const x=sh(g)[0];Q.push({k:'mc',task:'Was passt?',emo:x[0],ans:x[1],opts:sh([x[1]].concat(sh(g.filter(y=>y!==x)).slice(0,2).map(y=>y[1]))),key:x[1]})});
+  // F) cümle kur (2)
+  sh(ORD).slice(0,2).forEach(x=>Q.push({k:'ord',task:'Baue den Satz.',emo:x[0],ans:x[1],parts:x[1].replace(/\.$/,'').split(' '),key:x[1]}));
+  // G) nicht (2: biri olumlu, biri olumsuz)
+  [sh(NEG.filter(x=>!/❌/.test(x[0])))[0],sh(NEG.filter(x=>/❌/.test(x[0])))[0]].forEach(x=>Q.push({k:'mc',two:1,task:'Was passt?',emo:x[0],ans:x[1],opts:sh([x[1],x[2]]),key:x[1]}));
+  // H) yaz (1)
+  {const n=N.find(x=>x[0]===sh(WR)[0]);Q.push({k:'wr',task:'Schreib das Wort ✍️',pic:n[0],ans:n[2],show:full(n),key:full(n)})}
+  // sıralama: önce kelimeler, sonra cümleler (kolaydan zora); aynı türler art arda gelmesin diye hafif karıştır
+  const easy=sh(Q.filter(q=>q.k==='mc'&&q.pic||q.k==='pic'||q.k==='ein')),hard=sh(Q.filter(q=>!easy.includes(q)));
+  return easy.concat(hard);
+}
+
+let Q,i,score,wrong,retry,phase,cur,done;
+function start(){Q=build();i=0;score=0;wrong=[];retry=[];phase=1;done=false;show()}
+function prog(){
+  const tot=Q.length,n=phase===1?i:tot;
+  $('#bar i').style.width=(n/tot*100)+'%';
+  $('#cnt').textContent=phase===1?(Math.min(i+1,tot)+' / '+tot):'🔁 '+retry.length;
+}
+function stageHTML(q){
+  if(q.pic)return `<img class="ph" src="${PH(q.pic)}" alt="">`;
+  if(q.emo)return `<div class="emo">${q.emo}</div>`;
+  return '';
+}
+function show(){
+  const list=phase===1?Q:retry;
+  if(phase===1&&i>=Q.length){if(retry.length){phase=2;i=0;return interlude()}return end()}
+  if(phase===2&&!retry.length)return end();
+  cur=phase===1?Q[i]:retry[0];const q=cur;prog();
+  let h=`<div class="task">${esc(q.task)}</div>`;
+  if(q.k==='mc')h+=`<div class="stage">${stageHTML(q)}</div><div class="opts${q.two?'':''}">${q.opts.map(o=>`<button class="o" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  if(q.k==='ein')h+=`<div class="stage">${stageHTML(q)}<div class="gap"><u>&nbsp;</u> ${esc(q.noun)}</div></div><div class="opts two">${q.opts.map(o=>`<button class="o big" data-v="${o}">${o}</button>`).join('')}</div>`;
+  if(q.k==='pic')h+=`<div class="word">${esc(q.word)} <button class="spk" data-say="${esc(q.word)}">🔊</button></div><div class="opts pics">${q.opts.map(o=>`<button class="po" data-v="${o}"><img src="${PH(o)}" alt=""></button>`).join('')}</div>`;
+  if(q.k==='ord'){q.built=[];q.tiles=sh(q.parts.map((w,k)=>({w,k})));h+=`<div class="stage">${stageHTML(q)}<div class="built" id="built"></div><div class="tiles" id="tiles"></div></div><div class="opts"><button class="o" id="chk" disabled>✔ OK</button></div>`}
+  if(q.k==='wr')h+=`<div class="stage">${stageHTML(q)}<input class="w" id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="…"></div><div class="opts"><button class="o" id="chk">✔ OK</button></div>`;
+  h+=`<div class="fb" id="fb"></div>`;
+  app.innerHTML=h;
+  if(q.k==='ord')ordDraw();
+  if(q.k==='wr'){const w=$('#w');w.addEventListener('keydown',e=>{if(e.key==='Enter')wrCheck()})}
+}
+function ordDraw(){
+  const q=cur;
+  $('#built').innerHTML=q.built.map((t,n)=>`<button class="t" data-un="${n}">${esc(t.w)}</button>`).join('');
+  $('#tiles').innerHTML=q.tiles.map((t,n)=>`<button class="t${q.built.includes(t)?' used':''}" data-ti="${n}">${esc(t.w)}</button>`).join('');
+  $('#chk').disabled=q.built.length!==q.parts.length;
+}
+function wrCheck(){
+  const q=cur,v=($('#w').value||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/^(der|die|das|ein|eine)\s+/,'');
+  if(!v)return;
+  $('#w').disabled=true;$('#chk').disabled=true;
+  result(v===q.ans.toLowerCase(),q.show);
+}
+function result(ok,showAns){
+  if(done)return;const q=cur;
+  if(phase===1){if(ok)score++;else{wrong.push(q.key);retry.push(q)}i++}
+  else{retry.shift();if(!ok)retry.push(q)}
+  const fb=$('#fb');fb.className='fb on '+(ok?'ok':'bad');
+  fb.innerHTML=`<span>${ok?'✔ Richtig!':'✘ '+esc(showAns||q.ans)}</span><button id="nx">Weiter ▶</button>`;
+  say(q.k==='ein'?q.ans+' '+q.noun:(q.k==='pic'?q.word:(showAns||q.ans)));
+  prog();
+}
+function interlude(){
+  $('#cnt').textContent='🔁 '+retry.length;$('#bar i').style.width='100%';
+  app.innerHTML=`<div class="card"><div class="ico">🔁</div><h1>Noch einmal!</h1><p>${retry.length} ✘ → ✔</p><button class="o" id="go">Weiter ▶</button></div>`;
+}
+function end(){
+  done=true;const tot=Q.length,pc=score/tot,st=pc>=.9?3:pc>=.7?2:pc>=.4?1:0;
+  $('#bar i').style.width='100%';$('#cnt').textContent='✔';
+  app.innerHTML=`<div class="card"><div class="ico">🎉</div><h1>Fertig!</h1><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${score} / ${tot}</div>
+  ${wrong.length?`<p>Übe noch:</p><div class="list">${[...new Set(wrong)].map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'<p>Alles richtig! 👏</p>'}
+  <button class="o" id="again">🔁 Nochmal</button></div>`;
+  try{parent.postMessage({hq:'hw-done',score:score,total:tot,wrong:[...new Set(wrong)]},location.origin)}catch(e){}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.say){say(b.dataset.say);return}
+  if(b.id==='start'||b.id==='again'){start();return}
+  if(b.id==='go'||b.id==='nx'){show();return}
+  const q=cur;if(!q)return;
+  if(b.dataset.ti!=null){const t=q.tiles[+b.dataset.ti];if(!q.built.includes(t)){q.built.push(t);ordDraw()}return}
+  if(b.dataset.un!=null){if($('#fb').classList.contains('on'))return;q.built.splice(+b.dataset.un,1);ordDraw();return}
+  if(b.id==='chk'){
+    if(q.k==='wr'){wrCheck();return}
+    const ok=q.built.map(t=>t.w).join(' ')===q.parts.join(' ');
+    $('#built').classList.add(ok?'ok':'bad');b.disabled=true;document.querySelectorAll('#tiles .t,#built .t').forEach(x=>x.disabled=true);
+    result(ok,q.ans);return}
+  if(b.dataset.v!=null&&!$('#fb').classList.contains('on')){
+    const ok=b.dataset.v===q.ans;
+    document.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.v===q.ans)x.classList.add('ok')});
+    if(!ok)b.classList.add('bad');
+    if(q.k==='ein'){const u=document.querySelector('.gap u');if(u)u.textContent=q.ans}
+    result(ok,q.k==='ein'?q.ans+' '+q.noun:(q.k==='pic'?q.word:q.ans));
+  }
+});
+app.innerHTML=`<div class="card"><div class="ico">🍎 🐶 🚗</div><h1>Essen, Tiere, Dinge</h1><p>Hausaufgabe · 20 Fragen</p><button class="o big" id="start">Los! ▶</button></div>`;
+$('#cnt').textContent='';
+</script></body></html>
