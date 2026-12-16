@@ -210,6 +210,8 @@ textarea.ti{resize:none;font-family:inherit}
 html.host .tp{font-size:1.1rem}
 .plst{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0;max-height:62vh;overflow:auto;-webkit-overflow-scrolling:touch}
 .pn2{background:#fff;color:#1e1b4b;border-radius:.9rem;padding:.85rem 1rem;font-weight:800;font-size:1.1rem;text-align:left}.pn2.tk{opacity:.4}.pn2 small{font-weight:600}
+
+.tp-d{margin-top:.7rem}.tp-d summary{cursor:pointer;opacity:.8;margin-bottom:.5rem}.tp-pre{background:#0006;border-radius:.7rem;padding:.7rem;font-size:.85rem;white-space:pre-wrap;word-break:break-all}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3137,12 +3139,15 @@ const TPN={on:false,msg:'',cls:'6A',draft:{},armClr:0,busy:false};
 // ---- liste ----
 function parseRoster(t){
   return String(t||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    if(l.includes(';')){const a=l.split(';').map(x=>x.trim());
+      if(a.length>=3)return{no:a[0].replace(/\D/g,'').slice(0,6),n:a[1].slice(0,24),pw:a[2].replace(/\D/g,'').slice(0,6)};
+      if(a.length===2&&/^\d+$/.test(a[0]))return{no:a[0].slice(0,6),n:a[1].slice(0,24)}}
     let m=l.match(/^(\d{1,6})[\s;,.\t-]+(.+)$/);if(m)return{no:m[1],n:m[2].trim().slice(0,24)};
     m=l.match(/^(.+?)[\s;,\t]+(\d{1,6})$/);if(m)return{no:m[2],n:m[1].trim().slice(0,24)};
     return{no:'',n:l.slice(0,24)};
   }).slice(0,60);
 }
-const rosterText=a=>(a||[]).map(x=>(x.no?x.no+' ':'')+x.n).join('\n');
+const rosterText=a=>(a||[]).map(x=>x.pw?[x.no||'',x.n,x.pw].join(';'):((x.no?x.no+' ':'')+x.n)).join('\n');
 async function loadRoster(){
   if(!TQ.code||!window.FBX)return;
   try{const s=await FBX.get(tp()+'/roster');H.roster=s?JSON.parse(s):{}}catch(e){H.roster={}}
@@ -3209,10 +3214,13 @@ function buildXlsx(rows,roster){
   rows.forEach(r=>{const k=r[4]+'|'+r[5];let g=G.get(k);if(!g){g={w:r[5],t:TYPE_TR[r[4]]||r[4],n:0,bad:0,blank:0};G.set(k,g)}g.n++;if(!r[6]){if(r[7])g.bad++;else g.blank++}});
   const words=[...G.values()].filter(g=>g.bad+g.blank>0).map(g=>[g.w,g.t,g.n,g.bad,g.blank,Math.round((g.bad+g.blank)/g.n*100)]).sort((a,b)=>b[5]-a[5]||b[2]-a[2]);
   const sheets=[
-    ['Özet',['Sınıf','No','Ad Soyad','Oyun','Soru','Doğru','Yanlış','Boş','Başarı %','Son oyun','Not'],sum,[8,8,24,7,7,8,8,7,10,18,12]],
-    ['Yanlışlar',['Tarih','Sınıf','No','Ad Soyad','Soru türü','Soru / Kelime','Doğru cevap','Öğrencinin cevabı','Süre (sn)'],wrong,[17,8,8,24,20,34,30,30,10]],
+    ['Özet',['Sınıf','No','Ad','Oyun','Soru','Doğru','Yanlış','Boş','Başarı %','Son oyun','Not'],sum,[8,8,24,7,7,8,8,7,10,18,12]],
+    ['Yanlışlar',['Tarih','Sınıf','No','Ad','Soru türü','Soru / Kelime','Doğru cevap','Öğrencinin cevabı','Süre (sn)'],wrong,[17,8,8,24,20,34,30,30,10]],
     ['Kelime analizi',['Soru / Kelime','Soru türü','Sorulma','Yanlış','Boş','Hata %'],words,[40,20,10,9,7,9]],
   ];
+  return xlsxFromSheets(sheets);
+}
+function xlsxFromSheets(sheets){
   const ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
   const f={};const e=fflate.strToU8;
   f['[Content_Types].xml']=e(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`);
@@ -3223,9 +3231,8 @@ function buildXlsx(rows,roster){
   sheets.forEach((s,i)=>{f['xl/worksheets/sheet'+(i+1)+'.xml']=e(sheetXML(s[1],s[2],s[3]))});
   return fflate.zipSync(f);
 }
-function dlXlsx(rows,roster){
-  const u8=buildXlsx(rows,roster);
-  const d=new Date(),nm='Quiz Raporu '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx';
+function dlXlsx(rows,roster){dlU8(buildXlsx(rows,roster),'Quiz Raporu '+(()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())})()+'.xlsx')}
+function dlU8(u8,nm){
   const b=new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();
   setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},2000);
@@ -3248,16 +3255,89 @@ function teacherHTML(){
   <div class="tp-s"><div class="tp-l">1 · Öğretmen kodu</div>
   <div class="tp-r"><input id="tc" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(TQ.code)}" placeholder="örn. hoca2026"><button class="btn go" data-a="tcode">Kaydet</button></div>
   <div class="tp-n">4–20 harf/rakam, sadece sen bil. Liste ve raporlar bu kodla saklanır. Tahtada da aynı kodu bir kez gir (ya da tahta sayfasını <b>?o=KODUN</b> ile aç).</div></div>
-  ${TQ.code?`<div class="tp-s"><div class="tp-l">2 · Sınıf listesi</div>
+  ${TQ.code?`<div class="tp-s"><div class="tp-l">2 · Öğrenci listesi (Excel)</div>
+  <div class="tp-n">Excel'de sütunlar: <b>Sınıf, No, Ad, Soyad</b> (ya da her sınıf ayrı sayfa). Soyadlar Firebase'e gönderilmez; sadece ad ve numara kaydedilir. Her öğrenciye otomatik 4 haneli şifre verilir ve şifre listesi iner.</div>
+  <div class="tp-r"><label class="btn y" for="xf" style="cursor:pointer">📂 Excel dosyasını seç</label><input type="file" id="xf" accept=".xlsx" style="display:none"><button class="btn ghost" data-a="tpw">🔑 Şifre listesini indir</button></div>
+  <div class="tp-n">Kayıtlı: ${CLASSES.filter(x=>(H.roster[x]||[]).length).map(x=>x+' '+H.roster[x].length).join(' · ')||'yok'}</div>
+  <details class="tp-d"><summary>Elle düzenle (isteğe bağlı)</summary>
   <div class="tp-r">${CLASSES.map(x=>`<button class="cb2${x===c?' on':''}" data-a="tcls" data-c="${x}">${x}${(H.roster[x]||[]).length?' ·'+H.roster[x].length:''}</button>`).join('')}</div>
-  <textarea id="tt" rows="9" placeholder="Her satıra bir öğrenci:\n101 Ayşe Yılmaz\n102 Mehmet Kaya\n(Numara yoksa sadece isim yaz)">${esc(ta)}</textarea>
-  <div class="tp-r"><button class="btn go" data-a="tsave">${c} listesini kaydet</button><span class="tp-n">${c}: ${cnt} öğrenci kayıtlı</span></div></div>
+  <textarea id="tt" rows="8" placeholder="Her satır: no;ad;şifre">${esc(ta)}</textarea>
+  <div class="tp-r"><button class="btn go" data-a="tsave">${c} listesini kaydet</button><span class="tp-n">${c}: ${cnt} öğrenci</span></div></details></div>
   <div class="tp-s"><div class="tp-l">3 · Rapor</div><div class="tp-r"><button class="btn y" data-a="trep">📊 Excel raporunu indir</button><button class="btn ghost" data-a="tclr">${Date.now()-TPN.armClr<4000?'Emin misin? Tekrar dokun':'🗑️ Tüm kayıtları sil'}</button></div></div>`:''}
+  <div class="tp-s"><div class="tp-l">🔌 Bağlantı testi</div><div class="tp-r"><button class="btn ghost" data-a="tdiag">Bu cihazda test et</button></div>${TPN.diag?`<pre class="tp-pre">${esc(TPN.diag)}</pre>`:''}</div>
   ${TPN.msg?`<div class="tp-m">${esc(TPN.msg)}</div>`:''}</div>`;
 }
 
+// ---- Excel'den öğrenci listesi içe aktarma ----
+const colIdx=r=>{let n=0;for(const ch of r.replace(/[0-9]/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1};
+function readXlsx(u8){
+  const z=fflate.unzipSync(u8),td=new TextDecoder(),X=t=>new DOMParser().parseFromString(t,'application/xml'),get=n=>z[n]?td.decode(z[n]):'';
+  const ss=[];const sx=get('xl/sharedStrings.xml');
+  if(sx)[...X(sx).getElementsByTagName('si')].forEach(si=>ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  const rels={};[...X(get('xl/_rels/workbook.xml.rels')).getElementsByTagName('Relationship')].forEach(r=>{let t=r.getAttribute('Target').replace(/^\//,'');if(!t.startsWith('xl/'))t='xl/'+t;rels[r.getAttribute('Id')]=t});
+  const out=[];
+  [...X(get('xl/workbook.xml')).getElementsByTagName('sheet')].forEach(sh=>{
+    const path=rels[sh.getAttribute('r:id')]||rels[sh.getAttribute('id')];if(!path||!z[path])return;
+    const rows=[];[...X(get(path)).getElementsByTagName('row')].forEach(row=>{
+      const a=[];[...row.getElementsByTagName('c')].forEach(c=>{
+        const ci=colIdx(c.getAttribute('r')||'A1'),t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
+        let val='';
+        if(t==='s'&&v)val=ss[+v.textContent]||'';
+        else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+        else if(v)val=v.textContent;
+        a[ci]=String(val).trim();
+      });
+      if(a.some(x=>x))rows.push(Array.from(a,x=>x||''));
+    });
+    out.push({name:sh.getAttribute('name')||'',rows});
+  });
+  return out;
+}
+const normCls=s=>{const m=String(s||'').toUpperCase().replace(/\s/g,'').match(/6[\/\-.]?([A-E])/);return m?'6'+m[1]:''};
+const hn=s=>String(s||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü ]/g,'').trim();
+function genPw(used){for(let k=0;k<500;k++){const v=String(1000+Math.floor(Math.random()*9000));if(used.has(v)||/^(\d)\1{3}$/.test(v)||'01234567890'.includes(v)||'9876543210'.includes(v))continue;used.add(v);return v}return String(Math.floor(Math.random()*9000+1000))}
+function importSheets(sheets,old){
+  const out={},sur={};const used=new Set();let n=0,skip=0;
+  CLASSES.forEach(c=>(old[c]||[]).forEach(x=>{if(x.pw)used.add(x.pw)}));
+  const pwOf=(c,no)=>{const o=(old[c]||[]).find(x=>x.no===no&&x.pw);return o?o.pw:''};
+  sheets.forEach(sh=>{
+    if(!sh.rows.length)return;
+    const hdr=sh.rows[0].map(hn);
+    const find=re=>hdr.findIndex(h=>re.test(h));
+    let iC=find(/^(sınıf|sinif|şube|sube)/),iNo=find(/^(no|numara|okul no|öğrenci no|ogrenci no|okul numarası|okul numarasi)$/),iS=find(/soyad/),iN=hdr.findIndex(h=>/^(ad|adı|adi|isim|öğrenci adı|ogrenci adi)$/.test(h)),iCb=hdr.findIndex(h=>/(ad.*soyad|öğrenci|ogrenci|isim soyisim)/.test(h)&&!/^(ad|adı|adi)$/.test(h));
+    let rows=sh.rows,hasHdr=iNo>=0||iN>=0||iCb>=0;
+    if(hasHdr)rows=rows.slice(1);
+    else{ // başlıksız: sayısal sütun=no, ardından ad, soyad
+      const f=sh.rows[0];iNo=f.findIndex(x=>/^\d{1,6}$/.test(x));const rest=f.map((x,i)=>i).filter(i=>i!==iNo&&f[i]);iN=rest[0]??-1;iS=rest[1]??-1;iC=-1;
+    }
+    rows.forEach(r=>{
+      let cls=normCls(iC>=0?r[iC]:'')||normCls(sh.name);if(!cls)return void skip++;
+      const no=String(iNo>=0?r[iNo]:'').replace(/\D/g,'').slice(0,6);
+      let name='',sn='';
+      if(iN>=0){name=r[iN]||'';sn=iS>=0?(r[iS]||''):''}
+      else if(iCb>=0){const w=(r[iCb]||'').split(/\s+/).filter(Boolean);sn=w.length>1?w.pop():'';name=w.join(' ')}
+      name=name.replace(/\s+/g,' ').trim().slice(0,24);if(!name||!no)return void skip++;
+      (out[cls]=out[cls]||[]).push({no,n:name,pw:pwOf(cls,no)||''});sur[cls+'|'+no]=sn;n++;
+    });
+  });
+  CLASSES.forEach(c=>{if(out[c]){out[c].sort((a,b)=>+a.no-+b.no);out[c].forEach(x=>{if(!x.pw)x.pw=genPw(used)})}});
+  return{out,sur,n,skip};
+}
+function pwSheet(roster,sur){
+  const rows=[];CLASSES.forEach(c=>(roster[c]||[]).forEach(x=>rows.push([c,x.no||'',x.n,(sur&&sur[c+'|'+x.no])||'',x.pw||''])));
+  return xlsxFromSheets([['Şifreler',['Sınıf','No','Ad','Soyad','Şifre'],rows,[8,8,20,20,10]]]);
+}
+async function connDiag(){
+  const L=[];const u=FB_URL+'/rooms/diag-'+Date.now()+'/t.json';
+  const step=async(n,f)=>{try{const r=await f();L.push((r.ok?'✅ ':'❌ ')+n+' → '+r.status)}catch(e){L.push('❌ '+n+' → '+(e.message||e))}};
+  L.push('Adres: '+FB_URL);
+  await step('Okuma',()=>fetch(u));await step('Yazma',()=>fetch(u,{method:'PUT',body:'1'}));await step('Silme',()=>fetch(u,{method:'DELETE'}));
+  await new Promise(res=>{try{const es=new EventSource(u);const t=setTimeout(()=>{L.push('❌ Canlı akış → zaman aşımı');es.close();res()},6000);es.onopen=()=>{clearTimeout(t);L.push('✅ Canlı akış açıldı');es.close();res()};es.onerror=()=>{clearTimeout(t);L.push('❌ Canlı akış hata');es.close();res()}}catch(e){L.push('❌ Canlı akış: '+e.message);res()}});
+  return L.join('\n');
+}
+
 // ===== TAHTA (öğretmen) =====
-const H={sub:'',ideas:[],plan:[],menu:null,status:'idle',phase:'home',code:'',peer:null,err:'',players:new Map(),set:{n:15,tm:1,star:1,sfx:1,auto:1},qs:[],qi:-1,q:null,qm:null,T:0,t0:0,timer:null,counts:[],endArm:0,ev:null,conTo:null,roster:{},claims:{},rows:[],gid:0,pt:null};
+const H={sub:'',ideas:[],plan:[],menu:null,status:'idle',phase:'home',code:'',peer:null,err:'',players:new Map(),set:{n:15,tm:1,star:1,sfx:1,auto:1},qs:[],qi:-1,q:null,qm:null,T:0,t0:0,timer:null,counts:[],endArm:0,ev:null,conTo:null,roster:{},claims:{},tries:{},rows:[],gid:0,pt:null};
 try{Object.assign(H.set,JSON.parse(localStorage.getItem('dr6q.set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('dr6q.set',JSON.stringify(H.set))}catch(e){}};
 const plist=()=>[...H.players.values()];
@@ -3303,13 +3383,18 @@ function join(c,m){
   if(!uid||!CLASSES.includes(cls)){sendSafe(c,{t:'err',m:'Sınıfını seç.'});return}
   const R=H.roster[cls];let name,rid=null,no='',rn='';
   if(R&&R.length){
-    if(m.rid==null){sendSafe(c,{t:'roster',cls,list:R.map((x,i)=>{const cur=H.claims[cls+':'+i];return{i,n:x.n,h:x.no?1:0,t:(cur&&cur!==uid&&!x.no)?1:0}})});return}
+    if(m.rid==null){sendSafe(c,{t:'roster',cls,list:R.map((x,i)=>{const cur=H.claims[cls+':'+i];return{i,n:x.n,no:x.no||'',h:(x.pw||x.no)?1:0,t:(cur&&cur!==uid&&!(x.pw||x.no))?1:0}})});return}
     const i=Number(m.rid),r=R[i];
     if(!Number.isInteger(i)||!r){sendSafe(c,{t:'err',m:'Listede bulunamadı.',pick:1});return}
-    if(r.no&&String(m.no||'').trim()!==r.no){sendSafe(c,{t:'err',m:'Okul numarası yanlış.',pick:1});return}
-    const key=cls+':'+i,cur=H.claims[key];
+    const secret=r.pw||r.no||'',key=cls+':'+i,cur=H.claims[key];
+    if(secret){
+      const tr=H.tries[key]||(H.tries[key]={n:0,u:0});
+      if(Date.now()<tr.u){sendSafe(c,{t:'err',m:'Çok fazla deneme. 1 dakika bekle.',pick:1});return}
+      if(String(m.no||'').trim()!==secret){if(++tr.n>=5){tr.n=0;tr.u=Date.now()+60000}sendSafe(c,{t:'err',m:'Şifre yanlış.',pick:1});return}
+      tr.n=0;
+    }
     if(cur&&cur!==uid){
-      if(!r.no){sendSafe(c,{t:'err',m:'Bu isim başka bir telefonda seçildi. Öğretmene söyle.',pick:1});return}
+      if(!secret){sendSafe(c,{t:'err',m:'Bu isim başka bir telefonda seçildi. Öğretmene söyle.',pick:1});return}
       const old=H.players.get(cur);
       if(old){const oc=old.conn;old.conn=null;old.online=false;try{oc&&oc.close()}catch(e){}H.players.delete(cur);if(!H.players.has(uid)){old.uid=uid;H.players.set(uid,old)}}
     }
@@ -3921,13 +4006,13 @@ function wAdd(){
 function pickHTML(){
   const r=P.roster;if(!r)return joinHTML();
   return `<div class="pj"><div class="pj-t">👋 <b>${esc(r.cls)}</b> · Adına dokun</div>${P.msg?`<div class="perr">${esc(P.msg)}</div>`:''}
-  <div class="plst">${r.list.map(x=>`<button class="pn2${x.t?' tk':''}" data-a="rpick" data-i="${x.i}"${x.t?' disabled':''}>${esc(x.n)}${x.t?' <small>✓ seçildi</small>':''}</button>`).join('')}</div>
+  <div class="plst">${r.list.map(x=>`<button class="pn2${x.t?' tk':''}" data-a="rpick" data-i="${x.i}"${x.t?' disabled':''}>${x.no?`<small>${esc(x.no)}</small> `:''}${esc(x.n)}${x.t?' <small>✓ seçildi</small>':''}</button>`).join('')}</div>
   <button class="btn ghost" data-a="rback">← Geri</button></div>`;
 }
 function noHTML(){
   const x=P.roster&&P.roster.list.find(y=>y.i===P.pickI);
   return `<div class="pj"><div class="pj-t">🔢 <b>${esc(x?x.n:'')}</b></div>${P.msg?`<div class="perr">${esc(P.msg)}</div>`:''}
-  <label class="fl">Okul numaran<input id="in-no" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="örn. 123"></label>
+  <label class="fl">Şifren<input id="in-no" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4 haneli şifre"></label>
   <button class="btn go big" data-a="rsend">Tamam ▶</button><button class="btn ghost" data-a="rback2">← Geri</button></div>`;
 }
 
@@ -3966,7 +4051,7 @@ function act(a,el,ev){
       P.msg='';P.kicked=false;P.rid=null;P.no='';P.roster=null;P.scr='conn';render();wake();pConnect();break}
     case'rpick':{const x=P.roster&&P.roster.list.find(y=>y.i===+d.i);if(!x)break;P.pickI=x.i;P.msg='';
       if(x.h){P.scr='no';render()}else{P.rid=x.i;P.no='';if(sendSafe(P.conn,{t:'join',uid:P.uid,name:'',cls:P.cls,rid:x.i,no:''})){P.scr='conn';render()}else{P.lost=true;render()}}break}
-    case'rsend':{const v=(($('#in-no')||{}).value||'').replace(/\D/g,'');if(!v){P.msg='Numaranı yaz.';render();break}P.rid=P.pickI;P.no=v;P.msg='';
+    case'rsend':{const v=(($('#in-no')||{}).value||'').replace(/\D/g,'');if(!v){P.msg='Şifreni yaz.';render();break}P.rid=P.pickI;P.no=v;P.msg='';
       if(sendSafe(P.conn,{t:'join',uid:P.uid,name:'',cls:P.cls,rid:P.pickI,no:v})){P.scr='conn';render()}else{P.lost=true;render()}break}
     case'rback':case'rback2':P.msg='';P.scr=a==='rback'?'join':'pick';if(a==='rback'){P.rid=null;P.no='';P.roster=null;try{P.conn&&P.conn.close()}catch(e){}}render();break;
     // öğretmen paneli / rapor
@@ -3978,6 +4063,8 @@ function act(a,el,ev){
       TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
     case'trep':{TPN.msg='Rapor hazırlanıyor…';render();(async()=>{try{const rows=await fetchAllRows();if(!rows.length){TPN.msg='Henüz kayıtlı oyun yok.';render();return}dlXlsx(rows,H.roster);TPN.msg='Rapor indirildi ('+rows.length+' kayıt).';render()}catch(e){TPN.msg='Rapor alınamadı: '+(e&&e.message||e);render()}})();break}
     case'tclr':{if(Date.now()-TPN.armClr<4000){TPN.armClr=0;FBX.del(tp()+'/logs').then(()=>{TPN.msg='Tüm kayıtlar silindi.';render()}).catch(()=>{TPN.msg='Silinemedi.';render()})}else{TPN.armClr=Date.now();render();setTimeout(()=>{if(TPN.on)render()},4100)}break}
+    case'tpw':{if(!(CLASSES.some(c=>(H.roster[c]||[]).length))){TPN.msg='Önce Excel listesini yükle.';render();break}dlU8(pwSheet(H.roster,TPN.sur),'Sifre Listesi.xlsx');break}
+    case'tdiag':{TPN.diag='Test ediliyor…';render();connDiag().then(r=>{TPN.diag=r;render()});break}
     case'hrep':{toast('Rapor hazırlanıyor…');makeReport().then(n=>toast(n?'Rapor indirildi':'Kayıt yok')).catch(e=>toast('Rapor alınamadı'));break}
     case'pick':if(P.scr==='q'&&!P.ui.over)pSend({i:+d.i});break;
     case'tile':if(P.scr==='q'&&!P.ui.over&&!P.ui.ch.includes(+d.i)){P.ui.ch.push(+d.i);render()}break;
@@ -4009,6 +4096,22 @@ if(MODE==='play'){
   if(P.code&&last===P.code&&P.name&&CLASSES.includes(P.cls)){P.scr='conn';setTimeout(()=>{wake();pConnect()},0)}
 }
 render();
+
+document.addEventListener('change',async e=>{
+  const f=e.target;if(!f||f.id!=='xf'||!f.files||!f.files[0])return;
+  try{
+    TPN.msg='Dosya okunuyor…';render();
+    const u8=new Uint8Array(await f.files[0].arrayBuffer());
+    const r=importSheets(readXlsx(u8),H.roster);
+    if(!r.n){TPN.msg='Öğrenci bulunamadı. Sütun başlıkları: Sınıf, No, Ad, Soyad.';render();return}
+    const merged=Object.assign({},H.roster,r.out);
+    const res=await FBX.put(tp()+'/roster',JSON.stringify(merged));if(!res.ok)throw new Error('kaydedilemedi');
+    H.roster=merged;TPN.sur=r.sur;TPN.draft={};
+    TPN.msg=r.n+' öğrenci yüklendi'+(r.skip?' ('+r.skip+' satır atlandı)':'')+'. Şifre listesi indiriliyor.';render();
+    dlU8(pwSheet(H.roster,r.sur),'Sifre Listesi.xlsx');
+  }catch(err){TPN.msg='Yüklenemedi: '+(err&&err.message||err);render()}
+  f.value='';
+});
 
 
 </script></body></html>
