@@ -217,6 +217,9 @@ html.host .tp{font-size:1.1rem}
 .tcard{background:#ffffff14;border:0;border-radius:1.4rem;padding:1.1rem .8rem;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:.3rem;cursor:pointer}
 .tcard:active{transform:scale(.97)}.tcard:hover{background:#ffffff26}.te{font-size:2.4rem}.tn{font-weight:800;font-size:1.15rem;text-align:center}.tk{opacity:.7;font-size:.85rem}
 .btn.big{font-size:1.5rem;padding:1rem 2.4rem}.tchip{margin:.3rem 0 .6rem;background:#ffffff1f;border-radius:99px;padding:.3rem 1rem;font-weight:800;display:inline-block}
+
+.home{justify-content:flex-start}.home>:first-child{margin-top:auto}.home>:last-child{margin-bottom:auto}
+html.play .pj>.btn.ghost,html.play .center>.btn.ghost{margin-top:.8rem}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3664,6 +3667,7 @@ function render(){
   const wide=innerWidth>innerHeight*1.1;
   document.documentElement.className=(MODE==='host'||(MODE==='home'&&wide))?'host':'play';
   const app=$('#app');
+  app.style.overflowY=(MODE==='home')?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
 }
@@ -3676,7 +3680,7 @@ function homeHTML(){
   <div class="hrow2"><button class="btn ghost" data-a="gojoin">📱 Öğrenci: kodla katıl</button></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
 function hostHTML(){
-  if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div></div>`;
+  if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
   if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button><button class="btn ghost" data-a="stop">Geri</button></div></div>`;
   switch(H.phase){case'lobby':return lobbyHTML();case'q':return qHTML();case'rev':return revHTML();case'end':return endHTML()}
   return '';
@@ -3704,7 +3708,7 @@ function lobbyHTML(){
   <div class="sets">${setsHTML()}</div>
   <div class="rinfo">${esc(rosterInfo())}</div>
   <div class="planrow"><button class="btn ghost" data-a="menu" data-w="plan">➕ Etkinlik ekle</button><div class="plist" id="plist">${planHTML()}</div></div>
-  <div class="lob-f"><button class="btn ghost" data-a="full">⛶ Tam ekran</button><button class="btn ghost" data-a="stop">✕ Kapat</button><button class="btn go" data-a="start" id="gob"${on?'':' disabled'}>Başlat ▶</button></div></div></div>`;
+  <div class="lob-f"><button class="btn ghost" data-a="full">⛶ Tam ekran</button><button class="btn ghost" data-a="stop">← Geri</button><button class="btn go" data-a="start" id="gob"${on?'':' disabled'}>Başlat ▶</button></div></div></div>`;
 }
 function cardHTML(m){
   const o=m.pr;
@@ -3757,7 +3761,7 @@ function endHTML(){
   return `<div class="bq en"><div class="en-t">🏁 Oyun bitti!</div>
   <div class="en-body"><div class="podium">${pod||'<div class="empty">Oyuncu yok</div>'}</div>
   <div class="cls2"><div class="lb-h">🏫 Sınıflar (ortalama puan)</div>${cl.map((x,i)=>`<div class="cr"><b>${x.c}</b><div class="cbar"><i style="width:${Math.max(6,x.avg/mx*100)}%" class="${i===0?'top':''}"></i></div><span>${x.avg}</span><small>${x.n} öğr.</small></div>`).join('')||'<div class="empty">—</div>'}</div></div>
-  <div class="bq-foot"><button class="btn ghost" data-a="stop">✕ Kapat</button><button class="btn ghost" data-a="hrep">📊 Rapor (Excel)</button><span class="sp"></span><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
+  <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button><button class="btn ghost" data-a="hrep">📊 Rapor (Excel)</button><span class="sp"></span><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
 }
 // kısmi güncelleme
 function upd(){
@@ -3901,8 +3905,8 @@ function playHTML(){
     case'join':return joinHTML();
     case'pick':return pickHTML();
     case'no':return noHTML();
-    case'conn':return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div id="fbs" style="opacity:.6;margin-top:1rem;font-size:.9rem;max-width:90%;text-align:center">${window.FBSTAT||''}</div></div>`;
-    case'lobby':return `${net}<div class="center"><div class="em2">🎮</div><div class="big2">Hazırsın, ${esc(P.name)}!</div><div class="msg2">Sınıf: <b>${esc(P.cls)}</b><br>Öğretmen oyunu başlatınca soru gelecek.</div><div class="dots"><i></i><i></i><i></i></div></div>`;
+    case'conn':return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div id="fbs" style="opacity:.6;margin-top:1rem;font-size:.9rem;max-width:90%;text-align:center">${window.FBSTAT||''}</div><button class="btn ghost" style="margin-top:1.4rem" data-a="pexit">← Vazgeç</button></div>`;
+    case'lobby':return `${net}<div class="center"><div class="em2">🎮</div><div class="big2">Hazırsın, ${esc(P.name)}!</div><div class="msg2">Sınıf: <b>${esc(P.cls)}</b><br>Öğretmen oyunu başlatınca soru gelecek.</div><div class="dots"><i></i><i></i><i></i></div><button class="btn ghost" style="margin-top:1.4rem" data-a="pexit">← Oyundan çık</button></div>`;
     case'q':return net+qPlayHTML();
     case'vote':return net+votePlayHTML();
     case'got':return `${net}<div class="center"><div class="em2">✅</div><div class="big2">Cevabın alındı!</div><div class="msg2">Diğerleri bekleniyor…</div><div class="dots"><i></i><i></i><i></i></div></div>`;
@@ -3916,7 +3920,7 @@ function joinHTML(){
   ${QS.get('k')?`<div class="pj-c">Oyun kodu: <b>${esc(P.code)}</b></div>`:`<label class="fl">Oyun kodu<input id="in-code" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(P.code)}" placeholder="12345"></label>`}
   <label class="fl">Takma adın <small>(sınıf listesi varsa boş bırak)</small><input id="in-name" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(P.name)}" placeholder="adın"></label>
   <div class="fl">Sınıfın<div class="clsr">${CLASSES.map(c=>`<button class="cb2${P.cls===c?' on':''}" data-a="pcls" data-c="${c}">${c}</button>`).join('')}</div></div>
-  <button class="btn go big" data-a="pjoin">Katıl ▶</button></div>`;
+  <button class="btn go big" data-a="pjoin">Katıl ▶</button><button class="btn ghost" data-a="pexit">← Geri</button></div>`;
 }
 function qPlayHTML(){
   const q=P.q,u=P.ui,o=q.pr;
@@ -3952,7 +3956,7 @@ function resPlayHTML(){
 }
 function endPlayHTML(){
   const e=P.end,med=e.rank<=3?['🥇','🥈','🥉'][e.rank-1]:'🏁';
-  return `<div class="center"><div class="em2">${med}</div><div class="big2">Oyun bitti!</div><div class="rb"><div><small>Puanın</small><b>${e.score}</b></div><div><small>Sıran</small><b>${e.rank}<span>/${e.of}</span></b></div></div><div class="msg2">Yeni oyun başlarsa bu ekran kendiliğinden devam eder.</div></div>`;
+  return `<div class="center"><div class="em2">${med}</div><div class="big2">Oyun bitti!</div><div class="rb"><div><small>Puanın</small><b>${e.score}</b></div><div><small>Sıran</small><b>${e.rank}<span>/${e.of}</span></b></div></div><div class="msg2">Yeni oyun başlarsa bu ekran kendiliğinden devam eder.</div><button class="btn ghost" style="margin-top:1.4rem" data-a="pexit">← Çık</button></div>`;
 }
 function afterPlay(){
   if(P.scr==='q'&&P.ui){
@@ -4035,6 +4039,7 @@ function act(a,el,ev){
     case'hoststart':MODE='host';hostStart();break;
     case'gojoin':MODE='play';P.scr='join';render();break;
     case'topic':{const n=+el.dataset.n;const t=TOPICS.find(x=>x.n===n);TOPIC=t?new Set([n]):null;TOPICN=t?t.em+' '+t.tr:'';MODE='host';hostStart();break}
+    case'pexit':{P.kicked=true;clearTimeout(P.retry);try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}P.conn=null;P.peer=null;P.roster=null;P.rid=null;P.no='';P.msg='';P.scr='join';try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}MODE='home';render();break}
     case'stop':hostStop();MODE='home';render();break;
     case'full':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
     case'set':{const k=d.k,v=+d.v;H.set[k]=v;saveSet();ST.set.sfx=H.set.sfx;const s=$('.sets');if(s)s.innerHTML=setsHTML();break}
