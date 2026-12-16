@@ -505,7 +505,63 @@ html.bgi .fo-empty{background:#0b1026d9;border-radius:2rem;padding:1.6rem 2.4rem
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
-const FB_URL=(new URLSearchParams(location.search).get('fb')||'https://deutschreise-quiz-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/+$/,'');
+const FB_API_KEY='AIzaSyC1hGdKrXZFl7vGEs842zYu3bmpLPdfm9k'; // Firebase Console > Project settings > Web API key (herkese açık bir tanıtıcıdır, gizli değildir)
+const FB_SECURE=!!FB_API_KEY&&FB_API_KEY.indexOf('__')!==0;
+const FB_URL=((FB_SECURE?'':new URLSearchParams(location.search).get('fb'))||'https://deutschreise-quiz-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/+$/,'');
+// ===== Firebase Authentication (REST): öğrenci = anonim giriş, öğretmen = e-posta + şifre =====
+const AUTH=(function(){
+  const A={tok:'',uid:'',teacher:false,secure:FB_SECURE,done:false,err:''};
+  const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+  const KT='hq.auth.t',KA='hq.auth.a';
+  let exp=0,rt='',kind='',inflight=null;
+  const post=async(u,body,form)=>{
+    const r=await fetch(u,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error((j.error&&j.error.message)||('http '+r.status));
+    return j;
+  };
+  const apply=(idTok,refTok,sec,uid,k)=>{A.tok=idTok;rt=refTok;A.uid=uid;kind=k;A.teacher=(k==='t');exp=Date.now()+(+sec||3600)*1000;A.err='';LS.set(k==='t'?KT:KA,refTok)};
+  const viaRefresh=async(token,k)=>{
+    const j=await post('https://securetoken.googleapis.com/v1/token?key='+FB_API_KEY,'grant_type=refresh_token&refresh_token='+encodeURIComponent(token),true);
+    apply(j.id_token,j.refresh_token,j.expires_in,j.user_id,k);
+  };
+  const anon=async()=>{
+    const j=await post('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_API_KEY,{returnSecureToken:true});
+    apply(j.idToken,j.refreshToken,j.expiresIn,j.localId,'a');
+  };
+  async function init(){
+    if(!A.secure){A.done=true;return}
+    try{
+      const t=LS.get(KT);
+      if(t){try{await viaRefresh(t,'t');A.done=true;return}catch(e){if(/TOKEN_EXPIRED|INVALID_REFRESH|USER_NOT_FOUND|USER_DISABLED|INVALID_GRANT/.test(String(e.message)))LS.set(KT,'')}}
+      const a=LS.get(KA);
+      if(a){try{await viaRefresh(a,'a');A.done=true;return}catch(e){LS.set(KA,'')}}
+      await anon();
+    }catch(e){A.err=String(e&&e.message||e)}
+    A.done=true;
+  }
+  A.refresh=function(){
+    if(!A.secure)return Promise.resolve();
+    if(inflight)return inflight;
+    inflight=(async()=>{
+      try{if(rt)await viaRefresh(rt,kind);else await anon()}
+      catch(e){
+        if(kind==='t'){A.err='Öğretmen oturumu yenilenemedi: '+String(e&&e.message||e)}
+        else{try{await anon()}catch(x){A.err=String(x&&x.message||x)}}
+      }
+    })().then(()=>{inflight=null},()=>{inflight=null});
+    return inflight;
+  };
+  A.login=async(email,pw)=>{
+    const j=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB_API_KEY,{email:email,password:pw,returnSecureToken:true});
+    apply(j.idToken,j.refreshToken,j.expiresIn,j.localId,'t');
+  };
+  A.logout=async()=>{LS.set(KT,'');rt='';kind='';A.teacher=false;A.tok='';A.uid='';try{await anon()}catch(e){A.err=String(e&&e.message||e)}};
+  A.ready=init();
+  setInterval(()=>{if(A.secure&&A.done&&Date.now()>exp-10*60*1000)A.refresh()},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A.secure&&A.done&&Date.now()>exp-5*60*1000)A.refresh()});
+  return A;
+})();
 (function(){
 const st=t=>{window.FBSTAT=t;const e=document.getElementById('fbs');if(e)e.textContent=t};
 const pad=n=>String(n).padStart(6,'0');
@@ -513,18 +569,28 @@ const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 function Emitter(){this._h={}}
 Emitter.prototype.on=function(e,f){(this._h[e]=this._h[e]||[]).push(f);return this};
 Emitter.prototype.emit=function(e,a){(this._h[e]||[]).slice().forEach(f=>{try{f(a)}catch(x){console.warn(x)}})};
-const url=(p)=>FB_URL+'/rooms/'+p+'.json';
-const put=(p,v,ka)=>fetch(url(p),{method:'PUT',body:JSON.stringify(v),keepalive:!!ka});
-const get=async p=>{const r=await fetch(url(p));if(!r.ok)throw new Error('http '+r.status+' '+r.url);return r.json()};
-const del=(p,ka)=>fetch(url(p),{method:'DELETE',keepalive:!!ka});
+const url=(p)=>FB_URL+'/rooms/'+p+'.json'+(AUTH.tok?'?auth='+encodeURIComponent(AUTH.tok):'');
+const req=async(m,p,body,ka)=>{
+  await AUTH.ready;
+  let r=await fetch(url(p),{method:m,body:body,keepalive:!!ka});
+  if(r.status===401&&AUTH.secure&&!ka){await AUTH.refresh();r=await fetch(url(p),{method:m,body:body,keepalive:!!ka})}
+  return r;
+};
+const put=(p,v,ka)=>req('PUT',p,JSON.stringify(v),ka);
+const get=async p=>{const r=await req('GET',p);if(!r.ok)throw new Error('http '+r.status);return r.json()};
+const del=(p,ka)=>req('DELETE',p,undefined,ka);
 // SSE: cb(segments, data) — path göreli
 function stream(p,cb){
-  let es=null,dead=false;
-  const open=()=>{
-    es=new EventSource(url(p));
+  let es=null,dead=false,fails=0;
+  const open=async()=>{
+    await AUTH.ready;if(dead)return;
+    const me=new EventSource(url(p));es=me;
     const h=e=>{try{const o=JSON.parse(e.data);if(!o)return;cb((o.path||'/').split('/').filter(Boolean),o.data)}catch(x){}};
-    es.addEventListener('put',h);es.addEventListener('patch',h);
-    es.onerror=()=>{if(!dead&&es.readyState===2){setTimeout(()=>{if(!dead)open()},2000)}};
+    me.addEventListener('put',h);me.addEventListener('patch',h);
+    me.onopen=()=>{fails=0};
+    // jeton süresi dolunca Firebase akışı keser: yenile ve yeniden aç
+    me.addEventListener('auth_revoked',async()=>{try{me.close()}catch(x){}if(dead)return;try{await AUTH.refresh()}catch(x){}setTimeout(()=>{if(!dead)open()},500)});
+    me.onerror=()=>{if(!dead&&me.readyState===2){setTimeout(()=>{if(!dead)open()},Math.min(2000+(fails++)*1000,15000))}};
   };
   open();
   return()=>{dead=true;try{es.close()}catch(e){}};
@@ -577,7 +643,7 @@ Conn.prototype.close=function(){
 function FBPeer(id){
   Emitter.call(this);this.destroyed=false;this.conns={};
   const self=this;
-  if(typeof id==='string'&&id)setTimeout(()=>self._host(id),0);else setTimeout(()=>self.emit('open',rid()),0);
+  if(typeof id==='string'&&id)setTimeout(()=>self._host(id),0);else AUTH.ready.then(()=>{if(!self.destroyed)self.emit('open',rid())});
 }
 FBPeer.prototype=Object.create(Emitter.prototype);
 FBPeer.prototype._host=async function(id){
@@ -585,7 +651,8 @@ FBPeer.prototype._host=async function(id){
   try{
     const h=await get(id+'/h');
     if(h&&Math.abs(Date.now()-h)<12000){self.emit('error',{type:'unavailable-id'});return}
-    await del(id);await put(id+'/h',Date.now());
+    const r1=await del(id);if(r1.status===401||r1.status===403){self.emit('error',{type:'auth'});return}
+    const r2=await put(id+'/h',Date.now());if(!r2.ok){self.emit('error',{type:(r2.status===401||r2.status===403)?'auth':'network'});return}
   }catch(e){self.emit('error',{type:'network',msg:String(e&&e.message||e)});return}
   if(this.destroyed)return;
   this.hb=setInterval(()=>{put(id+'/h',Date.now()).catch(()=>{})},4000);
@@ -614,7 +681,7 @@ FBPeer.prototype._host=async function(id){
   this.emit('open',id);
 };
 FBPeer.prototype.connect=function(id){
-  const self=this,sid=rid();
+  const self=this,sid=((AUTH.secure&&AUTH.uid)?AUTH.uid+'_':'')+rid();
   const c=new Conn(id,sid,id+'/up/'+sid,'phone');
   c.stop=()=>{clearInterval(c.hb);clearInterval(c.chk);c.st1&&c.st1();c.st2&&c.st2();if(c.to)clearTimeout(c.to)};
   (async()=>{
@@ -3779,10 +3846,11 @@ function teacherHTML(){
   const c=TPN.cls,ta=TPN.draft[c]!=null?TPN.draft[c]:rosterText(H.roster[c]);
   const cnt=(H.roster[c]||[]).length;
   return `<div class="tp"><div class="tp-h"><b>📋 Öğretmen paneli</b><button class="btn ghost" data-a="tback">← Geri</button></div>
+  ${AUTH.secure?`<div class="tp-s"><div class="tp-l">0 · Öğretmen girişi</div>${AUTH.teacher?`<div class="tp-n">✅ Giriş yapıldı. Liste, şifreler ve raporlar sadece bu girişle açılır.</div><div class="tp-r"><button class="btn ghost" data-a="tlogout">Çıkış yap</button></div>`:`<div class="tp-r"><input id="te" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e-posta"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div><div class="tp-n">Bu giriş olmadan sınıf listesi ve raporlar açılmaz, tahta oyun başlatamaz.${AUTH.err?' ('+esc(AUTH.err)+')':''}</div>`}</div>`:''}
   <div class="tp-s"><div class="tp-l">1 · Öğretmen kodu</div>
   <div class="tp-r"><input id="tc" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(TQ.code)}" placeholder="kendi gizli kodun"><button class="btn go" data-a="tcode">Kaydet</button></div>
-  <div class="tp-n">4–20 harf/rakam, sadece sen bil. Liste ve raporlar bu kodla saklanır. Tahtada da aynı kodu bir kez gir (ya da tahta sayfasını <b>?o=KODUN</b> ile aç).</div></div>
-  ${TQ.code?`<div class="tp-s"><div class="tp-l">2 · Öğrenci listesi (Excel)</div>
+  <div class="tp-n">4–20 harf/rakam. Liste ve raporlar bu adla saklanır (güvenlik girişle sağlanır). Tahtada da aynı kodu bir kez gir (ya da tahta sayfasını <b>?o=KODUN</b> ile aç).</div></div>
+  ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?`<div class="tp-s"><div class="tp-l">2 · Öğrenci listesi (Excel)</div>
   <div class="tp-n">Excel'de sütunlar: <b>Sınıf, No, Ad, Soyad</b> (ya da her sınıf ayrı sayfa). Soyadlar Firebase'e gönderilmez; sadece ad ve numara kaydedilir. Her öğrenciye otomatik 4 haneli şifre verilir ve şifre listesi iner.</div>
   <div class="tp-r"><label class="btn y" for="xf" style="cursor:pointer">📂 Excel dosyasını seç</label><input type="file" id="xf" accept=".xlsx" style="display:none"><button class="btn ghost" data-a="tpw">🔑 Şifre listesini indir</button></div>
   <div class="tp-n">Kayıtlı: ${CLASSES.filter(x=>(H.roster[x]||[]).length).map(x=>x+' '+H.roster[x].length).join(' · ')||'yok'}</div>
@@ -3855,9 +3923,11 @@ function pwSheet(roster,sur){
   return xlsxFromSheets([['Şifreler',['Sınıf','No','Ad','Soyad','Şifre'],rows,[8,8,20,20,10]]]);
 }
 async function connDiag(){
-  const L=[];const u=FB_URL+'/rooms/diag-'+Date.now()+'/t.json';
+  const L=[];await AUTH.ready;const u=FB_URL+'/rooms/diag-'+Date.now()+'/t.json'+(AUTH.tok?'?auth='+encodeURIComponent(AUTH.tok):'');
   const step=async(n,f)=>{try{const r=await f();L.push((r.ok?'✅ ':'❌ ')+n+' → '+r.status)}catch(e){L.push('❌ '+n+' → '+(e.message||e))}};
   L.push('Adres: '+FB_URL);
+  L.push('Giriş: '+(AUTH.secure?(AUTH.teacher?'✅ öğretmen':(AUTH.tok?'✅ öğrenci (anonim)':'❌ giriş yok '+AUTH.err)):'kapalı (eski mod)'));
+  if(AUTH.secure){try{await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp',{method:'POST',mode:'no-cors'});L.push('✅ Giriş servisine ulaşılıyor')}catch(e){L.push('❌ Giriş servisi (googleapis.com) engelli olabilir')}}
   await step('Okuma',()=>fetch(u));await step('Yazma',()=>fetch(u,{method:'PUT',body:'1'}));await step('Silme',()=>fetch(u,{method:'DELETE'}));
   await new Promise(res=>{try{const es=new EventSource(u);const t=setTimeout(()=>{L.push('❌ Canlı akış → zaman aşımı');es.close();res()},6000);es.onopen=()=>{clearTimeout(t);L.push('✅ Canlı akış açıldı');es.close();res()};es.onerror=()=>{clearTimeout(t);L.push('❌ Canlı akış hata');es.close();res()}}catch(e){L.push('❌ Canlı akış: '+e.message);res()}});
   return L.join('\n');
@@ -3870,7 +3940,7 @@ const saveSet=()=>{try{localStorage.setItem('dr6q.set',JSON.stringify(H.set))}ca
 const plist=()=>[...H.players.values()];
 const onl=()=>plist().filter(p=>p.online);
 const newCode=()=>String(10000+rnd(90000));
-const ERRS={network:'Bağlantı sunucusuna ulaşılamadı.','server-error':'Bağlantı sunucusuna ulaşılamadı.','socket-error':'Bağlantı sunucusuna ulaşılamadı.','socket-closed':'Bağlantı sunucusu bağlantıyı kapattı.','browser-incompatible':'Bu tarayıcı desteklenmiyor.'};
+const ERRS={network:'Bağlantı sunucusuna ulaşılamadı.','server-error':'Bağlantı sunucusuna ulaşılamadı.','socket-error':'Bağlantı sunucusuna ulaşılamadı.','socket-closed':'Bağlantı sunucusu bağlantıyı kapattı.','browser-incompatible':'Bu tarayıcı desteklenmiyor.',auth:'Tahta için öğretmen girişi gerekiyor. Geri dön, 📋 Öğretmen paneli bölümünden e-posta ve şifrenle giriş yap.'};
 
 function hostStart(){
   H.status='connecting';H.err='';H.phase='home';render();
@@ -5734,6 +5804,10 @@ function act(a,el,ev){
     // öğretmen paneli / rapor
     case'tpanel':TPN.on=true;TPN.msg='';TPN.draft={};render();loadRoster().then(()=>{if(TPN.on)render()});break;
     case'tback':TPN.on=false;render();break;
+    case'tlogin':{const em=(($('#te')||{}).value||'').trim(),pwv=($('#tpw')||{}).value||'';if(!em||!pwv){TPN.msg='E-posta ve şifreyi yaz.';render();break}
+      TPN.msg='Giriş yapılıyor…';render();
+      AUTH.login(em,pwv).then(()=>{TPN.msg='Giriş yapıldı.';render();return loadRoster()}).then(()=>{if(TPN.on)render()}).catch(e=>{const m=String(e&&e.message||e);TPN.msg=/INVALID|NOT_FOUND|PASSWORD|CREDENTIAL/.test(m)?'E-posta ya da şifre yanlış.':(/TOO_MANY/.test(m)?'Çok fazla deneme yapıldı, biraz bekle.':'Giriş yapılamadı: '+m);render()});break}
+    case'tlogout':{AUTH.logout().then(()=>{H.roster={};TPN.msg='Çıkış yapıldı.';render()});break}
     case'tcode':{const v=cleanCode(($('#tc')||{}).value);if(v.length<4){TPN.msg='Kod en az 4 harf/rakam olmalı.';render();break}TQ.code=v;try{localStorage.setItem('dr6q.tcode',v)}catch(e){}TPN.msg='Kod kaydedildi.';TPN.draft={};render();loadRoster().then(()=>{if(TPN.on)render()});break}
     case'tcls':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;TPN.cls=d.c;render();break}
     case'tsave':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;const o={};CLASSES.forEach(c=>{const arr=TPN.draft[c]!=null?parseRoster(TPN.draft[c]):(H.roster[c]||[]);if(arr.length)o[c]=arr});

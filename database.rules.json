@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && auth.uid === 'OGRETMEN_UID_BURAYA'",
+        ".write": "auth != null && auth.uid === 'OGRETMEN_UID_BURAYA'",
+
+        "h": {
+          ".read": "auth != null"
+        },
+
+        "up": {
+          "$sid": {
+            "$k": {
+              ".write": "auth != null && root.child('rooms').child($room).child('h').exists() && $sid.beginsWith(auth.uid + '_')",
+              ".validate": "$k.matches(/^[0-9]{6}$/) && newData.isString() && newData.val().length < 20000"
+            }
+          }
+        },
+
+        "dn": {
+          "$sid": {
+            ".read": "auth != null && $sid.beginsWith(auth.uid + '_')"
+          }
+        },
+
+        "hb": {
+          "$sid": {
+            ".write": "auth != null && root.child('rooms').child($room).child('h').exists() && $sid.beginsWith(auth.uid + '_')",
+            ".validate": "newData.isNumber()"
+          }
+        },
+
+        "t": {
+          ".read": "auth != null",
+          ".write": "auth != null && $room.beginsWith('diag-')",
+          ".validate": "newData.val() === 1"
+        }
+      }
+    }
+  }
+}
