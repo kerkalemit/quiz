@@ -5028,7 +5028,7 @@ function mgMenuHTML(M){
   return `<div class="bq mgb"><div class="bq-top"><span class="pill">🎮 ${M.back==='lobby'?'Mini oyun':'Mini oyun molası'}</span><span class="sp"></span>${M.due?`<span class="pill">⏰ ${H.set.mg} dakika doldu</span>`:''}</div>
   <div class="mgmid"><div class="mgh">${M.back==='lobby'?'Hazır mısınız?':'Dikkat molası!'}</div><div class="mgsub">${one?'Birazdan başlıyor · telefonlarında yön tuşlarıyla oynanacak 📱':'Telefonundan oyunu seç · en çok oy alan başlar 🗳️'}</div>
   <div class="mggs" id="mgg">${mgGamesHTML(M)}</div><div class="mgcd"><b id="mgc">${left}</b></div></div>
-  <div class="bq-foot">${M.back==='lobby'?`<button class="btn ghost" data-a="mgskip">← Lobiye dön</button>`:(M.back==='end'?`<button class="btn ghost" data-a="mgskip">← Sonuçlara dön</button>`:(M.due?`<button class="btn ghost" data-a="mgskip">⏭ 5 dk sonra</button>`:''))}${dockHTML()}<span class="sp"></span>${M.back==='rev'?`<button class="btn y" data-a="mgcont">Oynamadan devam et ▶</button>`:''}<button class="btn go" data-a="mgnow">🎮 Şimdi başlat</button></div></div>`;
+  <div class="bq-foot">${M.back==='lobby'?`<button class="btn ghost" data-a="mgskip">← Lobiye dön</button>`:(M.back==='end'?`<button class="btn ghost" data-a="mgskip">← Sonuçlara dön</button>`:(M.due?`<button class="btn ghost" data-a="mgskip">⏭ 5 dk sonra</button>`:(M.back==='teach'?`<button class="btn ghost" data-a="mgskip">☕ Oyunsuz mola</button>`:'')))}${dockHTML()}<span class="sp"></span>${M.back==='rev'?`<button class="btn y" data-a="mgcont">Oynamadan devam et ▶</button>`:''}<button class="btn go" data-a="mgnow">🎮 Şimdi başlat</button></div></div>`;
 }
 function mgResultHTML(M){
   const a=M.rk||[];
@@ -5462,7 +5462,8 @@ function stepShow(){
   H.phase='teach';H.ev=null;H.menu=null;H.sub='';H.stepT0=Date.now();
   plist().forEach(p=>{p.ans=null;p.last=null;p.jq=null});
   bcast(teachMsg());render();
-  if(s.t==='mola'){beep(SND.lvl);H.timer=setInterval(()=>{if(H.phase!=='teach'||H.q!==s)return;const e=$('#molat');if(e)e.textContent=mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)},500)}
+  if(s.t==='mola'){beep(SND.lvl);H.timer=setInterval(()=>{if(H.phase!=='teach'||H.q!==s)return;const e=$('#molat');if(e)e.textContent=mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)},500);
+    if(MG_GAMES.length&&!s._mg){s._mg=1;mgOpen('teach')}}
 }
 function stepPrev(){if(H.phase==='teach'&&H.qi>0&&STEPT.has(H.qs[H.qi-1].t)){H.qi-=2;nextQ()}}
 function stepSkip(){if(H.phase!=='teach'||!H.q||!H.q.g)return;let j=H.qi;while(j+1<H.qs.length&&H.qs[j+1].g===H.q.g)j++;H.qi=j;nextQ()}
@@ -5484,7 +5485,7 @@ function stepBodyHTML(s){
     ${s.pat?`<div class="tc-p">${s.pat.map(p=>`<button class="tpp" data-a="tsay" data-w="${esc(p[0])}"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</button>`).join('')}</div>`:''}
     ${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}`;
   }else if(s.t==='mola'){
-    body=`<div class="tc-b"><div class="tb-e">☕</div><div class="tb-t">Mola!</div><div class="tb-c" id="molat">${mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)}</div><div class="tb-s">3 dakika dinlen. İsteyen mini oyun oynar; puanı quizden ayrıdır.</div></div>`;
+    body=`<div class="tc-b"><div class="tb-e">☕</div><div class="tb-t">Mola!</div><div class="tb-c" id="molat">${mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)}</div><div class="tb-s">Mini oyun bitti, kaldığımız yerden devam ediyoruz. Mini oyun puanı quizden ayrıdır.</div></div>`;
   }else if(s.t==='miss'){
     const L=H.qs.filter(q=>q._st&&q._st.n>0&&q._st.ok<q._st.n).sort((a,b)=>a._st.ok/a._st.n-b._st.ok/b._st.n).slice(0,3);
     body=`<div class="tc-t">🔎 Hata analizi · en çok zorlanılan sorular</div>`+(L.length?`<div class="ms">${L.map(q=>`<div class="mr"><div class="mq">${q.c&&q.c.pr&&q.c.pr.svg?`<span class="mp">${picSVG(q.c.pr.svg)}</span>`:''}${esc(q.key||'')}</div><div class="ma">✔ ${esc(q.fa||(q.c&&q.c.f1)||String(q.ans))}</div><div class="mn">${q._st.ok}/${q._st.n} doğru</div></div>`).join('')}</div>`:`<div class="tc-b"><div class="tb-e">🎉</div><div class="tb-t">Harika!</div><div class="tb-s">Bu derste herkesin yanlış yaptığı bir soru yok.</div></div>`);
@@ -5499,7 +5500,7 @@ function teachHTML(){
   return `<div class="bq tch">${top}<div class="tc-m">${stepBodyHTML(s)}</div>${stepFoot(s)}</div>`;
 }
 const teachPlayHTML=()=>P.tch&&P.tch.mola
-  ?`<div class="center"><div class="em2">☕</div><div class="big2">Mola!</div><div class="msg2">3 dakika dinlen. Mini oyun başlarsa bu ekrana gelir.</div>${emoRow()}</div>`
+  ?`<div class="center"><div class="em2">☕</div><div class="big2">Mola!</div><div class="msg2">Birazdan kaldığımız yerden devam ediyoruz.</div>${emoRow()}</div>`
   :`<div class="center"><div class="em2">👀</div><div class="big2">Tahtaya bak!</div><div class="msg2">Öğretmenini dinle ve sesli tekrar et. Soru birazdan telefonuna gelecek.</div></div>`;
 
 // ---- bağlam (diyalog) ekranı: kelimeler önce bir konuşmanın içinde görülür, anlamı öğrenci çıkarır ----
@@ -5974,7 +5975,7 @@ function pvQ(s,v){
 function pvHTML(){
   const v=LIB.pv,s=v.steps[v.i],N=v.steps.length;
   let body;
-  if(s.t==='mola')body=`<div class="tc-m"><div class="tc-b"><div class="tb-e">☕</div><div class="tb-t">Mola</div><div class="tb-s">Tahtada 3 dakikalık geri sayım açılır; isteyen mini oyun oynar.</div></div></div>`;
+  if(s.t==='mola')body=`<div class="tc-m"><div class="tc-b"><div class="tb-e">☕</div><div class="tb-t">Mola</div><div class="tb-s">Mini oyun kendiliğinden açılır (oylama → oyun → puanlar), sonra ders kaldığı yerden devam eder.</div></div></div>`;
   else if(s.t==='miss')body=`<div class="tc-m"><div class="tc-b"><div class="tb-e">🔎</div><div class="tb-t">Hata analizi</div><div class="tb-s">Derste en çok yanlış yapılan 3 soru, doğru cevaplarıyla burada listelenir.</div></div></div>`;
   else if(STEPT.has(s.t))body=`<div class="tc-m">${stepBodyHTML(s)}</div>`;
   else body=pvQ(s,v);
