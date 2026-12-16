@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zeit, Wetter &amp; Kleidung – Herr Hercan Quiz</title>
+<style>:root{--ink:#0f172a;--mut:#64748b;--card:#f8fafc;--line:#cbd5e1;--ok:#16a34a;--bad:#dc2626;--gold:#fbbf24;--der:#1d4ed8;--die:#be123c;--das:#15803d;--pl:#c2410c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:min(1.15vw,2.05vh)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1026;color:#fff;font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+#app{position:fixed;inset:0;background:radial-gradient(120% 90% at 20% 0%,#312e81 0%,#1e1b4b 38%,#0b1026 100%);display:flex;flex-direction:column;overflow:hidden}
+.a.der{color:var(--der)}.a.die{color:var(--die)}.a.das{color:var(--das)}.a.pl{color:var(--pl)}
+.dark .a.der{color:#93c5fd}.dark .a.die{color:#fda4af}.dark .a.das{color:#86efac}.dark .a.pl{color:#fdba74}
+.a{font-weight:800}
+
+/* ---------- ana ekran ---------- */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:2rem}
+.brand{text-align:center}
+.brand .t{font-size:4.6rem;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.brand .t b{background:linear-gradient(90deg,#fde68a,#fbbf24 45%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .s{margin-top:.6rem;font-size:1.7rem;color:#c7d2fe;font-weight:600}
+.pick{font-size:2rem;font-weight:800;color:#fde68a}
+.cls{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:center}
+.cb{width:15rem;height:12rem;border-radius:2rem;background:linear-gradient(160deg,#fff,#e0e7ff);color:#1e1b4b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 .5rem 0 #4338ca,0 1.2rem 2rem #0006;transition:transform .12s}
+.cb:active{transform:translateY(.35rem);box-shadow:0 .15rem 0 #4338ca,0 .6rem 1rem #0006}
+.cb b{font-size:5.4rem;line-height:1;font-weight:900}
+.cb span{font-size:1.5rem;font-weight:800;color:#4338ca}
+.cb.has span{color:#b45309}
+.hbar{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.pill{background:#ffffff1c;border:.15rem solid #ffffff33;border-radius:1.4rem;padding:.9rem 1.6rem;font-size:1.6rem;font-weight:700}
+.pill:active{background:#ffffff33}
+.vstat{font-size:1.2rem;color:#a5b4fc;display:flex;gap:.8rem;align-items:center;justify-content:center}
+
+/* ---------- oyun çerçevesi ---------- */
+.hdr{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:1rem;padding:.9rem 1.6rem .3rem;height:5.6rem;flex:none}
+.hl{display:flex;align-items:center;gap:1.2rem}
+.chip{background:#fff;color:#312e81;font-weight:900;font-size:2.2rem;border-radius:1rem;padding:.2rem 1rem}
+.hearts{display:flex;gap:.4rem}
+.h{font-size:2.9rem;line-height:1;filter:drop-shadow(0 .2rem 0 #0006)}
+.h.off{filter:grayscale(1) brightness(.5);opacity:.7}
+.h.pop{animation:hpop .7s ease}
+@keyframes hpop{0%{transform:scale(1)}25%{transform:scale(1.6) rotate(-14deg)}60%{transform:scale(.7) rotate(12deg)}100%{transform:scale(1)}}
+.h.last{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.prog{display:flex;gap:.18rem;align-items:center;justify-content:center}
+.prog i{display:block;width:.62rem;height:1.3rem;border-radius:.2rem;background:#ffffff2e}
+.prog i.g{margin-left:.5rem}
+.prog i.d{background:#4ade80}
+.prog i.c{background:var(--gold);transform:scaleY(1.5);box-shadow:0 0 .7rem var(--gold)}
+.hr{display:flex;align-items:center;justify-content:flex-end;gap:.9rem}
+.score{font-size:2.2rem;font-weight:900;color:#fde68a;display:flex;align-items:baseline;gap:.5rem}
+.score small{font-size:1.2rem;color:#c7d2fe;font-weight:700}
+.ib{width:3.6rem;height:3.6rem;border-radius:1rem;background:#ffffff22;font-size:1.8rem;display:flex;align-items:center;justify-content:center}
+.ib:active{background:#ffffff44}
+.lvl{display:flex;justify-content:space-between;align-items:center;padding:0 1.8rem;height:2.2rem;flex:none;font-size:1.3rem;font-weight:800;color:#c7d2fe}
+.lvl b{color:#fde68a}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:.9rem;padding:.4rem 1.6rem .6rem}
+.qcard{position:relative;background:var(--card);color:var(--ink);border-radius:1.8rem;padding:1.1rem 2rem 1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;flex:none;min-height:13rem;box-shadow:0 .5rem 0 #c7d2fe,0 1rem 2rem #0007;text-align:center;animation:rise .35s ease}
+@keyframes rise{from{transform:translateY(1.2rem);opacity:0}to{transform:none;opacity:1}}
+.qcard.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-1rem)}40%{transform:translateX(1rem)}60%{transform:translateX(-.7rem)}80%{transform:translateX(.7rem)}}
+.qcard.good{animation:goodp .5s}
+@keyframes goodp{40%{transform:scale(1.03)}}
+.qtag{align-self:flex-start;position:absolute;left:1.2rem;top:.9rem;background:#e0e7ff;color:#3730a3;border-radius:.9rem;padding:.2rem .9rem;font-size:1.25rem;font-weight:800}
+.starb{position:absolute;right:1.2rem;top:.9rem;background:#fef3c7;color:#92400e;border:.15rem solid #f59e0b;border-radius:.9rem;padding:.2rem .9rem;font-size:1.25rem;font-weight:900;animation:starp 1.4s infinite}
+@keyframes starp{50%{transform:scale(1.07)}}
+.qm{font-size:4rem;font-weight:900;line-height:1.15;margin-top:1rem;word-break:break-word}
+.qm.mid{font-size:3.2rem}.qm.sm{font-size:2.5rem}
+.qm.emo{font-size:7rem;line-height:1;margin-top:1.2rem}
+.qs{font-size:1.7rem;color:var(--mut);font-weight:600}
+.qs b{color:var(--ink)}
+.blank{display:inline-block;min-width:6rem;border-bottom:.3rem solid #4338ca;color:transparent}
+.snd{margin-top:.2rem;background:#4338ca;color:#fff;border-radius:1.2rem;padding:.5rem 1.4rem;font-size:1.8rem;font-weight:800;box-shadow:0 .25rem 0 #312e81}
+.snd:active{transform:translateY(.2rem);box-shadow:none}
+.ans{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.opts{display:grid;gap:.9rem;grid-template-columns:1fr 1fr;align-content:stretch;height:100%;max-height:25rem}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c1{grid-template-columns:1fr}
+.o{position:relative;background:#fff;color:var(--ink);border-radius:1.4rem;font-size:2.4rem;font-weight:800;padding:.4rem 1.2rem;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 .35rem 0 #a5b4fc;border:.22rem solid transparent;transition:transform .08s;line-height:1.15}
+.o:active:not(:disabled){transform:translateY(.25rem);box-shadow:0 .1rem 0 #a5b4fc}
+.o .lt{position:absolute;left:.8rem;top:.5rem;font-size:1.1rem;color:#6366f1;font-weight:900}
+.o.sel{border-color:#f59e0b;background:#fffbeb;box-shadow:0 .35rem 0 #f59e0b;transform:translateY(-.1rem)}
+.o.sel::after{content:"✓";position:absolute;right:.9rem;top:.3rem;font-size:1.6rem;color:#d97706}
+.o.ok{background:#dcfce7;border-color:var(--ok);box-shadow:0 .35rem 0 #15803d}
+.o.bad{background:#fee2e2;border-color:var(--bad);box-shadow:0 .35rem 0 #991b1b}
+.o.dim{opacity:.45}
+.o.sm{font-size:2rem}.o.xs{font-size:1.6rem}
+.o.art{color:#fff;font-size:4rem;text-transform:none}
+.o.art.der{background:#2563eb;box-shadow:0 .35rem 0 #1e3a8a}.o.art.die{background:#e11d48;box-shadow:0 .35rem 0 #881337}.o.art.das{background:#16a34a;box-shadow:0 .35rem 0 #14532d}
+.o.art.sel{outline:.4rem solid #fde68a;transform:translateY(-.2rem)}
+.o.art.sel::after{color:#fff}
+.o.art.ok{outline:.4rem solid #4ade80}.o.art.bad{outline:.4rem solid #fca5a5;opacity:.6}
+.o.tf{font-size:3rem}
+.o.tf.t{background:#dcfce7;box-shadow:0 .35rem 0 #15803d}.o.tf.f{background:#fee2e2;box-shadow:0 .35rem 0 #991b1b}
+.o.tf.sel{outline:.35rem solid #f59e0b}
+.o.tf.ok{outline:.35rem solid var(--ok)}.o.tf.bad{opacity:.55}
+
+/* eşleştirme */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 3rem;height:100%;max-height:25rem;align-content:stretch}
+.mt .col{display:grid;grid-template-rows:repeat(4,1fr);gap:.8rem}
+.mi{background:#fff;color:var(--ink);border-radius:1.2rem;font-size:1.9rem;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:.3rem .8rem;border:.28rem solid transparent;box-shadow:0 .3rem 0 #a5b4fc;line-height:1.15}
+.mi.sel{border-color:#f59e0b;background:#fffbeb;transform:translateY(-.1rem)}
+.mi.p0{background:#dbeafe;border-color:#3b82f6}.mi.p1{background:#fce7f3;border-color:#ec4899}.mi.p2{background:#dcfce7;border-color:#22c55e}.mi.p3{background:#ffedd5;border-color:#f97316}
+.mi.ok{outline:.3rem solid var(--ok)}.mi.bad{outline:.3rem solid var(--bad)}
+
+/* sıralama / harf */
+.ol{display:flex;flex-direction:column;gap:1rem;height:100%;justify-content:center}
+.line{min-height:6.4rem;background:#ffffff14;border:.2rem dashed #ffffff55;border-radius:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem;padding:.6rem;align-items:center;justify-content:center}
+.line.ok{border-color:#4ade80;background:#16a34a33}.line.bad{border-color:#f87171;background:#dc262633}
+.line .ph{color:#ffffff77;font-size:1.5rem;font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;min-height:5.6rem}
+.tl{background:#fff;color:var(--ink);border-radius:1rem;font-size:2.3rem;font-weight:800;padding:.5rem 1.2rem;min-width:3.4rem;text-align:center;box-shadow:0 .3rem 0 #a5b4fc;line-height:1.1}
+.tl:active:not(:disabled){transform:translateY(.2rem)}
+.tl.used{visibility:hidden}
+.tl.in{background:#fef3c7;box-shadow:0 .3rem 0 #f59e0b}
+.tl.lt{font-size:2.8rem;min-width:4.2rem;text-transform:lowercase}
+.clr{align-self:center;background:#ffffff22;border-radius:1rem;padding:.4rem 1.2rem;font-size:1.4rem;font-weight:800}
+
+/* yazma + klavye */
+.ty{display:flex;flex-direction:column;gap:.7rem;height:100%;justify-content:flex-end}
+.tyrow{display:flex;gap:.8rem;align-items:stretch;justify-content:center}
+.arts{display:flex;gap:.5rem}
+.ab{width:5.6rem;border-radius:1rem;font-size:1.9rem;font-weight:900;color:#fff;box-shadow:0 .25rem 0 #0006;opacity:.55}
+.ab.der{background:#2563eb}.ab.die{background:#e11d48}.ab.das{background:#16a34a}
+.ab.on{opacity:1;outline:.3rem solid #fde68a;transform:translateY(-.1rem)}
+.ab.ok{opacity:1;outline:.3rem solid #4ade80}.ab.bad{opacity:.45}
+.inp{flex:1;max-width:44rem;background:#fff;color:var(--ink);border-radius:1.2rem;font-size:3rem;font-weight:800;padding:.2rem 1.2rem;display:flex;align-items:center;min-height:4.6rem;letter-spacing:.03em;border:.25rem solid #a5b4fc;overflow:hidden;white-space:nowrap}
+.inp.ok{border-color:var(--ok);background:#dcfce7}.inp.bad{border-color:var(--bad);background:#fee2e2}
+.inp .cur{display:inline-block;width:.18rem;height:2.6rem;background:#4338ca;margin-left:.1rem;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.inp .ph{color:#94a3b8;font-weight:600;font-size:1.8rem}
+.kb{display:flex;flex-direction:column;gap:.4rem;align-items:center}
+.kr{display:flex;gap:.4rem}
+.k{width:4.4rem;height:3.7rem;border-radius:.8rem;background:#e0e7ff;color:#1e1b4b;font-size:2rem;font-weight:800;box-shadow:0 .22rem 0 #818cf8;text-transform:lowercase}
+.k:active{transform:translateY(.2rem);box-shadow:none}
+.k.w{width:13rem}.k.sp{width:22rem}
+.k.bk{background:#fecaca;box-shadow:0 .22rem 0 #f87171}
+
+/* alt çubuk */
+.foot{flex:none;display:flex;align-items:center;gap:1.4rem;padding:.4rem 1.6rem 1rem;min-height:6.6rem}
+.fb{flex:1;min-width:0;border-radius:1.4rem;padding:.55rem 1.3rem;min-height:5.2rem;display:flex;flex-direction:column;justify-content:center}
+.fb.ok{background:#16a34a;color:#fff}.fb.bad{background:#b91c1c;color:#fff}.fb.hint{background:#ffffff14;color:#c7d2fe;font-weight:700;font-size:1.5rem}
+.fb .f1{font-size:1.9rem;font-weight:900;line-height:1.15}
+.fb .f2{font-size:1.35rem;opacity:.92;line-height:1.2;margin-top:.15rem}
+.go{flex:none;min-width:19rem;height:5.4rem;border-radius:1.6rem;font-size:2.2rem;font-weight:900;background:#22c55e;color:#052e16;box-shadow:0 .4rem 0 #15803d;padding:0 1.6rem}
+.go:disabled{background:#475569;color:#94a3b8;box-shadow:0 .4rem 0 #334155}
+.go:active:not(:disabled){transform:translateY(.3rem);box-shadow:0 .1rem 0 #15803d}
+.go.nx{background:#fbbf24;box-shadow:0 .4rem 0 #b45309;color:#3b2300}
+
+/* katmanlar */
+.ov{position:fixed;inset:0;background:#050818d9;backdrop-filter:blur(.4rem);display:flex;align-items:center;justify-content:center;z-index:20;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.pn{background:#1e1b4b;border:.2rem solid #6366f1;border-radius:2.2rem;padding:2rem 2.6rem;max-width:68rem;width:90%;max-height:92vh;overflow:auto;box-shadow:0 2rem 4rem #000a}
+.pn h2{margin:.1rem 0 1rem;font-size:2.6rem;font-weight:900;color:#fde68a}
+.pn p,.pn li{font-size:1.7rem;line-height:1.35;color:#e0e7ff}
+.pn ol{padding-left:2.2rem;margin:.4rem 0}
+.pn li{margin:.55rem 0}
+.pn .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+.btn{background:#6366f1;border-radius:1.3rem;padding:.9rem 1.8rem;font-size:1.8rem;font-weight:800;box-shadow:0 .3rem 0 #3730a3}
+.btn:active{transform:translateY(.25rem);box-shadow:none}
+.btn.g{background:#22c55e;color:#052e16;box-shadow:0 .3rem 0 #15803d}
+.btn.y{background:#fbbf24;color:#3b2300;box-shadow:0 .3rem 0 #b45309}
+.btn.r{background:#ef4444;box-shadow:0 .3rem 0 #991b1b}
+.btn.d{background:#ffffff22;box-shadow:none}
+.btn.big{font-size:2.6rem;padding:1.2rem 3rem;border-radius:1.8rem}
+.tbl{width:100%;border-collapse:collapse;font-size:1.8rem}
+.tbl td,.tbl th{padding:.55rem .8rem;text-align:left;border-bottom:.1rem solid #ffffff22}
+.tbl th{color:#a5b4fc;font-size:1.3rem}
+.tbl .big{font-size:2.6rem;font-weight:900;color:#fde68a}
+.bar{height:1.2rem;background:#ffffff22;border-radius:.6rem;overflow:hidden;min-width:14rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f97316)}
+.setr{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:.1rem solid #ffffff22;font-size:1.7rem}
+.seg{display:flex;gap:.4rem}.seg button{background:#ffffff1c;border-radius:.9rem;padding:.5rem 1rem;font-size:1.4rem;font-weight:800}.seg button.on{background:#fbbf24;color:#3b2300}
+.xl{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.4rem;font-size:1.35rem}
+.xl div{background:#ffffff12;border-radius:.8rem;padding:.4rem .8rem}
+.xl b{color:#fde68a}.xl small{display:block;color:#a5b4fc;font-size:1.1rem}
+.lb{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;z-index:15;background:radial-gradient(circle,#4338caee,#0b1026f2);animation:fade .25s}
+.lb .n{font-size:2rem;font-weight:800;color:#c7d2fe}.lb .e{font-size:9rem;animation:pop .6s}.lb .t{font-size:5rem;font-weight:900;color:#fde68a;background:none;box-shadow:none;padding:0}.lb .s{font-size:2rem;color:#fff;font-weight:700}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.2) rotate(6deg)}100%{transform:none}}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding:2rem;text-align:center}
+.end .em{font-size:9rem;line-height:1;animation:pop .7s}
+.end h1{margin:0;font-size:5rem;font-weight:900}
+.end div.big{font-size:11rem;font-weight:900;line-height:1;color:#fde68a;text-shadow:0 .5rem 0 #b45309}
+.end .sub{font-size:2.2rem;color:#c7d2fe;font-weight:700}
+.end .stats{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
+.stat{background:#ffffff18;border-radius:1.6rem;padding:.8rem 1.8rem;font-size:1.7rem;font-weight:700;color:#e0e7ff}.stat b{display:block;font-size:3rem;color:#fff}
+.nr{background:#fbbf24;color:#3b2300;border-radius:1.2rem;padding:.4rem 1.4rem;font-size:2rem;font-weight:900;animation:starp 1s infinite}
+.att{display:flex;gap:.5rem;align-items:flex-end;height:6rem}.att i{display:block;width:1.8rem;background:#818cf8;border-radius:.3rem .3rem 0 0}.att i.b{background:#fbbf24}
+.cf{position:fixed;top:-3rem;font-size:3rem;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;left:50%;bottom:9rem;transform:translateX(-50%);background:#fbbf24;color:#3b2300;font-weight:900;font-size:2rem;border-radius:1.2rem;padding:.6rem 1.6rem;z-index:25;animation:rise .3s}
+.prog i.x{background:#f87171}
+.pn.sm{max-width:50rem}
+.k.on{background:#fde68a}
+.inp .lt2{color:#94a3b8}
+.ovl-empty{display:none}
+.hint2{color:#a5b4fc;font-size:1.3rem;text-align:center;margin-top:.4rem}
+
+.qcard.cpt{min-height:8.4rem;padding:.7rem 1.6rem .8rem}
+.qcard.cpt .qm{font-size:3rem;margin-top:1.3rem}
+.qcard.cpt .qm.mid,.qcard.cpt .qm.sm{font-size:2.5rem}
+.qcard.cpt .qs{font-size:1.4rem}
+.ty.done{justify-content:center}
+.kb{gap:.35rem}.kr{gap:.35rem}
+.k{height:3.4rem;font-size:1.9rem}
+.end{gap:1rem}
+.end .em{font-size:5.5rem}
+.end h1{font-size:3.8rem}
+.end div.big{font-size:8rem;text-shadow:0 .4rem 0 #b45309}
+.end .sub{font-size:2rem}
+.end .stat b{font-size:2.6rem}
+.end .att{height:4.4rem}
+</style></head>
+<body><div id="app"></div><div id="ovl"></div>
+<script>
+const RAW=[{"u":"1A","de":"die Uhr","tr":"saat (duvar/masa saati)","em":"🕒","ex":["Die Uhr ist an der Wand.","Saat duvarda."],"k":"Uhr","d":"Nacht|Schule|Pizza","pe":"🕒"},{"u":"1A","de":"der Wecker","tr":"çalar saat","em":"⏰","ex":["Der Wecker klingelt um sieben Uhr.","Çalar saat saat yedide çalıyor."],"k":"Wecker","d":"Morgen|Reis|Schal","pe":"⏰"},{"u":"1A","de":"Wie spät ist es?","tr":"Saat kaç?","em":"🕒","ex":["Entschuldigung, wie spät ist es?","Affedersiniz, saat kaç?"],"k":"spät","d":"Uhr|Morgen|Mittag"},{"u":"1A","de":"Es ist zehn Uhr.","tr":"Saat on.","em":"🕙","ex":["Es ist zehn Uhr.","Saat on."],"k":"zehn","d":"acht|zwölf|sechs"},{"u":"1A","de":"Es ist ein Uhr.","tr":"Saat bir.","em":"🕐","ex":["Es ist ein Uhr.","Saat bir."],"k":"ein","d":"eins|eine|einen","why":"Saat için “ein Uhr” denir. “eins Uhr” denmez! (Uhr olmadan: Es ist eins.)"},{"u":"1A","de":"Es ist halb neun.","tr":"Saat sekiz buçuk.","em":"🕣","ex":["Es ist halb neun.","Saat sekiz buçuk."],"k":"neun","d":"acht|zehn|sieben","why":"Dikkat! halb neun = 8.30. Yarım saat için bir SONRAKİ saat söylenir (dokuza yarım var)."},{"u":"1B","de":"Wie viel Uhr ist es?","tr":"Saat kaç?","em":"🕰️","ex":["Hallo Ömer, wie viel Uhr ist es?","Merhaba Ömer, saat kaç?"],"k":"viel","d":"spät|alt|gern","why":"Bu soruda “viel” var: Wie viel Uhr ist es? “Wie spät ist es?” ile aynı anlama gelir."},{"u":"1B","de":"Es ist Viertel nach zehn.","tr":"Saat onu çeyrek geçiyor. (10.15)","em":"🕙","ex":["Es ist Viertel nach zehn.","Saat onu çeyrek geçiyor."],"k":"nach","d":"vor|halb|um","why":"nach = geçiyor, vor = var. Viertel nach zehn = 10.15."},{"u":"1B","de":"Es ist Viertel vor eins.","tr":"Saat bire çeyrek var. (12.45)","em":"🕛","ex":["Es ist Viertel vor eins.","Saat bire çeyrek var."],"k":"vor","d":"nach|halb|um","why":"vor = var. Viertel vor eins = 12.45 (bire çeyrek var)."},{"u":"1B","de":"Es ist fünf vor zwölf.","tr":"Saat on ikiye beş var. (11.55)","em":"🕛","ex":["Es ist fünf vor zwölf.","Saat on ikiye beş var."],"k":"fünf","d":"zehn|drei|vier"},{"u":"1B","de":"Es ist zehn nach vier.","tr":"Saat dördü on geçiyor. (4.10)","em":"🕓","ex":["Es ist zehn nach vier.","Saat dördü on geçiyor."],"k":"vier","d":"drei|fünf|acht"},{"u":"2A","de":"der Morgen","tr":"sabah","em":"🌅","ex":["Am Morgen trinke ich Tee.","Sabahları çay içerim."],"k":"Morgen","d":"Abend|Mittag|Sonntag","oa":["Ich trinke am Morgen Tee."]},{"u":"2A","de":"Ich stehe um sieben Uhr auf.","tr":"Saat yedide kalkarım.","em":"🛏️","ex":["Ich stehe um sieben Uhr auf.","Saat yedide kalkarım."],"k":"auf","d":"aus|ein|mit","tk":"stehe","why":"aufstehen = kalkmak. Fiil iki parçaya ayrılır: Ich stehe … auf.","oa":["Um sieben Uhr stehe ich auf."]},{"u":"2A","de":"Ich wache um … auf.","tr":"… saatte uyanırım.","ty":null,"em":"😴","ex":["Ich wache um sechs Uhr auf.","Saat altıda uyanırım."],"k":"wache","d":"stehe|trinke|putze","why":"aufwachen = uyanmak. aufstehen = kalkmak. İkisi de iki parçaya ayrılır.","oa":["Um sechs Uhr wache ich auf."]},{"u":"2A","de":"Ich frühstücke um halb acht.","tr":"Yedi buçukta kahvaltı yaparım.","em":"🥣","ex":["Ich frühstücke um halb acht.","Yedi buçukta kahvaltı yaparım."],"k":"frühstücke","d":"putze|lerne|schlafe","oa":["Um halb acht frühstücke ich."]},{"u":"2A","de":"Ich putze meine Zähne.","tr":"Dişlerimi fırçalarım.","em":"🪥","ex":["Ich putze meine Zähne.","Dişlerimi fırçalarım."],"k":"putze","d":"esse|lerne|spiele"},{"u":"2A","de":"Ich gehe um halb neun zur Schule.","tr":"Sekiz buçukta okula giderim.","em":"🏫","ex":["Ich gehe um halb neun zur Schule.","Sekiz buçukta okula giderim."],"k":"zur","d":"zum|im|am","tk":"gehe","why":"Schule “die” kelimesi: zur Schule (okula).","oa":["Um halb neun gehe ich zur Schule."]},{"u":"2B","de":"um … Uhr","tr":"saat …’de/da","ty":null,"em":"⏰","ex":["Wir lernen um neun Uhr Deutsch.","Saat dokuzda Almanca öğreniriz."],"k":"um","d":"am|im|in","why":"Saat için “um” kullanılır: um neun Uhr.","oa":["Um neun Uhr lernen wir Deutsch."]},{"u":"2B","de":"Wann frühstückst du?","tr":"Ne zaman kahvaltı yaparsın?","em":"🥣","ex":["Wann frühstückst du?","Ne zaman kahvaltı yaparsın?"],"k":"Wann","d":"Wo|Was|Wer","why":"Wann = ne zaman. Wo = nerede, Was = ne, Wer = kim."},{"u":"2B","de":"dann","tr":"sonra","em":"➡️","ex":["Dann gehe ich zur Schule.","Sonra okula giderim."],"k":"Dann","d":"Wann|Und|Aber","why":"dann = sonra. Dann’dan sonra fiil hemen gelir: Dann gehe ich …","oa":["Ich gehe dann zur Schule."]},{"u":"2B","de":"zuerst","tr":"önce, ilk olarak","em":"1️⃣","ex":["Zuerst putze ich meine Zähne.","Önce dişlerimi fırçalarım."],"k":"Zuerst","d":"Dann|Heute|Immer","why":"zuerst = önce, dann = sonra.","oa":["Ich putze zuerst meine Zähne."]},{"u":"2B","de":"Die Schule beginnt um acht Uhr.","tr":"Okul saat sekizde başlar.","em":"🔔","ex":["Die Schule beginnt um acht Uhr.","Okul saat sekizde başlar."],"k":"beginnt","d":"isst|putzt|spielt","oa":["Um acht Uhr beginnt die Schule."]},{"u":"3A","de":"der Vormittag","tr":"öğleden önce","em":"🕙","ex":["Am Vormittag lerne ich in der Schule.","Öğleden önce okulda öğrenirim."],"k":"Vormittag","d":"Nachmittag|Abend|Sonntag","why":"Vormittag = öğleden önce. Nachmittag = öğleden sonra.","oa":["Ich lerne am Vormittag in der Schule."]},{"u":"3A","de":"der Mittag","tr":"öğle (vakti)","em":"🌞","ex":["Am Mittag esse ich Reis.","Öğle vakti pilav yerim."],"k":"Mittag","d":"Morgen|Abend|Sonntag","oa":["Ich esse am Mittag Reis."]},{"u":"3A","de":"Was isst du zu Mittag? – Ich esse zu Mittag …","tr":"Öğle yemeğinde ne yersin? – Öğle yemeğinde … yerim.","ts":"Öğle yemeğinde ne yersin?","ty":"Was isst du zu Mittag?","em":"🍽️","ex":["Was isst du zu Mittag?","Öğle yemeğinde ne yersin?"],"k":"isst","d":"esse|essen|isse","why":"du ile “isst” kullanılır (e → i olur). ich ile “esse”.","ds":"Was isst du zu Mittag?"},{"u":"3A","de":"der Reis","tr":"pirinç, pilav","em":"🍚","ex":["Zu Mittag esse ich Reis.","Öğle yemeğinde pilav yerim."],"k":"Reis","d":"Fisch|Toast|Kuchen","oa":["Ich esse zu Mittag Reis."],"pe":"🍚"},{"u":"3A","de":"der Fisch","tr":"balık","em":"🐟","ex":["Meine Mutter isst Fisch.","Annem balık yer."],"k":"Fisch","d":"Reis|Toast|Kuchen","pe":"🐟"},{"u":"3A","de":"das Gemüse","tr":"sebze","em":"🥦","ex":["Ich esse Gemüse.","Sebze yerim."],"k":"Gemüse","d":"Kartoffel|Suppe|Pizza","pe":"🥦"},{"u":"3B","de":"die Kartoffel","tr":"patates","em":"🥔","ex":["Ich esse eine Kartoffel.","Bir patates yerim."],"k":"Kartoffel","d":"Pizza|Suppe|Blume","pe":"🥔"},{"u":"3B","de":"die Pommes (Pl.)","tr":"patates kızartması","em":"🍟","ex":["Wir essen Pommes.","Biz patates kızartması yeriz."],"k":"Pommes","d":"Pizza|Suppe|Spaghetti","pl":1,"pe":"🍟"},{"u":"3B","de":"die Mantı","tr":"mantı","em":"🥟","ex":["Die Mantı ist lecker!","Mantı lezzetli!"],"k":"Mantı","d":"Pizza|Suppe|Kartoffel","pe":"🥟"},{"u":"3B","de":"die Suppe","tr":"çorba","em":"🍲","ex":["Die Suppe ist heiß.","Çorba sıcak."],"k":"Suppe","d":"Pizza|Kartoffel|Mantı","pe":"🍲"},{"u":"3B","de":"Ich esse gern …","tr":"… yemeyi severim.","ty":null,"em":"😋","ex":["Ich esse gern Pommes.","Patates kızartması yemeyi severim."],"k":"gern","d":"gut|lecker|schön","why":"gern = severek. “Ich esse gern …” = … yemeyi severim.","oa":["Ich esse Pommes gern."]},{"u":"3B","de":"Guten Appetit!","tr":"Afiyet olsun!","em":"🍴","ex":["Guten Appetit!","Afiyet olsun!"],"k":"Appetit","d":"Morgen|Abend|Tag"},{"u":"4A","de":"der Nachmittag","tr":"öğleden sonra","em":"🌤️","ex":["Am Nachmittag spiele ich Gitarre.","Öğleden sonra gitar çalarım."],"k":"Nachmittag","d":"Vormittag|Abend|Sonntag","oa":["Ich spiele am Nachmittag Gitarre."]},{"u":"4A","de":"Was machst du am Nachmittag?","tr":"Öğleden sonra ne yapıyorsun?","em":"🎒","ex":["Was machst du am Nachmittag?","Öğleden sonra ne yapıyorsun?"],"k":"machst","d":"mache|macht|machen","why":"du ile “machst” kullanılır: du machst."},{"u":"4A","de":"Ich mache meine Hausaufgaben.","tr":"Ödevlerimi yaparım.","em":"📚","ex":["Ich mache meine Hausaufgaben.","Ödevlerimi yaparım."],"k":"Hausaufgaben","d":"Schuhe|Stiefel|Zähne"},{"u":"4A","de":"lernen","tr":"öğrenmek, ders çalışmak","em":"🧠","ex":["Ich lerne Deutsch.","Almanca öğreniyorum."],"k":"lerne","d":"esse|putze|spiele"},{"u":"4A","de":"Gitarre spielen","tr":"gitar çalmak","em":"🎸","ex":["Ezgi spielt am Nachmittag Gitarre.","Ezgi öğleden sonra gitar çalar."],"k":"spielt","d":"isst|putzt|trinkt","oa":["Am Nachmittag spielt Ezgi Gitarre."]},{"u":"4A","de":"malen","tr":"resim yapmak, boyamak","em":"🎨","ex":["Florian malt ein Bild.","Florian bir resim yapar."],"k":"malt","d":"isst|trinkt|spielt"},{"u":"4B","de":"der Sonntag","tr":"pazar (günü)","em":"🛋️","ex":["Am Sonntag haben wir keine Schule.","Pazar günü okulumuz yok."],"k":"Sonntag","d":"Montag|Dienstag|Mittwoch","oa":["Wir haben am Sonntag keine Schule."]},{"u":"4B","de":"Ich esse einen Toast.","tr":"Bir tost yerim.","em":"🥪","ex":["Ich esse einen Toast.","Bir tost yerim."],"k":"einen","d":"ein|eine|eins","why":"der Toast → einen Toast. “der” kelimeleri “einen” olur."},{"u":"4B","de":"Ich komme um drei Uhr nach Hause.","tr":"Saat üçte eve gelirim.","em":"🏠","ex":["Ich komme um drei Uhr nach Hause.","Saat üçte eve gelirim."],"k":"nach","d":"in|auf|bei","tk":"komme","why":"Eve gelmek/gitmek: nach Hause. Evde olmak: zu Hause.","oa":["Um drei Uhr komme ich nach Hause."]},{"u":"4B","de":"Fußball spielen","tr":"futbol oynamak","em":"⚽","ex":["Ömer spielt am Sonntag Fußball.","Ömer pazar günü futbol oynar."],"k":"Fußball","d":"Toast|Suppe|Fisch","oa":["Am Sonntag spielt Ömer Fußball."]},{"u":"4B","de":"Musik hören","tr":"müzik dinlemek","em":"🎧","ex":["Ich höre gern Musik.","Müzik dinlemeyi severim."],"k":"höre","d":"esse|putze|trinke","oa":["Ich höre Musik gern."]},{"u":"5A","de":"der Abend","tr":"akşam","em":"🌆","ex":["Am Abend esse ich Pizza.","Akşamları pizza yerim."],"k":"Abend","d":"Morgen|Mittag|Sonntag","oa":["Ich esse am Abend Pizza."]},{"u":"5A","de":"die Nacht","tr":"gece","em":"🌙","ex":["Gute Nacht!","İyi geceler!"],"k":"Nacht","d":"Morgen|Tag|Abend"},{"u":"5A","de":"Was isst du zu Abend?","tr":"Akşam yemeğinde ne yersin?","em":"🍝","ex":["Was isst du zu Abend?","Akşam yemeğinde ne yersin?"],"k":"zu","d":"um|im|in","why":"Öğünler için “zu” kullanılır: zu Mittag, zu Abend."},{"u":"5A","de":"die Spaghetti (Pl.)","tr":"spagetti","em":"🍝","ex":["Die Spaghetti sind lecker.","Spagetti lezzetli."],"k":"Spaghetti","d":"Pizza|Suppe|Kartoffel","pl":1,"pe":"🍝"},{"u":"5A","de":"die Pizza","tr":"pizza","em":"🍕","ex":["Wir essen am Abend Pizza.","Akşamları pizza yeriz."],"k":"Pizza","d":"Uhr|Schule|Jacke","oa":["Am Abend essen wir Pizza."],"pe":"🍕"},{"u":"5A","de":"duschen","tr":"duş almak","em":"🚿","ex":["Ich dusche am Abend.","Akşam duş alırım."],"k":"dusche","d":"esse|lerne|spiele","oa":["Am Abend dusche ich."]},{"u":"5B","de":"lesen","tr":"okumak","em":"📖","ex":["Du liest ein Buch.","Sen bir kitap okuyorsun."],"k":"liest","d":"lest|lese|lesen","why":"du ile “liest” kullanılır (e → ie olur). ich ile “lese”."},{"u":"5B","de":"Wann gehst du ins Bett? – Ich gehe um halb zehn ins Bett.","tr":"Ne zaman yatarsın? – Saat dokuz buçukta yatarım.","ts":"Ne zaman yatarsın?","ty":"Wann gehst du ins Bett?","em":"🛏️","ex":["Ich gehe um halb zehn ins Bett.","Saat dokuz buçukta yatarım."],"k":"ins","d":"im|am|in","tk":"gehe","why":"ins Bett gehen = yatmaya gitmek.","oa":["Um halb zehn gehe ich ins Bett."],"ds":"Wann gehst du ins Bett?"},{"u":"5B","de":"schlafen","tr":"uyumak","em":"😴","ex":["Du schläfst in der Nacht.","Sen geceleyin uyursun."],"k":"schläfst","d":"schlafe|schläft|schlafen","why":"du ile “schläfst” kullanılır (a → ä olur). ich ile “schlafe”."},{"u":"5B","de":"Ich bin müde.","tr":"Yorgunum.","em":"🥱","ex":["Am Abend bin ich müde.","Akşamları yorgunum."],"k":"müde","d":"gern|viel|Uhr","oa":["Ich bin am Abend müde."]},{"u":"5B","de":"Ich sehe fern.","tr":"Televizyon izlerim.","em":"📺","ex":["Am Abend sehe ich fern.","Akşamları televizyon izlerim."],"k":"sehe","d":"esse|putze|lerne","why":"fernsehen = televizyon izlemek. Fiil ikiye ayrılır: Ich sehe … fern.","oa":["Ich sehe am Abend fern."]},{"u":"5B","de":"Mein Vater kocht.","tr":"Babam yemek pişiriyor.","em":"👨‍🍳","ex":["Am Abend kocht mein Vater.","Akşamları babam yemek yapar."],"k":"Vater","d":"Mutter|Oma|Schwester","why":"der Vater → mein Vater. (Mutter için “meine” gerekir.)","oa":["Mein Vater kocht am Abend."]},{"u":"6A","de":"die Jahreszeit","tr":"mevsim","em":"🗓️","ex":["Der Sommer ist eine Jahreszeit.","Yaz bir mevsimdir."],"k":"Jahreszeit","d":"Uhr|Nacht|Suppe"},{"u":"6A","de":"der Frühling","tr":"ilkbahar","em":"🌸","ex":["Im Frühling ist es warm.","İlkbaharda hava ılık."],"k":"Frühling","d":"Winter|Herbst|Sommer","oa":["Es ist im Frühling warm."]},{"u":"6A","de":"der Sommer","tr":"yaz","em":"☀️","ex":["Im Sommer ist es heiß.","Yazın hava çok sıcak."],"k":"Sommer","d":"Winter|Frühling|Herbst","oa":["Es ist im Sommer heiß."]},{"u":"6A","de":"der Herbst","tr":"sonbahar","em":"🍂","ex":["Im Herbst beginnt die Schule.","Sonbaharda okul başlar."],"k":"Herbst","d":"Sommer|Frühling|Winter","oa":["Die Schule beginnt im Herbst."]},{"u":"6A","de":"der Winter","tr":"kış","em":"❄️","ex":["Im Winter ist es kalt.","Kışın hava soğuk."],"k":"Winter","d":"Sommer|Frühling|Herbst","oa":["Es ist im Winter kalt."]},{"u":"6A","de":"Welche Jahreszeit ist es?","tr":"Hangi mevsim?","em":"❓","ex":["Welche Jahreszeit ist es?","Hangi mevsim?"],"k":"Welche","d":"Welcher|Welches|Wann","why":"Jahreszeit “die” kelimesi: welche Jahreszeit. Monat/Tag (der) için “welcher” kullanılır."},{"u":"6B","de":"im Winter, im Sommer …","tr":"kışın, yazın …","ty":null,"em":"📆","ex":["Im Sommer ist es warm, im Winter ist es kalt.","Yazın hava ılık, kışın hava soğuk."],"k":"im","d":"am|um|in","why":"Mevsimle “im” kullanılır: im Sommer, im Winter. Saatle “um”: um acht Uhr.","ds":"im Winter, im Sommer"},{"u":"6B","de":"Meine Lieblingsjahreszeit ist …","tr":"En sevdiğim mevsim …","ty":null,"em":"⭐","ex":["Meine Lieblingsjahreszeit ist der Sommer.","En sevdiğim mevsim yaz."],"k":"Lieblingsjahreszeit","d":"Jahreszeit|Lieblingsmonat|Lieblingstag","tk":"Sommer","why":"Lieblings- = en sevdiğim. Lieblingsjahreszeit = en sevdiğim mevsim."},{"u":"6B","de":"Im Sommer schwimme ich gern.","tr":"Yazın yüzmeyi severim.","em":"🏊","ex":["Im Sommer schwimme ich gern.","Yazın yüzmeyi severim."],"k":"schwimme","d":"esse|spiele|lerne","oa":["Ich schwimme im Sommer gern.","Ich schwimme gern im Sommer."]},{"u":"6B","de":"der Schneemann","tr":"kardan adam","em":"⛄","ex":["Im Winter bauen wir einen Schneemann.","Kışın bir kardan adam yaparız."],"k":"Schneemann","d":"Schal|Hut|Rock","oa":["Wir bauen im Winter einen Schneemann."],"pe":"⛄"},{"u":"6B","de":"die Blume","tr":"çiçek","em":"🌷","ex":["Die Blume ist rot.","Çiçek kırmızı."],"k":"Blume","d":"Wolke|Uhr|Nacht","pe":"🌷"},{"u":"7A","de":"der Januar","tr":"ocak","em":"🎆","ex":["Im Januar ist es kalt.","Ocakta hava soğuk."],"k":"Januar","d":"Juli|Juni|August","oa":["Es ist im Januar kalt."]},{"u":"7A","de":"der Februar","tr":"şubat","em":"💌","ex":["Der Februar ist ein kurzer Monat.","Şubat kısa bir aydır."],"k":"Februar","d":"Januar|März|April"},{"u":"7A","de":"der März","tr":"mart","em":"🌱","ex":["Im März beginnt der Frühling.","Martta ilkbahar başlar."],"k":"März","d":"Juli|August|Oktober","oa":["Der Frühling beginnt im März."]},{"u":"7A","de":"der April","tr":"nisan","em":"☔","ex":["Im April ist es warm.","Nisanda hava ılık."],"k":"April","d":"Dezember|Januar|Februar","oa":["Es ist im April warm."]},{"u":"7A","de":"der Mai","tr":"mayıs","em":"🌼","ex":["Im Mai ist es schön und warm.","Mayısta hava güzel ve ılık."],"k":"Mai","d":"Januar|Februar|Dezember","oa":["Es ist im Mai schön und warm."]},{"u":"7A","de":"der Juni","tr":"haziran","em":"🌞","ex":["Im Juni beginnen die Sommerferien.","Haziranda yaz tatili başlar."],"k":"Juni","d":"Januar|September|Dezember","oa":["Die Sommerferien beginnen im Juni."]},{"u":"7B","de":"Wann ist dein Geburtstag?","tr":"Doğum günün ne zaman?","em":"🎂","ex":["Wann ist dein Geburtstag?","Doğum günün ne zaman?"],"k":"Geburtstag","d":"Morgen|Sonntag|Abend"},{"u":"7B","de":"Mein Geburtstag ist im …","tr":"Doğum günüm … ayında.","ty":null,"em":"🎈","ex":["Mein Geburtstag ist im Juni.","Doğum günüm haziranda."],"k":"im","d":"am|um|in","tk":"Juni","why":"Aylarla “im” kullanılır: im Juni, im Mai."},{"u":"7B","de":"Alles Gute zum Geburtstag!","tr":"Doğum günün kutlu olsun!","em":"🎉","ex":["Alles Gute zum Geburtstag!","Doğum günün kutlu olsun!"],"k":"Gute","d":"Gut|Guten|Schöne","why":"Kalıp aynen böyle: Alles Gute zum Geburtstag!"},{"u":"7B","de":"der Kuchen","tr":"pasta, kek","em":"🍰","ex":["Zum Geburtstag esse ich Kuchen.","Doğum gününde pasta yerim."],"k":"Kuchen","d":"Reis|Fisch|Toast","oa":["Ich esse zum Geburtstag Kuchen."],"pe":"🍰"},{"u":"7B","de":"das Geschenk","tr":"hediye","em":"🎁","ex":["Ich habe ein Geschenk für dich.","Senin için bir hediyem var."],"k":"Geschenk","d":"Kleid|Jahr|Hemd","pe":"🎁"},{"u":"8A","de":"der Juli","tr":"temmuz","em":"🏖️","ex":["Im Juli ist es sehr heiß.","Temmuzda hava çok sıcak."],"k":"Juli","d":"Januar|Februar|Dezember","oa":["Es ist im Juli sehr heiß."]},{"u":"8A","de":"der August","tr":"ağustos","em":"🌴","ex":["Im August machen wir Urlaub.","Ağustosta tatil yaparız."],"k":"August","d":"Januar|Februar|März","oa":["Wir machen im August Urlaub."]},{"u":"8A","de":"der September","tr":"eylül","em":"🎒","ex":["Im September gehe ich wieder zur Schule.","Eylülde yine okula giderim."],"k":"September","d":"Juli|August|Juni","oa":["Ich gehe im September wieder zur Schule."]},{"u":"8A","de":"der Oktober","tr":"ekim","em":"🍁","ex":["Im Oktober ist es kühl.","Ekimde hava serin."],"k":"Oktober","d":"Juli|August|Juni","oa":["Es ist im Oktober kühl."]},{"u":"8A","de":"der November","tr":"kasım","em":"🌫️","ex":["Im November ist es kalt und dunkel.","Kasımda hava soğuk ve karanlık."],"k":"November","d":"Juni|Juli|August","oa":["Es ist im November kalt und dunkel."]},{"u":"8A","de":"der Dezember","tr":"aralık","em":"🎄","ex":["Im Dezember beginnt der Winter.","Aralıkta kış başlar."],"k":"Dezember","d":"Juni|Juli|August","oa":["Der Winter beginnt im Dezember."]},{"u":"8B","de":"Welcher Monat ist es?","tr":"Hangi ay?","em":"🗓️","ex":["Welcher Monat ist es?","Hangi ay?"],"k":"Welcher","d":"Welche|Welches|Wann","why":"Monat “der” kelimesi: welcher Monat. Jahreszeit (die) için “welche”."},{"u":"8B","de":"Was ist dein Lieblingsmonat? – Mein Lieblingsmonat ist der …","tr":"En sevdiğin ay hangisi? – En sevdiğim ay …","ts":"En sevdiğin ay hangisi?","tp":"En sevdiğin ay hangisi?","ty":"Was ist dein Lieblingsmonat?","em":"💛","ex":["Was ist dein Lieblingsmonat?","En sevdiğin ay hangisi?"],"k":"dein","d":"deine|dich|dir","why":"dein = senin. Monat “der” kelimesi: dein Lieblingsmonat (deine değil).","ds":"Was ist dein Lieblingsmonat?"},{"u":"8B","de":"das Jahr","tr":"yıl","em":"📅","ex":["Ein Jahr hat zwölf Monate.","Bir yılda on iki ay var."],"k":"Jahr","d":"Monat|Tag|Morgen"},{"u":"8B","de":"die Sommerferien (Pl.)","tr":"yaz tatili","em":"🏝️","ex":["Die Sommerferien beginnen im Juni.","Yaz tatili haziranda başlar."],"k":"Sommerferien","d":"Schule|Nacht|Jahreszeit","pl":1},{"u":"8B","de":"Das Schuljahr beginnt im September.","tr":"Okul yılı eylülde başlar.","em":"🏫","ex":["In der Türkei beginnt das Schuljahr im September.","Türkiye’de okul yılı eylülde başlar."],"k":"Schuljahr","d":"Kleid|Geschenk|Gemüse","oa":["Das Schuljahr beginnt in der Türkei im September."]},{"u":"9A","de":"der Montag","tr":"pazartesi","em":"🌙","ex":["Am Montag beginnt die Woche.","Pazartesi hafta başlar."],"k":"Montag","d":"Freitag|Samstag|Sonntag","oa":["Die Woche beginnt am Montag."]},{"u":"9A","de":"der Dienstag","tr":"salı","em":"📚","ex":["Am Dienstag habe ich Deutsch.","Salı günü Almanca dersim var."],"k":"Dienstag","d":"Montag|Freitag|Sonntag","oa":["Ich habe am Dienstag Deutsch."]},{"u":"9A","de":"der Mittwoch","tr":"çarşamba","em":"🐪","ex":["Heute ist Mittwoch.","Bugün çarşamba."],"k":"Mittwoch","d":"Montag|Dienstag|Donnerstag"},{"u":"9A","de":"der Donnerstag","tr":"perşembe","em":"⚡","ex":["Am Donnerstag spiele ich Gitarre.","Perşembe günü gitar çalarım."],"k":"Donnerstag","d":"Montag|Mittwoch|Sonntag","oa":["Ich spiele am Donnerstag Gitarre."]},{"u":"9A","de":"der Freitag","tr":"cuma","em":"🎉","ex":["Am Freitag haben wir Sport.","Cuma günü beden eğitimi dersimiz var."],"k":"Freitag","d":"Montag|Mittwoch|Sonntag","oa":["Wir haben am Freitag Sport."]},{"u":"9A","de":"der Samstag","tr":"cumartesi","em":"🛌","ex":["Am Samstag schlafe ich lange.","Cumartesi uzun uyurum."],"k":"Samstag","d":"Montag|Dienstag|Donnerstag","oa":["Ich schlafe am Samstag lange."]},{"u":"9B","de":"Welcher Tag ist heute? – Es ist Mittwoch.","tr":"Bugün hangi gün? – Çarşamba.","ts":"Bugün hangi gün?","tp":"Bugün hangi gün?","ty":"Welcher Tag ist heute?","em":"📆","ex":["Welcher Tag ist heute?","Bugün hangi gün?"],"k":"heute","d":"morgen|gestern|immer","why":"heute = bugün. morgen = yarın. gestern = dün.","ds":"Welcher Tag ist heute?"},{"u":"9B","de":"Welcher Monat und welche Jahreszeit ist es? – Wir sind im Frühling und im April.","tr":"Hangi ay ve hangi mevsim? – İlkbahardayız ve nisandayız.","ts":"Hangi ay ve hangi mevsim?","ty":null,"em":"🌸","ex":["Wir sind im Frühling und im April.","İlkbahardayız ve nisandayız."],"k":"sind","d":"ist|bin|bist","tk":"April","why":"wir = biz → sind. (ich bin, du bist, er ist, wir sind)","ds":"Welcher Monat und welche Jahreszeit ist es?"},{"u":"9B","de":"die Woche","tr":"hafta","em":"🗒️","ex":["Eine Woche hat sieben Tage.","Bir haftada yedi gün var."],"k":"Woche","d":"Uhr|Nacht|Jahreszeit"},{"u":"9B","de":"das Wochenende","tr":"hafta sonu","em":"🛋️","ex":["Am Wochenende habe ich keine Schule.","Hafta sonunda okulum yok."],"k":"Wochenende","d":"Montag|Dienstag|Mittwoch","oa":["Ich habe am Wochenende keine Schule."]},{"u":"9B","de":"Mein Lieblingstag ist der …","tr":"En sevdiğim gün …","ty":null,"em":"💖","ex":["Mein Lieblingstag ist der Freitag.","En sevdiğim gün cuma."],"k":"Lieblingstag","d":"Lieblingsmonat|Montag|Samstag","tk":"Freitag"},{"u":"10A","de":"Wie ist das Wetter?","tr":"Hava nasıl?","em":"🌦️","ex":["Wie ist das Wetter in Izmir?","İzmir’de hava nasıl?"],"k":"Wetter","d":"Wind|Schnee|Regen"},{"u":"10A","de":"die Sonne","tr":"güneş","em":"☀️","ex":["Die Sonne ist heiß.","Güneş çok sıcak."],"k":"Sonne","d":"Nacht|Uhr|Schule","pe":"☀️"},{"u":"10A","de":"der Regen","tr":"yağmur","em":"🌧️","ex":["Der Regen ist nass.","Yağmur ıslaktır."],"k":"Regen","d":"Wind|Morgen|Sonntag","pe":"🌧️"},{"u":"10A","de":"der Schnee","tr":"kar","em":"🌨️","ex":["Der Schnee ist weiß.","Kar beyazdır."],"k":"Schnee","d":"Regen|Wind|Morgen","pe":"🌨️"},{"u":"10A","de":"der Wind","tr":"rüzgâr","em":"💨","ex":["Der Wind ist kalt.","Rüzgâr soğuk."],"k":"Wind","d":"Regen|Schnee|Schal","pe":"💨"},{"u":"10A","de":"die Wolke","tr":"bulut","em":"☁️","ex":["Die Wolke ist grau.","Bulut gri."],"k":"Wolke","d":"Sonne|Schule|Nacht","pe":"☁️"},{"u":"10B","de":"Es regnet.","tr":"Yağmur yağıyor.","em":"🌧️","ex":["Es regnet und es ist kalt.","Yağmur yağıyor ve hava soğuk."],"k":"regnet","d":"schneit|isst|spielt","why":"regnen = yağmur yağmak. Kar için “schneien”: Es schneit."},{"u":"10B","de":"Es schneit.","tr":"Kar yağıyor.","em":"🌨️","ex":["Im Winter schneit es.","Kışın kar yağar."],"k":"schneit","d":"regnet|isst|spielt","oa":["Es schneit im Winter."]},{"u":"10B","de":"Der Winter bringt Schnee.","tr":"Kış kar getirir.","em":"⛄","ex":["Der Winter bringt Schnee.","Kış kar getirir."],"k":"bringt","d":"isst|spielt|lernt"},{"u":"10B","de":"Die Sonne scheint.","tr":"Güneş parlıyor.","em":"🌞","ex":["Die Sonne scheint.","Güneş parlıyor."],"k":"scheint","d":"regnet|schneit|kocht"},{"u":"10B","de":"der Regenbogen","tr":"gökkuşağı","em":"🌈","ex":["Ich sehe einen Regenbogen.","Bir gökkuşağı görüyorum."],"k":"Regenbogen","d":"Schneemann|Schal|Hut","pe":"🌈"},{"u":"10B","de":"das Gewitter","tr":"gök gürültülü sağanak","em":"⛈️","ex":["Heute gibt es ein Gewitter.","Bugün gök gürültülü sağanak var."],"k":"Gewitter","d":"Kleid|Jahr|Geschenk","oa":["Es gibt heute ein Gewitter."],"pe":"⛈️"},{"u":"11A","de":"Es ist sonnig.","tr":"Hava güneşli.","em":"🌞","ex":["Heute ist es sonnig.","Bugün hava güneşli."],"k":"sonnig","d":"Sonne|sonne|sonnen","why":"Sonne = güneş (isim). sonnig = güneşli. Hava için: Es ist sonnig.","oa":["Es ist heute sonnig."]},{"u":"11A","de":"Es ist windig.","tr":"Hava rüzgârlı.","em":"💨","ex":["Heute ist es windig.","Bugün hava rüzgârlı."],"k":"windig","d":"Wind|Winter|Wetter","why":"Wind = rüzgâr (isim). windig = rüzgârlı.","oa":["Es ist heute windig."]},{"u":"11A","de":"Es ist wolkig.","tr":"Hava bulutlu.","em":"☁️","ex":["Es ist wolkig und kühl.","Hava bulutlu ve serin."],"k":"wolkig","d":"Wolke|Wolken|Welche","why":"Wolke = bulut (isim). wolkig = bulutlu."},{"u":"11A","de":"Es ist neblig.","tr":"Hava sisli.","em":"🌫️","ex":["Im Herbst ist es oft neblig.","Sonbaharda hava sık sık sisli olur."],"k":"neblig","d":"Nebel|Nebeln|nebel","why":"Nebel = sis (isim). neblig = sisli.","oa":["Es ist im Herbst oft neblig."]},{"u":"11A","de":"Es ist kalt.","tr":"Hava soğuk.","em":"🥶","ex":["Heute ist es sehr kalt.","Bugün hava çok soğuk."],"k":"kalt","d":"warm|heiß|sonnig","oa":["Es ist heute sehr kalt."]},{"u":"11A","de":"Es ist warm.","tr":"Hava ılık.","em":"🌤️","ex":["Heute ist es warm.","Bugün hava ılık."],"k":"warm","d":"kalt|windig|neblig","oa":["Es ist heute warm."]},{"u":"11B","de":"Es ist heiß.","tr":"Hava çok sıcak.","em":"🔥","ex":["Im August ist es heiß.","Ağustosta hava çok sıcak."],"k":"heiß","d":"kalt|windig|neblig","oa":["Es ist im August heiß."]},{"u":"11B","de":"Mir ist kalt. / Mir ist warm.","tr":"Üşüyorum. / Sıcakladım.","ts":"Üşüyorum.","tp":"Üşüyorum.","ty":"Mir ist kalt.","em":"🥶","ex":["Im Winter ist mir kalt.","Kışın üşürüm."],"k":"mir","d":"ich|mich|mein","why":"Üşüyorum = Mir ist kalt. “ich” değil “mir” deriz!","ds":"Mir ist kalt."},{"u":"11B","de":"Wie ist das Wetter am Montag? – Es ist am Montag sonnig und warm.","tr":"Pazartesi hava nasıl? – Pazartesi hava güneşli ve ılık.","ts":"Pazartesi hava nasıl?","tp":"Pazartesi hava nasıl?","ty":"Wie ist das Wetter am Montag?","em":"📅","ex":["Es ist am Montag sonnig und warm.","Pazartesi hava güneşli ve ılık."],"k":"am","d":"im|um|in","why":"Günlerle “am” kullanılır: am Montag. Aylarda “im”, saatte “um”.","oa":["Am Montag ist es sonnig und warm."],"ds":"Wie ist das Wetter am Montag?"},{"u":"11B","de":"Es sind 20 Grad.","tr":"Hava 20 derece.","em":"🌡️","ex":["Heute sind es 20 Grad.","Bugün hava 20 derece."],"k":"sind","d":"ist|bin|bist","why":"Derece sayısıyla “sind” kullanılır: Es sind 20 Grad.","oa":["Es sind heute 20 Grad."]},{"u":"11B","de":"Wie viel Grad sind es?","tr":"Hava kaç derece?","em":"🌡️","ex":["Wie viel Grad sind es heute?","Bugün hava kaç derece?"],"k":"Grad","d":"Uhr|Wetter|Jahr"},{"u":"11B","de":"Es regnet. Ich bleibe zu Hause.","tr":"Yağmur yağıyor. Evde kalıyorum.","ty":null,"em":"🏠","ex":["Ich bleibe zu Hause.","Evde kalıyorum."],"k":"bleibe","d":"gehe|komme|esse"},{"u":"12A","de":"die Jacke","tr":"ceket, mont","em":"🧥","ex":["Ich habe eine Jacke.","Bir ceketim var."],"k":"Jacke","d":"Mütze|Pizza|Blume","pe":"🧥"},{"u":"12A","de":"der Schal","tr":"atkı","em":"🧣","ex":["Der Schal ist warm.","Atkı sıcak tutar."],"k":"Schal","d":"Wecker|Reis|Wind","pe":"🧣"},{"u":"12A","de":"die Mütze","tr":"bere","em":"🧢","ex":["Meine Mütze ist blau.","Berem mavi."],"k":"Mütze","d":"Jacke|Sonne|Blume","pe":"🧢"},{"u":"12A","de":"die Handschuhe (Pl.)","tr":"eldiven","em":"🧤","ex":["Die Handschuhe sind warm.","Eldivenler sıcak tutar."],"k":"Handschuhe","d":"Stiefel|Schuhe|Socken","pl":1,"pe":"🧤"},{"u":"12A","de":"die Stiefel (Pl.)","tr":"çizme, bot","em":"🥾","ex":["Die Stiefel sind schwarz.","Çizmeler siyah."],"k":"Stiefel","d":"Handschuhe|Schuhe|Socken","pl":1,"pe":"🥾"},{"u":"12A","de":"der Anorak","tr":"kar montu, anorak","em":"🧥","ex":["Der Anorak ist dick.","Anorak kalın."],"k":"Anorak","d":"Schal|Hut|Rock"},{"u":"12B","de":"der Pulli","tr":"kazak","em":"👕","ex":["Mein Pulli ist rot.","Kazağım kırmızı."],"k":"Pulli","d":"Schal|Hut|Rock"},{"u":"12B","de":"der Regenschirm","tr":"şemsiye","em":"☂️","ex":["Ich brauche einen Regenschirm.","Bir şemsiyeye ihtiyacım var."],"k":"Regenschirm","d":"Schal|Pulli|Hut","pe":"☂️"},{"u":"12B","de":"Was brauchst du? – Ich brauche einen …","tr":"Neye ihtiyacın var? – Bir … ihtiyacım var.","ts":"Neye ihtiyacın var?","tp":"Neye ihtiyacın var?","ty":"Was brauchst du?","em":"🛍️","ex":["Was brauchst du im Winter?","Kışın neye ihtiyacın var?"],"k":"brauchst","d":"brauche|braucht|brauchen","why":"du ile “brauchst” kullanılır: du brauchst. ich ile “brauche”.","ds":"Was brauchst du?"},{"u":"12B","de":"der Mantel","tr":"palto","em":"🧥","ex":["Der Mantel ist lang.","Palto uzun."],"k":"Mantel","d":"Schal|Hut|Anorak"},{"u":"12B","de":"die Socken (Pl.)","tr":"çorap","em":"🧦","ex":["Meine Socken sind warm.","Çoraplarım sıcak."],"k":"Socken","d":"Schuhe|Stiefel|Handschuhe","pl":1,"pe":"🧦"},{"u":"12B","de":"das Sweatshirt","tr":"sweatshirt","em":"👚","ex":["Das Sweatshirt ist grau.","Sweatshirt gri."],"k":"Sweatshirt","d":"T-Shirt|Hemd|Kleid"},{"u":"13A","de":"das T-Shirt","tr":"tişört","em":"👕","ex":["Im Sommer trage ich ein T-Shirt.","Yazın tişört giyerim."],"k":"T-Shirt","d":"Kleid|Hemd|Sweatshirt","oa":["Ich trage im Sommer ein T-Shirt."],"pe":"👕"},{"u":"13A","de":"der Hut","tr":"şapka","em":"👒","ex":["Im Sommer trage ich einen Hut.","Yazın şapka takarım."],"k":"Hut","d":"Schal|Mantel|Pulli","oa":["Ich trage im Sommer einen Hut."],"pe":"👒"},{"u":"13A","de":"die Sonnenbrille","tr":"güneş gözlüğü","em":"🕶️","ex":["Ich trage eine Sonnenbrille.","Güneş gözlüğü takıyorum."],"k":"Sonnenbrille","d":"Mütze|Jacke|Hose","pe":"🕶️"},{"u":"13A","de":"die Sandalen (Pl.)","tr":"sandalet","em":"🩴","ex":["Im Sommer trage ich Sandalen.","Yazın sandalet giyerim."],"k":"Sandalen","d":"Stiefel|Handschuhe|Socken","pl":1,"oa":["Ich trage im Sommer Sandalen."]},{"u":"13A","de":"der Rock","tr":"etek","em":"👗","ex":["Ezgi trägt einen Rock.","Ezgi etek giyiyor."],"k":"Rock","d":"Schal|Hut|Pulli"},{"u":"13A","de":"das Kleid","tr":"elbise","em":"👗","ex":["Sabine trägt ein Kleid.","Sabine bir elbise giyiyor."],"k":"Kleid","d":"Hemd|T-Shirt|Sweatshirt","pe":"👗"},{"u":"13B","de":"die Hose","tr":"pantolon","em":"👖","ex":["Die Hose ist blau.","Pantolon mavi."],"k":"Hose","d":"Jacke|Mütze|Blume","pe":"👖"},{"u":"13B","de":"die Schuhe (Pl.)","tr":"ayakkabı","em":"👟","ex":["Meine Schuhe sind neu.","Ayakkabılarım yeni."],"k":"Schuhe","d":"Socken|Stiefel|Sandalen","pl":1,"pe":"👟"},{"u":"13B","de":"Was trägst du? – Ich trage …","tr":"Ne giyiyorsun? – … giyiyorum.","ts":"Ne giyiyorsun?","tp":"Ne giyiyorsun?","ty":"Was trägst du?","em":"👗","ex":["Was trägst du heute?","Bugün ne giyiyorsun?"],"k":"trägst","d":"trage|trägt|tragen","why":"du ile “trägst” kullanılır (a → ä olur). ich ile “trage”.","ds":"Was trägst du?"},{"u":"13B","de":"das Hemd","tr":"gömlek","em":"👔","ex":["Mein Vater trägt ein Hemd.","Babam gömlek giyiyor."],"k":"Hemd","d":"Kleid|T-Shirt|Sweatshirt"},{"u":"13B","de":"die Shorts (Pl.)","tr":"şort","em":"🩳","ex":["Im Sommer trage ich Shorts.","Yazın şort giyerim."],"k":"Shorts","d":"Stiefel|Handschuhe|Socken","pl":1,"oa":["Ich trage im Sommer Shorts."]},{"u":"13B","de":"Das steht dir gut!","tr":"Sana yakışıyor!","em":"😍","ex":["Das steht dir gut!","Sana yakışıyor!"],"k":"dir","d":"dich|du|mir","why":"Sana yakışıyor = steht dir (dich değil)."},{"u":"14","de":"Was ziehst du an? – Ich ziehe einen Anorak an.","tr":"Üstüne ne giyiyorsun? – Bir anorak giyiyorum.","ts":"Üstüne ne giyiyorsun?","tp":"Üstüne ne giyiyorsun?","ty":"Was ziehst du an?","em":"🧥","ex":["Ich ziehe einen Anorak an.","Bir anorak giyiyorum."],"k":"an","d":"aus|auf|ab","tk":"ziehe","why":"anziehen = giymek: Ich ziehe … an. ausziehen = çıkarmak: Ich ziehe … aus.","ds":"Was ziehst du an?"},{"u":"14","de":"Ich ziehe keinen Pulli an.","tr":"Kazak giymiyorum.","em":"🙅","ex":["Ich ziehe keinen Pulli an.","Kazak giymiyorum."],"k":"keinen","d":"nicht|kein|keine","why":"Pulli “der” kelimesi: keinen Pulli. (die → keine, das → kein)"},{"u":"14","de":"die Sportschuhe (Pl.)","tr":"spor ayakkabı","em":"👟","ex":["Ich ziehe Sportschuhe an.","Spor ayakkabı giyerim."],"k":"Sportschuhe","d":"Sandalen|Stiefel|Handschuhe","pl":1},{"u":"14","de":"Oje! Das ist falsch!","tr":"Eyvah! Bu yanlış!","em":"😬","ex":["Das ist falsch!","Bu yanlış!"],"k":"falsch","d":"gut|warm|rot"},{"u":"14","de":"Ich ziehe meine Jacke aus.","tr":"Ceketimi çıkarıyorum.","em":"🧥","ex":["Ich ziehe meine Jacke aus.","Ceketimi çıkarıyorum."],"k":"aus","d":"an|auf|ein","tk":"Jacke","why":"ausziehen = çıkarmak (…aus). anziehen = giymek (…an)."},{"u":"14","de":"Die Hose ist zu groß. / zu klein.","tr":"Pantolon çok büyük. / çok küçük.","tp":"Pantolon çok küçük.","ty":"Die Hose ist zu klein.","em":"📏","ex":["Die Hose ist zu klein.","Pantolon çok küçük (olmuyor)."],"k":"klein","d":"groß|heiß|kalt","ds":"Die Hose ist zu groß. / zu klein."},{"u":"14","de":"Ich kaufe eine Mütze.","tr":"Bir bere alıyorum.","em":"🛍️","ex":["Ich kaufe eine Mütze.","Bir bere alıyorum."],"k":"kaufe","d":"esse|putze|lerne"},{"u":"1","de":"pünktlich","tr":"dakik, zamanında","em":"✅","ex":["Der Bus ist pünktlich.","Otobüs zamanında."],"x":1,"k":"pünktlich","d":"neblig|sonnig|windig"},{"u":"2","de":"das Brötchen","tr":"küçük ekmek","em":"🥖","ex":["Zum Frühstück esse ich ein Brötchen.","Kahvaltıda bir küçük ekmek yerim."],"x":1,"ts":"küçük ekmek","k":"Brötchen","d":"Wecker|Schal|Hut"},{"u":"2","de":"die Milch","tr":"süt","em":"🥛","ex":["Ich trinke Milch.","Süt içerim."],"x":1,"k":"Milch","d":"Rock|Hut|Schal","pe":"🥛"},{"u":"2","de":"die Tasche","tr":"çanta","em":"👜","ex":["Meine Hausaufgaben sind in der Tasche.","Ödevlerim çantada."],"x":1,"k":"Tasche","d":"Hut|Rock|Schal","pe":"👜"},{"u":"2","de":"die Zahnbürste","tr":"diş fırçası","em":"🪥","ex":["Ich putze die Zähne mit der Zahnbürste.","Dişlerimi diş fırçasıyla fırçalarım."],"x":1,"k":"Zahnbürste","d":"Jacke|Suppe|Sonne"},{"u":"2","de":"der Unterricht","tr":"ders (işleniş)","em":"🏫","ex":["Der Unterricht beginnt um acht Uhr.","Ders saat sekizde başlar."],"x":1,"ts":"ders","k":"Unterricht","d":"Reis|Fisch|Hut"},{"u":"3","de":"der Salat","tr":"salata","em":"🥗","ex":["Ich esse einen Salat.","Bir salata yerim."],"x":1,"k":"Salat","d":"Schal|Hut|Rock","pe":"🥗"},{"u":"3","de":"das Fleisch","tr":"et","em":"🥩","ex":["Ich esse kein Fleisch.","Et yemem."],"x":1,"k":"Fleisch","d":"Wind|Regen|Schnee","pe":"🥩"},{"u":"3","de":"das Obst","tr":"meyve","em":"🍎","ex":["Ich esse gern Obst.","Meyve yemeyi severim."],"x":1,"k":"Obst","d":"Wind|Regen|Hose"},{"u":"3","de":"die Banane","tr":"muz","em":"🍌","ex":["Ich esse eine Banane.","Bir muz yerim."],"x":1,"k":"Banane","d":"Mütze|Jacke|Hose","pe":"🍌"},{"u":"3","de":"die Erdbeere","tr":"çilek","em":"🍓","ex":["Ich esse gern Erdbeeren.","Çilek yemeyi severim."],"x":1,"k":"Erdbeeren","d":"Mützen|Jacken|Hosen","pe":"🍓"},{"u":"3","de":"Ich habe Durst.","tr":"Susadım.","em":"🥤","ex":["Ich habe Durst.","Susadım."],"x":1,"k":"habe","d":"bin|esse|gehe"},{"u":"3","de":"der Saft","tr":"meyve suyu","em":"🧃","ex":["Ich trinke gern Saft.","Meyve suyu içmeyi severim."],"x":1,"k":"Saft","d":"Schal|Hut|Rock"},{"u":"4","de":"das Fahrrad","tr":"bisiklet","em":"🚲","ex":["Am Nachmittag fahre ich Fahrrad.","Öğleden sonra bisiklete binerim."],"x":1,"k":"Fahrrad","d":"Tee|Suppe|Reis","pe":"🚲"},{"u":"4","de":"tanzen","tr":"dans etmek","em":"💃","ex":["Ich tanze gern.","Dans etmeyi severim."],"x":1,"nc":1},{"u":"4","de":"singen","tr":"şarkı söylemek","em":"🎤","ex":["Ich singe gern.","Şarkı söylemeyi severim."],"x":1,"nc":1},{"u":"4","de":"zeichnen","tr":"çizmek, resim çizmek","em":"🖍️","ex":["Ich zeichne einen Hund.","Bir köpek çizerim."],"x":1,"k":"zeichne","d":"esse|trinke|schlafe"},{"u":"4","de":"der Park","tr":"park","em":"🏞️","ex":["Am Sonntag gehe ich in den Park.","Pazar günü parka giderim."],"x":1,"k":"Park","d":"Hut|Rock|Schal"},{"u":"4","de":"das Spiel","tr":"oyun","em":"🎲","ex":["Wir spielen ein Spiel.","Bir oyun oynuyoruz."],"x":1,"k":"Spiel","d":"Hut|Rock|Reis","pe":"🎲"},{"u":"4","de":"Freunde treffen","tr":"arkadaşlarla buluşmak","em":"👫","ex":["Ich treffe meine Freunde.","Arkadaşlarımla buluşurum."],"x":1,"k":"treffe","d":"esse|putze|lese","ty":"Freunde treffen"},{"u":"4","de":"spazieren gehen","tr":"yürüyüşe çıkmak","em":"🚶","ex":["Wir gehen im Park spazieren.","Parkta yürüyüşe çıkıyoruz."],"x":1,"nc":1},{"u":"5","de":"das Zimmer","tr":"oda","em":"🚪","ex":["Mein Zimmer ist klein.","Odam küçük."],"x":1,"k":"Zimmer","d":"gern|zehn|auf"},{"u":"5","de":"der Schlafanzug","tr":"pijama","em":"😴","ex":["Am Abend trage ich einen Schlafanzug.","Akşamları pijama giyerim."],"x":1,"k":"Schlafanzug","d":"Montag|Regen|Wecker"},{"u":"5","de":"aufräumen","tr":"toplamak, düzenlemek","em":"🧺","ex":["Ich räume mein Zimmer auf.","Odamı toplarım."],"x":1,"k":"räume","d":"esse|trinke|lese"},{"u":"5","de":"träumen","tr":"rüya görmek","em":"💭","ex":["Ich träume von Pizza.","Pizza rüyası görüyorum."],"x":1,"k":"träume","d":"putze|dusche|schwimme"},{"u":"6","de":"das Meer","tr":"deniz","em":"🌊","ex":["Das Meer ist groß.","Deniz büyük."],"x":1,"k":"Meer","d":"gern|zehn|auf","pe":"🌊"},{"u":"6","de":"der Baum","tr":"ağaç","em":"🌳","ex":["Ich sehe einen Baum.","Bir ağaç görüyorum."],"x":1,"nc":1,"pe":"🌳"},{"u":"7","de":"das Fest","tr":"bayram, kutlama","em":"🎉","ex":["Wir feiern ein Fest.","Bir kutlama yapıyoruz."],"x":1,"k":"Fest","d":"Kleid|Hemd|Hut"},{"u":"8","de":"das Zuckerfest","tr":"Şeker Bayramı","em":"🍬","ex":["Wir feiern das Zuckerfest.","Şeker Bayramı’nı kutluyoruz."],"x":1,"k":"Zuckerfest","d":"Rock|Hemd|Kleid"},{"u":"8","de":"das Opferfest","tr":"Kurban Bayramı","em":"🐑","ex":["Wir feiern das Opferfest.","Kurban Bayramı’nı kutluyoruz."],"x":1,"k":"Opferfest","d":"Hemd|Kleid|Hut"},{"u":"8","de":"der Kalender","tr":"takvim","em":"🗓️","ex":["Der Kalender ist an der Wand.","Takvim duvarda."],"x":1,"k":"Kalender","d":"gern|zehn|um"},{"u":"9","de":"der Stundenplan","tr":"ders programı","em":"📋","ex":["Das ist mein Stundenplan.","Bu benim ders programım."],"x":1,"nc":1},{"u":"9","de":"das Lieblingsfach","tr":"en sevdiğim ders","em":"📚","ex":["Mein Lieblingsfach ist Sport.","En sevdiğim ders beden eğitimi."],"x":1,"k":"Lieblingsfach","d":"Lieblingsmonat|Lieblingstag|Lieblingsjahreszeit"},{"u":"9","de":"Mathe","tr":"matematik","em":"➗","ex":["Heute haben wir Mathe.","Bugün matematiğimiz var."],"x":1,"nc":1},{"u":"9","de":"Sport","tr":"beden eğitimi, spor","em":"🏃","ex":["Am Montag haben wir Sport.","Pazartesi beden eğitimi dersimiz var."],"x":1,"nc":1},{"u":"9","de":"Kunst","tr":"resim dersi, sanat","em":"🖼️","ex":["Am Mittwoch haben wir Kunst.","Çarşamba resim dersimiz var."],"x":1,"nc":1},{"u":"9","de":"Englisch","tr":"İngilizce","em":"🔤","ex":["Am Freitag haben wir Englisch.","Cuma İngilizce dersimiz var."],"x":1,"nc":1},{"u":"9","de":"der Bleistift","tr":"kurşun kalem","em":"✏️","ex":["Ich schreibe mit dem Bleistift.","Kurşun kalemle yazarım."],"x":1,"k":"Bleistift","d":"Schal|Hut|Rock","pe":"✏️"},{"u":"10","de":"der Blitz","tr":"şimşek","em":"⚡","ex":["Ich sehe einen Blitz.","Bir şimşek görüyorum."],"x":1,"nc":1},{"u":"10","de":"trocken","tr":"kuru","em":"🏜️","ex":["Die Hose ist trocken.","Pantolon kuru."],"x":1,"nc":1},{"u":"11","de":"die Temperatur","tr":"sıcaklık","em":"🌡️","ex":["Die Temperatur ist 20 Grad.","Sıcaklık 20 derece."],"x":1,"k":"Temperatur","d":"Hut|Schal|Rock","pe":"🌡️"},{"u":"11","de":"der Nebel","tr":"sis","em":"🌫️","ex":["Bei Nebel bleibe ich zu Hause.","Sis varken evde kalırım."],"x":1,"nc":1},{"u":"12","de":"der Gürtel","tr":"kemer","em":"➰","ex":["Ich trage einen Gürtel.","Kemer takıyorum."],"x":1,"nc":1},{"u":"13","de":"die Krawatte","tr":"kravat","em":"👔","ex":["Ich trage eine Krawatte.","Kravat takıyorum."],"x":1,"nc":1,"pe":"👔"},{"u":"14","de":"anprobieren","tr":"denemek (giysi)","em":"🛍️","ex":["Ich probiere die Hose an.","Pantolonu deniyorum."],"x":1,"k":"probiere","d":"esse|putze|lese"},{"u":"14","de":"die Farbe","tr":"renk","em":"🎨","ex":["Welche Farbe hat die Jacke?","Ceketin rengi ne?"],"x":1,"k":"Farbe","d":"Woche|Mütze|Hose","pe":"🎨"},{"u":"14","de":"passen","tr":"uymak, olmak (beden)","em":"✔️","ex":["Die Hose passt nicht.","Pantolon olmuyor (uymuyor)."],"x":1,"k":"passt","d":"schläft|isst|regnet"},{"u":"1","de":"die Sekunde","tr":"saniye","em":"⏳","ex":["Eine Minute hat sechzig Sekunden.","Bir dakikada altmış saniye var."],"x":1,"nc":1},{"u":"2","de":"der Rucksack","tr":"sırt çantası","em":"🎒","ex":["Ich packe meinen Rucksack.","Sırt çantamı hazırlarım."],"x":1,"nc":1,"pe":"🎒"},{"u":"2","de":"das Lineal","tr":"cetvel","em":"📐","ex":["Ich brauche ein Lineal.","Bir cetvele ihtiyacım var."],"x":1,"nc":1,"pe":"📏"},{"u":"2","de":"das Klassenzimmer","tr":"sınıf (oda)","em":"🏫","ex":["Das Klassenzimmer ist groß.","Sınıf büyük."],"x":1,"k":"Klassenzimmer","d":"gern|zehn|auf"},{"u":"3","de":"die Tomate","tr":"domates","em":"🍅","ex":["Ich esse eine Tomate.","Bir domates yerim."],"x":1,"k":"Tomate","d":"Mütze|Jacke|Hose","pe":"🍅"},{"u":"3","de":"der Honig","tr":"bal","em":"🍯","ex":["Ich esse Honig zum Frühstück.","Kahvaltıda bal yerim."],"x":1,"k":"Honig","d":"Wind|Regen|Hose","pe":"🍯"},{"u":"4","de":"backen","tr":"(fırında) pişirmek","em":"🧁","ex":["Ich backe einen Kuchen.","Bir pasta pişiririm."],"x":1,"k":"backe","d":"schlafe|dusche|lese"},{"u":"4","de":"reiten","tr":"ata binmek","em":"🐎","ex":["Ich reite gern.","Ata binmeyi severim."],"x":1,"nc":1},{"u":"6","de":"der Schmetterling","tr":"kelebek","em":"🦋","ex":["Im Frühling sehe ich einen Schmetterling.","İlkbaharda bir kelebek görürüm."],"x":1,"nc":1,"pe":"🦋"},{"u":"8","de":"die Ferien (Pl.)","tr":"tatil (okul)","em":"🏝️","ex":["Im Sommer haben wir Ferien.","Yazın tatilimiz var."],"x":1,"nc":1,"pl":1},{"u":"10","de":"die Pfütze","tr":"su birikintisi","em":"💧","ex":["Ich springe in die Pfütze.","Su birikintisine atlarım."],"x":1,"k":"Pfütze","d":"Hose|Jacke|Mütze"},{"u":"13","de":"die Badehose","tr":"deniz şortu","em":"🩱","ex":["Im Sommer trage ich eine Badehose.","Yazın deniz şortu giyerim."],"x":1,"nc":1},{"u":"12","de":"die Weste","tr":"yelek","em":"🦺","ex":["Ich trage eine Weste.","Yelek giyiyorum."],"x":1,"nc":1},{"u":"12","de":"die Strumpfhose","tr":"külotlu çorap","em":"🧦","ex":["Im Winter trage ich eine Strumpfhose.","Kışın külotlu çorap giyerim."],"x":1,"nc":1}];
+
+// ---------- araçlar ----------
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=n=>Math.floor(Math.random()*n);
+const pickOne=a=>a[rnd(a.length)];
+const clean=s=>s.replace(/ \(Pl\.\)$/,'');
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const wordRe=k=>new RegExp('(?<![\\wäöüÄÖÜß])'+reEsc(k)+'(?![\\wäöüÄÖÜß])');
+const fold=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const stripEnd=s=>s.replace(/[.!?]+$/,'');
+
+// ---------- emoji desteği (eski bilgisayarlarda kutu çıkmasın) ----------
+const EMO=new Map();
+let _cx=null,_tofu=null,_blank=null;
+function _sig(s){_cx.clearRect(0,0,48,48);_cx.font='36px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';_cx.textBaseline='top';_cx.fillText(s,2,2);const d=_cx.getImageData(0,0,48,48).data;let h=0;for(let i=0;i<d.length;i+=4){h=(h*31+d[i]+d[i+1]*3+d[i+2]*7+d[i+3])>>>0}return h}
+function emojiOK(e){
+  if(!e)return false;if(EMO.has(e))return EMO.get(e);
+  let ok=true;
+  try{
+    if(!_cx){const c=document.createElement('canvas');c.width=c.height=48;_cx=c.getContext('2d',{willReadFrequently:true});_tofu=_sig('\u{10FFFF}');_blank=_sig('')}
+    const h=_sig(e);ok=h!==_tofu&&h!==_blank;
+  }catch(x){ok=true}
+  EMO.set(e,ok);return ok;
+}
+const emo=e=>emojiOK(e)?e:'';
+
+// ---------- öğeler ----------
+const ITEMS=RAW.map((r,i)=>{
+  const it=Object.assign({},r);it.id=i;
+  const m=it.de.match(/^(der|die|das) (.+)$/);
+  it.art=m?((it.pl||/\(Pl\.\)$/.test(it.de))?'pl':m[1]):null;
+  it.noun=m?m[2].replace(/ \(Pl\.\)$/,''):null;
+  it.th=parseInt(it.u);
+  it.ds=it.ds||(it.noun?null:it.de);
+  it.tsx=it.ts||it.tr;
+  return it;
+});
+const isNoun=it=>!!it.noun;
+const sd=it=>clean(it.noun?it.de:it.ds);
+const TC={};ITEMS.forEach(it=>{TC[it.tsx]=(TC[it.tsx]||0)+1});
+function diffOf(it){
+  const toks=clean(it.de).split(' ').length;let d;
+  if(it.noun)d=1+(it.art==='pl'?.4:0)+(it.noun.length>=9?.5:0);
+  else if(toks<=2&&!/[…–\/]/.test(it.de))d=2;
+  else if(toks<=5)d=3;
+  else d=4;
+  return d+(it.th-1)/13+(it.x?.3:0);
+}
+ITEMS.forEach(it=>{it.df=diffOf(it)});
+const STOP=new Set(['ve','bir','de','da','mi','mı','mu','mü','ne','nedir','o','için']);
+const tkn=s=>new Set((s.toLowerCase().replace(/\([^)]*\)/g,'').match(/[a-zçğıöşü]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>=3));
+// iki maddenin Türkçesi birbirinin içindeyse (ör. "adım" / "benim adım") aynı soruda birlikte kullanılmaz
+function clash(a,b){
+  const x=tkn(a.tsx),y=tkn(b.tsx);if(!x.size||!y.size)return false;
+  const inter=[...x].filter(w=>y.has(w)).length;
+  return inter===Math.min(x.size,y.size)||inter>=2;
+}
+// artikel renkli gösterim
+function deHtml(it,txt){
+  txt=txt==null?clean(it.de):txt;
+  if(!it.noun)return esc(txt);
+  const m=txt.match(/^(der|die|das) (.+)$/);if(!m)return esc(txt);
+  return `<span class="a ${it.art==='pl'?'pl':m[1]}">${m[1]}</span>\u00a0${esc(m[2])}`;
+}
+
+// ---------- kayıt (localStorage) ----------
+const KEY='deutschreise6.sinifoyunu.v1';
+const CLASSES=['6A','6B','6C','6D','6E'];
+let ST,storeOK=true;
+function loadST(){
+  let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){storeOK=false}
+  ST=Object.assign({rec:{},set:{}},o||{});
+  ST.set=Object.assign({sfx:1,voice:1,star:2},ST.set);
+  CLASSES.forEach(c=>{ST.rec[c]=Object.assign({best:0,games:0,total:0,last:''},ST.rec[c]||{})});
+}
+function saveST(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){storeOK=false}}
+
+// ---------- ses efektleri ----------
+let AC=null;
+function beep(seq){
+  if(!ST.set.sfx)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    let t=AC.currentTime;
+    for(const [f,d,type,v] of seq){
+      const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03);t+=d*.85;
+    }
+  }catch(e){}
+}
+const SND={ok:[[660,.1],[880,.18]],bad:[[220,.18,'sawtooth',.1],[165,.3,'sawtooth',.1]],lose:[[330,.14,'square',.08],[247,.14,'square',.08],[165,.34,'square',.08]],lvl:[[523,.1],[659,.1],[784,.1],[1047,.28]],win:[[523,.12],[659,.12],[784,.12],[1047,.12],[784,.1],[1047,.4]],tap:[[520,.035,'sine',.08]]};
+
+// ---------- Almanca ses ----------
+let deVoices=[];
+function loadVoices(){try{deVoices=(speechSynthesis.getVoices()||[]).filter(v=>/^de/i.test(v.lang))}catch(e){deVoices=[]}}
+try{if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}}catch(e){}
+const voiceAvail=()=>deVoices.length>0;
+const voiceOK=()=>!!ST.set.voice&&voiceAvail();
+function say(text){
+  if(!voiceOK()||!text)return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text.replace(/…/g,'').replace(/\s*\/\s*/g,', '));
+    u.lang='de-DE';u.rate=.85;
+    const v=deVoices.find(v=>v.lang==='de-DE'&&v.localService)||deVoices.find(v=>v.lang==='de-DE')||deVoices[0];
+    if(v)u.voice=v;
+    setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60);
+  }catch(e){}
+}
+
+// ---------- seviyeler (kolaydan zora, 8 x 5 = 40 soru) ----------
+const LEVELS=[
+ {n:'Isınma',e:'🌱',tip:'Kelime ve artikel',lo:1.4,hi:3.0,s:['mean','art','pic','mean','art']},
+ {n:'Kelime avı',e:'🔤',tip:'Almancasını bul, dinle, tamamla',lo:1.6,hi:3.4,s:['rev','cloze','listen','art','rev']},
+ {n:'Bulmaca',e:'🧩',tip:'Eşleştir, doğru mu yanlış mı, farklıyı bul',lo:1.8,hi:3.7,s:['match','tf','cloze','odd','rev']},
+ {n:'Hızlanıyoruz',e:'🚀',tip:'Cümle diz, harfleri sırala',lo:1.9,hi:4.0,s:['order','scramble','listen','cloze','tf']},
+ {n:'Zorlaşıyor',e:'🔥',tip:'Yaz, eşleştir, sırala',lo:2.1,hi:4.4,s:['match','type','order','odd','rev']},
+ {n:'Uzman',e:'⚡',tip:'Boşluğu yaz, dinle, sırala',lo:2.3,hi:4.8,s:['typec','listen','order','tf','match']},
+ {n:'Usta',e:'💎',tip:'Hepsi bir arada',lo:2.6,hi:5.2,s:['type','order','scramble','cloze','typec']},
+ {n:'Final',e:'👑',tip:'Son 5 soru!',lo:2.9,hi:5.6,s:['type','order','typec','match','type']}
+];
+const NQ=LEVELS.length*5;
+const TAG={mean:'Türkçesi hangisi?',rev:'Almancası hangisi?',art:'Hangi artikel?',pic:'Bu resim hangi kelime?',cloze:'Boşluğa ne gelir?',listen:'🔊 Dinle ve seç',match:'Eşleştir: Almanca ↔ Türkçe',tf:'Doğru mu, yanlış mı?',odd:'Hangisi gruba uymuyor?',order:'Cümleyi sıraya diz',scramble:'Harfleri sıraya diz',type:'Almancasını yaz',typec:'Boşluğu yaz'};
+const SEEN={};
+const markSeen=it=>{SEEN[it.id]=(SEEN[it.id]||0)+1};
+
+// ---------- uygunluk ----------
+const orderToks=it=>it.ex[0].replace(/[.!?]+$/,'').split(' ');
+const canOrder=it=>{const n=orderToks(it).length;return n>=3&&n<=9};
+const hasCloze=it=>!it.nc&&!!it.k&&!!it.d&&wordRe(it.k).test(it.ex[0]);
+const tcWord=it=>it.tk||it.k;
+const hasTypec=it=>!it.x&&!it.nc&&!!tcWord(it)&&wordRe(tcWord(it)).test(it.ex[0]);
+const scrWord=it=>it.noun?it.noun:(clean(it.de).split(' ').length===1?clean(it.de):null);
+const sayText=it=>it.noun?clean(it.de):it.ds;
+const typeAnsOf=it=>it.noun?it.noun:(it.ty||it.de);
+function typeOk(it){
+  if(it.noun)return it.noun.length<=14;
+  if(typeof it.ty==='string')return true;
+  if(it.ty===null)return false;
+  return it.de.split(' ').length<=4&&!/[…–\/]/.test(it.de);
+}
+const matchOk=it=>sd(it).length<=30&&it.tsx.length<=34;
+const ELIG={
+  mean:()=>true,
+  rev:it=>TC[it.tsx]===1,
+  art:it=>!!it.noun&&it.art!=='pl',
+  pic:it=>!!it.pe&&emojiOK(it.pe),
+  cloze:hasCloze,
+  listen:it=>voiceOK()&&!/[…–\/]/.test(sayText(it)),
+  tf:()=>true,
+  order:canOrder,
+  scramble:it=>{const w=scrWord(it);return !!w&&w.length>=4&&w.length<=11&&/^[A-Za-zäöüÄÖÜß]+$/.test(w)},
+  type:typeOk,
+  typec:hasTypec
+};
+const STAR_OK={mean:1,rev:1,art:1,pic:1,cloze:1,listen:1,tf:1,order:1,scramble:1,type:1};
+const FB={listen:['pic','mean'],pic:['mean'],cloze:['mean'],order:['cloze','mean'],scramble:['cloze','mean'],type:['scramble','rev'],typec:['cloze','type'],match:['rev'],odd:['mean'],tf:['mean'],art:['mean'],rev:['mean'],mean:['rev']};
+
+// ---------- çeldirici üretimi ----------
+function distract(it,n,mode){
+  const kind=isNoun(it),rk=new Map();
+  const base=ITEMS.filter(o=>o.id!==it.id&&isNoun(o)===kind);
+  base.forEach(o=>rk.set(o.id,(!!o.x===!!it.x?0:2)+(o.th===it.th?0:1)+Math.random()*1.2));
+  base.sort((a,b)=>rk.get(a.id)-rk.get(b.id));
+  const out=[];
+  for(const o of base){
+    if(mode==='tsx'){if(o.tsx===it.tsx||clash(o,it)||out.some(p=>p.tsx===o.tsx||clash(p,o)))continue}
+    else{if(sd(o)===sd(it)||out.some(p=>sd(p)===sd(o)))continue}
+    out.push(o);if(out.length===n)break;
+  }
+  return out;
+}
+function picDistract(it,n){
+  const pool=ITEMS.filter(o=>o.id!==it.id&&o.pe&&o.pe!==it.pe&&emojiOK(o.pe));
+  const rk=new Map();pool.forEach(o=>rk.set(o.id,(!!o.x===!!it.x?0:2)+(o.th===it.th?0:1)+Math.random()*1.2));
+  return pool.sort((a,b)=>rk.get(a.id)-rk.get(b.id)).slice(0,n);
+}
+
+// ---------- soru üreticileri ----------
+const MK={
+  mean(it){return{t:'mean',id:it.id,opts:shuffle([it,...distract(it,3,'tsx')]).map(x=>x.id),ans:it.id}},
+  rev(it){return{t:'rev',id:it.id,opts:shuffle([it,...distract(it,3,'sd')]).map(x=>x.id),ans:it.id}},
+  art(it){return{t:'art',id:it.id,ans:it.art}},
+  pic(it){return{t:'pic',id:it.id,opts:shuffle([it,...picDistract(it,3)]).map(x=>x.id),ans:it.id}},
+  cloze(it){const ds=[...new Set(it.d.split('|').filter(x=>x&&x!==it.k))].slice(0,3);return{t:'cloze',id:it.id,opts:shuffle([it.k,...ds]),ans:it.k}},
+  listen(it){
+    const word=!!it.noun||clean(sayText(it)).split(' ').length<=2;
+    if(word)return{t:'listen',m:'w',id:it.id,opts:shuffle([it,...distract(it,3,'sd')]).map(x=>x.id),ans:it.id};
+    return{t:'listen',m:'s',id:it.id,opts:shuffle([it,...distract(it,3,'tsx')]).map(x=>x.id),ans:it.id};
+  },
+  tf(it){
+    const truth=Math.random()<.5;let shown=it.tsx;
+    if(!truth){const d=distract(it,1,'tsx')[0];if(d)shown=d.tsx;else return{t:'tf',id:it.id,shown:it.tsx,truth:true}}
+    return{t:'tf',id:it.id,shown,truth};
+  },
+  order(it){
+    const w=orderToks(it).map((x,i)=>({w:x,i}));let s=shuffle(w);
+    for(let n=0;n<8&&s.every((x,i)=>x.i===i);n++)s=shuffle(w);
+    return{t:'order',id:it.id,toks:s,goods:[stripEnd(it.ex[0]),...(it.oa||[]).map(stripEnd)]};
+  },
+  scramble(it){
+    const word=scrWord(it);const L=[...word.toLowerCase()].map((c,i)=>({c,i}));let s=shuffle(L);
+    for(let n=0;n<10&&s.every((x,i)=>x.i===i);n++)s=shuffle(L);
+    return{t:'scramble',id:it.id,letters:s,word};
+  },
+  type(it){return{t:'type',id:it.id,m:it.noun?'n':'p'}},
+  typec(it){return{t:'typec',id:it.id,w:tcWord(it)}}
+};
+function pickItem(t,lv,star,used){
+  const ok=ELIG[t];const pool=ITEMS.filter(it=>!!it.x===star&&!used.has(it.id)&&ok(it));
+  if(!pool.length)return null;
+  let c=[];
+  for(let w=0;w<=3.2;w+=.4){c=pool.filter(it=>it.df>=lv.lo-w&&it.df<=lv.hi+w);if(c.length>=4)break}
+  if(!c.length)c=pool;
+  return c.map(it=>[it,(SEEN[it.id]||0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1])[0][0];
+}
+function mkMatch(lv,used){
+  const pool=ITEMS.filter(it=>!it.x&&!used.has(it.id)&&matchOk(it)&&TC[it.tsx]===1);
+  let c=[];for(let w=0;w<=3.2;w+=.4){c=pool.filter(it=>it.df>=lv.lo-w&&it.df<=lv.hi+w);if(c.length>=14)break}
+  c=c.map(it=>[it,(SEEN[it.id]||0)+Math.random()*1.5]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  const sel=[];for(const it of c){if(sel.some(s=>clash(s,it)))continue;sel.push(it);if(sel.length===4)break}
+  if(sel.length<4)return null;
+  sel.forEach(it=>{used.add(it.id);markSeen(it)});
+  return{t:'match',id:sel[0].id,ids:sel.map(i=>i.id),rt:shuffle(sel.map(i=>i.id))};
+}
+// farklı olanı bul: kategoriler
+const CATDEF={
+  ay:{n:'aylar',g:'t',m:['der Januar','der Februar','der März','der April','der Mai','der Juni','der Juli','der August','der September','der Oktober','der November','der Dezember']},
+  gun:{n:'haftanın günleri',g:'t',m:['der Montag','der Dienstag','der Mittwoch','der Donnerstag','der Freitag','der Samstag','der Sonntag']},
+  mevsim:{n:'mevsimler',g:'t',m:['der Frühling','der Sommer','der Herbst','der Winter']},
+  zaman:{n:'günün bölümleri',g:'t',m:['der Morgen','der Vormittag','der Mittag','der Nachmittag','der Abend','die Nacht']},
+  yemek:{n:'yiyecekler',g:'y',m:['der Reis','der Fisch','das Gemüse','die Kartoffel','die Pommes (Pl.)','die Mantı','die Suppe','die Spaghetti (Pl.)','die Pizza','der Kuchen']},
+  hava:{n:'hava durumu',g:'h',m:['die Sonne','der Regen','der Schnee','der Wind','die Wolke','der Regenbogen','das Gewitter']},
+  giysi:{n:'giysiler',g:'k',m:['die Jacke','der Schal','die Mütze','die Handschuhe (Pl.)','die Stiefel (Pl.)','der Anorak','der Pulli','der Mantel','die Socken (Pl.)','das Sweatshirt','das T-Shirt','der Hut','die Sonnenbrille','die Sandalen (Pl.)','der Rock','das Kleid','die Hose','die Schuhe (Pl.)','das Hemd','die Shorts (Pl.)','die Sportschuhe (Pl.)']}
+};
+const BYDE={};ITEMS.forEach(it=>{if(!it.x)BYDE[it.de]=it});
+Object.values(CATDEF).forEach(c=>{c.items=c.m.map(d=>BYDE[d]).filter(Boolean)});
+function mkOdd(li,used){
+  const cats=Object.keys(CATDEF);
+  for(let k=0;k<40;k++){
+    const A=pickOne(cats),pa=CATDEF[A].items.filter(i=>!used.has(i.id));if(pa.length<3)continue;
+    let Bs=cats.filter(c=>c!==A);
+    if(li>=4&&CATDEF[A].g==='t'){const near=Bs.filter(c=>CATDEF[c].g==='t');if(near.length)Bs=near}
+    const B=pickOne(Bs),pb=CATDEF[B].items.filter(i=>!used.has(i.id));if(!pb.length)continue;
+    const three=shuffle(pa).slice(0,3),odd=pickOne(pb);
+    [...three,odd].forEach(i=>{used.add(i.id);markSeen(i)});
+    return{t:'odd',id:odd.id,opts:shuffle([...three,odd]).map(i=>i.id),ans:odd.id,A:CATDEF[A].n,B:CATDEF[B].n};
+  }
+  return null;
+}
+function makeQ(t,li,star,used){
+  const lv=LEVELS[li];
+  const tries=[t,...(FB[t]||[])];
+  for(const tt of tries){
+    let q=null;
+    if(tt==='match')q=mkMatch(lv,used);
+    else if(tt==='odd')q=mkOdd(li,used);
+    else{
+      const st=star&&STAR_OK[tt]&&tt===t;
+      let it=st?pickItem(tt,lv,true,used):null;
+      if(!it)it=pickItem(tt,lv,false,used);
+      if(it){used.add(it.id);markSeen(it);q=MK[tt](it);q.star=!!it.x}
+    }
+    if(q){q.lv=li;return q}
+  }
+  return null;
+}
+const STARN=[[],[0,0,1,0,1,0,1,1],[0,1,1,1,1,1,2,1],[1,1,2,2,2,2,2,2]];
+function slotOrder(li){
+  const s=LEVELS[li].s.slice();
+  if(li===0||li===LEVELS.length-1)return s;
+  for(let k=0;k<30;k++){const a=shuffle(s);if(a.every((x,i)=>i===0||x!==a[i-1]))return a}
+  return s;
+}
+function buildLadder(){
+  const used=new Set(),qs=[],dens=ST.set.star|0;
+  LEVELS.forEach((lv,li)=>{
+    let types=slotOrder(li).map(t=>(t==='listen'&&!voiceOK())?'pic':t);
+    const cand=types.map((t,i)=>STAR_OK[t]?i:-1).filter(i=>i>=0);
+    const starIdx=new Set(dens?shuffle(cand).slice(0,STARN[dens][li]):[]);
+    types.forEach((t,si)=>{
+      const q=makeQ(t,li,starIdx.has(si),used);
+      if(q)qs.push(q);
+    });
+  });
+  return qs;
+}
+
+// ---------- cevap değerlendirme ----------
+const fullOf=it=>`${clean(it.de)} = ${it.tr}`;
+const exOf=it=>it.ex?`${it.ex[0]} — ${it.ex[1]}`:'';
+function evalQ(q,ui){
+  const it=ITEMS[q.id];let ok=false,f1='',f2='',say=null;
+  switch(q.t){
+    case'mean':case'rev':case'pic':case'listen':
+      ok=ui.sel===q.ans;f1=(ok?'':'Doğrusu: ')+fullOf(it);f2=exOf(it);say=sayText(it);break;
+    case'art':
+      ok=ui.sel===q.ans;{const a=it.art==='pl'?'die':it.art;f1=(ok?'':'Doğrusu: ')+`${a} ${it.noun} = ${it.tr}`}f2=exOf(it);say=clean(it.de);break;
+    case'cloze':
+      ok=ui.sel===q.ans;f1=(ok?'':'Doğrusu: ')+it.ex[0].replace(wordRe(it.k),it.k);f2=it.ex[1]+(!ok&&it.why?' · '+it.why:'');say=it.ex[0];break;
+    case'tf':{
+      ok=(ui.sel==='t')===q.truth;f1=((ok&&q.truth)?'':'Doğrusu: ')+fullOf(it);
+      if(!q.truth)f2=ok?`“${q.shown}” bu kelimenin anlamı değil.`:'';
+      f2=f2||exOf(it);say=sayText(it);break;}
+    case'odd':{
+      ok=ui.sel===q.ans;f1=`${clean(it.de)} → ${q.B}; diğerleri ${q.A}.`;f2=q.opts.filter(i=>i!==q.ans).map(i=>clean(ITEMS[i].de)).join(' · ');say=clean(it.de);break;}
+    case'match':{
+      const bad=ui.badIds||[];ok=bad.length===0;
+      f1=(ok?'Hepsi doğru!':'Eşleşmeler:');f2=q.ids.map(i=>`${sd(ITEMS[i])} = ${ITEMS[i].tsx}`).join(' · ');break;}
+    case'order':{
+      const got=(ui.chosen||[]).map(i=>q.toks.find(t=>t.i===i).w).join(' ');
+      ok=q.goods.includes(got);f1=(ok?'':'Doğrusu: ')+it.ex[0];f2=it.ex[1];say=it.ex[0];break;}
+    case'scramble':{
+      const got=(ui.chosen||[]).map(i=>q.letters.find(t=>t.i===i).c).join('');
+      ok=fold(got)===fold(q.word);f1=(ok?'':'Doğrusu: ')+(it.noun?`${it.art==='pl'?'die':it.art} ${it.noun}`:q.word)+` = ${it.tr}`;f2=exOf(it);say=sayText(it);break;}
+    case'type':{
+      const inp=(ui.text||'').trim();
+      if(q.m==='n'){
+        const want=it.art==='pl'?'die':it.art;
+        const sameW=fold(inp)===fold(it.noun);
+        if(sameW&&ui.art===want){ok=true}
+        f1=(ok?'':(sameW?'Kelime doğru ama artikel yanlış. Doğrusu: ':'Doğrusu: '))+`${want} ${it.noun}`;
+      }else{
+        const cands=ITEMS.filter(o=>o.tsx===it.tsx&&!o.noun&&typeOk(o));
+        ok=cands.some(o=>fold(inp)===fold(typeAnsOf(o)));
+        f1=(ok?'':'Doğrusu: ')+typeAnsOf(it);
+      }
+      f2=`${it.tr}`+(it.ex?` · ${it.ex[0]}`:'');say=sayText(it);break;}
+    case'typec':{
+      ok=fold(ui.text||'')===fold(q.w);f1=(ok?'':'Doğrusu: ')+it.ex[0].replace(wordRe(q.w),q.w);f2=it.ex[1]+(!ok&&it.why?' · '+it.why:'');say=it.ex[0];break;}
+  }
+  return{ok,f1,f2,say};
+}
+
+// ---------- görünüm ----------
+let V={scr:'home',modal:null,confirmReset:false};
+let G=null,SES=null,fbAt=0;
+const cq=()=>G.ladder[G.i];
+const sizeCls=s=>s.length>34?'sm':(s.length>18?'mid':'');
+const optVals=q=>q.t==='art'?['der','die','das']:(q.t==='tf'?['t','f']:(q.opts||[]));
+const KB=[['q','w','e','r','t','z','u','i','o','p','ü'],['a','s','d','f','g','h','j','k','l','ö','ä'],['y','x','c','v','b','n','m','ß']];
+const freshUI=q=>({si:null,sel:null,pairs:{},selL:null,chosen:[],text:'',art:null,done:false,badIds:[]});
+
+function heartsHTML(){
+  return `<div class="hearts">`+[0,1].map(i=>{
+    const alive=i<G.lives;
+    const cls=alive?(G.lives===1?'last':''):('off'+(G.pop===i?' pop':''));
+    return `<span class="h ${cls}">${alive?'❤️':'🖤'}</span>`;
+  }).join('')+`</div>`;
+}
+function progHTML(){
+  let h='';
+  for(let i=0;i<NQ;i++){
+    const c=i<G.i||(i===G.i&&G.phase==='fb')?(G.res[i]==='x'?'x':'d'):(i===G.i?'c':'');
+    h+=`<i class="${c}${i%5===0&&i?' g':''}"></i>`;
+  }
+  return `<div class="prog">${h}</div>`;
+}
+function hdrHTML(){
+  return `<div class="hdr"><div class="hl"><span class="chip">${G.cls}</span>${heartsHTML()}</div>${progHTML()}
+  <div class="hr"><div class="score">${G.correct}<small>puan</small></div>
+  <button class="ib" data-a="sfx">${ST.set.sfx?'🔔':'🔕'}</button><button class="ib" data-a="pause">⏸</button></div></div>`;
+}
+function lvlHTML(){
+  const li=Math.floor(G.i/5),lv=LEVELS[li];
+  return `<div class="lvl"><span>Seviye ${li+1}/${LEVELS.length} · <b>${lv.e} ${lv.n}</b></span><span>Soru <b>${G.i+1}</b> / ${NQ}</span></div>`;
+}
+function blankSentence(it,w){return esc(it.ex[0]).replace(wordRe(esc(w)),`<span class="blank">${esc(w)}</span>`)}
+function qcardHTML(q){
+  const it=ITEMS[q.id],li=q.lv;let tag=TAG[q.t],main='',sub='',snd='';
+  const gloss=!q.star&&li<=2;
+  switch(q.t){
+    case'mean':main=`<div class="qm ${sizeCls(sd(it))}">${deHtml(it,sd(it))}</div>`;if(voiceOK())snd=`<button class="snd" data-a="speak">🔊 Dinle</button>`;break;
+    case'rev':main=`<div class="qm ${sizeCls(it.tsx)}">${esc(it.tsx)}</div>`;break;
+    case'art':main=`<div class="qm">${esc(it.noun)}</div>`;sub=`<div class="qs">der · die · das?</div>`;break;
+    case'pic':main=`<div class="qm emo">${it.pe}</div>`;break;
+    case'cloze':main=`<div class="qm ${sizeCls(it.ex[0])}">${blankSentence(it,it.k)}</div>`;if(gloss)sub=`<div class="qs">${esc(it.ex[1])}</div>`;break;
+    case'listen':main=`<div class="qm emo">🔊</div>`;snd=`<button class="snd" data-a="speak">🔊 Tekrar dinle</button>`;sub=`<div class="qs">${q.m==='w'?'Duyduğun kelime hangisi?':'Duyduğun cümlenin Türkçesi hangisi?'}</div>`;tag=q.m==='w'?'🔊 Dinle: Hangisini duydun?':'🔊 Dinle: Türkçesi hangisi?';break;
+    case'match':main=`<div class="qm sm">Önce Almanca, sonra Türkçesine dokun</div>`;break;
+    case'tf':main=`<div class="qm ${sizeCls(sd(it))}">${deHtml(it,sd(it))}</div><div class="qs" style="font-size:2.4rem;color:#4338ca;font-weight:800">= ${esc(q.shown)}</div>`;if(voiceOK())snd=`<button class="snd" data-a="speak">🔊 Dinle</button>`;break;
+    case'odd':main=`<div class="qm sm">Üçü aynı gruptan, biri farklı!</div>`;break;
+    case'order':main=`<div class="qm ${sizeCls(it.ex[1])}">${esc(it.ex[1])}</div>`;sub=`<div class="qs">Almanca cümleyi kur</div>`;break;
+    case'scramble':main=`<div class="qm ${sizeCls(it.tsx)}">${esc(it.tsx)}</div>`;sub=`<div class="qs">${q.word.length} harf${it.noun?' · '+(it.art==='pl'?'çoğul':'isim'):''}</div>`;break;
+    case'type':main=`<div class="qm ${sizeCls(it.tp||it.tsx)}">${esc(it.tp||it.tsx)}</div>`;sub=`<div class="qs">${q.m==='n'?'Artikeli seç, sonra kelimeyi yaz':'Almancasını yaz'}</div>`;break;
+    case'typec':main=`<div class="qm ${sizeCls(it.ex[0])}">${blankSentence(it,q.w)}</div><div class="qs">${esc(it.ex[1])}</div>`;break;
+  }
+  return `<div class="qcard${q.t==='type'||q.t==='typec'?' cpt':''}" id="qc"><span class="qtag">${tag}</span>${q.star?`<span class="starb">⭐ Yeni kelime · Hocaya sorun!</span>`:''}${main}${sub}${snd}</div>`;
+}
+function optLabel(q,v){
+  const it=ITEMS[v];
+  switch(q.t){
+    case'mean':return esc(it.tsx);
+    case'rev':case'pic':case'odd':return deHtml(it,sd(it));
+    case'listen':return q.m==='w'?deHtml(it,sd(it)):esc(it.tsx);
+    case'cloze':return esc(v);
+  }
+  return '';
+}
+function optSize(q,vals){
+  const L=Math.max(...vals.map(v=>q.t==='cloze'?String(v).length:(q.t==='mean'||(q.t==='listen'&&q.m==='s')?ITEMS[v].tsx.length:sd(ITEMS[v]).length)));
+  return L>30?'xs':(L>16?'sm':'');
+}
+function ansHTML(q){
+  const ui=G.ui,done=ui.done;
+  if(q.t==='match'){
+    const L=q.ids.map((id,k)=>{
+      const p=ui.pairs[id]!=null;let c='mi';
+      if(p)c+=' p'+k;if(ui.selL===id)c+=' sel';
+      if(done)c+=ui.badIds.includes(id)?' bad':' ok';
+      return `<button class="${c}" data-a="ml" data-id="${id}">${deHtml(ITEMS[id],sd(ITEMS[id]))}</button>`;
+    }).join('');
+    const R=q.rt.map(id=>{
+      const lf=q.ids.find(l=>ui.pairs[l]===id);let c='mi';
+      if(lf!=null)c+=' p'+q.ids.indexOf(lf);
+      return `<button class="${c}" data-a="mr" data-id="${id}">${esc(ITEMS[id].tsx)}</button>`;
+    }).join('');
+    return `<div class="mt"><div class="col">${L}</div><div class="col">${R}</div></div>`;
+  }
+  if(q.t==='order'||q.t==='scramble'){
+    const arr=q.t==='order'?q.toks:q.letters,isL=q.t==='scramble';
+    const line=ui.chosen.map(i=>{const t=arr.find(x=>x.i===i);return `<button class="tl in${isL?' lt':''}" data-a="un" data-i="${i}">${esc(isL?t.c:t.w)}</button>`}).join('')||`<span class="ph">Parçalara dokun ↓</span>`;
+    const bank=arr.map(t=>`<button class="tl${isL?' lt':''}${ui.chosen.includes(t.i)?' used':''}" data-a="tile" data-i="${t.i}">${esc(isL?t.c:t.w)}</button>`).join('');
+    return `<div class="ol"><div class="line${done?(G.fb.ok?' ok':' bad'):''}">${line}</div><div class="bank">${bank}</div>${ui.chosen.length&&!done?`<button class="clr" data-a="clr">↺ Temizle</button>`:''}</div>`;
+  }
+  if(q.t==='type'||q.t==='typec'){
+    const it=ITEMS[q.id];
+    const arts=q.t==='type'&&q.m==='n'?`<div class="arts">${['der','die','das'].map(a=>{const want=it.art==='pl'?'die':it.art;return `<button class="ab ${a}${ui.art===a?' on':''}${done&&a===want?' ok':''}${done&&ui.art===a&&a!==want?' bad':''}" data-a="artsel" data-v="${a}">${a}</button>`}).join('')}</div>`:'';
+    const shown=(q.t==='type'&&q.m==='n'&&ui.text)?ui.text.charAt(0).toUpperCase()+ui.text.slice(1):ui.text;
+    const inp=`<div class="inp${done?(G.fb.ok?' ok':' bad'):''}">${shown?esc(shown):`<span class="ph">${q.t==='typec'?'eksik kelimeyi yaz':'yaz…'}</span>`}${done?'':'<span class="cur"></span>'}</div>`;
+    const kb=KB.map((r,ri)=>`<div class="kr">${r.map(k=>`<button class="k" data-a="key" data-k="${k}">${k}</button>`).join('')}${ri===2?`<button class="k bk" data-a="bk">⌫</button>`:''}</div>`).join('')+`<div class="kr"><button class="k sp" data-a="key" data-k=" ">boşluk</button></div>`;
+    return `<div class="ty${done?' done':''}"><div class="tyrow">${arts}${inp}</div>${done?'':`<div class="kb">${kb}</div>`}</div>`;
+  }
+  // çoktan seçmeli
+  const vals=optVals(q);
+  if(q.t==='art'){
+    return `<div class="opts c3">${vals.map((v,i)=>`<button class="o art ${v}${ui.si===i?' sel':''}${done&&v===q.ans?' ok':''}${done&&ui.si===i&&v!==q.ans?' bad':''}" data-a="opt" data-i="${i}">${v}</button>`).join('')}</div>`;
+  }
+  if(q.t==='tf'){
+    const lab={t:'✔ DOĞRU',f:'✘ YANLIŞ'};const right=q.truth?'t':'f';
+    return `<div class="opts">${vals.map((v,i)=>`<button class="o tf ${v}${ui.si===i?' sel':''}${done&&v===right?' ok':''}${done&&ui.si===i&&v!==right?' bad':''}" data-a="opt" data-i="${i}">${lab[v]}</button>`).join('')}</div>`;
+  }
+  const sz=optSize(q,vals);
+  return `<div class="opts">${vals.map((v,i)=>{
+    let c='o '+sz+(ui.si===i?' sel':'');
+    if(done){if(v===q.ans)c+=' ok';else if(ui.si===i)c+=' bad';else c+=' dim'}
+    return `<button class="${c}" data-a="opt" data-i="${i}"><span class="lt">${'ABCD'[i]}</span>${optLabel(q,v)}</button>`;
+  }).join('')}</div>`;
+}
+function canSubmit(){
+  const q=cq(),ui=G.ui;
+  switch(q.t){
+    case'match':return Object.keys(ui.pairs).length===4;
+    case'order':return ui.chosen.length===q.toks.length;
+    case'scramble':return ui.chosen.length===q.letters.length;
+    case'type':return ui.text.trim().length>0&&(q.m!=='n'||!!ui.art);
+    case'typec':return ui.text.trim().length>0;
+  }
+  return ui.si!=null;
+}
+function footHTML(){
+  const q=cq();
+  if(G.phase==='q'){
+    const hints={match:'4 çifti eşleştir, sonra Cevapla',order:'Parçaları sırala, sonra Cevapla',scramble:'Harfleri sırala, sonra Cevapla',type:'Yaz, sonra Cevapla',typec:'Yaz, sonra Cevapla'};
+    return `<div class="fb hint" id="fb">${hints[q.t]||'Cevabı seç, sonra ✓ Cevapla tuşuna bas'}</div><button class="go" id="go" data-a="go" ${canSubmit()?'':'disabled'}>Cevapla ✓</button>`;
+  }
+  const f=G.fb,last=G.i>=NQ-1&&G.lives>0&&f.ok;
+  const lost=!f.ok&&G.lives<=0;
+  const btn=lost?'Devam ▶':(G.i>=NQ-1?'Bitir 🏆':'Devam ▶');
+  const note=!f.ok?(G.lives>0?`<b>💔 1 can gitti!</b> ${G.lives===1?'Son can kaldı!':''} `:'<b>💔 Son can da gitti!</b> '):'';
+  return `<div class="fb ${f.ok?'ok':'bad'}" id="fb"><div class="f1">${f.ok?pickOne(['✔ Süper!','✔ Harika!','✔ Doğru!','✔ Bravo!','✔ Aferin!']):'✘ Olmadı…'} ${esc(f.f1)}</div><div class="f2">${note}${esc(f.f2)}</div></div><button class="go nx" id="go" data-a="go">${btn}</button>`;
+}
+function playHTML(){
+  const q=cq();
+  return hdrHTML()+lvlHTML()+`<div class="stage">${qcardHTML(q)}<div class="ans" id="ans">${ansHTML(q)}</div></div><div class="foot" id="foot">${footHTML()}</div>`;
+}
+function paintAns(){const a=$('#ans');if(a)a.innerHTML=ansHTML(cq());const f=$('#foot');if(f&&G.phase==='q')f.innerHTML=footHTML()}
+function paintHdr(){const h=$('.hdr');if(h)h.outerHTML=hdrHTML()}
+
+// ---------- diğer ekranlar ----------
+function homeHTML(){
+  const cls=CLASSES.map(c=>{const r=ST.rec[c];return `<button class="cb${r.best?' has':''}" data-a="cls" data-c="${c}"><b>${c}</b><span>${r.best?'🏆 '+r.best+' puan':'henüz yok'}</span></button>`}).join('');
+  const vs=voiceAvail()?(ST.set.voice?'🔊 Almanca ses hazır':'🔇 Almanca ses kapalı'):'🔇 Bu bilgisayarda Almanca ses yok (dinleme sorusu yerine resimli soru çıkar)';
+  return `<div class="home"><div class="brand"><div class="t">🏆 <b>Zeit, Wetter &amp; Kleidung</b></div><div class="s">Sınıf Meydan Okuması · Deutschreise 6 · Tüm sınıf tek takım · 2 can</div></div>
+  <div class="pick">Sınıfınızı seçin</div><div class="cls">${cls}</div>
+  <div class="hbar"><button class="pill" data-a="rules">❓ Nasıl oynanır?</button><button class="pill" data-a="board">📊 Rekorlar</button><button class="pill" data-a="settings">⚙️ Ayarlar</button><button class="pill" data-a="fs">⛶ Tam ekran</button></div>
+  <div class="vstat">${vs}${storeOK?'':' · ⚠️ Kayıt tutulamıyor'}</div></div>`;
+}
+function endHTML(){
+  const e=G.end,r=ST.rec[G.cls],lv=LEVELS[Math.min(LEVELS.length-1,Math.floor(G.i/5))];
+  const won=e.res==='won';
+  return `<div class="end"><div class="em">${won?'🏆':'💔'}</div><h1>${won?'Tüm soruları bitirdiniz!':'Canlar bitti!'}</h1>
+  <div class="sub">${G.cls} · ${won?`${G.lives} can kaldı`:`${G.i+1}. soruda takıldınız (${lv.e} ${lv.n})`}</div>
+  <div class="big">${e.score}</div><div class="sub">doğru cevap${e.newRec?'':` · Sınıf rekoru: <b style="color:#fde68a">${r.best}</b>`}</div>
+  ${e.newRec?`<div class="nr">🎉 YENİ SINIF REKORU!${e.prevBest?` (önceki: ${e.prevBest})`:''}</div>`:''}
+  ${won?'':`<div class="sub">Oyun başa dönüyor…</div>`}
+  <div class="hbar" style="margin-top:.6rem"><button class="btn g big" data-a="again">🔁 Baştan başla</button><button class="btn y big" data-a="final">🏁 Bitir, puanı göster</button></div></div>`;
+}
+function finalHTML(){
+  const best=SES.attempts.reduce((m,a)=>Math.max(m,a.score),0),r=ST.rec[SES.cls];
+  const tot=SES.attempts.reduce((s,a)=>s+a.score,0),mx=Math.max(1,...SES.attempts.map(a=>a.score));
+  const bars=SES.attempts.map(a=>`<i class="${a.score===best?'b':''}" style="height:${Math.max(6,Math.round(a.score/mx*100))}%" title="${a.score}"></i>`).join('');
+  const isRec=SES.newRec;
+  return `<div class="end"><div class="em">🏁</div><h1>${SES.cls} sınıfının puanı</h1>
+  <div class="big">${best}</div><div class="sub">en iyi deneme (doğru cevap)</div>
+  ${isRec?`<div class="nr">🎉 Bugün yeni sınıf rekoru kırdınız!</div>`:''}
+  <div class="stats"><div class="stat"><b>${SES.attempts.length}</b>deneme</div><div class="stat"><b>${tot}</b>toplam doğru</div><div class="stat"><b>${r.best}</b>sınıf rekoru</div></div>
+  ${SES.attempts.length>1?`<div class="att">${bars}</div><div class="hint2">Denemeler (en iyisi sarı)</div>`:''}
+  <div class="hbar" style="margin-top:.6rem"><button class="btn g big" data-a="restartSes">🔁 Yeniden oyna</button><button class="btn d big" data-a="home">🏠 Sınıf seç</button></div></div>`;
+}
+function boardHTML(){
+  const mx=Math.max(1,...CLASSES.map(c=>ST.rec[c].best));
+  const rows=CLASSES.map(c=>{const r=ST.rec[c];return `<tr><td class="big">${c}</td><td><div class="bar"><i style="width:${Math.round(r.best/mx*100)}%"></i></div></td><td class="big">${r.best||'—'}</td><td>${r.games} deneme</td><td>${r.last?r.last.split('-').reverse().join('.'):''}</td></tr>`}).join('');
+  return `<h2>📊 Sınıf rekorları</h2><table class="tbl"><tr><th>Sınıf</th><th></th><th>En iyi</th><th>Oynanan</th><th>Son oynama</th></tr>${rows}</table>
+  <div class="row"><button class="btn" data-a="close">Kapat</button></div>`;
+}
+function rulesHTML(){
+  return `<h2>❓ Nasıl oynanır?</h2><ol>
+  <li><b>Tüm sınıf tek takım.</b> Ortak <b>2 canınız</b> var ❤️❤️</li>
+  <li>Cevabı seçin, sonra <b>✓ Cevapla</b>’ya basın. Yanlış cevap <b>1 can</b> götürür.</li>
+  <li>İki can da biterse <b>oyun en baştan başlar</b>. Puanınız, bir denemede doğru bildiğiniz soru sayısıdır.</li>
+  <li>${NQ} soru var, 8 seviye: kolaydan zora. Her seviyede farklı soru türleri çıkar.</li>
+  <li><b>⭐ Yeni kelime</b> çıkarsa öğretmene sorun!</li>
+  <li>Zil çalınca ⏸ ▸ <b>Bitir</b> ile sınıf puanınızı görün. En iyi deneme rekor tablosuna yazılır.</li></ol>
+  <div class="row"><button class="btn g" data-a="close">Anladım</button></div>`;
+}
+function settingsHTML(){
+  const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${ST.set[k]==v?'on':''}" data-a="set" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  return `<h2>⚙️ Ayarlar</h2>
+  <div class="setr"><span>🔔 Ses efektleri</span>${seg('sfx',[[1,'Açık'],[0,'Kapalı']])}</div>
+  <div class="setr"><span>🔊 Almanca okuma ${voiceAvail()?'':'<small style="color:#fca5a5">(bu bilgisayarda yok)</small>'}</span>${seg('voice',[[1,'Açık'],[0,'Kapalı']])}<button class="btn d" data-a="vtest">Dene</button></div>
+  <div class="setr"><span>⭐ Yeni kelime sıklığı</span>${seg('star',[[0,'Yok'],[1,'Az'],[2,'Orta'],[3,'Çok']])}</div>
+  <div class="setr"><span>⭐ Ekstra kelime listesi (hoca için)</span><button class="btn d" data-a="extras">Göster</button></div>
+  <div class="setr"><span>🗑️ Rekorları sıfırla</span>${V.confirmReset?`<button class="btn r" data-a="resetyes">Evet, sıfırla</button>`:`<button class="btn d" data-a="resetask">Sıfırla…</button>`}</div>
+  <div class="row"><button class="btn" data-a="close">Kapat</button></div>`;
+}
+function extrasHTML(){
+  const xs=ITEMS.filter(i=>i.x);
+  return `<h2>⭐ Ekstra kelimeler (${xs.length})</h2><p style="margin:.2rem 0 .8rem">Uygulamada olmayan, oyunda ⭐ rozetiyle çıkan kelimeler. Çocuklar sizden öğrenecek.</p>
+  <div class="xl">${xs.map(i=>`<div><b>${esc(clean(i.de))}</b> = ${esc(i.tr)}<small>${esc(i.ex[0])}</small></div>`).join('')}</div>
+  <div class="row"><button class="btn" data-a="settings">Geri</button></div>`;
+}
+function pauseHTML(){
+  return `<h2>⏸ Oyun durdu</h2><p>${G.cls} · ${G.correct} doğru · ${G.lives} can</p>
+  <div class="row" style="flex-direction:column;align-items:stretch"><button class="btn g big" data-a="close">▶ Devam et</button>
+  <button class="btn y big" data-a="finish">🏁 Bitir, puanı göster</button>
+  <button class="btn d" data-a="restart">🔁 Baştan başla</button><button class="btn d" data-a="home">🏠 Sınıf seç</button></div>`;
+}
+function setModal(m){
+  V.modal=m;if(m!=='settings')V.confirmReset=false;
+  const o=$('#ovl');
+  if(!m){o.innerHTML='';return}
+  const html={rules:rulesHTML,board:boardHTML,settings:settingsHTML,extras:extrasHTML,pause:pauseHTML}[m]();
+  o.innerHTML=`<div class="ov"><div class="pn${m==='pause'?' sm':''}">${html}</div></div>`;
+}
+function render(){
+  const a=$('#app');
+  if(V.scr==='home')a.innerHTML=homeHTML();
+  else if(V.scr==='play')a.innerHTML=playHTML();
+  else if(V.scr==='over'||V.scr==='win')a.innerHTML=endHTML();
+  else if(V.scr==='final')a.innerHTML=finalHTML();
+}
+function confetti(n){
+  const E=['🎉','⭐','✨','🎊','🏆','🌟'];
+  for(let i=0;i<(n||36);i++){const s=document.createElement('span');s.className='cf';s.textContent=pickOne(E);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.2+Math.random()*2.2)+'s';s.style.animationDelay=(Math.random()*.8)+'s';s.style.fontSize=(2+Math.random()*2)+'rem';document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}
+}
+function showBanner(li,cb){
+  const lv=LEVELS[li],o=$('#ovl');
+  o.innerHTML=`<div class="lb" data-a="bannerx"><div class="n">Seviye ${li+1} / ${LEVELS.length}</div><div class="e">${lv.e}</div><div class="t">${lv.n}</div><div class="s">${lv.tip}</div></div>`;
+  beep(SND.lvl);V.banner={cb,t:setTimeout(()=>closeBanner(),li===0?1700:1900)};
+}
+function closeBanner(){
+  if(!V.banner)return;const b=V.banner;V.banner=null;clearTimeout(b.t);$('#ovl').innerHTML='';b.cb&&b.cb();
+}
+
+// ---------- oyun akışı ----------
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function startSession(c){
+  SES={cls:c,attempts:[],newRec:false};
+  startAttempt();
+}
+function startAttempt(){
+  clearTimeout(V.banner&&V.banner.t);V.banner=null;setModal(null);
+  const ladder=buildLadder();
+  G={cls:SES.cls,ladder,i:0,lives:2,correct:0,res:[],phase:'q',ui:null,fb:null,pop:-1,end:null,started:Date.now()};
+  G.ui=freshUI(ladder[0]);
+  V.scr='play';render();
+  showBanner(0,()=>enterQ());
+}
+function enterQ(){
+  const q=cq();G.phase='q';G.ui=freshUI(q);G.pop=-1;
+  render();
+  if(q.t==='listen')setTimeout(()=>{if(G&&G.phase==='q'&&cq()===q&&!V.modal&&!V.banner)say(sayText(ITEMS[q.id]))},450);
+}
+function submit(){
+  if(!G||G.phase!=='q'||V.modal||V.banner||!canSubmit())return;
+  const q=cq(),ui=G.ui;
+  if(q.t==='match')ui.badIds=q.ids.filter(id=>ui.pairs[id]!==id);
+  const r=evalQ(q,ui);ui.done=true;G.fb=r;G.phase='fb';fbAt=Date.now();
+  G.res[G.i]=r.ok?'o':'x';
+  if(r.ok){G.correct++;beep(SND.ok)}
+  else{G.lives=Math.max(0,G.lives-1);G.pop=G.lives;beep(G.lives<=0?SND.lose:SND.bad)}
+  render();
+  const qc=$('#qc');if(qc){qc.style.animation='none';void qc.offsetWidth;qc.style.animation='';qc.classList.add(r.ok?'good':'shake')}
+  if(r.say&&voiceOK())setTimeout(()=>{if(G&&G.phase==='fb')say(r.say)},r.ok?500:700);
+}
+function next(){
+  if(!G||G.phase!=='fb'||V.modal||V.banner)return;
+  if(Date.now()-fbAt<450)return;
+  if(G.lives<=0)return endAttempt('lost');
+  if(G.i>=NQ-1)return endAttempt('won');
+  G.i++;
+  const nl=Math.floor(G.i/5),pl=Math.floor((G.i-1)/5);
+  if(nl!==pl){G.phase='q';G.ui=freshUI(cq());render();showBanner(nl,()=>enterQ())}
+  else enterQ();
+}
+function recordAttempt(res){
+  const sc=G.correct,rec=ST.rec[G.cls],prev=rec.best;
+  SES.attempts.push({score:sc,res});rec.games++;rec.total+=sc;rec.last=todayISO();
+  const nr=sc>prev&&sc>0;if(sc>rec.best)rec.best=sc;if(nr)SES.newRec=true;
+  saveST();return{nr,prev};
+}
+function endAttempt(res){
+  const {nr,prev}=recordAttempt(res);
+  G.end={res,score:G.correct,newRec:nr,prevBest:prev};
+  V.scr=res==='won'?'win':'over';render();
+  if(res==='won'){beep(SND.win);confetti(50)}else{beep(SND.lose);if(nr)confetti(30)}
+}
+function finish(){
+  setModal(null);
+  if(G&&(G.phase==='fb'||G.i>0||G.correct>0||G.res.length)&&V.scr==='play'){
+    // zil çaldı: yarım kalan denemeyi de say
+    if(G.res.length)recordAttempt('bell');
+  }
+  V.scr='final';render();
+  if(SES&&SES.newRec)confetti(40);
+}
+function goHome(){setModal(null);clearTimeout(V.banner&&V.banner.t);V.banner=null;$('#ovl').innerHTML='';V.scr='home';G=null;SES=null;render()}
+
+// ---------- olaylar ----------
+function act(a,el){
+  const q=G&&V.scr==='play'&&G.ladder?cq():null,ui=G&&G.ui;
+  const live=q&&G.phase==='q'&&!V.modal&&!V.banner;
+  switch(a){
+    case'cls':beep(SND.tap);startSession(el.dataset.c);break;
+    case'rules':setModal('rules');break;
+    case'board':setModal('board');break;
+    case'settings':setModal('settings');break;
+    case'extras':setModal('extras');break;
+    case'close':setModal(null);break;
+    case'fs':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
+    case'set':{const k=el.dataset.k,v=+el.dataset.v;ST.set[k]=v;saveST();setModal('settings');if(k==='sfx'&&v)beep(SND.tap);if(k==='voice'&&v)say('Hallo!');break}
+    case'vtest':say('Guten Morgen! Wie spät ist es?');if(!voiceAvail())toast('Bu bilgisayarda Almanca ses bulunamadı');break;
+    case'resetask':V.confirmReset=true;setModal('settings');break;
+    case'resetyes':CLASSES.forEach(c=>{ST.rec[c]={best:0,games:0,total:0,last:''}});saveST();V.confirmReset=false;setModal('settings');toast('Rekorlar sıfırlandı');break;
+    case'sfx':ST.set.sfx=ST.set.sfx?0:1;saveST();paintHdr();if(ST.set.sfx)beep(SND.tap);break;
+    case'pause':if(q)setModal('pause');break;
+    case'finish':finish();break;
+    case'restart':{if(G&&G.res.length&&V.scr==='play')recordAttempt('restart');startAttempt();break}
+    case'again':startAttempt();break;
+    case'final':finish();break;
+    case'restartSes':startSession(SES.cls);break;
+    case'home':goHome();break;
+    case'bannerx':closeBanner();break;
+    case'speak':if(q)say(sayText(ITEMS[q.id]));break;
+    case'go':if(!q)break;if(G.phase==='q')submit();else next();break;
+    case'opt':if(!live)break;{const i=+el.dataset.i;ui.si=i;ui.sel=optVals(q)[i];beep(SND.tap);paintAns();}break;
+    case'ml':if(!live)break;{const id=+el.dataset.id;beep(SND.tap);
+      if(ui.pairs[id]!=null){delete ui.pairs[id];ui.selL=id}else ui.selL=(ui.selL===id?null:id);paintAns();}break;
+    case'mr':if(!live)break;{const id=+el.dataset.id;beep(SND.tap);
+      const owner=q.ids.find(l=>ui.pairs[l]===id);
+      if(owner!=null)delete ui.pairs[owner];
+      if(ui.selL!=null){ui.pairs[ui.selL]=id;ui.selL=null}
+      paintAns();}break;
+    case'tile':if(!live)break;{const i=+el.dataset.i;if(!ui.chosen.includes(i))ui.chosen.push(i);beep(SND.tap);paintAns();}break;
+    case'un':if(!live)break;{const i=+el.dataset.i;ui.chosen=ui.chosen.filter(x=>x!==i);paintAns();}break;
+    case'clr':if(!live)break;ui.chosen=[];paintAns();break;
+    case'artsel':if(!live)break;ui.art=el.dataset.v;beep(SND.tap);paintAns();break;
+    case'key':if(!live)break;if(ui.text.length<40){ui.text+=el.dataset.k;}paintTyped();break;
+    case'bk':if(!live)break;ui.text=ui.text.slice(0,-1);paintTyped();break;
+  }
+}
+function paintTyped(){
+  const q=cq(),ui=G.ui;const inp=$('.inp');
+  if(inp){const shown=(q.t==='type'&&q.m==='n'&&ui.text)?ui.text.charAt(0).toUpperCase()+ui.text.slice(1):ui.text;
+    inp.innerHTML=(shown?esc(shown):`<span class="ph">${q.t==='typec'?'eksik kelimeyi yaz':'yaz…'}</span>`)+'<span class="cur"></span>'}
+  const go=$('#go');if(go)go.disabled=!canSubmit();
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
+  act(el.dataset.a,el);
+});
+document.addEventListener('keydown',e=>{
+  if(!G||V.scr!=='play')return;
+  if(e.key==='Escape'){if(V.modal)setModal(null);else setModal('pause');return}
+  if(V.modal||V.banner)return;
+  const q=cq();
+  if(G.phase==='fb'){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
+  if(q.t==='type'||q.t==='typec'){
+    if(e.key==='Enter'){e.preventDefault();submit();return}
+    if(e.key==='Backspace'){G.ui.text=G.ui.text.slice(0,-1);paintTyped();return}
+    if(e.key.length===1&&/[A-Za-zäöüÄÖÜß \-]/.test(e.key)&&G.ui.text.length<40){G.ui.text+=e.key.toLowerCase();paintTyped();e.preventDefault()}
+  }else if(e.key==='Enter'){submit()}
+});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+
+// ---------- başlat ----------
+loadST();render();
+
+
+</script></body></html>

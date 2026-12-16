@@ -5121,24 +5121,34 @@ const FOLDERS=[
 ];
 const fIcon=f=>f.num?`<span class="fo-e fo-num">${f.num}</span>`:`<span class="fo-e">${f.e}</span>`;
 const QUIZZES=[];
+// Alt klasörler: parent = üst klasörün id'si. İçindeki oyunlar LINKS'ten gelir (ayrı bir HTML sayfası, uygulama içinde açılır).
+const SUBFOLDERS=[{id:'6-mini',parent:'6',n:'Mini games',e:'🎮'}];
+const LINKS=[
+  {id:'zeit-wetter-kleidung',folder:'6-mini',e:'🕒',n:'Zeit, Wetter & Kleidung',d:'Sınıf meydan okuması · saat, günler, aylar, mevsimler, hava durumu, kıyafet · 40 soru',url:'games/zeit-wetter-kleidung.html'}
+];
 const LIB={open:null};
-const folderOf=id=>FOLDERS.find(f=>f.id===id);
+const folderOf=id=>FOLDERS.find(f=>f.id===id)||SUBFOLDERS.find(f=>f.id===id);
 const folderItems=id=>id==='mini'?MG_GAMES.slice():QUIZZES.filter(q=>q.folder===id);
+const subsOf=id=>SUBFOLDERS.filter(f=>f.parent===id);
+const linksOf=id=>LINKS.filter(l=>l.folder===id);
 
 function libHTML(){
   return `<div class="fo-grid">${FOLDERS.map(f=>{
-    const n=folderItems(f.id).length;
-    return `<button class="fo-card" data-a="lopen" data-f="${f.id}">${fIcon(f)}<span class="fo-n">${esc(f.n)}</span><span class="fo-k">${n?n+(f.id==='mini'?' oyun':' quiz'):'Henüz boş'}</span></button>`;
+    const n=folderItems(f.id).length,sn=subsOf(f.id).length;
+    const k=f.id==='mini'?(n?n+' oyun':''):[sn?sn+' klasör':'',n?n+' quiz':''].filter(Boolean).join(' · ');
+    return `<button class="fo-card" data-a="lopen" data-f="${f.id}">${fIcon(f)}<span class="fo-n">${esc(f.n)}</span><span class="fo-k">${k||'Henüz boş'}</span></button>`;
   }).join('')}</div>`;
 }
 function folderHTML(id){
   const f=folderOf(id);if(!f){LIB.open=null;return homeHTML()}
   const its=folderItems(id);
-  const cards=its.map(x=>id==='mini'
+  const subs=subsOf(id).map(x=>`<button class="fo-item" data-a="lopen" data-f="${esc(x.id)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${linksOf(x.id).length} oyun</span></button>`).join('');
+  const lks=linksOf(id).map(x=>`<button class="fo-item" data-a="lgame" data-u="${esc(x.url)}" data-n="${esc(x.n)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${esc(x.d||'')}</span></button>`).join('');
+  const cards=subs+lks+its.map(x=>id==='mini'
     ?`<button class="fo-item" data-a="msolo0" data-g="${esc(x.id)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${esc(x.t||x.d||'')}</span></button>`
     :`<button class="fo-item" data-a="lquiz" data-q="${esc(x.id)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${esc(x.d||'')}</span></button>`).join('');
   return `<div class="fo-page"><div class="fo-head"><button class="btn ghost" data-a="lback">← Geri</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}</div><span class="fo-sp"></span></div>
-  ${its.length?`<div class="fo-items">${cards}</div>`:`<div class="fo-empty"><div class="fo-ei">📂</div><div class="fo-et">Bu klasör şimdilik boş</div><div class="fo-es">Yeni bir Herr Hercan Quiz eklenince burada görünecek.</div></div>`}</div>`;
+  ${(its.length||subs||lks)?`<div class="fo-items">${cards}</div>`:`<div class="fo-empty"><div class="fo-ei">📂</div><div class="fo-et">Bu klasör şimdilik boş</div><div class="fo-es">Yeni bir Herr Hercan Quiz eklenince burada görünecek.</div></div>`}</div>`;
 }
 function libStart(id){
   const q=QUIZZES.find(x=>x.id===id);if(!q)return;
@@ -5319,13 +5329,27 @@ async function fetchAllBRows(){
   return rows;
 }
 
+// ---- Klasördeki ayrı HTML oyunlarını (LINKS) uygulamanın üstünde açar ----
+function gameOpen(url,name){
+  if(!url||document.getElementById('gmOv'))return;
+  const o=document.createElement('div');o.id='gmOv';
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b1026;display:flex;flex-direction:column';
+  o.innerHTML='<div style="flex:none;height:34px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#1e1b4b;color:#fff;font:700 14px system-ui,sans-serif"><button id="gmX" style="background:#ffffff22;color:#fff;border:0;border-radius:8px;padding:4px 12px;font:inherit;cursor:pointer">← Klasöre dön</button><span style="opacity:.8">'+esc(name||'')+'</span></div><iframe src="'+esc(url)+'" allow="fullscreen; autoplay" style="flex:1;width:100%;border:0;background:#0b1026"></iframe>';
+  document.body.appendChild(o);
+  const close=()=>{o.remove();document.removeEventListener('keydown',kd)};
+  const kd=e=>{if(e.key==='Escape')close()};
+  document.addEventListener('keydown',kd);
+  o.querySelector('#gmX').onclick=close;
+}
+
 // ===== olaylar =====
 function act(a,el,ev){
   const d=el.dataset;
   switch(a){
     case'hoststart':MODE='host';hostStart();break;
     case'lopen':LIB.open=d.f;render();break;
-    case'lback':LIB.open=null;render();break;
+    case'lback':{const f=folderOf(LIB.open);LIB.open=f&&f.parent||null;render();break}
+    case'lgame':gameOpen(d.u,d.n);break;
     case'lquiz':libStart(d.q);break;
     case'msolo0':soloStart(d.g);break;
     case'msolo':if(H.phase==='mg'&&H.mg&&H.mg.ph==='result')mgBack();soloGo();break;
