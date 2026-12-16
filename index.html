@@ -440,6 +440,21 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .pv-c.st{background:#6366f1aa}.pv-c.on{outline:.22rem solid #fbbf24;background:#fbbf24;transform:scale(1.12)}
 .pv-h{font-size:1.05rem;font-weight:700;color:#a5b4fc}
 .eo{font-size:1.7em;line-height:1;white-space:nowrap}
+/* çift puan */
+.x2b+.starb{top:3.3rem}
+.x2b{position:absolute;right:1.1rem;top:.8rem;background:linear-gradient(160deg,#f43f5e,#f59e0b);color:#fff;font-weight:900;font-size:1.5rem;border-radius:.9rem;padding:.15rem .9rem;box-shadow:0 .2rem 0 #9f1239;animation:x2p 1s ease-in-out infinite}
+.pcard .x2b{font-size:1.05rem;right:.6rem;top:.45rem;padding:.1rem .6rem}
+@keyframes x2p{50%{transform:scale(1.15) rotate(-4deg)}}
+.x2s{position:relative;flex:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,#f59e0b 0%,#e11d48 45%,#4c1d95 100%)}
+.x2r{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(#ffffff22 0 10deg,transparent 10deg 20deg);animation:x2rot 6s linear infinite}
+@keyframes x2rot{to{transform:rotate(360deg)}}
+.x2n{position:relative;font-size:16rem;line-height:1;font-weight:900;color:#fff;text-shadow:0 .8rem 0 #9f1239,0 1.4rem 2.5rem #0008;animation:x2in .7s cubic-bezier(.2,1.6,.4,1) both,x2beat .6s ease-in-out .7s infinite}
+.x2t{position:relative;font-size:6rem;font-weight:900;color:#fde68a;letter-spacing:.04em;text-shadow:0 .45rem 0 #7c2d12;animation:x2sl .5s cubic-bezier(.2,1.4,.4,1) .35s both}
+.x2u{position:relative;font-size:2.6rem;font-weight:800;color:#fff;animation:x2sl .5s ease .7s both}
+html.play .x2s{position:fixed;inset:0}html.play .x2n{font-size:9rem}html.play .x2t{font-size:2.4rem}html.play .x2u{font-size:1.4rem}
+@keyframes x2in{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes x2beat{50%{transform:scale(1.12) rotate(3deg)}}
+@keyframes x2sl{0%{transform:translateY(4rem) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 /* klasörlü ana sayfa */
 .fo-item{position:relative}.fo-u{align-self:center;background:linear-gradient(160deg,#fde68a,#f59e0b);color:#3b1d00;font-weight:900;font-size:1.05rem;border-radius:99rem;padding:.25rem .9rem;margin-bottom:.2rem}
 .fo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;width:100%;max-width:64rem;padding:0 1rem}
@@ -4159,6 +4174,7 @@ function sendState(p){
   else if(H.phase==='end'){ranked();sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size})}
   else if(H.phase==='mg')mgSync(p);
   else if(H.phase==='teach')sendSafe(p.conn,teachMsg());
+  else if(H.phase==='x2')sendSafe(p.conn,{t:'x2',de:x2De()});
 }
 const bcast=m=>plist().forEach(p=>p.online&&sendSafe(p.conn,m));
 
@@ -4238,12 +4254,14 @@ function startGame(){
   H.qs=[];let bi=0;const m=ex.length;
   for(let j=0;j<=m;j++){const upto=j===m?base.length:Math.round((j+1)*base.length/(m+1));while(bi<upto)H.qs.push(base[bi++]);if(j<m)H.qs.push(ex[j])}
   plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0;p.jk={h:1,d:1};p.jq=null});
+  x2Mark();
   H.qi=-1;nextQ();
 }
 function nextQ(){
   H.qi++;
   if(H.qi>=H.qs.length)return endGame();
   if(STEPT.has(H.qs[H.qi].t))return stepShow();
+  if(H.qs[H.qi].x2&&H.x2At!==H.qi)return x2Show();
   H.q=H.qs[H.qi];H.T=timeFor(H.q);H.qm=qMsg(H.q);H.ev=null;H.counts=[];H.sub=H.q.t==='brain'?'collect':'';H.ideas=[];H.menu=null;
   advStop();
   plist().forEach(p=>{p.ans=null;p.last=null;p.voted=false;p.votes=null;p.jq=null});
@@ -4324,7 +4342,7 @@ function reveal(){
     if(p.ans&&p.ans.ok){p.streak++;p.right++;p.last={ok:true,pts:PTS+streakBonus(p.streak),answered:true}}
     else{p.streak=0;p.last={ok:false,pts:0,answered:!!p.ans}}
     if(p.toNow){p.last.pts=0;p.last.to=1}
-    p.ps=p.score;p.score+=p.last.pts;
+    if(q.x2)p.last.pts*=2;p.ps=p.score;p.score+=p.last.pts;
   });
   ranked();
   logQ(q);
@@ -4401,7 +4419,7 @@ function revealNew(q){
         p.last={ok:a.ok,pts:Math.round(PTS*a.ratio)+(a.ok?streakBonus(p.streak):0),answered:true};
       }else{p.streak=0;p.last={ok:false,pts:0,answered:!!a}}
       if(p.toNow){p.last.pts=0;p.last.to=1}
-      p.ps=p.score;p.score+=p.last.pts;
+      if(q.x2)p.last.pts*=2;p.ps=p.score;p.score+=p.last.pts;
     }else p.last={ok:true,pts:0,answered:!!p.ans};
   });
   ranked();
@@ -4445,7 +4463,7 @@ function hostHTML(){
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
   if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button><button class="btn ghost" data-a="stop">Geri</button></div></div>`;
   if(LIB.pv&&H.phase==='lobby')return pvHTML();
-  switch(H.phase){case'lobby':return lobbyHTML();case'q':return qHTML();case'teach':return teachHTML();case'rev':return revHTML();case'end':return endHTML();case'mg':return mgHTML()}
+  switch(H.phase){case'lobby':return lobbyHTML();case'q':return qHTML();case'teach':return teachHTML();case'x2':return x2HTML();case'rev':return revHTML();case'end':return endHTML();case'mg':return mgHTML()}
   return '';
 }
 const planHTML=()=>H.plan.length?H.plan.map((x,i)=>`<span class="pl">${esc(specName(x))}<b data-a="planx" data-i="${i}">✕</b></span>`).join(''):'<span class="pl0">Henüz yok</span>';
@@ -4471,7 +4489,7 @@ function lobbyHTML(){
 function cardHTML(m){
   const o=m.pr;
   const main=o.svg?picH(o):o.big?`<div class="qm emo">${esc(o.w)}</div>${t2H(o)}`:`<div class="qm ${sizeCls(o.w+(o.a?' '+o.a:''))}">${pw(o)}</div>`;
-  return `<div class="qcard"><span class="qtag">${esc(m.tag)}</span>${m.star?`<span class="starb">⭐ Yeni kelime · Hocaya sorun!</span>`:''}${main}${m.sub?`<div class="qs">${esc(m.sub)}</div>`:''}</div>`;
+  return `<div class="qcard"><span class="qtag">${esc(m.tag)}</span>${m.x2?`<span class="x2b">×2</span>`:''}${m.star?`<span class="starb">⭐ Yeni kelime · Hocaya sorun!</span>`:''}${main}${m.sub?`<div class="qs">${esc(m.sub)}</div>`:''}</div>`;
 }
 const correctIdx=()=>{const q=H.q,v=optVals(q);return v.indexOf(q.t==='tf'?(q.truth?'t':'f'):q.ans)};
 function bOptsHTML(m,rev){
@@ -4717,6 +4735,7 @@ function pMsg(m){
     case'kick':P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}P.scr='join';P.msg=m.m||'Oyundan çıkarıldın.';try{P.conn&&P.conn.close()}catch(e){}render();break;
     case'lobby':P.scr='lobby';P.lost=false;render();break;
     case'teach':P.tch=m;P.q=null;P.scr='teach';P.lost=false;render();break;
+    case'x2':P.x2=m;P.q=null;P.scr='x2';P.lost=false;render();try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(e){}break;
     case'vok':{if(!P.gl.some(x=>x.cls===m.cls&&x.rid===m.rid))P.gl.push({cls:m.cls,rid:m.rid,no:P.vno,n:m.name});P.vno='';P.scr='gm';P.msg='';P.lost=false;render();break}
     case'drop':{if(P.grp){P.grp=P.grp.filter(x=>!(x.cls===m.cls&&x.rid===m.rid));P.gl=P.gl.filter(x=>!(x.cls===m.cls&&x.rid===m.rid));try{localStorage.setItem('dr6q.grp',JSON.stringify(P.grp))}catch(e){}if(P.scr==='lobby')render()}break}
     case'who':P.who=Array.isArray(m.l)?m.l.map(String).slice(0,80):[];if(P.scr==='lobby'){const w=$('#who');if(w)w.innerHTML=whoHTML()}break;
@@ -4748,6 +4767,7 @@ function playHTML(){
     case'q':return net+qPlayHTML();
     case'vote':return net+votePlayHTML();
     case'teach':return net+teachPlayHTML();
+    case'x2':return net+x2Body(P.x2&&P.x2.de);
     case'got':return `${net}<div class="center"><div class="em2">✅</div><div class="big2">Cevabın alındı!</div><div class="msg2">Diğerleri bekleniyor…</div><div class="dots"><i></i><i></i><i></i></div>${emoRow()}</div>`;
     case'res':return net+resPlayHTML();
     case'end':return net+endPlayHTML();
@@ -4778,7 +4798,7 @@ function joinHTML(){
 }
 function qPlayHTML(){
   const q=P.q,u=P.ui,o=q.pr;
-  const card=`<div class="pcard"><span class="qtag">${esc(q.tag)}</span>${q.star?`<span class="starb">⭐ Yeni kelime</span>`:''}${o.svg?picH(o):o.big?`<div class="qm emo">${esc(o.w)}</div>${t2H(o)}`:`<div class="qm ${sizeCls(o.w+(o.a?' '+o.a:''))}">${pw(o)}</div>`}${q.sub?`<div class="qs">${esc(q.sub)}</div>`:''}</div>`;
+  const card=`<div class="pcard"><span class="qtag">${esc(q.tag)}</span>${q.x2?`<span class="x2b">×2</span>`:''}${q.star?`<span class="starb">⭐ Yeni kelime</span>`:''}${o.svg?picH(o):o.big?`<div class="qm emo">${esc(o.w)}</div>${t2H(o)}`:`<div class="qm ${sizeCls(o.w+(o.a?' '+o.a:''))}">${pw(o)}</div>`}${q.sub?`<div class="qs">${esc(q.sub)}</div>`:''}</div>`;
   let ans='';
   const dis=u.over?' disabled':'';
   if(NEWT.has(q.ty)&&!q.opts){ans=newAns(q,u,dis)}
@@ -5767,7 +5787,30 @@ function qFin(q,m){
   m.N=H.qs.filter(isQ).length;m.k=H.qs.slice(0,H.qi+1).filter(isQ).length;
   if(q.sg)m.tag=isDe()?q.sg+(CTAG_DE[q.t]?' · '+CTAG_DE[q.t]:''):q.sg+' · '+String(m.tag||'').replace(/:.*$/,'');
   if(ACTT.has(q.t))m.act=1;
+  if(q.x2)m.x2=1;
   return m;
+}
+// ---- Çift puan (DOUBLE POINTS): her oyunda birkaç puanlı soru ×2 sayılır; sorudan önce tahtada ve telefonda duyurulur ----
+const x2De=()=>!!(H.quiz&&(H.quiz.de||H.quiz.lesson));
+function x2Mark(){
+  // puanlı sorular; ilk iki soru ve keşfet (diyalogdan bulma) soruları hariç. Yaklaşık her 8 soruda bir, en az 2, en çok 6.
+  const sc=H.qs.filter(q=>isQ(q)&&!ACTT.has(q.t));sc.forEach(q=>{delete q.x2});
+  const c=sc.slice(2).filter(q=>!q.cx);if(c.length<4)return;
+  const n=Math.max(2,Math.min(6,Math.round(c.length/8))),seg=c.length/n;
+  for(let k=0;k<n;k++){const a=Math.floor(k*seg),b=Math.max(a+1,Math.floor((k+1)*seg));c[a+rnd(b-a)].x2=1}
+}
+function x2Body(de){
+  return `<div class="x2s"><div class="x2r"></div><div class="x2n">×2</div><div class="x2t">DOUBLE POINTS!</div><div class="x2u">${de?'Doppelte Punkte! 🚀':'Bu soru çift puan! 🚀'}</div></div>`;
+}
+const x2HTML=()=>x2Body(x2De());
+function x2Show(){
+  const qi=H.qi;H.x2At=qi;H.q=H.qs[qi];
+  clearInterval(H.timer);clearTimeout(H.allT);H.allT=null;advStop();
+  H.phase='x2';H.ev=null;H.menu=null;
+  bcast({t:'x2',de:x2De()});render();
+  beep([[523,.08,'square',.09],[659,.08,'square',.09],[784,.08,'square',.09],[1047,.1,'square',.09],[784,.07,'square',.09],[1047,.3,'square',.1]]);
+  try{confetti(28)}catch(e){}
+  setTimeout(()=>{if(MODE==='host'&&H.phase==='x2'&&H.qi===qi){H.qi--;nextQ()}},2800);
 }
 function qStat(q){const a=plist().filter(p=>p.online||p.ans);q._st={n:a.length,ok:a.filter(p=>p.ans&&p.ans.ok).length}}
 
