@@ -4187,11 +4187,11 @@ function qMsg(q){
     case'typec':m.pr={w:it.ex[0].replace(wordRe(q.w),'_____')};m.sub=it.ex[1];break;
     case'slider':m.pr={w:q.key};m.sub=q.gl;m.min=q.min;m.max=q.max;m.step=q.step;break;
     case'pin':{const pi=ITEMS[q.id];m.pr=artSplit(pi,sd(pi));m.sub='Resimde bul ve dokun 👆';m.scene=q.scene;break}
-    case'poll':m.pr={w:q.q};m.sub=q.g;m.opts=q.o.map(w=>({w}));break;
-    case'cloud':case'open':case'brain':m.pr={w:q.q};m.sub=q.g;break;
-    case'scale':m.pr={w:q.q};m.sub=q.g;m.lo=q.lo;m.hi=q.hi;break;
-    case'nps':m.pr={w:q.q};m.sub=q.g;m.lo=q.lo;m.hi=q.hi;break;
-    case'drop':m.pr={w:q.q};m.sub=q.g;m.scene=q.scene;break;
+    case'poll':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.opts=q.o.map(w=>({w}));break;
+    case'cloud':case'open':case'brain':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));break;
+    case'scale':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.lo=q.lo;m.hi=q.hi;break;
+    case'nps':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.lo=q.lo;m.hi=q.hi;break;
+    case'drop':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.scene=q.scene;break;
   }
   if(TAGN[q.t])m.tag=TAGN[q.t];
   if(ACTT.has(q.t))m.act=1;
@@ -5734,6 +5734,12 @@ const RS=(()=>{
   const qQA=(sg,L,i,T2)=>{const x=L[i];const w=shuffle(L.filter((y,k)=>k!==i&&y[2]!==x[2]&&y[0]!==x[0])).slice(0,3).map(y=>y[2]);
     return mc(sg,EM(x[0],x[1]),x[2],w,T2||20,{f1:x[2],say:x[2],key:x[0]+' '+x[1]})};
   const qJN=(sg,x)=>mc(sg,EM(x[0],x[1]),x[2],[x[2]==='Ja.'?'Nein.':'Ja.'],15,{f1:x[2],say:x[1]+' '+x[2],key:x[0]+' '+x[1]});
+  // Kahoot tarzı etkinlikler (puansız, sınıf geneli): anket, kelime bulutu, beyin fırtınası, açık uçlu, resme dokun
+  const qPoll=(sg,q,o,g)=>({t:'poll',sg,q,g:g||'Tippe auf eine Antwort 👆',gs:g||'Tippe auf eine Antwort 👆',o,T:20});
+  const qCloud=(sg,q,g)=>({t:'cloud',sg,q,g:g||'',gs:g||'',T:25});
+  const qBrain=(sg,q,g)=>({t:'brain',sg,q,g:g||'',gs:g||'',T:40});
+  const qOpen=(sg,q,g)=>({t:'open',sg,q,g:g||'',gs:g||'',T:45});
+  const qDrop=(sg,q,sc,g)=>Object.assign(mkDrop(q,g||'Tippe auf das Bild 👆',sc),{sg,T:20,gs:g||'Tippe auf das Bild 👆'});
   const idx=(L,n)=>shuffle(L.map((_,i)=>i)).slice(0,n);
   const cyc=(L,n)=>{const a=shuffle(L.map((_,i)=>i)),o=[];for(let k=0;k<n;k++)o.push(a[k%a.length]);return o};
   // n soru: soru türleri sırayla döner
@@ -5762,7 +5768,7 @@ const RS=(()=>{
       RT('Block 1','Guten Tag',H11),
       qPic('Block 1',H11,1,15),
       RT('Block 1','Wer?',PEOPLE),
-      qPic('Block 1',PEOPLE,0),qPic('Block 1',PEOPLE,2),qPin('Block 1',PEOPLE,3),qWrite('Block 1','👦',['Junge'])]));
+      qPic('Block 1',PEOPLE,0),qPoll('Block 1','Wer bist du? 👦 👧',['der Junge 👦','das Mädchen 👧']),qPin('Block 1',PEOPLE,3),qWrite('Block 1','👦',['Junge'])]));
     add(blk('b2',0,[
       RT('Block 2','🍽️ · 🥤 · 🏃 · 📖',ACTA),
       qPic('Block 2',ACTA,0),qTf('Block 2',ACTA,1),qPin('Block 2',ACTA,3),
@@ -5771,14 +5777,14 @@ const RS=(()=>{
     add(blk('b3',0,[
       RT('Block 3','1 → 2',PLN),
       RT('Block 3','Mehr als eins',PLS,{pat:PAT1}),
-      qPic('Block 3',as,8),qPic('Block 3',as,10),qTf('Block 3',as,11),qOrd('Block 3',as,9)]));
+      qPic('Block 3',as,8),qCloud('Block 3','Schreib ein Verb: 🍽️ 🥤 🏃 📖','isst · trinkt · rennt · liest'),qTf('Block 3',as,11),qOrd('Block 3',as,9)]));
     add(MINI(POOL1.filter(x=>PEOPLE.concat(ACTA,ACTB,PLN,PLS).includes(x))));
     add([MOLA]);
     add(blk('b4',0,[
       RT('Block 4','Er · Sie',ERS),
       qPic('Block 4',ERS,0),qPic('Block 4',ERS,3),qTf('Block 4',ERS,2),
       RT('Block 4','Sie · Sie',SIEPL),
-      qPic('Block 4',SIEPL,1),qPic('Block 4',SIEPL,3),qPic('Block 4',ERS.concat(SIEPL),4),qPin('Block 4',ERS.concat(SIEPL),8),qTf('Block 4',ERS.concat(SIEPL),9)]));
+      qPic('Block 4',SIEPL,1),qBrain('Block 4','Schreib Sätze: 👦👧🍳 · 👦👧🏊 · 👦👧✍️','Sie kochen. Sie schwimmen. …'),qPic('Block 4',ERS.concat(SIEPL),4),qPin('Block 4',ERS.concat(SIEPL),8),qTf('Block 4',ERS.concat(SIEPL),9)]));
     add(MAIN(POOL1,'Hauptquiz'));
     add(END(POOL1));
     return S;
@@ -5822,14 +5828,14 @@ const RS=(()=>{
     add([MOLA]);
     add(blk('b4',0,[
       RT('Block 4','Kinder · Erwachsene',KIDN.concat(KIDS)),
-      qPic('Block 4',KIDS,0),
+      qDrop('Block 4','Was isst du? 🍽️','food'),
       RT('Block 4','✔ · ❌',NEG.slice(0,6)),
       RT('Block 4','hat · hat keinen · hat kein',NEG.slice(6)),
       qPic('Block 4',NEG,1),qPic('Block 4',NEG,5),qPic('Block 4',NEG,7),qPic('Block 4',NEG,9),qTf('Block 4',NEG,4),qOrd('Block 4',NEG,7)]));
     add(blk('b5',1,[
       RT('Block 5','Was ist das?',QA.map(x=>x),{pat:[['Was ist das?','Das ist ein Apfel.']]}),
-      wasQ(0),wasQ(2),wasQ(5),
-      qJN('Block 5',JN[0]),qJN('Block 5',JN[1]),qJN('Block 5',JN[3])]));
+      wasQ(0),wasQ(2),qCloud('Block 5','Schreib ein Tier! 🐶 🐱 🐴 🐟','Hund · Katze · Pferd · Fisch'),
+      qJN('Block 5',JN[0]),qJN('Block 5',JN[1]),qPoll('Block 5','Kaffee oder Milch? ☕ 🥛',['☕ der Kaffee','🥛 die Milch'])]));
     add(MAIN(POOL2));
     add(END(POOL2));
     return S;
@@ -5851,11 +5857,11 @@ const RS=(()=>{
     add(blk('b1',0,[
       RT('Block 1','🟦 🟥 🟩 🟨 ⬛ ⬜',COL6),
       qPic('Block 1',COL6,2),qPic('Block 1',COL6,0),qPic('Block 1',COL6,4),
-      pinS('Block 1','„schwarz“','col',60,30,9.5,'✔ schwarz'),pinS('Block 1','„gelb“','col',40,30,9.5,'✔ gelb')]));
+      pinS('Block 1','„schwarz“','col',60,30,9.5,'✔ schwarz'),qPoll('Block 1','Welche Farbe magst du?',['rot','blau','grün','gelb'])]));
     add(blk('b2',0,[
       RT('Block 2','Die Milch ist weiß.',cs.slice(0,5)),
       RT('Block 2','Das Auto ist blau.',cs.slice(5)),
-      qPic('Block 2',cs,0),qPic('Block 2',cs,5),qPic('Block 2',cs,6),qTf('Block 2',cs,4),qOrd('Block 2',cs,7),qPin('Block 2',cs,1)]));
+      qPic('Block 2',cs,0),qCloud('Block 2','Was ist rot? 🔴','Apfel · Blume · …'),qPic('Block 2',cs,6),qTf('Block 2',cs,4),qOrd('Block 2',cs,7),qPin('Block 2',cs,1)]));
     add(blk('b3',0,[
       RT('Block 3','Beruf',JOBN),
       RT('Block 3','Er · sie · sie',JS),
@@ -5865,7 +5871,7 @@ const RS=(()=>{
     add(blk('b4',0,[
       RT('Block 4','Ich bin …',ICH),
       RT('Block 4','Wir sind …',WIR),
-      qPic('Block 4',iw,0),qPic('Block 4',iw,3),qPic('Block 4',iw,5),qPic('Block 4',iw,7),qOrd('Block 4',iw,0)]));
+      qPic('Block 4',iw,0),qPic('Block 4',iw,3),qPic('Block 4',iw,5),qPic('Block 4',iw,7),qOpen('Block 4','Ich bin … 🙋','Schreib einen Satz: Ich bin …')]));
     add(blk('b5',1,[
       RT('Block 5','Ich habe … · Wir haben …',HAB),
       qPic('Block 5',hb,0),qPic('Block 5',hb,4),qPic('Block 5',hb,5),qOrd('Block 5',hb,3),
@@ -5892,7 +5898,7 @@ const RS=(()=>{
       RT('Block 1','1 · 2 · 3 · 4 · 5 · 6',NUM),
       RT('Block 1','ein · zwei · drei …',CNTS),
       qPic('Block 1',NUM,1),qPic('Block 1',NUM,4),qPic('Block 1',NUM,5),qPic('Block 1',CNTS,3),qPic('Block 1',CNTS,2),
-      qCnt('Block 1','🍎',3,'Äpfel'),qCnt('Block 1','🚲',5,'Fahrräder'),
+      qCnt('Block 1','🍎',3,'Äpfel'),qPoll('Block 1','Welche Zahl magst du?',['eins','drei','fünf','sechs']),
       ordq('Block 1',['eins','zwei','drei','vier'],25,{sep:', ',f1:'eins, zwei, drei, vier',pr:'Zahlen der Reihe nach'})]));
     add(blk('b2',0,[
       RT('Block 2','Hier ist … · Hier sind …',HIER.slice(0,6)),
@@ -5903,16 +5909,16 @@ const RS=(()=>{
     add(blk('b3',0,[
       RT('Block 3','📱 · 🛏️ · 🔑 · 🍵 · 🪑 · Tisch',OBJ.slice(0,6)),
       RT('Block 3','☎️ · 🍽️ · 🥣 · ⚽ · 🌳',OBJ.slice(6)),
-      qPic('Block 3',OBJ,0),qPic('Block 3',OBJ,3),qPic('Block 3',OBJ,5),qPic('Block 3',OBJ,9),qRev('Block 3',OBJ,1),qPin('Block 3',OBJ,10),qWrite('Block 3','🔑',['Schlüssel'])]));
+      qPic('Block 3',OBJ,0),qPic('Block 3',OBJ,3),qPic('Block 3',OBJ,5),qBrain('Block 3','Schreib Dinge: 📱 🛏️ 🔑 🍵 🪑','Handy · Bett · Schlüssel …'),qRev('Block 3',OBJ,1),qPin('Block 3',OBJ,10),qWrite('Block 3','🔑',['Schlüssel'])]));
     add(MINI(cat(NUM,CNTS,HIER,OBJ)));
     add([MOLA]);
     add(blk('b4',0,[
       RT('Block 4','👟 · 👔 · 👖 · 🧥 · 👗',CLOTH.slice(0,5)),
       RT('Block 4','Rock · Bluse · T-Shirt · Hut',CLOTH.slice(5)),
-      qPic('Block 4',CLOTH,0),qPic('Block 4',CLOTH,5),qPic('Block 4',CLOTH,7),qRev('Block 4',CLOTH,4),qPin('Block 4',CLOTH,3),qWrite('Block 4','👗',['Kleid'])]));
+      qPic('Block 4',CLOTH,0),qPic('Block 4',CLOTH,5),qPic('Block 4',CLOTH,7),qDrop('Block 4','Was trägst du? 👕','clothes'),qPin('Block 4',CLOTH,3),qWrite('Block 4','👗',['Kleid'])]));
     add(blk('b5',1,[
       RT('Block 5','trägt · kauft',TRAG),
-      qPic('Block 5',TRAG,0),qPic('Block 5',TRAG,2),qPic('Block 5',TRAG,4),qTf('Block 5',TRAG,3),qOrd('Block 5',TRAG,1)]));
+      qPic('Block 5',TRAG,0),qCloud('Block 5','Was trägst du? 👕','Hose · Kleid · Hut …'),qPic('Block 5',TRAG,4),qTf('Block 5',TRAG,3),qOrd('Block 5',TRAG,1)]));
     add(MAIN(POOL4));
     add(END(POOL4));
     return S;
@@ -5927,7 +5933,7 @@ const RS=(()=>{
     add(blk('b1',0,[].concat(two('🏁 Meilenstein · 1',POOL1),two('🏁 Meilenstein · 2',POOL2))));
     add([MOLA]);
     add(blk('b2',0,[].concat(two('🏁 Meilenstein · 3',POOL3),two('🏁 Meilenstein · 4',POOL4))));
-    add(blk('b3',0,[banner('💬','Dialog','Frage und Antwort')].concat(cyc(MSQ,6).map(i=>qQA('💬 Dialog',MSQ,i,20)))));
+    add(blk('b3',0,[banner('💬','Dialog','Frage und Antwort')].concat(cyc(MSQ,6).map((i,k)=>k===5?qOpen('💬 Dialog','Was haben Sie? 🙋','Schreib: Ich habe …'):qQA('💬 Dialog',MSQ,i,20)))));
     add(MAIN(POOL1.concat(POOL2,POOL3,POOL4)));
     add(END(POOL1.concat(POOL2,POOL3,POOL4)));
     return S;
