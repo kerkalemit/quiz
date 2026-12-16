@@ -4410,7 +4410,7 @@ function render(){
   const wide=innerWidth>innerHeight*1.1;
   document.documentElement.className=((MODE==='host'||(MODE==='home'&&wide))?'host':'play')+((MODE==='home'&&!TPN.on)?' bgi':'');
   const app=$('#app');
-  app.style.overflowY=(MODE==='home')?'auto':'';
+  app.style.overflowY=(MODE==='home'||(MODE==='host'&&LIB.pv&&H.phase==='lobby'))?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
   if(MODE==='host'&&H.phase==='rev'&&H.q&&!ACTT.has(H.q.t))lbAnim();
@@ -4428,6 +4428,7 @@ function homeHTML(){
 function hostHTML(){
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
   if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button><button class="btn ghost" data-a="stop">Geri</button></div></div>`;
+  if(LIB.pv&&H.phase==='lobby')return pvHTML();
   switch(H.phase){case'lobby':return lobbyHTML();case'q':return qHTML();case'teach':return teachHTML();case'rev':return revHTML();case'end':return endHTML();case'mg':return mgHTML()}
   return '';
 }
@@ -4449,7 +4450,7 @@ function lobbyHTML(){
   <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b><span class="tchip">${solo?esc(solo.e+' '+solo.n):(TOPICN?esc(TOPICN):'Tüm konular · karışık')}</span></div><div class="roster" id="roster">${rosterHTML()}</div>
   <div class="rinfo">${esc(rosterInfo())}</div>
   ${solo?`<div class="solonote">${esc(solo.t||solo.d||'')}</div>`:''}
-  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${dockHTML('lob')}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
+  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${!solo&&H.quiz&&typeof H.quiz.build==='function'?`<button class="btn ghost" data-a="pvopen" title="İçeriğe telefonsuz göz at">👁 Önizleme</button>`:''}${dockHTML('lob')}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
 }
 function cardHTML(m){
   const o=m.pr;
@@ -5363,7 +5364,7 @@ function folderHTML(id){
 }
 function libStart(id){
   const q=QUIZZES.find(x=>x.id===id);if(!q)return;
-  H.solo=null;H.quiz=q;TOPIC=q.topics&&q.topics.length?new Set(q.topics):null;TOPICN=q.e+' '+q.n;MODE='host';hostStart();
+  LIB.pv=null;H.solo=null;H.quiz=q;TOPIC=q.topics&&q.topics.length?new Set(q.topics):null;TOPICN=q.e+' '+q.n;MODE='host';hostStart();
 }
 
 // ===== Dersler: tahtada öğretme ekranları + telefonda sorular (plan sırasıyla) =====
@@ -5974,12 +5975,12 @@ function pvHTML(){
   let last=null;
   const chips=v.steps.map((x,i)=>{const h=x.sg&&x.sg!==last?`<span class="pv-g">${esc(x.sg)}</span>`:'';if(x.sg)last=x.sg;return h+`<button class="pv-c${i===v.i?' on':''}${isQ(x)?'':' st'}" data-a="pvgo" data-i="${i}" title="${esc(x.title||x.key||x.q||'')}">${PV_IC[x.t]||'•'}</button>`}).join('');
   const nq=v.steps.filter(isQ).length;
-  return `<div class="bq tch pv"><div class="bq-top"><button class="btn ghost" data-a="pvclose">← Geri</button><span class="pill">👁 ${esc(v.q.n)}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span><span class="pill"><b>${v.i+1}</b>/${N} · ${nq} soru</span><button class="btn go" data-a="pvstart">▶ Dersi başlat</button></div>
+  return `<div class="bq tch pv"><div class="bq-top"><button class="btn ghost" data-a="pvclose">← ${MODE==='host'?'Lobiye dön':'Geri'}</button><span class="pill">👁 ${esc(v.q.n)}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span><span class="pill"><b>${v.i+1}</b>/${N} · ${nq} soru</span>${MODE==='host'?'':`<button class="btn go" data-a="pvstart">▶ Dersi başlat</button>`}</div>
   <div class="pv-o">${chips}</div>
   ${body}
-  <div class="bq-foot"><span class="pv-h">Yalnızca siz görürsünüz · ← → tuşlarıyla da gezebilirsiniz · şıkların sırası derste karışır</span><span class="sp"></span><button class="btn ghost" data-a="pvprev"${v.i?'':' disabled'}>◀ Önceki</button><button class="btn y" data-a="pvnext"${v.i<N-1?'':' disabled'}>Sonraki ▶</button></div></div>`;
+  <div class="bq-foot"><span class="pv-h">⚠ Doğru cevaplar görünür · ← → tuşlarıyla da gezebilirsiniz · şıkların sırası derste karışır</span><span class="sp"></span><button class="btn ghost" data-a="pvprev"${v.i?'':' disabled'}>◀ Önceki</button><button class="btn y" data-a="pvnext"${v.i<N-1?'':' disabled'}>Sonraki ▶</button></div></div>`;
 }
-document.addEventListener('keydown',e=>{if(MODE!=='home'||!LIB.pv||document.getElementById('gmOv'))return;if(e.key==='ArrowRight'){e.preventDefault();pvGo(LIB.pv.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();pvGo(LIB.pv.i-1)}else if(e.key==='Escape'){LIB.pv=null;render()}});
+document.addEventListener('keydown',e=>{if(!LIB.pv||!(MODE==='home'||(MODE==='host'&&H.phase==='lobby'))||document.getElementById('gmOv'))return;if(e.key==='ArrowRight'){e.preventDefault();pvGo(LIB.pv.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();pvGo(LIB.pv.i-1)}else if(e.key==='Escape'){LIB.pv=null;render()}});
 
 // ---- Mini oyunlar klasöründen tek başına oyun (quiz yok): lobi → oyun → sonuç ----
 function soloStart(id){
@@ -6308,11 +6309,12 @@ function act(a,el,ev){
     case'hwpub':{TPN.msg='Ödev girişi güncelleniyor…';render();hwPublish(H.roster).then(n=>{TPN.msg='Ödev girişi hazır: '+n+' öğrenci.';render()}).catch(e=>{TPN.msg='Güncellenemedi: '+(e&&e.message||e);render()});break}
     case'hwrep':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Sonuçlar alınıyor…';render();hwFetch(id).then(r=>{TPN.hwTxt=r.txt;TPN.msg='';render()}).catch(e=>{TPN.msg='Sonuçlar alınamadı: '+(e&&e.message||e);render()});break}
     case'hwxls':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Excel hazırlanıyor…';render();hwFetch(id).then(r=>{const d=new Date();dlU8(xlsxFromSheets([['Ödev',['Sınıf','No','Ad','Durum','En iyi','Son','Toplam','Deneme','İlk tarih','Son tarih'],r.rows,[8,8,22,12,8,8,8,8,17,17]]]),'Odev '+id+' '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx');TPN.hwTxt=r.txt;TPN.msg='Excel indirildi.';render()}).catch(e=>{TPN.msg='Excel alınamadı: '+(e&&e.message||e);render()});break}
-    case'lquiz':pvOpen(d.q);break;
+    case'lquiz':libStart(d.q);break;
+    case'pvopen':if(H.quiz)pvOpen(H.quiz.id);break;
     case'pvgo':pvGo(+d.i);break;
     case'pvprev':pvGo(LIB.pv.i-1);break;
     case'pvnext':pvGo(LIB.pv.i+1);break;
-    case'pvclose':LIB.pv=null;render();break;
+    case'pvclose':LIB.pv=null;render();upd();break;
     case'pvstart':{const id=LIB.pv.id;LIB.pv=null;libStart(id);break}
     case'msolo0':soloStart(d.g);break;
     case'msolo':if(H.phase==='mg'&&H.mg&&H.mg.ph==='result')mgBack();soloGo();break;
@@ -6331,7 +6333,7 @@ function act(a,el,ev){
     case'avsave':{P.av=P.avE.slice();try{localStorage.setItem('dr6q.av',avCode(P.av))}catch(e){}sendSafe(P.conn,{t:'av',a:avCode(P.av)});P.scr='lobby';render();break}
     case'avback':{P.scr='lobby';render();break}
     case'pexit':{P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;clearTimeout(P.retry);try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}P.conn=null;P.peer=null;P.roster=null;P.rid=null;P.no='';P.msg='';P.scr='join';try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}MODE='home';render();break}
-    case'stop':hostStop();MODE='home';render();break;
+    case'stop':LIB.pv=null;hostStop();MODE='home';render();break;
     case'full':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
     case'set':{const k=d.k,v=+d.v;H.set[k]=v;saveSet();ST.set.sfx=H.set.sfx;if(k==='adv')advArm();sideRender();if((k==='adv'||k==='mg')&&MODE==='host'&&H.phase==='rev')render();break}
     case'gear':case'beh':sideToggle(a);break;
