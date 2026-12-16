@@ -377,6 +377,9 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .tc .lp.tx{font-weight:900;color:#4338ca;font-size:3.2rem}
 .tc .lp.mu{font-size:2.5rem}.tc-g.big .lp.mu{font-size:3.6rem}
 .tc .lp.sv svg{width:4.3rem;height:4.3rem}
+svg.ph{border-radius:1.1rem;overflow:hidden;box-shadow:0 .2rem .7rem #0004}
+.qm.pic svg.ph{width:14rem;height:14rem}.pcard .qm.pic svg.ph{width:10rem;height:10rem}
+.tc .lp.sv.ph{height:auto}.tc .lp.sv.ph svg{width:10.5rem;height:10.5rem}.tc-g.big .lp.sv.ph svg{width:12rem;height:12rem}
 .tc .td{font-size:2rem;font-weight:900;line-height:1.1;overflow-wrap:anywhere}
 .tc .td.lg{font-size:1.6rem}
 .tc .tt{font-size:1.3rem;font-weight:700;color:var(--mut);line-height:1.15}
@@ -5730,7 +5733,7 @@ const PICS={
 function picSVG(key){
   const a=String(key||'').split(':'),f=PICS[a[0]];if(!f)return '';
   const c=/^#[0-9a-f]{3,8}$/i.test(a[1]||'')?a[1]:'';
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">${f(c)}</svg>`;
+  return `<svg viewBox="0 0 100 100"${a[0].indexOf('ph_')===0?' class="ph"':''} aria-hidden="true">${f(c)}</svg>`;
 }
 const t2H=o=>o.t2?`<div class="qm mid t2">${pw({w:o.t2})}</div>`:'';
 const picH=o=>`<div class="qm pic">${picSVG(o.svg)}</div>${t2H(o)}`;
@@ -5830,7 +5833,7 @@ function stepShow(){
 function stepPrev(){if(H.phase==='teach'&&H.qi>0&&STEPT.has(H.qs[H.qi-1].t)){H.qi-=2;nextQ()}}
 function stepSkip(){if(H.phase!=='teach'||!H.q||!H.q.g)return;let j=H.qi;while(j+1<H.qs.length&&H.qs[j+1].g===H.q.g)j++;H.qi=j;nextQ()}
 const deH=s=>{const m=String(s).match(/^(der|die|das) (.+)$/);return m?`<span class="a ${m[1]}">${m[1]}</span> ${esc(m[2])}`:esc(s)};
-const tPic=p=>!p?'':(p.indexOf('svg:')===0?`<div class="lp sv">${picSVG(p.slice(4))}</div>`:`<div class="lp${/^[A-Za-z]{1,3}$/.test(p)?' tx':(Array.from(p).length>=5||Array.from(p.replace(/\uFE0F/g,'').replace(/\u200D\p{Extended_Pictographic}/gu,'')).length>=3?' mu':'')}">${esc(p)}</div>`);
+const tPic=p=>!p?'':(p.indexOf('svg:')===0?`<div class="lp sv${p.indexOf('svg:ph_')===0?' ph':''}">${picSVG(p.slice(4))}</div>`:`<div class="lp${/^[A-Za-z]{1,3}$/.test(p)?' tx':(Array.from(p).length>=5||Array.from(p.replace(/\uFE0F/g,'').replace(/\u200D\p{Extended_Pictographic}/gu,'')).length>=3?' mu':'')}">${esc(p)}</div>`);
 function stepFoot(s){
   const prev=H.qi>0&&STEPT.has(H.qs[H.qi-1].t);
   const last=H.qi+1>=H.qs.length,nx=last?'Sonuçlar 🏆':(isQ(H.qs[H.qi+1])?'Sorulara geç ▶':'Sonraki ▶');
@@ -6080,6 +6083,8 @@ QUIZZES.push(
 // Kural: tahtada Türkçe yok. Resim + Almanca cümle; anlamı öğrenci resimden çıkarır. Sorular yalnızca gösterilen kartlardan gelir.
 // Kartlar [resim, Almanca]; resim bir emoji dizisi ya da 'svg:...' (kendi çizimimiz).
 const RS=(()=>{
+  // gerçek fotoğraflar (Unsplash License · img/ph/CREDITS.txt) — 'svg:ph_<ad>' olarak her yerde resim gibi kullanılır
+  ['woman','man','girl','boy','girl_eats','boy_drinks','man_runs','woman_reads','woman_drinks','man_eats','girl_runs','boy_reads','two_girls','two_boys','two_men','two_women','boy_runs','girl_reads','boy_swims','girl_writes'].forEach(n=>{PICS['ph_'+n]=()=>`<image href="img/ph/${n}.jpg" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`});
   PICS.tisch=()=>`<rect x="8" y="28" width="84" height="13" rx="3" fill="#b45309" ${PK}/><path d="M18 41 V90 M82 41 V90" fill="none" ${PK}/>`;
   const NUMW=['eins','zwei','drei','vier','fünf','sechs'];
   const isSvg=e=>String(e).indexOf('svg:')===0;
@@ -6131,13 +6136,13 @@ const RS=(()=>{
   const MOLA={t:'mola',sg:'Pause'};
   // ============ 1.1 ============
   const H11=[['👩👋👨','Guten Tag.'],['👋🚪','Auf Wiedersehen.']];
-  const PEOPLE=[['👩','die Frau'],['👨','der Mann'],['👧','das Mädchen'],['👦','der Junge']];
-  const ACTA=[['👧🍽️','Das Mädchen isst.'],['👦🥤','Der Junge trinkt.'],['👨🏃','Der Mann rennt.'],['👩📖','Die Frau liest.']];
-  const ACTB=[['👩🥤','Die Frau trinkt.'],['👨🍽️','Der Mann isst.'],['👧🏃','Das Mädchen rennt.'],['👦📖','Der Junge liest.']];
-  const PLN=[['👧👧','die Mädchen'],['👦👦','die Jungen'],['👨👨','die Männer'],['👩👩','die Frauen']];
+  const PEOPLE=[['svg:ph_woman','die Frau'],['svg:ph_man','der Mann'],['svg:ph_girl','das Mädchen'],['svg:ph_boy','der Junge']];
+  const ACTA=[['svg:ph_girl_eats','Das Mädchen isst.'],['svg:ph_boy_drinks','Der Junge trinkt.'],['svg:ph_man_runs','Der Mann rennt.'],['svg:ph_woman_reads','Die Frau liest.']];
+  const ACTB=[['svg:ph_woman_drinks','Die Frau trinkt.'],['svg:ph_man_eats','Der Mann isst.'],['svg:ph_girl_runs','Das Mädchen rennt.'],['svg:ph_boy_reads','Der Junge liest.']];
+  const PLN=[['svg:ph_two_girls','die Mädchen'],['svg:ph_two_boys','die Jungen'],['svg:ph_two_men','die Männer'],['svg:ph_two_women','die Frauen']];
   const PLS=[['👧👧🏃','Die Mädchen rennen.'],['👦👦🍽️','Die Jungen essen.'],['👨👨🥤','Die Männer trinken.'],['👩👩📖','Die Frauen lesen.']];
   const PAT1=[['Das Mädchen isst.','Die Mädchen essen.'],['Der Junge liest.','Die Jungen lesen.'],['Der Mann trinkt.','Die Männer trinken.'],['Die Frau rennt.','Die Frauen rennen.']];
-  const ERS=[['👦🏃','Er rennt.'],['👧📖','Sie liest.'],['👦🍳','Er kocht.'],['👧🍳','Sie kocht.'],['👦🏊','Er schwimmt.'],['👧✍️','Sie schreibt.']];
+  const ERS=[['svg:ph_boy_runs','Er rennt.'],['svg:ph_girl_reads','Sie liest.'],['👦🍳','Er kocht.'],['👧🍳','Sie kocht.'],['svg:ph_boy_swims','Er schwimmt.'],['svg:ph_girl_writes','Sie schreibt.']];
   const SIEPL=[['👦👧🍽️','Sie essen.'],['👦👧🍳','Sie kochen.'],['👦👧🏊','Sie schwimmen.'],['👦👧✍️','Sie schreiben.']];
   const POOL1=cat(PEOPLE,PLN,ACTA,ACTB,PLS,ERS,SIEPL);
   function l11(){
@@ -6147,7 +6152,7 @@ const RS=(()=>{
       RT('Block 1','Guten Tag',H11),
       qPic('Block 1',H11,1,15),
       RT('Block 1','Wer?',PEOPLE),
-      qPic('Block 1',PEOPLE,0),qPoll('Block 1','Wer bist du? 👦 👧',['der Junge 👦','das Mädchen 👧']),qPin('Block 1',PEOPLE,3),qWrite('Block 1','👦',['Junge'])]));
+      qPic('Block 1',PEOPLE,0),qPoll('Block 1','Wer bist du? 👦 👧',['der Junge 👦','das Mädchen 👧']),qPin('Block 1',PEOPLE,3),qWrite('Block 1','svg:ph_boy',['Junge'])]));
     add(blk('b2',0,[
       RT('Block 2','🍽️ · 🥤 · 🏃 · 📖',ACTA),
       qPic('Block 2',ACTA,0),qTf('Block 2',ACTA,1),qPin('Block 2',ACTA,3),
