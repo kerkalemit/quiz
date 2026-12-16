@@ -8,7 +8,7 @@ input{width:100%;padding:16px;border-radius:14px;border:0;font-weight:800;font-s
 .ph{background:#0004;border-radius:10px;padding:12px;margin:6px 0;display:flex;justify-content:space-between;gap:10px}.ph span{opacity:.7}
 .big{font-size:56px;margin-top:20px}
 </style></head><body><div id="app"></div><script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
-const FB_URL=(new URLSearchParams(location.search).get('fb')||'').replace(/\/+$/,'');
+const FB_URL=(new URLSearchParams(location.search).get('fb')||'https://deutschreise-quiz-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/+$/,'');
 (function(){
 const pad=n=>String(n).padStart(6,'0');
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
@@ -17,7 +17,7 @@ Emitter.prototype.on=function(e,f){(this._h[e]=this._h[e]||[]).push(f);return th
 Emitter.prototype.emit=function(e,a){(this._h[e]||[]).slice().forEach(f=>{try{f(a)}catch(x){console.warn(x)}})};
 const url=(p)=>FB_URL+'/rooms/'+p+'.json';
 const put=(p,v,ka)=>fetch(url(p),{method:'PUT',body:JSON.stringify(v),keepalive:!!ka});
-const get=async p=>{const r=await fetch(url(p));if(!r.ok)throw new Error('http '+r.status);return r.json()};
+const get=async p=>{const r=await fetch(url(p));if(!r.ok)throw new Error('http '+r.status+' '+r.url);return r.json()};
 const del=(p,ka)=>fetch(url(p),{method:'DELETE',keepalive:!!ka});
 // SSE: cb(segments, data) — path göreli
 function stream(p,cb){
@@ -88,7 +88,7 @@ FBPeer.prototype._host=async function(id){
     const h=await get(id+'/h');
     if(h&&Math.abs(Date.now()-h)<12000){self.emit('error',{type:'unavailable-id'});return}
     await del(id);await put(id+'/h',Date.now());
-  }catch(e){self.emit('error',{type:'network'});return}
+  }catch(e){self.emit('error',{type:'network',msg:String(e&&e.message||e)});return}
   if(this.destroyed)return;
   this.hb=setInterval(()=>{put(id+'/h',Date.now()).catch(()=>{})},4000);
   this.lastSeen={};this.dead={};
@@ -2457,18 +2457,28 @@ function host(){
   app.innerHTML=`<div class="c w"><h1>🖥️ Tahta testi</h1>
   <div id="s1" class="st">⏳ Bağlantı sunucusuna ulaşılıyor…</div>
   <div class="row"><div id="qr"></div><div><div class="lb">PIN</div><div class="pin">${pin}</div><div class="lb">Telefondan: ${base().replace(/^https?:\/\//,'')}<br>(sayfayı açıp PIN yaz) veya QR okut</div></div></div>
-  <div id="list"></div><button id="pg" class="b g" style="display:none">📡 Hepsine ping gönder</button><p class="lb">Bu sekmeyi kapatma.</p></div>`;
+  <div id="diag" class="lb" style="text-align:left;background:#0003;border-radius:10px;padding:10px;margin:10px 0"></div><div id="list"></div><button id="pg" class="b g" style="display:none">📡 Hepsine ping gönder</button><p class="lb">Bu sekmeyi kapatma.</p></div>`;
   const url=base()+'?k='+pin;
   try{const q=qrcode(0,'M');q.addData(url);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}
   const to=setTimeout(()=>{if(!$('#s1').dataset.ok)$('#s1').innerHTML='❌ Sunucuya ulaşılamadı (15 sn). Bu ağda <b>Firebase (firebasedatabase.app) engelli</b> olabilir. Telefon verisiyle de dene.';$('#s1').className='st bad'},15000);
   peer=new Peer(PRE+pin);
   peer.on('open',()=>{clearTimeout(to);$('#s1').dataset.ok=1;$('#s1').className='st ok';$('#s1').textContent='✅ Sunucuya bağlanıldı. Telefonlar katılabilir.';$('#pg').style.display=''});
-  peer.on('error',e=>{$('#s1').className='st bad';$('#s1').textContent='❌ Hata: '+e.type});
+  peer.on('error',e=>{$('#s1').className='st bad';$('#s1').textContent='❌ Hata: '+e.type+(e.msg?' ('+e.msg+')':'')});
+  diag();
   peer.on('connection',c=>{conns[c.peer]={c,ms:null,t:0,n:0};draw();
     c.on('data',m=>{const o=conns[c.peer];if(!o)return;if(m.t==='hello'){o.name=m.ua;draw()}if(m.t==='pong'){o.ms=Math.round(performance.now()-o.t);o.n++;draw()}});
     c.on('close',()=>{delete conns[c.peer];draw()})});
   $('#pg').onclick=()=>{for(const k in conns){const o=conns[k];o.t=performance.now();o.c.send({t:'ping'})}};
   setInterval(()=>{for(const k in conns){const o=conns[k];o.t=performance.now();try{o.c.send({t:'ping'})}catch(e){}}},4000);
+}
+async function diag(){
+  const d=$('#diag');const L=x=>{d.innerHTML+=x+'<br>'};
+  L('Adres: '+FB_URL);const u=FB_URL+'/rooms/diag-'+pin+'/t.json';
+  const step=async(n,f)=>{try{const r=await f();L((r.ok?'✅ ':'❌ ')+n+' → '+r.status)}catch(e){L('❌ '+n+' → '+(e.message||e))}};
+  await step('Okuma (GET)',()=>fetch(u));
+  await step('Yazma (PUT)',()=>fetch(u,{method:'PUT',body:'1'}));
+  await step('Silme (DELETE)',()=>fetch(u,{method:'DELETE'}));
+  try{const es=new EventSource(u);es.onopen=()=>{L('✅ Canlı akış (SSE) açıldı');es.close()};es.onerror=()=>{L('❌ Canlı akış (SSE) hata');es.close()}}catch(e){L('❌ SSE: '+e.message)}
 }
 function draw(){const ks=Object.keys(conns);$('#list').innerHTML=`<div class="lb">Bağlı telefon: <b>${ks.length}</b></div>`+ks.map((k,i)=>{const o=conns[k];return `<div class="ph">📱 Telefon ${i+1} <span>${o.name||''}</span> <b>${o.ms==null?'…':o.ms+' ms'}</b> ${o.ms!=null?'✅':''}</div>`}).join('')}
 function play(code){
