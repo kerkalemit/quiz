@@ -3473,7 +3473,7 @@ function sheetXML(head,data,widths){
   const rows=[head].concat(data).map((r,i)=>`<row r="${i+1}">${r.map((v,ci)=>cell(v,ci,i+1,i===0)).join('')}</row>`).join('');
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData><autoFilter ref="A1:${colName(head.length-1)}${data.length+1}"/></worksheet>`;
 }
-function buildXlsx(rows,roster,mrows){
+function repSheets(rows,roster,mrows){
   // rows: [ts,cls,no,name,t,w,ok,a,g,f,sec,gid]
   const key=(c,no,n)=>c+'|'+(no||n);
   const S=new Map();
@@ -3500,9 +3500,10 @@ function buildXlsx(rows,roster,mrows){
     ['Kelime analizi',['Soru / Kelime','Soru türü','Sorulma','Yanlış','Boş','Hata %'],words,[40,20,10,9,7,9]],
   ];
   if(mini.length)sheets.push(['Mini oyunlar',['Sınıf','No','Ad','Oyun','Mola sayısı','Maç','Galibiyet','Beraberlik','Mağlubiyet','Puan','Son oyun'],mini,[8,8,24,10,11,7,11,12,13,8,18]]);
-  return xlsxFromSheets(sheets);
+  return sheets;
 }
-function xlsxFromSheets(sheets){
+function buildXlsx(rows,roster,mrows){return xlsxFromSheets(repSheets(rows,roster,mrows))}
+function xlsxStatic(sheets){
   const ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
   const f={};const e=fflate.strToU8;
   f['[Content_Types].xml']=e(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`);
@@ -3510,10 +3511,29 @@ function xlsxFromSheets(sheets){
   f['xl/workbook.xml']=e(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${ns} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`);
   f['xl/_rels/workbook.xml.rels']=e(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
   f['xl/styles.xml']=e(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ${ns}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4F46E5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
-  sheets.forEach((s,i)=>{f['xl/worksheets/sheet'+(i+1)+'.xml']=e(sheetXML(s[1],s[2],s[3]))});
+  return f;
+}
+function xlsxFromSheets(sheets){
+  const f=xlsxStatic(sheets);
+  sheets.forEach((s,i)=>{f['xl/worksheets/sheet'+(i+1)+'.xml']=fflate.strToU8(sheetXML(s[1],s[2],s[3]))});
   return fflate.zipSync(f);
 }
-function dlXlsx(rows,roster,mrows){dlU8(buildXlsx(rows,roster,mrows),'Quiz Raporu '+(()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())})()+'.xlsx')}
+// arka plan için: adımlar arasında nefes alır, sıkıştırma worker'da yapılır (tahta takılmasın)
+const rtick=()=>new Promise(r=>setTimeout(r,0));
+async function buildXlsxAsync(rows,roster,mrows){
+  const sheets=repSheets(rows,roster,mrows);await rtick();
+  const f=xlsxStatic(sheets);
+  for(let i=0;i<sheets.length;i++){const s=sheets[i];f['xl/worksheets/sheet'+(i+1)+'.xml']=fflate.strToU8(sheetXML(s[1],s[2],s[3]));await rtick()}
+  return await new Promise((res,rej)=>{
+    let done=false;
+    const fb=setTimeout(()=>{if(done)return;done=true;try{res(fflate.zipSync(f))}catch(e){rej(e)}},20000);
+    try{fflate.zip(f,{level:6},(err,d)=>{if(done)return;done=true;clearTimeout(fb);err?rej(err):res(d)})}
+    catch(e){if(done)return;done=true;clearTimeout(fb);try{res(fflate.zipSync(f))}catch(e2){rej(e2)}}
+  });
+}
+
+function xlsxName(){const d=new Date();return 'Quiz Raporu '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx'}
+function dlXlsx(rows,roster,mrows){dlU8(buildXlsx(rows,roster,mrows),xlsxName())}
 function dlU8(u8,nm){
   const b=new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();
@@ -3532,6 +3552,59 @@ async function fetchAllMRows(){
 async function makeReport(){
   if(TQ.code){await pushLog();await pushMLog();const rows=await fetchAllRows(),mrows=await fetchAllMRows();dlXlsx(rows,H.roster,mrows);return rows.length+mrows.length}
   const rows=H.rows.map(r=>r.concat('g'+H.gid));dlXlsx(rows,H.roster,H.mrows);return rows.length+H.mrows.length;
+}
+
+// ---- oyun bitince arka planda rapor ----
+// "Oyunu bitir" → sonuç ekranı hemen açılır; Excel arka planda hazırlanır, düğme "Rapor hazır · İndir" olur.
+function repBtnHTML(){
+  const st=H.rep?H.rep.st:'idle';
+  if(st==='ready')return `<button class="btn y" id="repb" data-a="hrep">✅ Rapor hazır · İndir</button>`;
+  if(st==='busy')return `<button class="btn ghost" id="repb" data-a="hrep">⏳ Rapor hazırlanıyor…</button>`;
+  if(st==='err')return `<button class="btn ghost" id="repb" data-a="hrep">⚠️ Rapor · tekrar dene</button>`;
+  if(st==='none')return `<button class="btn ghost" id="repb" data-a="hrep">📊 Rapor · kayıt yok</button>`;
+  return `<button class="btn ghost" id="repb" data-a="hrep">📊 Rapor (Excel)</button>`;
+}
+function repUpd(){const b=$('#repb');if(b&&MODE==='host'&&H.phase==='end')b.outerHTML=repBtnHTML()}
+function repReset(){H.rep=null;repUpd()}
+function repSave(){
+  const r=H.rep;if(!r||r.st!=='ready')return false;
+  dlU8(r.u8,r.name);toast(r.local?'Rapor indirildi (sadece bu ders)':'Rapor indirildi');return true;
+}
+function repPrep(want,delay){
+  if(H.rep&&H.rep.st==='busy'){if(want){H.rep.want=true;if(H.rep.go)H.rep.go()}return H.rep.p}
+  if(H.rep&&(H.rep.st==='ready'||H.rep.st==='none'))return Promise.resolve(H.rep);
+  const rep=H.rep={st:'busy',want:!!want},t0=Date.now();
+  rep.p=(async()=>{
+    try{
+      const loc=()=>[H.rows.map(r=>r.concat('g'+H.gid)),H.mrows.slice()];
+      let rows,mrows;
+      // 1) ağ: kayıtları çek (işlemciyi yormaz)
+      if(TQ.code){
+        try{await pushLog();await pushMLog();[rows,mrows]=await Promise.all([fetchAllRows(),fetchAllMRows()])}
+        catch(e){[rows,mrows]=loc();rep.local=true}
+      }else{[rows,mrows]=loc();rep.local=true}
+      if(H.rep!==rep)return rep;
+      // 2) ağır iş: konfeti/podyum animasyonu bitene kadar bekle (öğretmen dokunduysa hemen başla)
+      const w=(delay||0)-(Date.now()-t0);
+      if(w>0&&!rep.want)await new Promise(r=>{rep.go=r;setTimeout(r,w)});
+      rep.go=null;
+      if(H.rep!==rep)return rep;
+      rep.n=rows.length+mrows.length;rep.name=xlsxName();
+      if(rep.n){const u8=await buildXlsxAsync(rows,H.roster,mrows);if(H.rep!==rep)return rep;rep.u8=u8;rep.st='ready'}else rep.st='none';
+    }catch(e){console.warn(e);rep.st='err'}
+    if(H.rep!==rep)return rep;
+    repUpd();
+    if(rep.want){rep.want=false;if(rep.st==='ready')repSave();else if(rep.st==='none')toast('Henüz kayıt yok');else toast('Rapor alınamadı')}
+    return rep;
+  })();
+  return rep.p;
+}
+function repDownload(){
+  const r=H.rep;
+  if(r&&r.st==='ready'){repSave();return}
+  if(r&&r.st==='none'){toast('Henüz kayıt yok');return}
+  if(r&&r.st==='busy'){r.want=true;if(r.go)r.go();toast('Rapor hazırlanıyor, hazır olunca inecek…');return}
+  toast('Rapor hazırlanıyor…');repPrep(true);repUpd();
 }
 
 // ---- öğretmen paneli ----
@@ -3647,7 +3720,7 @@ function hostStart(){
     if(H.status==='connecting'){clearTimeout(H.conTo);H.status='error';H.err=(ERRS[e.type]||'Bağlantı hatası.')+(e.type==='server-error'||e.type==='socket-error'||e.type==='network'?' Okul ağı bağlantı sitesini (firebasedatabase.app) engelliyor olabilir.':'');render()}
   });
 }
-function hostStop(){clearInterval(H.timer);mgKill();clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
+function hostStop(){clearInterval(H.timer);mgKill();H.rep=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
 
 function onConn(c){
   c.on('data',m=>{try{onMsg(c,m)}catch(e){console.warn(e)}});
@@ -3830,7 +3903,7 @@ function pickN(all,n){
   return idx.map(i=>all[i]);
 }
 function startGame(){
-  H.gid=Date.now();H.rows=[];H.fxQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();
+  H.gid=Date.now();H.rows=[];H.fxQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
   if(!onl().length)return;H.mgT0=Date.now();
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
   const base=pickN(buildLadder(),H.set.n);
@@ -3917,12 +3990,14 @@ function reveal(){
   if(H.ev.say)setTimeout(()=>{if(H.phase==='rev')say(H.ev.say)},500);
 }
 function endGame(){
+  if(H.phase==='mg'&&H.mg){if(H.mg.ph==='play'){try{mgFinish()}catch(e){console.warn(e)}}mgKill()}
   clearInterval(H.timer);H.phase='end';ranked();pushLog();
+  H.rep=null;repPrep(false,4500);
   plist().forEach(p=>p.online&&sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
   render();beep(SND.win);confetti();
 }
 function toLobby(){
-  mgKill();H.phase='lobby';H.q=null;plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
+  mgKill();H.rep=null;H.phase='lobby';H.q=null;plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
   plist().filter(p=>!p.online).forEach(p=>{releaseUid(p.uid);H.players.delete(p.uid)});
   bcast({t:'lobby'});render();
 }
@@ -4106,7 +4181,7 @@ function endHTML(){
   return `<div class="bq en"><div class="en-t">🏁 Oyun bitti!</div>
   <div class="en-body"><div class="podium">${pod||'<div class="empty">Oyuncu yok</div>'}</div>
   <div class="cls2"><div class="lb-h">🏫 Sınıflar (ortalama puan)</div>${cl.map((x,i)=>`<div class="cr"><b>${x.c}</b><div class="cbar"><i style="width:${Math.max(6,x.avg/mx*100)}%" class="${i===0?'top':''}"></i></div><span>${x.avg}</span><small>${x.n} öğr.</small></div>`).join('')||'<div class="empty">—</div>'}</div></div>
-  <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button><button class="btn ghost" data-a="hrep">📊 Rapor (Excel)</button><button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button><span class="sp"></span><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
+  <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button>${repBtnHTML()}<button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button><span class="sp"></span><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
 }
 // kısmi güncelleme
 function upd(){
@@ -4494,7 +4569,7 @@ function mgFinish(){
     ms.forEach(m=>H.mrows.push([ts,m.cls,m.no||'',m.rn,M.game.id,x.w,x.d,x.l,x.pts,mid]));
     const t=H.mgAll.get(x.uid)||{w:0,d:0,l:0,pts:0};t.w+=x.w;t.d+=x.d;t.l+=x.l;t.pts+=x.pts;H.mgAll.set(x.uid,t);
   });
-  pushMLog();
+  pushMLog();H.rep=null;
   plist().forEach(p=>{if(p.online)mgEndMsg(M,p)});
   render();beep(SND.win);confetti(26);
 }
@@ -4514,7 +4589,7 @@ function mgBack(){
   clearInterval(H.mgTimer);H.mgTimer=null;
   if(M.ph!=='menu')H.mgT0=Date.now();
   else if(M.due)H.mgT0=Date.now()-Math.max(0,H.set.mg-5)*60000;
-  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();
+  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();if(back==='end')repPrep(false,2500);
   plist().forEach(p=>{if(!p.online)return;if(back==='rev'){ranked();sendSafe(p.conn,Object.assign(resMsg(p),{re:1}))}else sendState(p)});
   render();
 }
@@ -4552,7 +4627,7 @@ function mgResultHTML(M){
   return `<div class="bq en"><div class="en-t">🏁 ${esc(M.game.n)} bitti!</div>
   <div class="en-body"><div class="podium">${pod||'<div class="empty">Maç oynanmadı</div>'}</div>
   <div class="cls2 mgl2"><div class="lb-h">🏆 Bu molanın puanları</div><div class="mgnote">Quiz puanından ayrı tutulur</div>${list||'<div class="empty">—</div>'}</div></div>
-  <div class="bq-foot"><span class="sp"></span><button class="btn go" data-a="mgback">Derse dön ▶</button></div></div>`;
+  <div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn go" data-a="mgback">Derse dön ▶</button></div></div>`;
 }
 
 // ---------- DÜELLO (kılıç ve kalkan) ----------
@@ -4865,7 +4940,7 @@ function act(a,el,ev){
     case'mgvote':if(P.scr==='mg'&&P.mg&&P.mg.ph==='menu'){P.mg.v=d.g;sendSafe(P.conn,{t:'mgv',g:d.g});render()}break;
     case'mgdir':mgPick(+d.d);break;
     case'hear':if(H.q)say(sayText(ITEMS[H.q.id]));break;
-    case'endg':if(Date.now()-H.endArm<4000){H.endArm=0;endGame()}else{H.endArm=Date.now();render();setTimeout(()=>{if(H.phase==='q'||H.phase==='rev')render()},4100)}break;
+    case'endg':if(Date.now()-H.endArm<4000){H.endArm=0;endGame()}else{H.endArm=Date.now();render();setTimeout(()=>{if(H.phase==='q'||H.phase==='rev'||(H.phase==='mg'&&H.mg&&H.mg.ph==='result'))render()},4100)}break;
     case'again':toLobby();break;
     case'menu':H.menu={where:d.w,k:null};render();break;
     case'mclose':H.menu=null;render();break;
@@ -4902,7 +4977,7 @@ function act(a,el,ev){
     case'tclr':{if(Date.now()-TPN.armClr<4000){TPN.armClr=0;Promise.all([FBX.del(tp()+'/logs'),FBX.del(tp()+'/mlogs')]).then(()=>{TPN.msg='Tüm kayıtlar silindi.';render()}).catch(()=>{TPN.msg='Silinemedi.';render()})}else{TPN.armClr=Date.now();render();setTimeout(()=>{if(TPN.on)render()},4100)}break}
     case'tpw':{if(!(CLASSES.some(c=>(H.roster[c]||[]).length))){TPN.msg='Önce Excel listesini yükle.';render();break}dlU8(pwSheet(H.roster,TPN.sur),'Sifre Listesi.xlsx');break}
     case'tdiag':{TPN.diag='Test ediliyor…';render();connDiag().then(r=>{TPN.diag=r;render()});break}
-    case'hrep':{toast('Rapor hazırlanıyor…');makeReport().then(n=>toast(n?'Rapor indirildi':'Kayıt yok')).catch(e=>toast('Rapor alınamadı'));break}
+    case'hrep':repDownload();break;
     case'pick':if(P.scr==='q'&&!P.ui.over)pSend({i:+d.i});break;
     case'tile':if(P.scr==='q'&&!P.ui.over&&!P.ui.ch.includes(+d.i)){P.ui.ch.push(+d.i);render()}break;
     case'un':if(P.scr==='q'&&!P.ui.over){P.ui.ch=P.ui.ch.filter(x=>x!==+d.i);render()}break;
