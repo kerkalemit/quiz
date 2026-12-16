@@ -3859,6 +3859,7 @@ function teacherHTML(){
   <textarea id="tt" rows="8" placeholder="Her satır: no;ad;şifre">${esc(ta)}</textarea>
   <div class="tp-r"><button class="btn go" data-a="tsave">${c} listesini kaydet</button><span class="tp-n">${c}: ${cnt} öğrenci</span></div></details></div>
   <div class="tp-s"><div class="tp-l">3 · Rapor</div><div class="tp-r"><button class="btn y" data-a="trep">📊 Excel raporunu indir</button><button class="btn ghost" data-a="tclr">${Date.now()-TPN.armClr<4000?'Emin misin? Tekrar dokun':'🗑️ Tüm kayıtları sil'}</button></div></div>`:''}
+  ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?hwTeacherHTML():''}
   <div class="tp-s"><div class="tp-l">🔌 Bağlantı testi</div><div class="tp-r"><button class="btn ghost" data-a="tdiag">Bu cihazda test et</button></div>${TPN.diag?`<pre class="tp-pre">${esc(TPN.diag)}</pre>`:''}</div>
   ${TPN.msg?`<div class="tp-m">${esc(TPN.msg)}</div>`:''}</div>`;
 }
@@ -5227,13 +5228,15 @@ const FOLDERS=[
   {id:'5',n:'5. sınıf',num:'5'},
   {id:'6',n:'6. sınıf',num:'6'},
   {id:'7',n:'7. sınıf',num:'7'},
-  {id:'mini',n:'Mini oyunlar',e:'🎮'}
+  {id:'mini',n:'Mini oyunlar',e:'🎮'},
+  {id:'odev',n:'Ev ödevi',e:'📚'}
 ];
 const fIcon=f=>f.num?`<span class="fo-e fo-num">${f.num}</span>`:`<span class="fo-e">${f.e}</span>`;
 const QUIZZES=[];
 // Alt klasörler: parent = üst klasörün id'si. İçindeki oyunlar LINKS'ten gelir (ayrı bir HTML sayfası, uygulama içinde açılır).
 const SUBFOLDERS=[{id:'6-mini',parent:'6',n:'Mini games',e:'🎮'}];
 const LINKS=[
+  {id:'odev-deneme',folder:'odev',e:'🧪',n:'Ödev denemesi (test)',d:'3 soruluk deneme · sistemi denemek için',url:'games/odev-deneme.html'},
   {id:'zeit-wetter-kleidung',folder:'6-mini',e:'🕒',n:'Zeit, Wetter & Kleidung',d:'Sınıf meydan okuması · saat, günler, aylar, mevsimler, hava durumu, kıyafet · 40 soru',url:'games/zeit-wetter-kleidung.html'}
 ];
 const LIB={open:null};
@@ -5245,12 +5248,13 @@ const linksOf=id=>LINKS.filter(l=>l.folder===id);
 function libHTML(){
   return `<div class="fo-grid">${FOLDERS.map(f=>{
     const n=folderItems(f.id).length,sn=subsOf(f.id).length;
-    const k=f.id==='mini'?(n?n+' oyun':''):[sn?sn+' klasör':'',n?n+' quiz':''].filter(Boolean).join(' · ');
+    const k=f.id==='odev'?(linksOf('odev').length?linksOf('odev').length+' ödev':''):f.id==='mini'?(n?n+' oyun':''):[sn?sn+' klasör':'',n?n+' quiz':''].filter(Boolean).join(' · ');
     return `<button class="fo-card" data-a="lopen" data-f="${f.id}">${fIcon(f)}<span class="fo-n">${esc(f.n)}</span><span class="fo-k">${k||'Henüz boş'}</span></button>`;
   }).join('')}</div>`;
 }
 function folderHTML(id){
   const f=folderOf(id);if(!f){LIB.open=null;return homeHTML()}
+  if(id==='odev')return hwHTML();
   const its=folderItems(id);
   const subs=subsOf(id).map(x=>`<button class="fo-item" data-a="lopen" data-f="${esc(x.id)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${linksOf(x.id).length} oyun</span></button>`).join('');
   const lks=linksOf(id).map(x=>`<button class="fo-item" data-a="lgame" data-u="${esc(x.url)}" data-n="${esc(x.n)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${esc(x.d||'')}</span></button>`).join('');
@@ -5707,6 +5711,127 @@ async function fetchAllBRows(){
   return rows;
 }
 
+// ===== HW:BEGIN Ev ödevi: şifre doğrulama (token), giriş, sonuç kaydı, öğretmen raporu =====
+// Şifre listesi çocuklara hiç gönderilmez. Telefon "sınıf|no|şifre"den bir kod (token) üretir ve
+// hw/who/<sınıf>/<no>/<token> yolunu okumayı dener: yol varsa şifre doğrudur (içinde ilk ad yazar).
+// Sonuçlar hw/res/<ödev>/<sınıf>/<no>/<token> yoluna yazılır; Firebase kuralları aynı yolun var olduğunu kontrol eder.
+const HW={cls:'',no:'',tok:'',name:'',msg:'',busy:false,done:{},cur:'',fail:0,lock:0};
+try{const s=JSON.parse(sessionStorage.getItem('hq.hw')||'null');if(s&&s.tok){HW.cls=s.cls;HW.no=s.no;HW.tok=s.tok;HW.name=s.name}}catch(e){}
+const hwNo=s=>String(s==null?'':s).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,6);
+async function hwToken(cls,no,pw){
+  const b=new TextEncoder().encode('hq1|'+cls+'|'+hwNo(no)+'|'+String(pw).trim());
+  const d=await crypto.subtle.digest('SHA-256',b);
+  return Array.from(new Uint8Array(d)).slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+// öğretmen: sınıf listesinden giriş kodlarını üretip yayınlar (sadece ilk ad + kod, soyad yok)
+async function hwPublish(roster){
+  const who={};let n=0;
+  for(const c of CLASSES){
+    for(const x of (roster[c]||[])){
+      const no=hwNo(x.no);if(!no||!x.pw||!x.n)continue;
+      const t=await hwToken(c,no,x.pw);
+      (who[c]=who[c]||{});(who[c][no]=who[c][no]||{});who[c][no][t]=String(x.n).slice(0,24);n++;
+    }
+  }
+  const r=await FBX.put('hw/who',who);
+  if(!r.ok)throw new Error('http '+r.status);
+  return n;
+}
+async function hwLogin(cls,no,pw){
+  if(Date.now()<HW.lock)throw new Error('Çok fazla yanlış deneme. '+Math.ceil((HW.lock-Date.now())/1000)+' saniye bekle.');
+  const n=hwNo(no);
+  if(!/^[5-7][A-E]$/.test(cls)||!n)throw new Error('Sınıfı ve numarayı kontrol et.');
+  const tok=await hwToken(cls,n,pw);
+  let name;
+  try{name=await FBX.get('hw/who/'+cls+'/'+n+'/'+tok)}catch(e){throw new Error('Bağlanılamadı. İnternetini kontrol edip tekrar dene.')}
+  if(!name||typeof name!=='string'){HW.fail++;if(HW.fail>=5){HW.fail=0;HW.lock=Date.now()+30000}throw new Error('Numara ya da şifre yanlış.')}
+  HW.fail=0;HW.cls=cls;HW.no=n;HW.tok=tok;HW.name=name;HW.msg='';
+  try{sessionStorage.setItem('hq.hw',JSON.stringify({cls:cls,no:n,tok:tok,name:name}))}catch(e){}
+}
+function hwLogout(){
+  HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};
+  try{sessionStorage.removeItem('hq.hw')}catch(e){}
+}
+const hwPath=id=>'hw/res/'+id+'/'+HW.cls+'/'+HW.no+'/'+HW.tok;
+const hwLinks=()=>LINKS.filter(l=>l.folder==='odev');
+async function hwLoadStatus(){
+  if(!HW.tok)return;
+  for(const l of hwLinks()){try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}
+  if(MODE==='home'&&LIB.open==='odev'&&!TPN.on)render();
+}
+// ödev uygulaması (iframe) bitince parent.postMessage({hq:'hw-done',score:8,total:10,wrong:[...]}) gönderir
+async function hwSave(m){
+  const id=HW.cur;if(!HW.tok||!id)return false;
+  const total=Math.min(10000,Math.max(1,Math.round(+m.total||0)));
+  const score=Math.min(total,Math.max(0,Math.round(+m.score||0)));
+  let old=null;try{old=await FBX.get(hwPath(id))}catch(e){}
+  if(old&&typeof old!=='object')old=null;
+  const now=Date.now();
+  const rec={n:Math.min(999,((old&&+old.n)||0)+1),best:Math.max(score,(old&&+old.best)||0),last:score,total:total,ts:now,first:(old&&+old.first)||now};
+  if(m.wrong!=null){try{rec.wrong=(typeof m.wrong==='string'?m.wrong:JSON.stringify(m.wrong)).slice(0,3900)}catch(e){}}
+  const r=await FBX.put(hwPath(id),rec);
+  if(!r.ok)throw new Error('http '+r.status);
+  HW.done[id]=rec;
+  return rec;
+}
+window.addEventListener('message',e=>{
+  try{
+    if(e.origin!==location.origin)return;
+    const m=e.data;if(!m||m.hq!=='hw-done')return;
+    const f=document.querySelector('#gmOv iframe');if(!f||e.source!==f.contentWindow)return;
+    hwSave(m).then(r=>{if(r)toast('✅ Ödevin kaydedildi: '+r.last+'/'+r.total)}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
+  }catch(x){}
+});
+function hwDue(l){return l&&l.due?new Date(l.due+'T23:59:59+03:00').getTime():0}
+const hwFmt=t=>{if(!t)return '';const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
+function hwHTML(){
+  const f=folderOf('odev');
+  const head=`<div class="fo-head"><button class="btn ghost" data-a="lback">← Geri</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}</div><span class="fo-sp"></span></div>`;
+  if(!HW.tok){
+    return `<div class="fo-page">${head}<div class="tp"><div class="tp-s"><div class="tp-l">Giriş yap</div>
+    <div class="tp-r"><select id="hc">${['','5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'].map(c=>`<option value="${c}"${c===HW.cls?' selected':''}>${c||'Sınıfın'}</option>`).join('')}</select>
+    <input id="hn" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Okul numaran" value="${esc(HW.no)}">
+    <input id="hp" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Şifren"><button class="btn go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?'Kontrol ediliyor…':'Giriş'}</button></div>
+    <div class="tp-n">Şifreni öğretmenin verdi. Canlı quizdeki şifrenle aynıdır.</div>${HW.msg?`<div class="tp-m">${esc(HW.msg)}</div>`:''}</div></div></div>`;
+  }
+  const ls=hwLinks();
+  const rows=ls.map(l=>{
+    const r=HW.done[l.id],due=hwDue(l);
+    const st=r?`✅ Yapıldı · en iyi ${r.best}/${r.total}`:(due&&Date.now()>due?'⏰ Süre geçti':'📝 Yapılacak');
+    return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)}${l.due?' · son gün '+esc(l.due.split('-').reverse().join('.')):''}</span></button>`;
+  }).join('');
+  return `<div class="fo-page">${head}<div class="tp-n" style="padding:.4rem 1rem">Merhaba <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · <button class="btn ghost" data-a="hwout">Çıkış</button></div>
+  ${ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">Şimdilik ödev yok</div><div class="fo-es">Öğretmenin ödev verince burada görünecek.</div></div>`}</div>`;
+}
+// öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)
+async function hwFetch(id){
+  const o=(await FBX.get('hw/res/'+id))||{};
+  const l=LINKS.find(x=>x.id===id)||{},due=hwDue(l);
+  const rows=[],lines=[];
+  CLASSES.forEach(c=>{
+    const list=(H.roster[c]||[]).slice();if(!list.length)return;
+    let done=0;const miss=[];
+    list.forEach(x=>{
+      const no=hwNo(x.no),m=(o[c]||{})[no];
+      const rec=m?Object.values(m).filter(v=>v&&typeof v==='object').sort((a,b)=>(b.ts||0)-(a.ts||0))[0]:null;
+      let durum='Yapmadı';
+      if(rec){done++;durum=(due&&rec.first>due)?'Geç yaptı':'Yaptı'}else miss.push(no+' '+x.n);
+      rows.push([c,x.no||'',x.n,durum,rec?rec.best:'',rec?rec.last:'',rec?rec.total:'',rec?rec.n:'',rec?hwFmt(rec.first):'',rec?hwFmt(rec.ts):'']);
+    });
+    lines.push(c+': '+done+'/'+list.length+' yaptı'+(miss.length?'\n   Yapmayanlar: '+miss.join(', '):''));
+  });
+  return{rows:rows,txt:(l.n||id)+(l.due?' · son gün '+l.due.split('-').reverse().join('.'):'')+'\n'+(lines.join('\n')||'Sınıf listesi yok.')};
+}
+function hwTeacherHTML(){
+  const ls=hwLinks();
+  return `<div class="tp-s"><div class="tp-l">4 · Ev ödevi</div>
+  <div class="tp-n">Öğrenciler ana ekrandaki <b>Ev ödevi</b> klasöründe sınıf, numara ve şifreyle girer. Öğrenci listesi ya da şifre değişince bu düğmeye bas.</div>
+  <div class="tp-r"><button class="btn y" data-a="hwpub">📚 Ödev girişini güncelle</button></div>
+  ${ls.length?`<div class="tp-r"><select id="hws">${ls.map(l=>`<option value="${esc(l.id)}"${l.id===TPN.hwSel?' selected':''}>${esc(l.n)}</option>`).join('')}</select><button class="btn ghost" data-a="hwrep">Sonuçları göster</button><button class="btn ghost" data-a="hwxls">📊 Excel</button></div>`:'<div class="tp-n">Henüz ödev eklenmedi.</div>'}
+  ${TPN.hwTxt?`<pre class="tp-pre">${esc(TPN.hwTxt)}</pre>`:''}</div>`;
+}
+// ===== HW:END =====
+
 // ---- Klasördeki ayrı HTML oyunlarını (LINKS) uygulamanın üstünde açar ----
 function gameOpen(url,name){
   if(!url||document.getElementById('gmOv'))return;
@@ -5728,6 +5853,15 @@ function act(a,el,ev){
     case'lopen':LIB.open=d.f;render();break;
     case'lback':{const f=folderOf(LIB.open);LIB.open=f&&f.parent||null;render();break}
     case'lgame':gameOpen(d.u,d.n);break;
+    case'hwgame':HW.cur=d.id;gameOpen(d.u,d.n);break;
+    case'hwlogin':{const c=($('#hc')||{}).value||'',n=(($('#hn')||{}).value||''),p=(($('#hp')||{}).value||'').trim();HW.cls=c;HW.no=hwNo(n);
+      if(!c||!hwNo(n)||!p){HW.msg='Sınıfını, numaranı ve şifreni yaz.';render();break}
+      HW.busy=true;HW.msg='';render();
+      hwLogin(c,n,p).then(()=>{HW.busy=false;render();hwLoadStatus()}).catch(e=>{HW.busy=false;HW.msg=String(e&&e.message||e);render()});break}
+    case'hwout':hwLogout();render();break;
+    case'hwpub':{TPN.msg='Ödev girişi güncelleniyor…';render();hwPublish(H.roster).then(n=>{TPN.msg='Ödev girişi hazır: '+n+' öğrenci.';render()}).catch(e=>{TPN.msg='Güncellenemedi: '+(e&&e.message||e);render()});break}
+    case'hwrep':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Sonuçlar alınıyor…';render();hwFetch(id).then(r=>{TPN.hwTxt=r.txt;TPN.msg='';render()}).catch(e=>{TPN.msg='Sonuçlar alınamadı: '+(e&&e.message||e);render()});break}
+    case'hwxls':{const id=($('#hws')||{}).value;if(!id)break;TPN.hwSel=id;TPN.msg='Excel hazırlanıyor…';render();hwFetch(id).then(r=>{const d=new Date();dlU8(xlsxFromSheets([['Ödev',['Sınıf','No','Ad','Durum','En iyi','Son','Toplam','Deneme','İlk tarih','Son tarih'],r.rows,[8,8,22,12,8,8,8,8,17,17]]]),'Odev '+id+' '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx');TPN.hwTxt=r.txt;TPN.msg='Excel indirildi.';render()}).catch(e=>{TPN.msg='Excel alınamadı: '+(e&&e.message||e);render()});break}
     case'lquiz':libStart(d.q);break;
     case'msolo0':soloStart(d.g);break;
     case'msolo':if(H.phase==='mg'&&H.mg&&H.mg.ph==='result')mgBack();soloGo();break;
@@ -5811,7 +5945,7 @@ function act(a,el,ev){
     case'tcode':{const v=cleanCode(($('#tc')||{}).value);if(v.length<4){TPN.msg='Kod en az 4 harf/rakam olmalı.';render();break}TQ.code=v;try{localStorage.setItem('dr6q.tcode',v)}catch(e){}TPN.msg='Kod kaydedildi.';TPN.draft={};render();loadRoster().then(()=>{if(TPN.on)render()});break}
     case'tcls':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;TPN.cls=d.c;render();break}
     case'tsave':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;const o={};CLASSES.forEach(c=>{const arr=TPN.draft[c]!=null?parseRoster(TPN.draft[c]):(H.roster[c]||[]);if(arr.length)o[c]=arr});
-      TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
+      TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;hwPublish(o).catch(()=>{});TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
     case'trep':{TPN.msg='Rapor hazırlanıyor…';render();(async()=>{try{const rows=await fetchAllRows(),mrows=await fetchAllMRows(),brows=await fetchAllBRows();if(!rows.length&&!mrows.length&&!brows.length){TPN.msg='Henüz kayıtlı oyun yok.';render();return}dlXlsx(rows,H.roster,mrows,brows);TPN.msg='Rapor indirildi ('+rows.length+' kayıt'+(mrows.length?', '+mrows.length+' mini oyun satırı':'')+(brows.length?', '+brows.length+' davranış notu':'')+').';render()}catch(e){TPN.msg='Rapor alınamadı: '+(e&&e.message||e);render()}})();break}
     case'tclr':{if(Date.now()-TPN.armClr<4000){TPN.armClr=0;Promise.all([FBX.del(tp()+'/logs'),FBX.del(tp()+'/mlogs'),FBX.del(tp()+'/blogs')]).then(()=>{TPN.msg='Tüm kayıtlar silindi.';render()}).catch(()=>{TPN.msg='Silinemedi.';render()})}else{TPN.armClr=Date.now();render();setTimeout(()=>{if(TPN.on)render()},4100)}break}
     case'tpw':{if(!(CLASSES.some(c=>(H.roster[c]||[]).length))){TPN.msg='Önce Excel listesini yükle.';render();break}dlU8(pwSheet(H.roster,TPN.sur),'Sifre Listesi.xlsx');break}
@@ -5864,7 +5998,7 @@ document.addEventListener('change',async e=>{
     const r=importSheets(readXlsx(u8),H.roster);
     if(!r.n){TPN.msg='Öğrenci bulunamadı. Sütun başlıkları: Sınıf, No, Ad, Soyad.';render();return}
     const merged=Object.assign({},H.roster,r.out);
-    const res=await FBX.put(tp()+'/roster',JSON.stringify(merged));if(!res.ok)throw new Error('kaydedilemedi');
+    const res=await FBX.put(tp()+'/roster',JSON.stringify(merged));if(!res.ok)throw new Error('kaydedilemedi');hwPublish(merged).catch(()=>{});
     H.roster=merged;TPN.sur=r.sur;TPN.draft={};
     TPN.msg=r.n+' öğrenci yüklendi'+(r.skip?' ('+r.skip+' satır atlandı)':'')+'. Şifre listesi indiriliyor.';render();
     dlU8(pwSheet(H.roster,r.sur),'Sifre Listesi.xlsx');

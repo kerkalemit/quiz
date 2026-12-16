@@ -6,11 +6,9 @@
       "$room": {
         ".read": "auth != null && auth.uid === 'OGRETMEN_UID_BURAYA'",
         ".write": "auth != null && auth.uid === 'OGRETMEN_UID_BURAYA'",
-
         "h": {
           ".read": "auth != null"
         },
-
         "up": {
           "$sid": {
             "$k": {
@@ -19,24 +17,67 @@
             }
           }
         },
-
         "dn": {
           "$sid": {
             ".read": "auth != null && $sid.beginsWith(auth.uid + '_')"
           }
         },
-
         "hb": {
           "$sid": {
             ".write": "auth != null && root.child('rooms').child($room).child('h').exists() && $sid.beginsWith(auth.uid + '_')",
             ".validate": "newData.isNumber()"
           }
         },
-
         "t": {
           ".read": "auth != null",
           ".write": "auth != null && $room.beginsWith('diag-')",
           ".validate": "newData.val() === 1"
+        },
+        "who": {
+          "$cls": {
+            "$no": {
+              "$token": {
+                ".read": "auth != null && $room === 'hw'"
+              }
+            }
+          }
+        },
+        "res": {
+          "$hw": {
+            "$cls": {
+              "$no": {
+                "$token": {
+                  ".read": "auth != null && $room === 'hw' && root.child('rooms').child('hw').child('who').child($cls).child($no).child($token).exists()",
+                  ".write": "auth != null && $room === 'hw' && root.child('rooms').child('hw').child('who').child($cls).child($no).child($token).exists()",
+                  ".validate": "$hw.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['n','best','last','total','ts'])",
+                  "n": {
+                    ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999"
+                  },
+                  "best": {
+                    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+                  },
+                  "last": {
+                    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+                  },
+                  "total": {
+                    ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10000"
+                  },
+                  "ts": {
+                    ".validate": "newData.isNumber()"
+                  },
+                  "first": {
+                    ".validate": "newData.isNumber()"
+                  },
+                  "wrong": {
+                    ".validate": "newData.isString() && newData.val().length < 4000"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }
