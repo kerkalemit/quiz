@@ -239,6 +239,17 @@ html.play .pj>.btn.ghost,html.play .center>.btn.ghost{margin-top:.8rem}
 .gml{display:flex;flex-direction:column;gap:.4rem;width:100%;max-width:24rem;margin:.4rem 0}
 .gmr{display:flex;align-items:center;justify-content:space-between;background:#ffffff1c;border-radius:1rem;padding:.4rem .5rem .4rem .9rem;font-weight:800}
 .gmr small{opacity:.7;margin-right:.3rem}.gmr button{border:0;background:#ffffff26;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1rem}
+
+.pres.good.fx{animation:flashg .7s ease-out}.pres.bad.fx{animation:shake .5s}.pres.near.fx{animation:flashn .6s}
+.pres.fx .rt{animation:bigpop .6s cubic-bezier(.2,1.7,.4,1)}.pres.good.fx .rp{animation:bigpop .6s .15s cubic-bezier(.2,1.7,.4,1) both;text-shadow:0 0 1.4rem #fde68a99}
+@keyframes bigpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes flashg{0%{filter:brightness(2.2)}100%{filter:none}}@keyframes flashn{0%{filter:brightness(1.7)}100%{filter:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-.7rem)}40%{transform:translateX(.7rem)}60%{transform:translateX(-.5rem)}80%{transform:translateX(.4rem)}}
+.combo{font-size:2rem;font-weight:900;color:#fff;background:linear-gradient(90deg,#f97316,#ef4444,#f97316);background-size:200% 100%;border-radius:99px;padding:.2rem 1.2rem;animation:bigpop .5s .3s both,sheen 1.2s linear infinite;box-shadow:0 0 1.6rem #f9731699}
+@keyframes sheen{to{background-position:-200% 0}}
+.bdgs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.bdg{font-weight:800;font-size:1rem;border-radius:99px;padding:.2rem .8rem;background:#ffffff2b;animation:bigpop .5s both}.bdg.b1{animation-delay:.45s;background:#facc1540}.bdg.b2{animation-delay:.6s;background:#38bdf840}.bdg.b3{animation-delay:.75s;background:#fbbf2466}
+.cheer{font-size:1.15rem;font-weight:800;opacity:.95;max-width:20rem}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3520,7 +3531,7 @@ function ranked(){
   const a=plist().sort((x,y)=>y.score-x.score||x.name.localeCompare(y.name,'tr'));
   let r=0,pv=null;a.forEach((p,i)=>{if(p.score!==pv){r=i+1;pv=p.score}p.rank=r});return a;
 }
-function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',info:!!(H.q&&ACTT.has(H.q.t))}}
+function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',fast:!!(p.last&&p.last.ok&&p.ans&&typeof p.ans.el==='number'&&p.ans.el<H.T*.3),info:!!(H.q&&ACTT.has(H.q.t))}}
 function sendState(p){
   if(H.phase==='lobby')sendSafe(p.conn,{t:'lobby'});
   else if(H.phase==='q'){
@@ -3577,7 +3588,7 @@ function pickN(all,n){
   return idx.map(i=>all[i]);
 }
 function startGame(){
-  H.gid=Date.now();H.rows=[];
+  H.gid=Date.now();H.rows=[];H.fxQ=-9;
   if(!onl().length)return;
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
   const base=pickN(buildLadder(),H.set.n);
@@ -3746,9 +3757,9 @@ function addAct(spec){
 
 // ===== TAHTA görünümleri =====
 let MODE=QS.get('k')?'play':'home';
-function confetti(n){
+function confetti(n,sm){
   const E=['🎉','⭐','✨','🎊','🏆','🌟'];
-  for(let i=0;i<(n||40);i++){const s=document.createElement('span');s.className='cf';s.textContent=pickOne(E);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.2+Math.random()*2.2)+'s';s.style.animationDelay=(Math.random()*.8)+'s';s.style.fontSize=(2+Math.random()*2)+'rem';document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}
+  for(let i=0;i<(n||40);i++){const s=document.createElement('span');s.className='cf';s.textContent=pickOne(E);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.2+Math.random()*2.2)+'s';s.style.animationDelay=(Math.random()*.8)+'s';s.style.fontSize=(sm?(.8+Math.random()*.9):(2+Math.random()*2))+'rem';document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}
 }
 function render(){
   const wide=innerWidth>innerHeight*1.1;
@@ -3757,6 +3768,7 @@ function render(){
   app.style.overflowY=(MODE==='home')?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
+  if(MODE==='host'&&H.phase==='rev'&&H.fxQ!==H.qi){H.fxQ=H.qi;const a=plist().filter(p=>p.ans),ok=a.filter(p=>p.last&&p.last.ok).length;if(a.length>=2&&ok/a.length>=.7)confetti(22)}
 }
 function homeHTML(){
   if(TPN.on)return teacherHTML();
@@ -3987,7 +3999,7 @@ function pMsg(m){
       if(P.scr==='vote'&&P.vote&&P.vote.n===m.n){P.tEnd=performance.now()+m.left*1000;break}
       P.vote=m;P.ui=freshP();P.scr='vote';P.tEnd=performance.now()+m.left*1000;P.lost=false;render();break;
     case'got':if(P.scr==='q'||P.scr==='vote'){P.scr='got';render()}break;
-    case'res':P.res=m;P.scr='res';P.lost=false;render();try{navigator.vibrate&&navigator.vibrate(m.ok?[30,40,30]:90)}catch(e){}break;
+    case'res':m.up=(P.prevRank&&m.rank<P.prevRank)?P.prevRank-m.rank:0;P.prevRank=m.rank;P.res=m;P.scr='res';P.lost=false;render();rewardFx(m);try{navigator.vibrate&&navigator.vibrate(m.ok?[30,40,30]:90)}catch(e){}break;
     case'end':P.end=m;P.scr='end';render();break;
   }
 }
@@ -4054,12 +4066,25 @@ function qPlayHTML(){
   }
   return `<div class="pq"><div class="ptop"><span>Soru <b>${q.n+1}</b>/${q.N}</span><span class="ptn" id="ptn">${Math.ceil(q.left)}</span></div><div class="pbar"><i id="pb"></i></div>${card}${u.over?`<div class="over">⏰ Süre doldu</div>`:''}${ans}</div>`;
 }
+const CHEER=['Olsun, bir sonrakini yakalarsın! 💪','Hata yapmak öğrenmenin parçası 🌱','Doğrusunu şimdi gördün, bir daha unutmazsın! 🧠','Hadi, sıradaki senin! 🚀'];
+function rewardFx(m){
+  if(!(m.ok||m.info))return;
+  try{confetti(m.streak>=5?44:(m.streak>=3?30:16),1)}catch(e){}
+  const el=$('#rp');if(!el||!(m.pts>0))return;
+  const t0=performance.now(),D=750;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(m.pts*(1-Math.pow(1-k,3)));const e2=$('#rp');if(!e2)return;e2.textContent='+'+v;if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
 function resPlayHTML(){
   const r=P.res;
   const near=!r.ok&&r.pts>0;
+  const good=r.ok||r.info;
   const t=!r.ans?'⏰ Süre doldu':(r.info?'✔ Cevabın kaydedildi':(r.ok?'✔ Doğru!':(near?'👍 Yaklaştın!':'✘ Yanlış')));
-  return `<div class="pres ${r.ok||r.info?'good':(near?'near':'bad')}"><div class="rt">${t}</div>${r.pts>0?`<div class="rp">+${r.pts}</div>`:''}${r.streak>=2?`<div class="rs">🔥 ${r.streak} üst üste</div>`:''}
-  ${!r.ok&&r.right?`<div class="rr">${esc(r.right)}</div>`:''}
+  const combo=r.ok&&r.streak>=3?`<div class="combo">🔥 KOMBO ×${r.streak}</div>`:(r.streak>=2?`<div class="rs">🔥 ${r.streak} üst üste</div>`:'');
+  const badges=(r.ok&&r.fast?'<span class="bdg b1">⚡ Şimşek hızı</span>':'')+(r.up>0?`<span class="bdg b2">📈 ${r.up} sıra yükseldin</span>`:'')+(r.ok&&r.rank===1?'<span class="bdg b3">👑 Birincisin</span>':'');
+  const cheer=(!good&&!near)?`<div class="cheer">${CHEER[(r.score+r.rank)%CHEER.length]}</div>`:'';
+  return `<div class="pres ${good?'good':(near?'near':'bad')} fx"><div class="rt">${t}</div>${r.pts>0?`<div class="rp" id="rp">+0</div>`:''}${combo}${badges?`<div class="bdgs">${badges}</div>`:''}
+  ${!r.ok&&r.right?`<div class="rr">${esc(r.right)}</div>`:''}${cheer}
   <div class="rb"><div><small>Puanın</small><b>${r.score}</b></div><div><small>Sıran</small><b>${r.rank}<span>/${r.of}</span></b></div></div><div class="msg2">Sıradaki soruyu bekle…</div>${emoRow()}</div>`;
 }
 function endPlayHTML(){
