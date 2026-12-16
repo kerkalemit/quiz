@@ -390,6 +390,7 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 svg.ph{border-radius:1.1rem;overflow:hidden;box-shadow:0 .2rem .7rem #0004}
 .qm.pic svg.ph{width:14rem;height:14rem}.pcard .qm.pic svg.ph{width:10rem;height:10rem}
 .tc .lp.sv.ph{height:auto}.tc .lp.sv.ph svg{width:10.5rem;height:10.5rem}.tc-g.big .lp.sv.ph svg{width:12rem;height:12rem}
+.tc-g:has(.tc:nth-child(7)) .tc .lp.sv.ph svg{width:8rem;height:8rem}
 .tc .td{font-size:2rem;font-weight:900;line-height:1.1;overflow-wrap:anywhere}
 .tc .td.lg{font-size:1.6rem}
 .tc .tt{font-size:1.3rem;font-weight:700;color:var(--mut);line-height:1.15}
@@ -6096,7 +6097,7 @@ QUIZZES.push(
 // Kartlar [resim, Almanca]; resim bir emoji dizisi ya da 'svg:...' (kendi çizimimiz).
 const RS=(()=>{
   // gerçek fotoğraflar (Unsplash License · img/ph/CREDITS.txt) — 'svg:ph_<ad>' olarak her yerde resim gibi kullanılır
-  ['woman','man','girl','boy','girl_eats','boy_drinks','man_runs','woman_reads','woman_drinks','man_eats','girl_runs','boy_reads','two_girls','two_boys','two_men','two_women','boy_runs','girl_reads','boy_swims','girl_writes'].forEach(n=>{PICS['ph_'+n]=()=>`<image href="img/ph/${n}.jpg" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`});
+  ['woman','man','girl','boy','girl_eats','boy_drinks','man_runs','woman_reads','woman_drinks','man_eats','girl_runs','boy_reads','two_girls','two_boys','two_men','two_women','boy_runs','girl_reads','boy_swims','girl_writes','sandwich','egg','apple','bread','coffee','milk','dog','cat','horse','fish','car','newspaper','bicycle','book','pencil','rice'].forEach(n=>{PICS['ph_'+n]=()=>`<image href="img/ph/${n}.jpg" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`});
   PICS.tisch=()=>`<rect x="8" y="28" width="84" height="13" rx="3" fill="#b45309" ${PK}/><path d="M18 41 V90 M82 41 V90" fill="none" ${PK}/>`;
   const NUMW=['eins','zwei','drei','vier','fünf','sechs'];
   const isSvg=e=>String(e).indexOf('svg:')===0;
@@ -6186,10 +6187,10 @@ const RS=(()=>{
     return S;
   }
   // ============ 1.2 ============
-  const FOOD=[['🥪','das belegte Brot'],['🥚','das Ei'],['🍎','der Apfel'],['🍞','das Brot'],['☕','der Kaffee'],['🥛','die Milch']];
-  const ANIM=[['🐶','der Hund'],['🐱','die Katze'],['🐴','das Pferd'],['🐟','der Fisch']];
-  const THING=[['🚗','das Auto'],['📰','die Zeitung'],['🚲','das Fahrrad'],['📖','das Buch'],['✏️','der Stift']];
-  const EINL=[['🐶','ein Hund'],['🐱','eine Katze'],['🐴','ein Pferd'],['🚗','ein Auto'],['📰','eine Zeitung'],['🚲','ein Fahrrad']];
+  const FOOD=[['svg:ph_sandwich','das belegte Brot'],['svg:ph_egg','das Ei'],['svg:ph_apple','der Apfel'],['svg:ph_bread','das Brot'],['svg:ph_coffee','der Kaffee'],['svg:ph_milk','die Milch']];
+  const ANIM=[['svg:ph_dog','der Hund'],['svg:ph_cat','die Katze'],['svg:ph_horse','das Pferd'],['svg:ph_fish','der Fisch']];
+  const THING=[['svg:ph_car','das Auto'],['svg:ph_newspaper','die Zeitung'],['svg:ph_bicycle','das Fahrrad'],['svg:ph_book','das Buch'],['svg:ph_pencil','der Stift']];
+  const EINL=[['svg:ph_dog','ein Hund'],['svg:ph_cat','eine Katze'],['svg:ph_horse','ein Pferd'],['svg:ph_car','ein Auto'],['svg:ph_newspaper','eine Zeitung'],['svg:ph_bicycle','ein Fahrrad']];
   const EAT=[['👦🥛','Der Junge trinkt Milch.'],['👩☕','Die Frau trinkt Kaffee.'],['👧🍞','Das Mädchen isst Brot.'],['👨🥚','Der Mann isst ein Ei.'],['👩🍎','Sie isst einen Apfel.'],['👨👩🍚','Der Mann und die Frau essen Reis.']];
   const MOVE=[['👨🚗','Der Mann fährt Auto.'],['👧🚶','Das Mädchen läuft.'],['👩📰','Sie liest Zeitung.']];
   const HAS=[['👦🐱','Er hat eine Katze.'],['👧🐶','Sie hat einen Hund.'],['👦🚗','Er hat ein Auto.'],['👧🐟','Sie hat einen Fisch.'],['👦📚','Er hat Bücher.']];
@@ -6198,7 +6199,7 @@ const RS=(()=>{
   const KIDS=[['🧒🧒🥤','Die Kinder trinken.'],['🧑🧑🍽️','Die Erwachsenen essen.'],['🧒🧒🏊','Die Kinder schwimmen.'],['🧑🧑🏃','Die Erwachsenen rennen.']];
   const NEG=[['👩🚲','Die Frau fährt.'],['👦🚲❌','Der Junge fährt nicht.'],['👨🍳','Der Mann kocht.'],['👨🍳❌','Der Mann kocht nicht.'],['👧🏊','Das Mädchen schwimmt.'],['👧🏊❌','Das Mädchen schwimmt nicht.'],
     ['👨🍚','Der Mann hat Reis.'],['👨🍚❌','Der Mann hat keinen Reis.'],['👦✏️','Der Junge hat einen Stift.'],['👧✏️❌','Das Mädchen hat keinen Stift.']];
-  const QA=[['🍎','Das ist ein Apfel.'],['📰','Das ist eine Zeitung.'],['🐱','Das ist eine Katze.'],['🚲','Das ist ein Fahrrad.'],['🥚','Das ist ein Ei.'],['✏️','Das ist ein Stift.'],['🐟','Das ist ein Fisch.'],['🍚','Das ist Reis.']];
+  const QA=[['svg:ph_apple','Das ist ein Apfel.'],['svg:ph_newspaper','Das ist eine Zeitung.'],['svg:ph_cat','Das ist eine Katze.'],['svg:ph_bicycle','Das ist ein Fahrrad.'],['svg:ph_egg','Das ist ein Ei.'],['svg:ph_pencil','Das ist ein Stift.'],['svg:ph_fish','Das ist ein Fisch.'],['svg:ph_rice','Das ist Reis.']];
   const JN=[['👦😴','Schläft er?','Ja.'],['🐴🌿','Schwimmt das Pferd?','Nein.'],['🐶🌊','Schwimmt der Hund?','Ja.'],['👩📰','Liest sie Zeitung?','Ja.'],['👩📖','Liest sie Zeitung?','Nein.']];
   const POOL2=cat(FOOD,ANIM,THING,EAT,MOVE,HAS,ANIMV,KIDN,KIDS,NEG,QA);
   function l12(){
@@ -6206,11 +6207,11 @@ const RS=(()=>{
     const at=ANIM.concat(THING),em=EAT.concat(MOVE,HAS),wasQ=(i)=>qPic('Block 5',QA,i,20,'Was ist das?');
     add(blk('b1',0,[
       RT('Block 1','☕ · 🥛 · 🍞',FOOD),
-      qPic('Block 1',FOOD,0),qPic('Block 1',FOOD,4),qRev('Block 1',FOOD,5),qPin('Block 1',FOOD,1),qWrite('Block 1','🍎',['Apfel'])]));
+      qPic('Block 1',FOOD,0),qPic('Block 1',FOOD,4),qRev('Block 1',FOOD,5),qPin('Block 1',FOOD,1),qWrite('Block 1','svg:ph_apple',['Apfel'])]));
     add(blk('b2',0,[
       RT('Block 2','🐶 · 🐱 · 🐴 · 🐟',ANIM),
       RT('Block 2','🚗 · 📰 · 🚲 · 📖 · ✏️',THING),
-      qPic('Block 2',at,0),qPic('Block 2',at,4),qPic('Block 2',at,6),qPin('Block 2',at,2),qWrite('Block 2','🐟',['Fisch']),
+      qPic('Block 2',at,0),qPic('Block 2',at,4),qPic('Block 2',at,6),qPin('Block 2',at,2),qWrite('Block 2','svg:ph_fish',['Fisch']),
       RT('Block 2','ein · eine',EINL),
       qPic('Block 2',EINL,1),qPic('Block 2',EINL,0)]));
     add(blk('b3',0,[
