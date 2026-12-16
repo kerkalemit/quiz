@@ -250,6 +250,21 @@ html.play .pj>.btn.ghost,html.play .center>.btn.ghost{margin-top:.8rem}
 .bdgs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
 .bdg{font-weight:800;font-size:1rem;border-radius:99px;padding:.2rem .8rem;background:#ffffff2b;animation:bigpop .5s both}.bdg.b1{animation-delay:.45s;background:#facc1540}.bdg.b2{animation-delay:.6s;background:#38bdf840}.bdg.b3{animation-delay:.75s;background:#fbbf2466}
 .cheer{font-size:1.15rem;font-weight:800;opacity:.95;max-width:20rem}
+
+.avs{display:inline-block;border-radius:50%;overflow:hidden;vertical-align:middle;flex:none;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;background:#ffffff22;margin-right:.45em}
+.avs svg{display:block;width:100%;height:100%}
+.lbr .avs{width:2.1rem;height:2.1rem;line-height:2.1rem;margin-right:.55rem}.pc .avs{width:1.7em;height:1.7em;line-height:1.7em;margin:-.2em .4em -.2em -.5em}
+.pav{display:flex;justify-content:center}.pav .avs{width:6.5rem;height:6.5rem;margin:0;border:.25rem solid #fde68a;line-height:6.5rem;font-size:3rem}
+.avedit{display:flex;flex-direction:column;align-items:center;gap:.7rem;width:100%;padding:.8rem 1rem 1.2rem;box-sizing:border-box}
+.avbig{width:9.5rem;height:9.5rem;border-radius:50%;overflow:hidden;border:.3rem solid #fde68a;box-shadow:0 .4rem 1.2rem #0008;flex:none}.avbig svg{display:block;width:100%;height:100%}
+.avtabs{display:flex;gap:.35rem;overflow-x:auto;max-width:100%;padding:.2rem .1rem}.avtb{flex:none;border:0;border-radius:1rem;background:#ffffff1c;color:#fff;padding:.3rem .6rem;display:flex;flex-direction:column;align-items:center;font:inherit;cursor:pointer}.avtb span{font-size:1.4rem;line-height:1.2}.avtb small{font-size:.7rem;font-weight:800;opacity:.85}.avtb.on{background:#fbbf24;color:#3b2a00}
+.avbody{width:100%;max-width:26rem}.avl{font-weight:800;opacity:.85;font-size:.9rem;margin:.5rem 0 .25rem}
+.avg{display:flex;flex-wrap:wrap;gap:.45rem}.avo{width:3.6rem;height:3.6rem;border-radius:50%;overflow:hidden;border:.18rem solid transparent;padding:0;background:#ffffff1c;cursor:pointer}.avo svg{display:block;width:100%;height:100%}
+.avo.sw{border:.18rem solid #ffffff55}.avo.on{border-color:#fbbf24;box-shadow:0 0 0 .18rem #fbbf2488}
+.avbt{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}.lbp .avbig{width:7rem;height:7rem}
+html.host .avedit{display:none}
+
+.pod .pm{font-size:3.2rem!important}.pod .pav .avs{width:5.2rem;height:5.2rem;line-height:5.2rem}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3176,6 +3191,136 @@ function sceneHTML(sc,opt){
 const dotCls={'6A':'ca','6B':'cb','6C':'cc','6D':'cd','6E':'ce'};
 const cleanTxt=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
 
+// ===== Karakter (avatar) oluşturucu: özgün, parçalardan birleşen düz çizim =====
+const AV_N=[6,3,10,10,7,4,6,4,10,4,10,10];
+const AV_SKIN=['#fbdcc2','#f3bf94','#e3a070','#c68642','#8d5524','#5c3a21'];
+const AV_HAIR=['#2b1d1a','#5a3825','#a0522d','#e0b050','#d1432f','#d9d9d9','#7c3aed','#2f80ed','#ec4899','#22c55e'];
+const AV_CLO=['#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#1f2937','#f5f5f5'];
+const AV_BG=['#ff6b6b','#fdcb6e','#55efc4','#74b9ff','#a29bfe','#fd79a8','#00cec9','#fab1a0','#b2bec3','#ffeaa7'];
+function avParse(s){
+  if(typeof s!=='string')return null;
+  const a=s.split('.').map(Number);
+  if(a.length!==12||a.some((v,i)=>!Number.isInteger(v)||v<0||v>=AV_N[i]))return null;
+  return a;
+}
+const avRandom=()=>AV_N.map(n=>Math.floor(Math.random()*n));
+function avSh(h,f){
+  const n=parseInt(h.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;
+  const t=f<0?0:255,p=Math.abs(f);
+  r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+const AV_CACHE=new Map();
+function avSVG(a,vb){
+  const key=a.join('.')+'|'+(vb||'');
+  let s=AV_CACHE.get(key);if(s)return s;
+  const [sk,fc,hs,hc,ey,br,mo,ex,ac,ss,sc,bg]=a;
+  const skin=AV_SKIN[sk],skd=avSh(skin,-.16),hair=AV_HAIR[hc],hd=avSh(hair,-.3),clo=AV_CLO[sc],cld=avSh(clo,-.22),ink='#2a1f1d',mc='#8a2f2f';
+  const P=(d,f,x)=>`<path d="${d}" fill="${f}"${x||''}/>`;
+  const L=(d,c,w,x)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x||''}/>`;
+  const C=(x,y,r,f,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o||''}/>`;
+  const E=(x,y,rx,ry,f,o)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${o||''}/>`;
+  s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb||'0 0 100 100'}" class="avsvg" preserveAspectRatio="xMidYMid slice"><rect x="-20" y="-20" width="140" height="140" fill="${AV_BG[bg]}"/>`;
+  // arka saç
+  if(hs===3)s+=P('M23 46 C20 8 80 8 77 46 L82 90 L18 90Z',hair);
+  if(hs===9)s+=P('M24 44 C22 8 78 8 76 44 L77 67 C70 71 30 71 23 67Z',hair);
+  if(hs===8)s+=C(50,34,31,hair)+C(26,40,9,hair)+C(74,40,9,hair);
+  if(hs===7)s+=C(29,15,9,hair)+C(71,15,9,hair);
+  // boyun + gövde
+  s+=`<rect x="43" y="60" width="14" height="22" rx="6" fill="${avSh(skin,-.1)}"/>`;
+  s+=P('M6 100 C8 82 26 76 40 74 L60 74 C74 76 92 82 94 100Z',clo);
+  if(ss===0)s+=L('M40 74 Q50 85 60 74',cld,3);
+  if(ss===1)s+=`<rect x="38" y="67" width="24" height="13" rx="6.5" fill="${cld}"/>`;
+  if(ss===2)s+=P('M33 75 Q50 60 67 75 L65 84 Q50 92 35 84Z',cld)+L('M45 86 V97 M55 86 V97','#fff',1.6);
+  if(ss===3)s+=L('M8 90 H92 M7 96 H93',cld,3)+L('M40 74 Q50 85 60 74',cld,3);
+  // kulak + yüz
+  s+=C(28.5,46,5.2,skin)+C(71.5,46,5.2,skin)+C(28.5,46,2.4,skd)+C(71.5,46,2.4,skd);
+  if(fc===0)s+=E(50,44,22,24,skin);
+  else if(fc===1)s+=E(50,45,19.5,26,skin);
+  else s+=`<rect x="28" y="20" width="44" height="48" rx="15" fill="${skin}"/>`;
+  // yüz detayı
+  if(ex===1)s+=[[36,53],[39.5,55.5],[43,53],[57,53],[60.5,55.5],[64,53]].map(p=>C(p[0],p[1],.95,skd)).join('');
+  if(ex===2)s+=E(35,54,4.6,2.6,'#ff6b81',' opacity=".45"')+E(65,54,4.6,2.6,'#ff6b81',' opacity=".45"');
+  if(ex===3)s+=P('M66 49 L67.4 52.6 L71.2 53 L68.3 55.4 L69.2 59 L66 57 L62.8 59 L63.7 55.4 L60.8 53 L64.6 52.6Z','#facc15');
+  // burun
+  s+=L('M48.5 50 Q50 55 52.5 53.2',avSh(skin,-.3),1.5);
+  // ağız
+  if(mo===0)s+=L('M43 57 Q50 64 57 57',mc,2.4);
+  if(mo===1)s+=P('M42 56 Q50 71 58 56Z',mc)+E(50,63,4,2.2,'#ef7a85');
+  if(mo===2)s+=L('M43.5 59.5 Q50 62 57 55.5',mc,2.4);
+  if(mo===3)s+=L('M44 59 H56',mc,2.4);
+  if(mo===4)s+=P('M48 60 V65 a2.6 2.6 0 0 0 5.2 0 V60Z','#ef6f7f')+L('M43 57 Q50 64 57 57',mc,2.4);
+  if(mo===5)s+=E(50,60,3.2,4,mc);
+  // gözler
+  const eye=(x,side)=>{
+    if(ey===0)return C(x,46,2.7,ink);
+    if(ey===1)return E(x,46,5,5.6,'#fff')+C(x+.4,46.6,3,ink)+C(x+1.4,45.2,1,'#fff');
+    if(ey===2)return E(x,46,5.3,4.4,'#fff')+C(x+.4,47.4,2.7,ink)+P(`M${x-5.3} 46 A5.3 4.4 0 0 1 ${x+5.3} 46Z`,skin)+L(`M${x-5.3} 46 H${x+5.3}`,ink,1.7);
+    if(ey===3)return L(`M${x-5} 47.5 Q${x} 41 ${x+5} 47.5`,ink,2.5);
+    if(ey===4)return side?L(`M${x-5} 47.5 Q${x} 41 ${x+5} 47.5`,ink,2.5):C(x,46,2.7,ink);
+    if(ey===5)return P(`M${x} 40.5 L${x+1.7} 44.6 L${x+5.8} 46 L${x+1.7} 47.4 L${x} 51.5 L${x-1.7} 47.4 L${x-5.8} 46 L${x-1.7} 44.6Z`,ink);
+    return E(x,46,3.5,5,ink)+C(x+1,44,1.3,'#fff')+C(x-1,48,.7,'#fff');
+  };
+  s+=eye(41,0)+eye(59,1);
+  // kaşlar
+  if(br===1)s+=L('M35.5 38.6 Q41 35.2 46.5 37.6',hd,2)+L('M53.5 37.6 Q59 35.2 64.5 38.6',hd,2);
+  if(br===2)s+=L('M35.5 38.6 Q41 35.2 46.5 37.6',hd,3.6)+L('M53.5 37.6 Q59 35.2 64.5 38.6',hd,3.6);
+  if(br===3)s+=L('M35.5 38.6 Q41 35.2 46.5 37.6',hd,2.2)+L('M53.5 34 Q59 30.5 64.5 33.6',hd,2.2);
+  // ön saç
+  const shortH='M27 40 C24 14 76 14 73 40 C70 31 62 27 50 27 C38 27 30 31 27 40Z';
+  if(hs===1||hs===3||hs===7||hs===9)s+=P(shortH,hair);
+  if(hs===2)s+=[[32,25,10],[43,17,11],[56,16,11],[68,25,10],[27,36,7],[73,36,7]].map(c=>C(c[0],c[1],c[2],hair)).join('');
+  if(hs===4)s+=P(shortH,hair)+E(77,25,5.5,9,hair,' transform="rotate(28 77 25)"')+L('M72 28 L76 24',hd,2.4);
+  if(hs===5)s+=P('M27 40 L25 17 L36 26 L40 8 L48 24 L57 7 L62 24 L73 13 L73 40 C68 30 58 27 50 27 C42 27 32 30 27 40Z',hair);
+  if(hs===6)s+=P('M27 41 C22 12 58 4 75 24 C77 31 75 37 73 41 C66 29 48 25 38 31 C32 34 29 37 27 41Z',hair);
+  if(hs===8)s+=P('M30 35 C34 21 66 21 70 35 C63 29 37 29 30 35Z',hair);
+  // takılar
+  if(ac===1)s+=`<circle cx="41" cy="46" r="7.6" fill="#fff" fill-opacity=".18" stroke="#1f2937" stroke-width="2"/><circle cx="59" cy="46" r="7.6" fill="#fff" fill-opacity=".18" stroke="#1f2937" stroke-width="2"/>`+L('M48.6 45 Q50 43.6 51.4 45','#1f2937',2)+L('M33.4 45 L28 43.5 M66.6 45 L72 43.5','#1f2937',2);
+  if(ac===2)s+=`<rect x="33" y="40" width="15.5" height="12.5" rx="3.5" fill="#fff" fill-opacity=".18" stroke="#1f2937" stroke-width="2"/><rect x="51.5" y="40" width="15.5" height="12.5" rx="3.5" fill="#fff" fill-opacity=".18" stroke="#1f2937" stroke-width="2"/>`+L('M48.5 44 H51.5','#1f2937',2)+L('M33 43.5 L28.5 42.5 M67 43.5 L71.5 42.5','#1f2937',2);
+  if(ac===3)s+=`<rect x="32" y="40.5" width="17.5" height="12" rx="5" fill="#111827"/><rect x="50.5" y="40.5" width="17.5" height="12" rx="5" fill="#111827"/>`+L('M49.5 43.5 H50.5','#111827',2)+L('M35 44 L39 44 M53.5 44 L57.5 44','#ffffff88',1.6);
+  if(ac===4)s+=P('M25.5 35 C24 7 76 7 74.5 35Z',clo)+P('M25.5 35 H88 Q89 40 82 40 H25.5Z',cld)+C(50,9,2,cld);
+  if(ac===5)s+=P('M26 33 C25 5 75 5 74 33Z',clo)+`<rect x="24.5" y="27" width="51" height="9" rx="4.5" fill="${cld}"/>`+C(50,6,5.2,'#fff');
+  if(ac===6)s+=L('M24.5 46 C20 0 80 0 75.5 46','#374151',4)+`<rect x="18.5" y="40" width="10" height="17" rx="5" fill="${clo}"/><rect x="71.5" y="40" width="10" height="17" rx="5" fill="${clo}"/>`;
+  if(ac===7)s+=L('M26.5 33 Q50 19 73.5 33',clo,5.4);
+  if(ac===8)s+=P('M30 27 L32 5 L47 20Z',clo)+P('M70 27 L68 5 L53 20Z',clo)+P('M34.5 22 L35.2 11 L42.5 19Z','#ffb3c1')+P('M65.5 22 L64.8 11 L57.5 19Z','#ffb3c1');
+  if(ac===9)s+=P('M31 24 L33.5 8 L42 17 L50 5 L58 17 L66.5 8 L69 24Z','#facc15')+`<rect x="31" y="22" width="38" height="5" rx="2" fill="#eab308"/>`+C(50,15,1.8,'#ef4444')+C(38,18,1.3,'#38bdf8')+C(62,18,1.3,'#38bdf8');
+  s+='</svg>';
+  AV_CACHE.set(key,s);return s;
+}
+const avFace='22 22 56 56';
+const avCode=a=>a.join('.');
+// panel için ortak etiket: yuvarlak karakter
+const avImg=(code,cls)=>{const a=avParse(code);return `<span class="avs ${cls||''}">${a?avSVG(a):'👥'}</span>`};
+
+// ----- telefondaki düzenleyici -----
+const AV_TABS=[
+  {n:'🎨',t:'Ten',rows:[{k:0,l:'Ten rengi',pal:AV_SKIN}]},
+  {n:'🙂',t:'Yüz',rows:[{k:1,l:'Yüz şekli',face:1},{k:7,l:'Yüz süsü',face:1}]},
+  {n:'💇',t:'Saç',rows:[{k:2,l:'Saç stili'},{k:3,l:'Saç rengi',pal:AV_HAIR}]},
+  {n:'👀',t:'Göz',rows:[{k:4,l:'Gözler',face:1},{k:5,l:'Kaşlar',face:1}]},
+  {n:'👄',t:'Ağız',rows:[{k:6,l:'Ağız',face:1}]},
+  {n:'👓',t:'Takı',rows:[{k:8,l:'Aksesuar'}]},
+  {n:'👕',t:'Kıyafet',rows:[{k:9,l:'Stil'},{k:10,l:'Renk',pal:AV_CLO}]},
+  {n:'🖼️',t:'Zemin',rows:[{k:11,l:'Arka plan',pal:AV_BG}]}
+];
+function avEditHTML(){
+  const a=P.avE,tab=AV_TABS[P.avTab||0];
+  const rows=tab.rows.map(r=>{
+    const opts=[];
+    for(let i=0;i<AV_N[r.k];i++){
+      const on=a[r.k]===i?' on':'';
+      if(r.pal)opts.push(`<button class="avo sw${on}" data-a="avset" data-k="${r.k}" data-v="${i}" style="background:${r.pal[i]}"></button>`);
+      else{const b=a.slice();b[r.k]=i;opts.push(`<button class="avo${on}" data-a="avset" data-k="${r.k}" data-v="${i}">${avSVG(b,r.face?avFace:null)}</button>`)}
+    }
+    return `<div class="avl">${r.l}</div><div class="avg">${opts.join('')}</div>`;
+  }).join('');
+  return `<div class="avedit"><div class="avbig">${avSVG(a)}</div>
+  <div class="avtabs">${AV_TABS.map((t,i)=>`<button class="avtb${i===(P.avTab||0)?' on':''}" data-a="avtab" data-t="${i}"><span>${t.n}</span><small>${t.t}</small></button>`).join('')}</div>
+  <div class="avbody">${rows}</div>
+  <div class="avbt"><button class="btn ghost" data-a="avrnd">🎲 Rastgele</button><button class="btn go" data-a="avsave">✔ Kaydet</button></div>
+  <button class="btn ghost" data-a="avback">← Vazgeç</button></div>`;
+}
+
 // ===== Sınıf listesi, kayıt ve Excel raporu =====
 const TQ={code:''};
 const cleanCode=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
@@ -3426,6 +3571,7 @@ function onMsg(c,m){
   const p=plist().find(x=>x.conn===c);if(!p)return;
   if(m.t==='ans')answer(p,m);
   else if(m.t==='emo')hEmo(p,m);
+  else if(m.t==='av'){if(avParse(m.a)&&!(p.members&&p.members.length)){p.av=m.a;upd()}}
 }
 let whoT=0;
 function whoSoon(){clearTimeout(whoT);whoT=setTimeout(()=>{if(H.phase!=='lobby')return;const l=onl().map(p=>p.name).slice(0,80);bcast({t:'who',l})},500)}
@@ -3482,7 +3628,7 @@ function joinGrp(c,m){
     let nm=label,k=2;while(plist().some(x=>x.name.toLowerCase()===nm.toLowerCase()))nm=label+' '+k++;
     p={uid,name:nm,cls:ms[0].cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid:null,no:'',rn:''};H.players.set(uid,p);
   }
-  p.members=ms;p.cls=ms[0].cls;p.conn=c;p.online=true;p.rid=null;p.no='';p.rn='';
+  p.members=ms;p.av='';p.cls=ms[0].cls;p.conn=c;p.online=true;p.rid=null;p.no='';p.rn='';
   sendSafe(c,{t:'ok',name:p.name,cls:p.cls,rid:null,grp:ms.length});
   sendState(p);upd();
   if(H.phase==='lobby')sendSafe(p.conn,{t:'who',l:onl().map(x=>x.name).slice(0,80)});
@@ -3517,11 +3663,11 @@ function join(c,m){
   if(p){
     if(p.conn&&p.conn!==c){const o=p.conn;p.conn=null;try{o.close()}catch(e){}}
     if(rid!=null){if(p.rid!=null&&p.rid!==rid)delete H.claims[p.cls+':'+p.rid];p.name=name;p.cls=cls;p.rid=rid;p.no=no;p.rn=rn}
-    p.conn=c;p.online=true;p.members=null;
+    p.conn=c;p.online=true;p.members=null;if(avParse(m.av))p.av=m.av;
   }else{
     if(H.players.size>=100){sendSafe(c,{t:'err',m:'Oyun dolu.'});return}
     let nm=name,k=2;while(plist().some(x=>x.name.toLowerCase()===nm.toLowerCase()))nm=name.slice(0,10)+' '+k++;
-    p={uid,name:nm,cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid,no,rn};H.players.set(uid,p);
+    p={uid,name:nm,cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid,no,rn,av:avParse(m.av)?m.av:''};H.players.set(uid,p);
   }
   sendSafe(c,{t:'ok',name:p.name,cls:p.cls,rid});
   sendState(p);upd();
@@ -3789,7 +3935,7 @@ const joinUrl=()=>location.origin+location.pathname+'?k='+H.code;
 function rosterHTML(){
   const a=plist();
   if(!a.length)return `<div class="empty">Henüz kimse katılmadı…</div>`;
-  return a.map(p=>`<span class="pc${p.online?'':' off'}">${esc(p.name)}<i>${p.cls}</i><b class="x" data-a="kick" data-u="${esc(p.uid)}">✕</b></span>`).join('');
+  return a.map(p=>`<span class="pc${p.online?'':' off'}">${avImg(p.av)}${esc(p.name)}<i>${p.cls}</i><b class="x" data-a="kick" data-u="${esc(p.uid)}">✕</b></span>`).join('');
 }
 function seg(label,k,vals,cur){return `<div class="seg"><span class="sl">${label}</span>${vals.map(([v,t])=>`<button class="sb${cur==v?' on':''}" data-a="set" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`}
 function setsHTML(){
@@ -3841,7 +3987,7 @@ function qHTML(){
   ${cardHTML(m)}<div class="bq-mid">${bOptsHTML(m,false)}</div>
   <div class="bq-foot">${endBtn()}<span class="sp"></span>${m.ty==='listen'?`<button class="btn ghost" data-a="hear">🔊 Tekrar dinle</button>`:''}<button class="btn y" data-a="skip">⏭ Süreyi bitir</button></div></div>`;
 }
-const lbRow=p=>`<div class="lbr"><b>${p.rank}</b><span class="nm">${esc(p.name)}</span><i>${p.cls}</i><span class="pt">${p.score}</span>${p.last&&p.last.pts?`<em>+${p.last.pts}</em>`:''}</div>`;
+const lbRow=p=>`<div class="lbr"><b>${p.rank}</b>${avImg(p.av)}<span class="nm">${esc(p.name)}</span><i>${p.cls}</i><span class="pt">${p.score}</span>${p.last&&p.last.pts?`<em>+${p.last.pts}</em>`:''}</div>`;
 function revHTML(){
   if(ACTT.has(H.q.t))return actRevHTML();
   const m=H.qm,ev=H.ev,all=plist(),ans=all.filter(p=>p.ans).length,ok=all.filter(p=>p.last&&p.last.ok).length;
@@ -3856,7 +4002,7 @@ function endHTML(){
   const cl=CLASSES.map(c=>{const ps=a.filter(p=>p.cls===c);return{c,n:ps.length,avg:ps.length?Math.round(ps.reduce((s,p)=>s+p.score,0)/ps.length):0}}).filter(x=>x.n).sort((x,y)=>y.avg-x.avg);
   const mx=Math.max(1,...cl.map(x=>x.avg));
   const ord=[1,0,2].filter(i=>top[i]);
-  const pod=ord.map(i=>`<div class="pod p${i}"><div class="pm">${med[i]}</div><div class="pn">${esc(top[i].name)}</div><div class="pcl">${top[i].cls}</div><div class="pp">${top[i].score}</div><div class="pb"></div></div>`).join('');
+  const pod=ord.map(i=>`<div class="pod p${i}"><div class="pav">${avImg(top[i].av)}</div><div class="pm">${med[i]}</div><div class="pn">${esc(top[i].name)}</div><div class="pcl">${top[i].cls}</div><div class="pp">${top[i].score}</div><div class="pb"></div></div>`).join('');
   return `<div class="bq en"><div class="en-t">🏁 Oyun bitti!</div>
   <div class="en-body"><div class="podium">${pod||'<div class="empty">Oyuncu yok</div>'}</div>
   <div class="cls2"><div class="lb-h">🏫 Sınıflar (ortalama puan)</div>${cl.map((x,i)=>`<div class="cr"><b>${x.c}</b><div class="cbar"><i style="width:${Math.max(6,x.avg/mx*100)}%" class="${i===0?'top':''}"></i></div><span>${x.avg}</span><small>${x.n} öğr.</small></div>`).join('')||'<div class="empty">—</div>'}</div></div>
@@ -3947,6 +4093,7 @@ try{
   try{const g=JSON.parse(localStorage.getItem('dr6q.grp')||'null');if(Array.isArray(g)&&g.length){P.grp=g;P.gmode=true}}catch(e){}
   const sr=localStorage.getItem('dr6q.rid');if(sr!==null&&sr!==''){P.rid=+sr;P.no=localStorage.getItem('dr6q.no')||''}
 }catch(e){if(!P.uid)P.uid=Math.random().toString(36).slice(2,12)}
+P.av=(()=>{let a=null;try{a=avParse(localStorage.getItem('dr6q.av'))}catch(e){}if(!a){a=avRandom();try{localStorage.setItem('dr6q.av',avCode(a))}catch(e){}}return a})();
 const freshP=()=>({ch:[],text:'',art:null,over:false,v:null,pin:null,words:[],sel:[]});
 function pConnect(){
   clearTimeout(P.retry);
@@ -3960,7 +4107,7 @@ function pConnect(){
     const c=peer.connect(CODE_PRE+P.code,{serialization:'json',reliable:true});
     c.on('open',()=>{clearTimeout(to);P.conn=c;P.tries=0;if(P.scr==='gm')return;
       if(P.grp&&P.grp.length&&!P.adding)sendSafe(c,{t:'join',uid:P.uid,cls:P.grp[0].cls,grp:P.grp.map(x=>({cls:x.cls,rid:x.rid,no:x.no}))});
-      else sendSafe(c,{t:'join',uid:P.uid,name:P.name,cls:P.cls,rid:P.rid,no:P.no,gm:P.gmode&&P.adding?1:0})});
+      else sendSafe(c,{t:'join',uid:P.uid,name:P.name,cls:P.cls,rid:P.rid,no:P.no,av:avCode(P.av),gm:P.gmode&&P.adding?1:0})});
     c.on('data',pMsg);
     c.on('close',()=>{if(P.conn===c||!P.conn){P.conn=null;pLost()}});
     c.on('error',()=>{});
@@ -4012,8 +4159,9 @@ function playHTML(){
     case'pick':return pickHTML();
     case'no':return noHTML();
     case'gm':return gmHTML();
+    case'av':return avEditHTML();
     case'conn':return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div id="fbs" style="opacity:.6;margin-top:1rem;font-size:.9rem;max-width:90%;text-align:center">${window.FBSTAT||''}</div><button class="btn ghost" style="margin-top:1.4rem" data-a="pexit">← Vazgeç</button></div>`;
-    case'lobby':return `${net}<div class="center lbp"><div class="em2">🎮</div><div class="big2">Hazırsın, ${esc(P.name)}!</div><div class="msg2">Sınıf: <b>${esc(P.cls)}</b> · Öğretmen oyunu başlatınca soru gelecek.</div>${P.grp&&P.grp.length>1?`<div class="msg2">👥 ${P.grp.map(x=>esc(x.n)).join(', ')}</div>`:''}<div class="whobox"><div class="whoh">👥 Katılanlar</div><div id="who" class="who">${whoHTML()}</div></div>${emoRow()}<button class="btn ghost" style="margin-top:.6rem" data-a="pexit">← Oyundan çık</button></div>`;
+    case'lobby':return `${net}<div class="center lbp">${P.grp&&P.grp.length?'<div class="em2">👥</div>':`<div class="avbig">${avSVG(P.av)}</div>`}<div class="big2">Hazırsın, ${esc(P.name)}!</div><div class="msg2">Sınıf: <b>${esc(P.cls)}</b> · Öğretmen oyunu başlatınca soru gelecek.</div>${P.grp&&P.grp.length>1?`<div class="msg2">👥 ${P.grp.map(x=>esc(x.n)).join(', ')}</div>`:''}<div class="whobox"><div class="whoh">👥 Katılanlar</div><div id="who" class="who">${whoHTML()}</div></div>${emoRow()}${P.grp&&P.grp.length?'':'<button class="btn y" style="margin-top:.6rem" data-a="avopen">🎨 Karakterini düzenle</button>'}<button class="btn ghost" style="margin-top:.6rem" data-a="pexit">← Oyundan çık</button></div>`;
     case'q':return net+qPlayHTML();
     case'vote':return net+votePlayHTML();
     case'got':return `${net}<div class="center"><div class="em2">✅</div><div class="big2">Cevabın alındı!</div><div class="msg2">Diğerleri bekleniyor…</div><div class="dots"><i></i><i></i><i></i></div>${emoRow()}</div>`;
@@ -4177,6 +4325,12 @@ function act(a,el,ev){
     case'gdel':{P.gl.splice(+d.i,1);if(!P.gl.length){P.scr='join'}render();break}
     case'gadd':{P.msg='';P.roster=null;P.scr='join';render();break}
     case'gstart':{if(!P.gl.length)break;P.adding=false;P.msg='';if(sendSafe(P.conn,{t:'join',uid:P.uid,cls:P.gl[0].cls,grp:P.gl.map(x=>({cls:x.cls,rid:x.rid,no:x.no}))})){P.scr='conn';render()}else{P.lost=true;render()}break}
+    case'avopen':{P.avE=P.av.slice();P.avTab=0;P.scr='av';render();break}
+    case'avtab':{P.avTab=+d.t;render();const b=document.querySelector('.avtb.on');if(b)b.scrollIntoView({inline:'center',block:'nearest'});break}
+    case'avset':{const k=+d.k,v=+d.v;if(k>=0&&k<AV_N.length&&v>=0&&v<AV_N[k]){P.avE[k]=v;const sc=document.querySelector('.avtabs'),x=sc?sc.scrollLeft:0;render();const s2=document.querySelector('.avtabs');if(s2)s2.scrollLeft=x}break}
+    case'avrnd':{P.avE=avRandom();render();break}
+    case'avsave':{P.av=P.avE.slice();try{localStorage.setItem('dr6q.av',avCode(P.av))}catch(e){}sendSafe(P.conn,{t:'av',a:avCode(P.av)});P.scr='lobby';render();break}
+    case'avback':{P.scr='lobby';render();break}
     case'pexit':{P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;clearTimeout(P.retry);try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}P.conn=null;P.peer=null;P.roster=null;P.rid=null;P.no='';P.msg='';P.scr='join';try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}MODE='home';render();break}
     case'stop':hostStop();MODE='home';render();break;
     case'full':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
