@@ -348,6 +348,33 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .mga.s4 .dcs b{font-size:.95rem}.mga.s4 .dcs span{font-size:.7rem}.mga.s4 .dcm{font-size:1.3rem;width:1.7rem}
 .en-body{grid-template-rows:minmax(0,1fr)}
 .mgl2{align-self:stretch;overflow:hidden;gap:.5rem}
+
+/* klasörlü ana sayfa */
+.fo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;width:100%;max-width:64rem;padding:0 1rem}
+@media (min-width:1000px){.fo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fo-card{background:#ffffff14;border:0;border-radius:1.8rem;padding:2rem .8rem;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:.5rem;cursor:pointer;box-shadow:0 .4rem 0 #0004}
+.fo-card:hover{background:#ffffff26}.fo-card:active{transform:translateY(.25rem);box-shadow:none}
+.fo-card .fo-e{font-size:4rem;line-height:1}.fo-card .fo-n{font-weight:900;font-size:1.9rem}.fo-card .fo-k{opacity:.7;font-size:1.05rem;font-weight:700}
+.fo-card[data-f=mini]{background:linear-gradient(160deg,#7c3aed66,#db277766)}
+.fo-page{flex:1;display:flex;flex-direction:column;align-items:center;gap:1.6rem;padding:1.6rem 2rem}
+.fo-head{width:100%;max-width:70rem;display:flex;align-items:center;gap:1rem}
+.fo-head .fo-title{flex:1;text-align:center;font-size:2.6rem;font-weight:900}.fo-head .fo-sp{width:8rem}
+.fo-empty{margin:auto;text-align:center;max-width:34rem}.fo-ei{font-size:5rem}.fo-et{font-size:2rem;font-weight:900;margin:.4rem 0}.fo-es{font-size:1.2rem;opacity:.75}
+.solonote{margin:.8rem 0;padding:.8rem 1.1rem;background:#ffffff14;border-radius:1rem;font-size:1.05rem;font-weight:700;line-height:1.4}
+
+.fo-num{display:inline-flex;align-items:center;justify-content:center;width:5.4rem;height:5.4rem;border-radius:50%;background:linear-gradient(160deg,#fde68a,#f59e0b 55%,#f97316);color:#3b1d00;font-weight:900;font-size:3.4rem;line-height:1;box-shadow:0 .3rem 0 #0005}
+.fo-card .fo-num{font-size:3.4rem}
+.fo-title .fo-num{width:3.4rem;height:3.4rem;font-size:2.1rem;vertical-align:middle;margin-right:.5rem}
+.fo-title .fo-e:not(.fo-num){font-size:2.6rem;vertical-align:middle;margin-right:.4rem}
+
+.fo-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,21rem));justify-content:center;gap:1.4rem;width:100%;max-width:80rem}
+.fo-item{background:#ffffff14;border:0;border-radius:1.6rem;padding:1.6rem 1.1rem;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:.5rem;cursor:pointer;box-shadow:0 .4rem 0 #0004;text-align:center}
+.fo-item:hover{background:#ffffff26}.fo-item:active{transform:translateY(.25rem);box-shadow:none}
+.fo-item .fo-e{font-size:3.6rem;line-height:1}.fo-item .fo-n{font-weight:900;font-size:1.7rem}.fo-item .fo-k{opacity:.75;font-size:1.05rem;font-weight:600;line-height:1.35}
+
+.lob-f .btn{white-space:nowrap}
+
+@media (max-width:700px){.fo-card{padding:1.4rem .4rem}.fo-card .fo-n{font-size:1.35rem;white-space:nowrap}.fo-card .fo-k{font-size:.9rem}.fo-card .fo-num{width:4.4rem;height:4.4rem;font-size:2.8rem}.fo-card .fo-e:not(.fo-num){font-size:3.2rem}.fo-grid{gap:1rem}}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3564,7 +3591,7 @@ function repBtnHTML(){
   if(st==='none')return `<button class="btn ghost" id="repb" data-a="hrep">📊 Rapor · kayıt yok</button>`;
   return `<button class="btn ghost" id="repb" data-a="hrep">📊 Rapor (Excel)</button>`;
 }
-function repUpd(){const b=$('#repb');if(b&&MODE==='host'&&H.phase==='end')b.outerHTML=repBtnHTML()}
+function repUpd(){const b=$('#repb');if(b&&MODE==='host'&&(H.phase==='end'||(H.phase==='mg'&&H.mg&&H.mg.ph==='result')))b.outerHTML=repBtnHTML()}
 function repReset(){H.rep=null;repUpd()}
 function repSave(){
   const r=H.rep;if(!r||r.st!=='ready')return false;
@@ -3720,7 +3747,7 @@ function hostStart(){
     if(H.status==='connecting'){clearTimeout(H.conTo);H.status='error';H.err=(ERRS[e.type]||'Bağlantı hatası.')+(e.type==='server-error'||e.type==='socket-error'||e.type==='network'?' Okul ağı bağlantı sitesini (firebasedatabase.app) engelliyor olabilir.':'');render()}
   });
 }
-function hostStop(){clearInterval(H.timer);mgKill();H.rep=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
+function hostStop(){clearInterval(H.timer);mgKill();H.rep=null;H.solo=null;H.soloGid=null;H.quiz=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
 
 function onConn(c){
   c.on('data',m=>{try{onMsg(c,m)}catch(e){console.warn(e)}});
@@ -3906,7 +3933,7 @@ function startGame(){
   H.gid=Date.now();H.rows=[];H.fxQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
   if(!onl().length)return;H.mgT0=Date.now();
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
-  const base=pickN(buildLadder(),H.set.n);
+  const base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
   const auto=[];if(H.set.auto){const k=H.set.n>=20?2:1;for(let i=0;i<k;i++){auto.push(mkSlider());auto.push(mkPin())}}
   const ex=[];const pl=H.plan.slice(),au=shuffle(auto);while(pl.length||au.length){if(pl.length)ex.push(pl.shift());if(au.length)ex.push(au.shift())}
   H.qs=[];let bi=0;const m=ex.length;
@@ -4089,10 +4116,9 @@ function render(){
 }
 function homeHTML(){
   if(TPN.on)return teacherHTML();
-  const tc=TOPICS.map(t=>`<button class="tcard" data-a="topic" data-n="${t.n}"><span class="te">${t.em}</span><span class="tn">${esc(t.tr)}</span><span class="tk">${t.c} kelime</span></button>`).join('');
-  return `<div class="home"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div><div class="s">Deutschreise 6 · Bir konu seç, oyunu aç</div></div>
-  <div class="hrow2"><button class="btn go big" data-a="topic" data-n="0">▶ Tüm konular · karışık</button></div>
-  <div class="tgrid">${tc}</div>
+  if(LIB.open)return folderHTML(LIB.open);
+  return `<div class="home"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div><div class="s">Bir klasör seç, quizi aç</div></div>
+  ${libHTML()}
   <div class="hrow2"><button class="btn ghost" data-a="gojoin">📱 Öğrenci: kodla katıl</button></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
 function hostHTML(){
@@ -4116,15 +4142,15 @@ function setsHTML(){
 function lobbyHTML(){
   const file=location.protocol==='file:';
   const url=location.host+location.pathname.replace(/index\.html$/,'');
-  const on=onl().length;
+  const on=onl().length,solo=H.solo?mgGet(H.solo):null;
   return `<div class="lob"><div class="lob-l"><div class="brand2">${logoImg('md')}<b>${APP_NAME}</b></div><div class="how">Telefonundan katıl</div>
   ${file?`<div class="warn">⚠ Bu sayfa bilgisayardaki dosyadan açıldı. Öğrencilerin telefonundan bağlanabilmesi için sayfayı internetten (ör. GitHub Pages adresinden) açın.</div>`:`<div class="qr">${qrSvg(joinUrl())}</div><div class="url">${esc(url)}</div>`}
   <div class="how2">Oyun kodu</div><div class="code">${H.code}</div></div>
-  <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b><span class="tchip">${TOPIC?esc(TOPICN):'Tüm konular · karışık'}</span></div><div class="roster" id="roster">${rosterHTML()}</div>
-  <div class="sets">${setsHTML()}</div>
+  <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b><span class="tchip">${solo?esc(solo.e+' '+solo.n):(TOPICN?esc(TOPICN):'Tüm konular · karışık')}</span></div><div class="roster" id="roster">${rosterHTML()}</div>
+  ${solo?'':`<div class="sets">${setsHTML()}</div>`}
   <div class="rinfo">${esc(rosterInfo())}</div>
-  <div class="planrow"><button class="btn ghost" data-a="menu" data-w="plan">➕ Etkinlik ekle</button><div class="plist" id="plist">${planHTML()}</div></div>
-  <div class="lob-f"><button class="btn ghost" data-a="full">⛶ Tam ekran</button><button class="btn ghost" data-a="stop">← Geri</button><button class="btn go" data-a="start" id="gob"${on?'':' disabled'}>Başlat ▶</button></div></div></div>`;
+  ${solo?`<div class="solonote">${esc(solo.t||solo.d||'')}</div>`:`<div class="planrow"><button class="btn ghost" data-a="menu" data-w="plan">➕ Etkinlik ekle</button><div class="plist" id="plist">${planHTML()}</div></div>`}
+  <div class="lob-f"><button class="btn ghost" data-a="full">⛶ Tam ekran</button><button class="btn ghost" data-a="stop">← Geri</button><button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
 }
 function cardHTML(m){
   const o=m.pr;
@@ -4502,18 +4528,18 @@ const mgStat=(M,uid)=>{let s=M.st.get(uid);if(!s){s={w:0,d:0,l:0,pts:0};M.st.set
 function mgKill(){clearInterval(H.mgTimer);H.mgTimer=null;H.mg=null}
 
 // ---------- ortak kabuk (tahta tarafı) ----------
-function mgOpen(back){
-  if(MODE!=='host'||(H.phase!=='rev'&&H.phase!=='end')||!MG_GAMES.length)return;
+function mgOpen(back,only){
+  if(MODE!=='host'||(H.phase!=='rev'&&H.phase!=='end'&&H.phase!=='lobby')||!MG_GAMES.length)return;
+  const gs=only?MG_GAMES.filter(g=>g.id===only):MG_GAMES.slice();if(!gs.length)return;
   clearInterval(H.mgTimer);
-  const gs=MG_GAMES.slice();
-  H.mg={id:Date.now(),n:(H.mgN=(H.mgN||0)+1),ph:'menu',back:back||H.phase,due:mgDue(),gs,votes:new Map(),t0:Date.now(),dur:(gs.length>1?14:8)*1000,game:null,st:new Map(),endArm:0,rk:null};
+  H.mg={id:Date.now(),n:(H.mgN=(H.mgN||0)+1),ph:'menu',back:back||H.phase,due:only?false:mgDue(),gs,votes:new Map(),t0:Date.now(),dur:(gs.length>1?14:8)*1000,game:null,st:new Map(),endArm:0,rk:null};
   H.phase='mg';H.menu=null;
   bcast(mgMenuMsg());
   render();beep(SND.lvl);
   H.mgTimer=setInterval(mgTick,250);
 }
 function mgMenuMsg(p){
-  const M=H.mg,m={t:'mgm',one:M.gs.length===1,left:Math.max(0,(M.t0+M.dur-Date.now())/1000),games:M.gs.map(g=>({id:g.id,n:g.n,e:g.e,d:g.d}))};
+  const M=H.mg,m={t:'mgm',one:M.gs.length===1,solo:M.back==='lobby'?1:0,left:Math.max(0,(M.t0+M.dur-Date.now())/1000),games:M.gs.map(g=>({id:g.id,n:g.n,e:g.e,d:g.d}))};
   if(p&&M.votes.has(p.uid))m.v=M.votes.get(p.uid);
   return m;
 }
@@ -4569,13 +4595,13 @@ function mgFinish(){
     ms.forEach(m=>H.mrows.push([ts,m.cls,m.no||'',m.rn,M.game.id,x.w,x.d,x.l,x.pts,mid]));
     const t=H.mgAll.get(x.uid)||{w:0,d:0,l:0,pts:0};t.w+=x.w;t.d+=x.d;t.l+=x.l;t.pts+=x.pts;H.mgAll.set(x.uid,t);
   });
-  pushMLog();H.rep=null;
+  pushMLog();H.rep=null;if(H.solo)repPrep(false,2500);
   plist().forEach(p=>{if(p.online)mgEndMsg(M,p)});
   render();beep(SND.win);confetti(26);
 }
 function mgEndMsg(M,p){
   const x=(M.rk||[]).find(r=>r.uid===p.uid),t=H.mgAll.get(p.uid)||{pts:0};
-  sendSafe(p.conn,x?{t:'mg',k:'end',rank:x.rank,of:M.rk.length,w:x.w,d:x.d,l:x.l,pts:x.pts,all:t.pts}:{t:'mg',k:'end',none:1,all:t.pts});
+  const so=M.back==='lobby'?1:0;sendSafe(p.conn,x?{t:'mg',k:'end',solo:so,rank:x.rank,of:M.rk.length,w:x.w,d:x.d,l:x.l,pts:x.pts,all:t.pts}:{t:'mg',k:'end',solo:so,none:1,all:t.pts});
 }
 function mgSync(p){
   const M=H.mg;if(!M||!p.online)return;
@@ -4614,10 +4640,10 @@ function mgGamesHTML(M){
 }
 function mgMenuHTML(M){
   const one=M.gs.length===1,left=Math.max(0,Math.ceil((M.t0+M.dur-Date.now())/1000));
-  return `<div class="bq mgb"><div class="bq-top"><span class="pill">🎮 Mini oyun molası</span><span class="sp"></span>${M.due?`<span class="pill">⏰ ${H.set.mg} dakika doldu</span>`:''}</div>
-  <div class="mgmid"><div class="mgh">Dikkat molası!</div><div class="mgsub">${one?'Birazdan başlıyor · telefonlarında yön tuşlarıyla oynanacak 📱':'Telefonundan oyunu seç · en çok oy alan başlar 🗳️'}</div>
+  return `<div class="bq mgb"><div class="bq-top"><span class="pill">🎮 ${M.back==='lobby'?'Mini oyun':'Mini oyun molası'}</span><span class="sp"></span>${M.due?`<span class="pill">⏰ ${H.set.mg} dakika doldu</span>`:''}</div>
+  <div class="mgmid"><div class="mgh">${M.back==='lobby'?'Hazır mısınız?':'Dikkat molası!'}</div><div class="mgsub">${one?'Birazdan başlıyor · telefonlarında yön tuşlarıyla oynanacak 📱':'Telefonundan oyunu seç · en çok oy alan başlar 🗳️'}</div>
   <div class="mggs" id="mgg">${mgGamesHTML(M)}</div><div class="mgcd"><b id="mgc">${left}</b></div></div>
-  <div class="bq-foot"><button class="btn ghost" data-a="mgskip">${M.due?'⏭ Sonra (5 dk)':'← Derse dön'}</button><span class="sp"></span><button class="btn go" data-a="mgnow">▶ Şimdi başlat</button></div></div>`;
+  <div class="bq-foot"><button class="btn ghost" data-a="mgskip">${M.due?'⏭ Sonra (5 dk)':(M.back==='lobby'?'← Lobiye dön':'← Derse dön')}</button><span class="sp"></span><button class="btn go" data-a="mgnow">▶ Şimdi başlat</button></div></div>`;
 }
 function mgResultHTML(M){
   const a=M.rk||[],top=a.slice(0,3),med=['🥇','🥈','🥉'];
@@ -4626,8 +4652,8 @@ function mgResultHTML(M){
   const list=a.slice(0,8).map(x=>{const t=H.mgAll.get(x.uid);return `<div class="lbr"><b>${x.rank}</b>${avImg(x.p.av)}<span class="nm">${esc(x.p.name)}</span><i>🏆${x.w} 🤝${x.d} 💔${x.l}</i><span class="pt">${x.pts}</span>${t&&t.pts>x.pts?`<em>toplam ${t.pts}</em>`:''}</div>`}).join('');
   return `<div class="bq en"><div class="en-t">🏁 ${esc(M.game.n)} bitti!</div>
   <div class="en-body"><div class="podium">${pod||'<div class="empty">Maç oynanmadı</div>'}</div>
-  <div class="cls2 mgl2"><div class="lb-h">🏆 Bu molanın puanları</div><div class="mgnote">Quiz puanından ayrı tutulur</div>${list||'<div class="empty">—</div>'}</div></div>
-  <div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn go" data-a="mgback">Derse dön ▶</button></div></div>`;
+  <div class="cls2 mgl2"><div class="lb-h">🏆 ${M.back==='lobby'?'Bu oyunun puanları':'Bu molanın puanları'}</div>${M.back==='lobby'?'':'<div class="mgnote">Quiz puanından ayrı tutulur</div>'}${list||'<div class="empty">—</div>'}</div></div>
+  ${M.back==='lobby'?`<div class="bq-foot"><button class="btn ghost" data-a="stop">← Mini oyunlar</button><span class="sp"></span>${repBtnHTML()}<button class="btn ghost" data-a="mgback">Lobiye dön</button><button class="btn go" data-a="msolo">🔁 Yeniden oyna</button></div></div>`:`<div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn go" data-a="mgback">Derse dön ▶</button></div></div>`}`;
 }
 
 // ---------- DÜELLO (kılıç ve kalkan) ----------
@@ -4697,6 +4723,7 @@ function duFinish(M,m,ff){
 }
 const DUEL={id:'duel',n:'Düello',e:'⚔️',dur:180,
   d:'Kılıç ve kalkan! Saldırırken vuracağın yönü, savunurken kalkanını tutacağın yönü seç.',
+  t:'Telefonda ▲ ▶ ▼ ◀ tuşlarıyla kılıç-kalkan düellosu · 3 dk · puanlar ayrı tutulur',
   start(M){
     M.d={mt:new Map(),pl:new Map(),seq:Math.floor(Math.random()*900000)+1000,up:0,dirty:true};
     plist().forEach(p=>{if(p.online)duEnq(M,p.uid)});
@@ -4855,7 +4882,7 @@ function mgPlayHTML(){
   const m=g.m;
   switch(g.ph){
     case'menu':{
-      if(m.one){const x=m.games[0];return `<div class="center mgmn"><div class="em2">🎮</div><div class="big2">Mini oyun molası!</div><div class="mgone"><span>${x.e}</span><b>${esc(x.n)}</b></div>${mgRules()}<div class="mgcnt">Başlıyor… <b id="mgn">${Math.max(0,Math.ceil((g.tEnd-performance.now())/1000))}</b></div>${emoRow()}${mgExit()}</div>`}
+      if(m.one){const x=m.games[0];return `<div class="center mgmn"><div class="em2">🎮</div><div class="big2">${m.solo?'Mini oyun!':'Mini oyun molası!'}</div><div class="mgone"><span>${x.e}</span><b>${esc(x.n)}</b></div>${mgRules()}<div class="mgcnt">Başlıyor… <b id="mgn">${Math.max(0,Math.ceil((g.tEnd-performance.now())/1000))}</b></div>${emoRow()}${mgExit()}</div>`}
       return `<div class="center mgmn"><div class="em2">🎮</div><div class="big2">Hangi oyun?</div><div class="msg2">En çok oy alan başlar</div><div class="mgvl">${m.games.map(x=>`<button class="mgv${g.v===x.id?' on':''}" data-a="mgvote" data-g="${esc(x.id)}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`).join('')}</div><div class="mgcnt"><b id="mgn">${Math.max(0,Math.ceil((g.tEnd-performance.now())/1000))}</b></div>${emoRow()}${mgExit()}</div>`;
     }
     case'wait':return `<div class="center mgw">${mgTop(g,'⚔️ Düello')}<div class="em2">⚔️</div><div class="big2">Rakip aranıyor…</div><div class="dots"><i></i><i></i><i></i></div>${P.mgSeen?'':mgRules()}${mgStatTxt(m.tot)}${emoRow()}${mgExit()}</div>`;
@@ -4866,9 +4893,9 @@ function mgPlayHTML(){
     }
     case'up':return `<div class="center mgw"><div class="em2">⏰</div><div class="big2">Süre doldu!</div>${mgStatTxt(m.tot)}<div class="msg2">Son maçlar bitince sonuçlar tahtada</div><div class="dots"><i></i><i></i><i></i></div>${emoRow()}${mgExit()}</div>`;
     case'end':{
-      if(m.none)return `<div class="center"><div class="em2">🎮</div><div class="big2">Mola bitti</div><div class="msg2">Bu molada maç oynamadın.</div><div class="msg2">Öğretmen dersi başlatınca devam…</div>${emoRow()}${mgExit()}</div>`;
+      if(m.none)return `<div class="center"><div class="em2">🎮</div><div class="big2">${m.solo?'Oyun bitti':'Mola bitti'}</div><div class="msg2">${m.solo?'Bu oyunda maç oynamadın.':'Bu molada maç oynamadın.'}</div><div class="msg2">${m.solo?'Öğretmen yeni oyunu başlatınca devam…':'Öğretmen dersi başlatınca devam…'}</div>${emoRow()}${mgExit()}</div>`;
       const med=m.rank<=3?['🥇','🥈','🥉'][m.rank-1]:'🏁';
-      return `<div class="center"><div class="em2">${med}</div><div class="big2">Düello bitti!</div><div class="rb"><div><small>Mola puanın</small><b>${m.pts}</b></div><div><small>Sıran</small><b>${m.rank}<span>/${m.of}</span></b></div></div>${mgStatTxt({w:m.w,d:m.d,l:m.l,pts:m.pts})}<div class="msg2">Öğretmen dersi başlatınca devam…</div>${emoRow()}${mgExit()}</div>`;
+      return `<div class="center"><div class="em2">${med}</div><div class="big2">Düello bitti!</div><div class="rb"><div><small>${m.solo?'Puanın':'Mola puanın'}</small><b>${m.pts}</b></div><div><small>Sıran</small><b>${m.rank}<span>/${m.of}</span></b></div></div>${mgStatTxt({w:m.w,d:m.d,l:m.l,pts:m.pts})}<div class="msg2">${m.solo?'Öğretmen yeni oyunu başlatınca devam…':'Öğretmen dersi başlatınca devam…'}</div>${emoRow()}${mgExit()}</div>`;
     }
   }
   return '';
@@ -4905,13 +4932,67 @@ function mgDuelHTML(g){
   ${msg}</div>`;
 }
 
+// ===== Kütüphane: klasörler ve quizler =====
+// Yeni bir Herr Hercan Quiz eklemek için QUIZZES dizisine bir kayıt eklenir:
+//   {id:'ben-ve-ailem', folder:'5'|'6'|'7', e:'👨‍👩‍👧', n:'Ben ve ailem', d:'kısa açıklama',
+//    topics:[kelime üniteleri]|null,   // eski kelime motoruyla oynanacaksa
+//    build:n=>[soru,…]}                // kendi sorularını üretecekse (verilirse motor yerine bu kullanılır)
+// Mini oyunlar klasörü kendiliğinden MG_GAMES listesinden dolar (k_mg.js).
+const FOLDERS=[
+  {id:'5',n:'5. sınıf',num:'5'},
+  {id:'6',n:'6. sınıf',num:'6'},
+  {id:'7',n:'7. sınıf',num:'7'},
+  {id:'mini',n:'Mini oyunlar',e:'🎮'}
+];
+const fIcon=f=>f.num?`<span class="fo-e fo-num">${f.num}</span>`:`<span class="fo-e">${f.e}</span>`;
+const QUIZZES=[];
+const LIB={open:null};
+const folderOf=id=>FOLDERS.find(f=>f.id===id);
+const folderItems=id=>id==='mini'?MG_GAMES.slice():QUIZZES.filter(q=>q.folder===id);
+
+function libHTML(){
+  return `<div class="fo-grid">${FOLDERS.map(f=>{
+    const n=folderItems(f.id).length;
+    return `<button class="fo-card" data-a="lopen" data-f="${f.id}">${fIcon(f)}<span class="fo-n">${esc(f.n)}</span><span class="fo-k">${n?n+(f.id==='mini'?' oyun':' quiz'):'Henüz boş'}</span></button>`;
+  }).join('')}</div>`;
+}
+function folderHTML(id){
+  const f=folderOf(id);if(!f){LIB.open=null;return homeHTML()}
+  const its=folderItems(id);
+  const cards=its.map(x=>id==='mini'
+    ?`<button class="fo-item" data-a="msolo0" data-g="${esc(x.id)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${esc(x.t||x.d||'')}</span></button>`
+    :`<button class="fo-item" data-a="lquiz" data-q="${esc(x.id)}"><span class="fo-e">${x.e}</span><span class="fo-n">${esc(x.n)}</span><span class="fo-k">${esc(x.d||'')}</span></button>`).join('');
+  return `<div class="fo-page"><div class="fo-head"><button class="btn ghost" data-a="lback">← Geri</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}</div><span class="fo-sp"></span></div>
+  ${its.length?`<div class="fo-items">${cards}</div>`:`<div class="fo-empty"><div class="fo-ei">📂</div><div class="fo-et">Bu klasör şimdilik boş</div><div class="fo-es">Yeni bir Herr Hercan Quiz eklenince burada görünecek.</div></div>`}</div>`;
+}
+function libStart(id){
+  const q=QUIZZES.find(x=>x.id===id);if(!q)return;
+  H.solo=null;H.quiz=q;TOPIC=q.topics&&q.topics.length?new Set(q.topics):null;TOPICN=q.e+' '+q.n;MODE='host';hostStart();
+}
+
+// ---- Mini oyunlar klasöründen tek başına oyun (quiz yok): lobi → oyun → sonuç ----
+function soloStart(id){
+  if(!mgGet(id))return;
+  H.solo=id;TOPIC=null;TOPICN='';MODE='host';hostStart();
+}
+function soloGo(){
+  if(MODE!=='host'||H.phase!=='lobby'||!H.solo||!onl().length)return;
+  if(!H.gid||H.soloGid!==H.gid){H.gid=Date.now();H.soloGid=H.gid;H.rows=[];H.mrows=[];H.mgAll=new Map();H.mgN=0;H.rep=null}
+  mgOpen('lobby',H.solo);
+}
+
 // ===== olaylar =====
 function act(a,el,ev){
   const d=el.dataset;
   switch(a){
     case'hoststart':MODE='host';hostStart();break;
+    case'lopen':LIB.open=d.f;render();break;
+    case'lback':LIB.open=null;render();break;
+    case'lquiz':libStart(d.q);break;
+    case'msolo0':soloStart(d.g);break;
+    case'msolo':if(H.phase==='mg'&&H.mg&&H.mg.ph==='result')mgBack();soloGo();break;
     case'gojoin':MODE='play';P.scr='join';render();break;
-    case'topic':{const n=+el.dataset.n;const t=TOPICS.find(x=>x.n===n);TOPIC=t?new Set([n]):null;TOPICN=t?t.em+' '+t.tr:'';MODE='host';hostStart();break}
+    case'topic':{H.solo=null;H.quiz=null;const n=+el.dataset.n;const t=TOPICS.find(x=>x.n===n);TOPIC=t?new Set([n]):null;TOPICN=t?t.em+' '+t.tr:'';MODE='host';hostStart();break}
     case'emo':{const t=Date.now();if(t-(P.eAt||0)<600)break;P.eAt=t;sendSafe(P.conn,{t:'emo',e:el.dataset.e});el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');break}
     case'gmode':{P.gmode=!P.gmode;if(!P.gmode){P.gl=[];P.grp=null;try{localStorage.removeItem('dr6q.grp')}catch(e){}}P.msg='';render();break}
     case'gdel':{P.gl.splice(+d.i,1);if(!P.gl.length){P.scr='join'}render();break}
