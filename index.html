@@ -5934,8 +5934,8 @@ function hwHTML(){
   if(!HW.tok){
     return `<div class="fo-page">${head}<div class="tp"><div class="tp-s"><div class="tp-l">Giriş yap</div>
     <div class="tp-r" style="flex-wrap:wrap;gap:.6rem"><select id="hc" style="font:inherit;font-size:1.15rem;font-weight:700;padding:.85rem 1rem;border-radius:1rem;border:0;background:#e9eefc;color:#111;min-width:9rem">${['','5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'].map(c=>`<option value="${c}"${c===HW.cls?' selected':''}>${c||'Klasse'}</option>`).join('')}</select>
-    <input id="hn" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Schulnummer" value="${esc(HW.no)}">
-    <input id="hp" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Passwort (4 Ziffern)"><button class="btn go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?'Kontrol ediliyor…':'Giriş'}</button></div>
+    <input id="hn" name="hq_no" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Schulnummer" value="${esc(HW.no)}" readonly onfocus="this.removeAttribute('readonly')">
+    <input id="hp" name="hq_pw" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Passwort (4 Ziffern)" readonly onfocus="this.removeAttribute('readonly')"><button class="btn go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?'Kontrol ediliyor…':'Giriş'}</button></div>
     <div class="tp-n">1) <b>Klasse</b> seç · 2) <b>Schulnummer</b>: okul numaranı rakamla yaz (adını değil) · 3) <b>Passwort</b>: öğretmenin verdiği 4 haneli şifre, canlı quizdeki şifrenle aynıdır.</div>${HW.msg?`<div class="tp-m">${esc(HW.msg)}</div>`:''}</div></div></div>`;
   }
   const ls=hwLinks();
