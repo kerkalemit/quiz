@@ -4269,7 +4269,7 @@ function homeHTML(){
   if(LIB.open)return folderHTML(LIB.open);
   return `<div class="home"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>
   ${libHTML()}
-  <div class="hrow2"><button class="btn ghost" data-a="gojoin">📱 Öğrenci: kodla katıl</button></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
+  ${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
 function hostHTML(){
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
