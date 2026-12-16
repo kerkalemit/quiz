@@ -204,8 +204,9 @@ textarea.ti{resize:none;font-family:inherit}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
-const FB_URL=(new URLSearchParams(location.search).get('fb')||'').replace(/\/+$/,'');
+const FB_URL=(new URLSearchParams(location.search).get('fb')||'https://deutschreise-quiz-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/+$/,'');
 (function(){
+const st=t=>{window.FBSTAT=t;const e=document.getElementById('fbs');if(e)e.textContent=t};
 const pad=n=>String(n).padStart(6,'0');
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
 function Emitter(){this._h={}}
@@ -213,7 +214,7 @@ Emitter.prototype.on=function(e,f){(this._h[e]=this._h[e]||[]).push(f);return th
 Emitter.prototype.emit=function(e,a){(this._h[e]||[]).slice().forEach(f=>{try{f(a)}catch(x){console.warn(x)}})};
 const url=(p)=>FB_URL+'/rooms/'+p+'.json';
 const put=(p,v,ka)=>fetch(url(p),{method:'PUT',body:JSON.stringify(v),keepalive:!!ka});
-const get=async p=>{const r=await fetch(url(p));if(!r.ok)throw new Error('http '+r.status);return r.json()};
+const get=async p=>{const r=await fetch(url(p));if(!r.ok)throw new Error('http '+r.status+' '+r.url);return r.json()};
 const del=(p,ka)=>fetch(url(p),{method:'DELETE',keepalive:!!ka});
 // SSE: cb(segments, data) — path göreli
 function stream(p,cb){
@@ -252,12 +253,12 @@ Conn.prototype=Object.create(Emitter.prototype);
 Conn.prototype._in=function(m){
   if(m.__open)return;
   if(m.__close){this._end(false);return}
-  if(m.__ack){if(!this.open){this.open=true;this.emit('open')}return}
+  if(m.__ack){if(!this.open){this.open=true;if(this.side==='phone')st('4/4 Tahta yanıt verdi');this.emit('open')}return}
   this.emit('data',m.__d!==undefined?m.__d:m);
 };
 Conn.prototype._raw=function(m){
   const k=pad(this.seq++);
-  put(this.sendPath+'/'+k,JSON.stringify(m),this.closing).catch(()=>{});
+  put(this.sendPath+'/'+k,JSON.stringify(m),this.closing).then(r=>{if(!r.ok)st('Yazma hatası: '+r.status)}).catch(e=>st('Yazma hatası: '+(e.message||e)));
 };
 Conn.prototype.send=function(m){if(this.closed)return;this._raw({__d:m})};
 Conn.prototype._end=function(notify){
@@ -284,7 +285,7 @@ FBPeer.prototype._host=async function(id){
     const h=await get(id+'/h');
     if(h&&Math.abs(Date.now()-h)<12000){self.emit('error',{type:'unavailable-id'});return}
     await del(id);await put(id+'/h',Date.now());
-  }catch(e){self.emit('error',{type:'network'});return}
+  }catch(e){self.emit('error',{type:'network',msg:String(e&&e.message||e)});return}
   if(this.destroyed)return;
   this.hb=setInterval(()=>{put(id+'/h',Date.now()).catch(()=>{})},4000);
   this.lastSeen={};this.dead={};
@@ -316,14 +317,16 @@ FBPeer.prototype.connect=function(id){
   const c=new Conn(id,sid,id+'/up/'+sid,'phone');
   c.stop=()=>{clearInterval(c.hb);clearInterval(c.chk);c.st1&&c.st1();c.st2&&c.st2();if(c.to)clearTimeout(c.to)};
   (async()=>{
-    try{const h=await get(id+'/h');if(!h){self.emit('error',{type:'peer-unavailable'});return}}
-    catch(e){self.emit('error',{type:'network'});return}
+    st('1/4 Sunucuya bağlanılıyor…');
+    try{const h=await get(id+'/h');if(!h){st('Oda bulunamadı');self.emit('error',{type:'peer-unavailable'});return}}
+    catch(e){st('Sunucu hatası: '+(e.message||e));self.emit('error',{type:'network'});return}
+    st('2/4 Oda bulundu, tahtaya sinyal gönderiliyor…');
     if(c.closed||self.destroyed)return;
     c.lastH=Date.now();
-    c.st1=stream(id+'/dn/'+sid,(segs,data)=>{flat(segs,data,(s,v)=>{if(s[0]!==undefined)c.inbox.add(keyNum(s[0]),v)},1)});
+    st('3/4 Tahtanın yanıtı bekleniyor…');c.st1=stream(id+'/dn/'+sid,(segs,data)=>{flat(segs,data,(s,v)=>{if(s[0]!==undefined)c.inbox.add(keyNum(s[0]),v)},1)});
     c.st2=stream(id+'/h',(segs,data)=>{c.lastH=Date.now()});
     c._raw({__open:1});
-    c.to=setTimeout(()=>{if(!c.open){c._end(false);self.emit('error',{type:'peer-unavailable'})}},7000);
+    c.to=setTimeout(()=>{if(!c.open){st('Tahta yanıt vermedi (7 sn)');c._end(false);self.emit('error',{type:'peer-unavailable'})}},7000);
     c.hb=setInterval(()=>{put(id+'/hb/'+sid,Date.now()).catch(()=>{})},5000);put(id+'/hb/'+sid,Date.now()).catch(()=>{});
     c.chk=setInterval(()=>{if(c.open&&Date.now()-c.lastH>16000)c._end(false)},4000);
   })();
@@ -3632,7 +3635,7 @@ function playHTML(){
   const net=P.lost&&P.scr!=='join'?`<div class="net">📡 Yeniden bağlanıyor…</div>`:'';
   switch(P.scr){
     case'join':return joinHTML();
-    case'conn':return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div></div>`;
+    case'conn':return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div id="fbs" style="opacity:.6;margin-top:1rem;font-size:.9rem;max-width:90%;text-align:center">${window.FBSTAT||''}</div></div>`;
     case'lobby':return `${net}<div class="center"><div class="em2">🎮</div><div class="big2">Hazırsın, ${esc(P.name)}!</div><div class="msg2">Sınıf: <b>${esc(P.cls)}</b><br>Öğretmen oyunu başlatınca soru gelecek.</div><div class="dots"><i></i><i></i><i></i></div></div>`;
     case'q':return net+qPlayHTML();
     case'vote':return net+votePlayHTML();
