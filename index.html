@@ -387,6 +387,13 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .tc .lp.tx{font-weight:900;color:#4338ca;font-size:3.2rem}
 .tc .lp.mu{font-size:2.5rem}.tc-g.big .lp.mu{font-size:3.6rem}
 .tc .lp.sv svg{width:4.3rem;height:4.3rem}
+.offm .bo em{display:none}.offp{font-size:1.5rem}.offp b{font-size:2rem;color:#fde68a}.offh{font-size:1.35rem;background:#4338ca}.offh b{color:#fde68a}
+.pill.g.offh{background:#16a34a}.pill.g.offh b{color:#fff;font-size:1.7rem}
+.offk{display:flex;flex-direction:column;gap:.35rem;overflow:hidden}.offr{display:flex;gap:.8rem;align-items:center;background:#ffffff14;border-radius:.8rem;padding:.3rem .8rem;font-size:1.35rem;font-weight:800}.offr b{min-width:2.2rem;color:#fde68a;text-align:right}.offr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.offr.on{background:#16a34a}
+.offe{flex:1;min-height:0;display:flex;flex-direction:column;gap:.8rem;align-items:center;justify-content:center;overflow:hidden}
+.offg{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem;width:100%;max-width:84rem}.offc{background:#fff;color:var(--ink);border-radius:.7rem;padding:.25rem .5rem;display:flex;gap:.5rem;align-items:center;font-weight:900;font-size:1.35rem;min-width:0}.offc b{color:#4338ca;min-width:1.7rem;text-align:right}.offc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.offc.lg{grid-column:span 2;font-size:1.05rem}
+.offs{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}.offs span{background:#ffffff1c;border-radius:99px;padding:.35rem 1.1rem;font-size:1.4rem;font-weight:800}
+.lob-f{flex-wrap:wrap;row-gap:.5rem}
 svg.ph{border-radius:1.1rem;overflow:hidden;box-shadow:0 .2rem .7rem #0004}
 .qm.pic svg.ph{width:14rem;height:14rem}.pcard .qm.pic svg.ph{width:10rem;height:10rem}
 .tc .lp.sv.ph{height:auto}.tc .lp.sv.ph svg{width:10.5rem;height:10.5rem}.tc-g.big .lp.sv.ph svg{width:12rem;height:12rem}
@@ -4033,7 +4040,7 @@ const newCode=()=>String(10000+rnd(90000));
 const ERRS={network:'Bağlantı sunucusuna ulaşılamadı.','server-error':'Bağlantı sunucusuna ulaşılamadı.','socket-error':'Bağlantı sunucusuna ulaşılamadı.','socket-closed':'Bağlantı sunucusu bağlantıyı kapattı.','browser-incompatible':'Bu tarayıcı desteklenmiyor.',auth:'Tahta için öğretmen girişi gerekiyor. Geri dön, 📋 Öğretmen paneli bölümünden e-posta ve şifrenle giriş yap.'};
 
 function hostStart(){
-  H.status='connecting';H.err='';H.phase='home';render();
+  H.off=0;H.status='connecting';H.err='';H.phase='home';render();
   H.code=newCode();
   let peer;
   try{peer=new Peer(CODE_PRE+H.code,peerOpts())}catch(e){H.status='error';H.err='Bağlantı kurulamadı.';render();return}
@@ -4047,7 +4054,7 @@ function hostStart(){
     if(H.status==='connecting'){clearTimeout(H.conTo);H.status='error';H.err=(ERRS[e.type]||'Bağlantı hatası.')+(e.type==='server-error'||e.type==='socket-error'||e.type==='network'?' Okul ağı bağlantı sitesini (firebasedatabase.app) engelliyor olabilir.':'');render()}
   });
 }
-function hostStop(){clearInterval(H.timer);advStop();mgKill();H.rep=null;H.solo=null;H.soloGid=null;H.quiz=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
+function hostStop(){H.off=0;clearInterval(H.timer);advStop();mgKill();H.rep=null;H.solo=null;H.soloGid=null;H.quiz=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
 
 function onConn(c){
   c.on('data',m=>{try{onMsg(c,m)}catch(e){console.warn(e)}});
@@ -4261,15 +4268,16 @@ function pickN(all,n){
 }
 function startGame(){
   H.gid=Date.now();H.rows=[];H.fxQ=-9;H.lbQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
-  if(!onl().length)return;H.mgT0=Date.now();
+  if(!onl().length&&!H.off)return;H.mgT0=Date.now();
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
-  const base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
+  let base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
+  if(H.off){base=offSteps(base);H.offKey=[]}
   const auto=[];if(H.set.auto&&!(H.quiz&&typeof H.quiz.build==='function')){const k=H.set.n>=20?2:1;for(let i=0;i<k;i++){auto.push(mkSlider());auto.push(mkPin())}}
   const ex=[];const pl=H.plan.slice(),au=shuffle(auto);while(pl.length||au.length){if(pl.length)ex.push(pl.shift());if(au.length)ex.push(au.shift())}
   H.qs=[];let bi=0;const m=ex.length;
   for(let j=0;j<=m;j++){const upto=j===m?base.length:Math.round((j+1)*base.length/(m+1));while(bi<upto)H.qs.push(base[bi++]);if(j<m)H.qs.push(ex[j])}
   plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0;p.jk={h:1,d:1};p.jq=null});
-  x2Mark();
+  if(!H.off)x2Mark();
   H.qi=-1;nextQ();
 }
 function nextQ(){
@@ -4344,9 +4352,10 @@ function reveal(){
   clearInterval(H.timer);clearTimeout(H.allT);H.allT=null;
   const q=H.q;
   if(q.t==='brain'&&H.sub==='collect'&&startVote())return;
-  H.phase='rev';H.revAt=Date.now();advArm();
+  H.phase='rev';H.revAt=Date.now();if(!H.off)advArm();
   if(NEWT.has(q.t))return revealNew(q);
   H.ev=evalQ(q,wrongUi(q));
+  if(H.off)offNote(q);
   const ov=optVals(q),nOpt=ov.length;H.counts=Array(nOpt).fill(0);
   plist().forEach(p=>{
     // çift cevap jokerinde tek şık seçip süreyi dolduran: o tek şık cevabı sayılır
@@ -4360,7 +4369,7 @@ function reveal(){
     if(q.x2)p.last.pts*=2;p.ps=p.score;p.score+=p.last.pts;
   });
   ranked();
-  logQ(q);
+  if(!H.off)logQ(q);
   plist().forEach(p=>p.online&&sendSafe(p.conn,resMsg(p)));
   render();
   beep(SND.ok);
@@ -4368,7 +4377,9 @@ function reveal(){
 }
 function endGame(){
   if(H.phase==='mg'&&H.mg){if(H.mg.ph==='play'){try{mgFinish()}catch(e){console.warn(e)}}mgKill()}
-  clearInterval(H.timer);advStop();H.phase='end';ranked();pushLog();
+  clearInterval(H.timer);advStop();H.phase='end';ranked();
+  if(H.off){H.rep=null;render();beep(SND.win);confetti();return}
+  pushLog();
   H.rep=null;repPrep(false,4500);
   plist().forEach(p=>p.online&&sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
   render();beep(SND.win);confetti();
@@ -4477,10 +4488,11 @@ function homeHTML(){
   ${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
 function hostHTML(){
-  if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
-  if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button><button class="btn ghost" data-a="stop">Geri</button></div></div>`;
+  const ofb=H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart">📝 Telefonsuz başlat</button>`:'';
+  if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button>${ofb}</div></div>`;
+  if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button>${ofb}<button class="btn ghost" data-a="stop">Geri</button></div></div>`;
   if(LIB.pv&&H.phase==='lobby')return pvHTML();
-  switch(H.phase){case'lobby':return lobbyHTML();case'q':return qHTML();case'teach':return teachHTML();case'x2':return x2HTML();case'rev':return revHTML();case'end':return endHTML();case'mg':return mgHTML()}
+  switch(H.phase){case'lobby':return lobbyHTML();case'q':return H.off?offQHTML():qHTML();case'teach':return teachHTML();case'x2':return x2HTML();case'rev':return H.off?offRevHTML():revHTML();case'end':return H.off?offEndHTML():endHTML();case'mg':return mgHTML()}
   return '';
 }
 const planHTML=()=>H.plan.length?H.plan.map((x,i)=>`<span class="pl">${esc(specName(x))}<b data-a="planx" data-i="${i}">✕</b></span>`).join(''):'<span class="pl0">Henüz yok</span>';
@@ -4501,7 +4513,7 @@ function lobbyHTML(){
   <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b><span class="tchip">${solo?esc(solo.e+' '+solo.n):(TOPICN?esc(TOPICN):'Tüm konular · karışık')}</span></div><div class="roster" id="roster">${rosterHTML()}</div>
   <div class="rinfo">${esc(rosterInfo())}</div>
   ${solo?`<div class="solonote">${esc(solo.t||solo.d||'')}</div>`:''}
-  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${!solo&&H.quiz&&typeof H.quiz.build==='function'?`<button class="btn ghost" data-a="pvopen" title="İçeriğe telefonsuz göz at">👁 Önizleme</button>`:''}${dockHTML('lob')}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
+  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${!solo&&H.quiz&&typeof H.quiz.build==='function'?`<button class="btn ghost" data-a="pvopen" title="İçeriğe telefonsuz göz at">👁 Önizleme</button>`:''}${dockHTML('lob')}${!solo&&H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart" title="Telefon yok: sorular tahtada, öğrenciler cevabı deftere yazar">📝 Telefonsuz</button>`:''}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
 }
 function cardHTML(m){
   const o=m.pr;
@@ -4523,7 +4535,7 @@ function bOptsHTML(m,rev){
   }
   if(m.toks)return `<div class="btoks">${m.toks.map(t=>`<span class="btok">${esc(t.w)}</span>`).join('')}</div>`;
   if(m.lets)return `<div class="btoks">${m.lets.map(t=>`<span class="btok lt">${esc(t.c)}</span>`).join('')}</div>`;
-  return rev?'':`<div class="typehint">✍️ Cevabı telefonuna yaz</div>`;
+  return rev?'':`<div class="typehint">${H.off?'✍️ Schreib das Wort ins Heft':'✍️ Cevabı telefonuna yaz'}</div>`;
 }
 const LET=['A','B','C','D'];
 const ansTxt=()=>`✋ ${onl().filter(p=>H.sub==='vote'?p.voted:p.ans).length}/${onl().length}`;
@@ -4541,6 +4553,59 @@ function qHTML(){
   <div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span>${m.ty==='listen'?`<button class="btn ghost" data-a="hear">🔊 Tekrar dinle</button>`:''}<button class="btn y" data-a="skip">⏭ Süreyi bitir</button></div></div>`;
 }
 const lbRow=p=>`<div class="lbr"><b>${p.rank}</b>${avImg(p.av)}<span class="nm">${esc(p.name)}</span><i>${p.cls}</i><span class="pt">${p.score}</span>${p.last&&p.last.pts?`<em>+${p.last.pts}</em>`:''}</div>`;
+// ---------- 📝 Telefonsuz mod: sorular tahtada, öğrenciler yalnızca "soru no + cevap" yazar (ör. 7 A); puan, telefon, mini oyun yok ----------
+function offStart(){
+  const q=H.quiz;if(!q||typeof q.build!=='function')return;
+  clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();
+  LIB.pv=null;H.solo=null;MODE='host';H.off=1;H.status='ready';H.err='';H.offKey=[];wake();startGame();
+}
+// ders adımlarını telefonsuz akışa uyarlar: telefon isteyen etkinlikler sözlü etkinliğe, "resme dokun" soruları resimli A–D sorusuna döner
+function offSteps(S){
+  const out=[];
+  S.forEach(s=>{
+    const keep=o=>{if(s.g)o.g=s.g;if(s.opt)o.opt=1;if(s.sg)o.sg=s.sg;return o};
+    if(s.t==='miss')return;
+    if(s.t==='poll')return out.push(keep(banner('✋',s.q,(s.o||[]).join('   ·   ')+'   —   Hand hoch!')));
+    if(s.t==='scale'||s.t==='nps')return out.push(keep(banner('🖐️',s.q,'Zeig mit den Fingern: 1 · 2 · 3 · 4 · 5')));
+    if(ACTT.has(s.t))return out.push(keep(banner('🗣️',s.q,'Sagt es laut! Wer weiß noch etwas? ✋')));
+    if(s.t==='pin'&&s.scene&&s.scene.k==='emo'){
+      const it=s.scene.items,ti=it.findIndex(x=>x.x===s.tx&&x.y===s.ty),r=it[ti<0?0:ti].e,w=it.filter((x,i)=>i!==(ti<0?0:ti)).slice(0,3).map(x=>x.e);
+      const q=mc(s.sg,{w:s.key},r,w,(s.T||20)+8,{f1:(s.c&&s.c.f1)||r,say:(s.c&&s.c.say)||'',key:s.key+' → Bild'});
+      return out.push(keep(q));
+    }
+    if(s.t==='order'){s.T=(s.T||35)+25;if(s.c)s.c.sub='Schreib den Satz ins Heft ✍️'}
+    else if(s.t==='type'){s.T=(s.T||25)+15;if(s.c)s.c.sub='Schreib das Wort ins Heft ✍️'}
+    else if(isQ(s))s.T=(s.T||20)+8;
+    out.push(s);
+  });
+  let n=0;out.forEach(s=>{if(isQ(s))s.offN=++n});
+  return out;
+}
+const offShort=q=>q.t==='cloze'?(LET[correctIdx()]||'?'):(q.t==='tf'?(q.truth?'R':'F'):String((H.ev&&H.ev.f1)||'').replace(/^[✔✘→\s]+/,''));
+function offNote(q){const f=String((H.ev&&H.ev.f1)||'').replace(/^✘ → |^✔ |^Doğrusu:\s*/,'');H.offKey=(H.offKey||[]).filter(x=>x.n!==q.offN);H.offKey.push({n:q.offN,a:offShort(q),f,long:q.t==='order'||q.t==='type'})}
+const offHint=q=>q.t==='cloze'?'A · B · C · D':(q.t==='tf'?'R (richtig) · F (falsch)':(q.t==='order'?'Satz schreiben':(q.t==='type'?'Wort schreiben':'Antwort')));
+const offNum=m=>`<span class="pill offp">✍️ Nr. <b>${m.k}</b> / ${m.N}</span>`;
+function offQHTML(){
+  const m=H.qm,q=H.q;
+  return `<div class="bq offm"><div class="bq-top">${offNum(m)}<div class="tm"><i id="tbar" style="width:100%"></i></div><span class="tn" id="tnum">${H.T}</span><span class="pill offh">📓 Ins Heft: <b>${m.k}</b> = ${offHint(q)}</span></div>
+  ${cxStrip(q)}${cardHTML(m)}<div class="bq-mid">${bOptsHTML(m,false)}</div>
+  <div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn ghost" data-a="offmore" title="Süreye 15 saniye ekle">＋15 sn</button><button class="btn y" data-a="skip">Cevabı göster ▶</button></div></div>`;
+}
+function offRevHTML(){
+  const m=H.qm,ev=H.ev,q=H.q,K=(H.offKey||[]).slice().sort((a,b)=>a.n-b.n),cur=K.find(x=>x.n===q.offN)||{a:'',f:''};
+  const last=K.slice(-9);
+  return `<div class="bq rv offm"><div class="bq-top">${offNum(m)}<span class="pill g offh">✔ Lösung ${m.k}: <b>${esc(cur.long?'':cur.a)}</b>${cur.long?esc(cur.f):''}</span><span class="sp"></span><span class="pill">Richtig? ✓ &nbsp; Falsch? ✗</span></div>
+  <div class="rv-body"><div class="rv-l">${cardHTML(m)}<div class="ansbox"><div class="a1">${esc(String(ev.f1).replace(/^Doğrusu:\s*/,'✔ '))}</div>${ev.f2?`<div class="a2">${esc(ev.f2)}</div>`:''}</div><div class="bq-mid">${bOptsHTML(m,true)}</div></div>
+  <div class="rv-r"><div class="lb-h">📓 Lösungen</div><div class="offk">${last.map(x=>`<div class="offr${x.n===q.offN?' on':''}"><b>${x.n}</b><span>${esc(x.long?x.f:x.a)}</span></div>`).join('')}</div></div></div>
+  <div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn go" data-a="next">${H.qi+1>=H.qs.length?'Ergebnis 🏁':'Weiter ▶'}</button></div></div>`;
+}
+function offEndHTML(){
+  const K=(H.offKey||[]).slice().sort((a,b)=>a.n-b.n),N=K.length,t=p=>Math.ceil(N*p);
+  return `<div class="bq en offm"><div class="en-t">🏁 Fertig! Zähl deine ✓</div>
+  <div class="offe"><div class="offg">${K.map(x=>`<div class="offc${x.long?' lg':''}"><b>${x.n}</b><span>${esc(x.long?x.f:x.a)}</span></div>`).join('')||'<div class="empty">—</div>'}</div>
+  ${N?`<div class="offs"><span>🏆 ${t(.9)}–${N} ✓ &nbsp;Super!</span><span>👍 ${t(.7)}–${Math.max(t(.7),t(.9)-1)} ✓ &nbsp;Gut!</span><span>💪 0–${Math.max(0,t(.7)-1)} ✓ &nbsp;Weiter üben!</span></div>`:''}</div>
+  <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button><span class="sp"></span><button class="btn go" data-a="again">🔁 Tekrar (telefonsuz)</button></div></div>`;
+}
 function revHTML(){
   if(ACTT.has(H.q.t))return actRevHTML();
   const m=H.qm,ev=H.ev,all=plist(),ans=all.filter(p=>p.ans).length,ok=all.filter(p=>p.last&&p.last.ok).length;
@@ -5841,7 +5906,7 @@ function stepShow(){
   plist().forEach(p=>{p.ans=null;p.last=null;p.jq=null});
   bcast(teachMsg());render();
   if(s.t==='mola'){beep(SND.lvl);H.timer=setInterval(()=>{if(H.phase!=='teach'||H.q!==s)return;const e=$('#molat');if(e)e.textContent=mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)},500);
-    if(MG_GAMES.length&&!s._mg){s._mg=1;mgOpen('teach')}}
+    if(MG_GAMES.length&&!s._mg&&!H.off){s._mg=1;mgOpen('teach')}}
 }
 function stepPrev(){if(H.phase==='teach'&&H.qi>0&&STEPT.has(H.qs[H.qi-1].t)){H.qi-=2;nextQ()}}
 function stepSkip(){if(H.phase!=='teach'||!H.q||!H.q.g)return;let j=H.qi;while(j+1<H.qs.length&&H.qs[j+1].g===H.q.g)j++;H.qi=j;nextQ()}
@@ -5850,7 +5915,7 @@ const tPic=p=>!p?'':(p.indexOf('svg:')===0?`<div class="lp sv${p.indexOf('svg:ph
 function stepFoot(s){
   const prev=H.qi>0&&STEPT.has(H.qs[H.qi-1].t);
   const last=H.qi+1>=H.qs.length,nx=last?'Sonuçlar 🏆':(isQ(H.qs[H.qi+1])?'Sorulara geç ▶':'Sonraki ▶');
-  return `<div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span>${prev?`<button class="btn ghost" data-a="tprev">◀ Önceki</button>`:''}${s.t==='teach'&&s.opt?`<button class="btn ghost" data-a="tskip" title="Süre yetmezse bu blok sonraki derse kalır">⏭ Bu bloğu atla</button>`:''}${s.t==='mola'&&MG_GAMES.length?`<button class="btn y" data-a="mgopen">🎮 Mini oyun</button>`:''}<button class="btn go" data-a="next">${nx}</button></div>`;
+  return `<div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span>${prev?`<button class="btn ghost" data-a="tprev">◀ Önceki</button>`:''}${s.t==='teach'&&s.opt?`<button class="btn ghost" data-a="tskip" title="Süre yetmezse bu blok sonraki derse kalır">⏭ Bu bloğu atla</button>`:''}${s.t==='mola'&&MG_GAMES.length&&!H.off?`<button class="btn y" data-a="mgopen">🎮 Mini oyun</button>`:''}<button class="btn go" data-a="next">${nx}</button></div>`;
 }
 function stepBodyHTML(s){
   let body='';
@@ -5863,7 +5928,7 @@ function stepBodyHTML(s){
     ${s.pat?`<div class="tc-p">${s.pat.map(p=>`<button class="tpp" data-a="tsay" data-w="${esc(p[0])}"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</button>`).join('')}</div>`:''}
     ${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}`;
   }else if(s.t==='mola'){
-    body=`<div class="tc-b"><div class="tb-e">☕</div><div class="tb-t">Mola!</div><div class="tb-c" id="molat">${mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)}</div><div class="tb-s">Mini oyun bitti, kaldığımız yerden devam ediyoruz. Mini oyun puanı quizden ayrıdır.</div></div>`;
+    body=`<div class="tc-b"><div class="tb-e">☕</div><div class="tb-t">Mola!</div><div class="tb-c" id="molat">${mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)}</div><div class="tb-s">${H.off?'Kurze Pause · Stifte weg ✋':'Mini oyun bitti, kaldığımız yerden devam ediyoruz. Mini oyun puanı quizden ayrıdır.'}</div></div>`;
   }else if(s.t==='miss'){
     const L=H.qs.filter(q=>q._st&&q._st.n>0&&q._st.ok<q._st.n).sort((a,b)=>a._st.ok/a._st.n-b._st.ok/b._st.n).slice(0,3);
     body=`<div class="tc-t">🔎 Hata analizi · en çok zorlanılan sorular</div>`+(L.length?`<div class="ms">${L.map(q=>`<div class="mr"><div class="mq">${q.c&&q.c.pr&&q.c.pr.svg?`<span class="mp">${picSVG(q.c.pr.svg)}</span>`:''}${esc(q.key||'')}</div><div class="ma">✔ ${esc(q.fa||(q.c&&q.c.f1)||String(q.ans))}</div><div class="mn">${q._st.ok}/${q._st.n} doğru</div></div>`).join('')}</div>`:`<div class="tc-b"><div class="tb-e">🎉</div><div class="tb-t">Harika!</div><div class="tb-s">Bu derste herkesin yanlış yaptığı bir soru yok.</div></div>`);
@@ -6338,8 +6403,8 @@ const RS=(()=>{
   return {l11,l12,l13,l14,l15,K:{RT,qPic,qRev,qTf,qPin,qOrd,qWrite,qQA,qPoll,qCloud,qBrain,qOpen,qDrop,mix,cyc,cat,MINI,MAIN,END,MOLA}};
 })();
 QUIZZES.push(
-  {id:'r1-1-menschen',folder:'5',e:'👩',u:1,o:1,ul:'1. Ünite · Ders 1',n:'Frau, Mann, Junge, Mädchen',d:'Rosetta tarzı · resim + Almanca · insanlar, isst/trinkt/rennt/liest, çoğul, er/sie (Seite 1–2)',lesson:1,topics:null,build:RS.l11},
-  {id:'r1-2-essen-tiere',folder:'5',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,topics:null,build:RS.l12},
+  {id:'r1-1-menschen',folder:'5',e:'👩',u:1,o:1,ul:'1. Ünite · Ders 1',n:'Frau, Mann, Junge, Mädchen',d:'Rosetta tarzı · resim + Almanca · insanlar, isst/trinkt/rennt/liest, çoğul, er/sie (Seite 1–2)',lesson:1,off:1,topics:null,build:RS.l11},
+  {id:'r1-2-essen-tiere',folder:'5',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,off:1,topics:null,build:RS.l12},
   {id:'r1-3-farben-berufe',folder:'5',e:'🎨',u:1,o:3,ul:'1. Ünite · Ders 3',n:'Farben & Berufe',d:'Rosetta tarzı · renkler, meslekler, ich bin / wir sind, Was machen Sie? (Seite 5–7)',lesson:1,topics:null,build:RS.l13},
   {id:'r1-4-zahlen-kleidung',folder:'5',e:'🔢',u:1,o:4,ul:'1. Ünite · Ders 4',n:'Zahlen, Dinge & Kleidung',d:'Rosetta tarzı · 1–6, Hier ist/sind, Wie viele?, eşyalar, giysiler (Seite 7–9)',lesson:1,topics:null,build:RS.l14},
   {id:'r1-5-meilenstein',folder:'5',e:'🏁',u:1,o:5,ul:'1. Ünite · Meilenstein',n:'Meilenstein 1',d:'Rosetta tarzı · 1. ünite genel tekrar + diyaloglar (Seite 10)',lesson:1,topics:null,build:RS.l15}
@@ -7136,6 +7201,7 @@ function act(a,el,ev){
     case'tskip':stepSkip();break;
     case'tsay':say(d.w);break;
     case'skip':reveal();break;
+    case'offmore':if(H.off&&H.phase==='q'){H.T+=15;const b=$('#tbar');if(b)b.classList.remove('lo')}break;
     case'next':if(H.phase==='rev'&&mgDue())mgOpen('rev');else nextQ();break;
     case'mgopen':mgOpen(H.phase);break;
     case'mgsnz':mgSnooze();break;
@@ -7148,7 +7214,8 @@ function act(a,el,ev){
     case'mgdir':mgPick(+d.d);break;
     case'hear':if(H.q)say(sayText(ITEMS[H.q.id]));break;
     case'endg':if(Date.now()-H.endArm<4000){H.endArm=0;endGame()}else{H.endArm=Date.now();render();setTimeout(()=>{if(H.phase==='q'||H.phase==='rev'||H.phase==='teach'||(H.phase==='mg'&&H.mg&&H.mg.ph==='result'))render()},4100)}break;
-    case'again':toLobby();break;
+    case'again':if(H.off)offStart();else toLobby();break;
+    case'offstart':offStart();break;
     case'menu':H.menu={where:d.w,k:null};render();break;
     case'mclose':H.menu=null;render();break;
     case'mtype':H.menu.k=d.k;render();break;
