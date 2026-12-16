@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ödev denemesi</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b1026;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px;box-sizing:border-box}
+.card{max-width:520px;width:100%;background:#1e1b4b;border-radius:20px;padding:22px;text-align:center}
+h1{font-size:1.3rem;margin:.2rem 0 1rem}.q{font-size:1.4rem;font-weight:800;margin:1rem 0}
+button{display:block;width:100%;margin:.5rem 0;padding:.9rem;border:0;border-radius:14px;font:inherit;font-size:1.05rem;font-weight:700;background:#4338ca;color:#fff;cursor:pointer}
+button.ok{background:#16a34a}button.bad{background:#dc2626}small{opacity:.75}
+</style></head><body><div class="card" id="c"></div>
+<script>
+// Ödev uygulaması örneği: bitince parent'a sonucu bildirir (Herr Hercan Quiz kaydeder).
+const Q=[
+ ['„der Hund“ = ?','köpek',['kedi','köpek','kuş']],
+ ['„die Katze“ = ?','kedi',['kedi','at','balık']],
+ ['„das Haus“ = ?','ev',['araba','ev','okul']]
+];
+let i=0,score=0,wrong=[];
+function show(){
+  const c=document.getElementById('c');
+  if(i>=Q.length){
+    c.innerHTML='<h1>Bitti! 🎉</h1><div class="q">'+score+' / '+Q.length+'</div><small>Sonucun öğretmenine gönderildi.</small>';
+    try{parent.postMessage({hq:'hw-done',score:score,total:Q.length,wrong:wrong},location.origin)}catch(e){}
+    return;
+  }
+  const q=Q[i];
+  c.innerHTML='<h1>Ödev denemesi · '+(i+1)+'/'+Q.length+'</h1><div class="q">'+q[0]+'</div>'+q[2].map(o=>'<button data-o="'+o+'">'+o+'</button>').join('');
+  c.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===q[1];
+    if(ok)score++;else wrong.push(q[0]);
+    b.className=ok?'ok':'bad';
+    c.querySelectorAll('button').forEach(x=>x.disabled=true);
+    setTimeout(()=>{i++;show()},700);
+  });
+}
+show();
+</script></body></html>
