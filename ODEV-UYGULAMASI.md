@@ -1,7 +1,8 @@
 # Ev ödevi uygulaması nasıl eklenir
 
-Ev ödevleri, `games/` klasöründeki ayrı HTML uygulamalarıdır. Öğrenci ana ekrandaki **Ev ödevi** klasöründen
-sınıf, numara ve şifresiyle girer; ödev uygulaması bir iframe içinde açılır. Giriş ve kayıt `index.html` yapar,
+Ev ödevleri, `games/` klasöründeki ayrı HTML uygulamalarıdır. Öğretmen girişi yapılmamış her cihazda site
+doğrudan öğrenci girişini açar (quiz klasörleri sadece öğretmen girişi yapılmış cihazda görünür). Öğrenci
+sınıf, numara ve şifresiyle girer; ev ödevlerini ve derslerdeki kendi quiz sonuçlarını görür; ödev uygulaması bir iframe içinde açılır. Giriş ve kayıt `index.html` yapar,
 uygulamanın şifre ya da Firebase ile işi yoktur.
 
 ## 1) Listeye ekle
@@ -24,5 +25,6 @@ parent.postMessage({hq:'hw-done', score:8, total:10, wrong:['die Jacke','der Hut
 Örnek: `games/odev-deneme.html`.
 
 ## 3) Öğretmen paneli
-Panelde **4 · Ev ödevi** bölümünden: öğrenci listesi ya da şifre değişince **Ödev girişini güncelle**,
+Panelde **4 · Ev ödevi** bölümünden: öğrenci listesi ya da şifre değişince **Öğrenci girişini ve raporları güncelle**
+(öğrenci raporları her canlı oyunun sonunda kendiliğinden de güncellenir),
 sonra ödevi seçip **Sonuçları göster** (yapan/yapmayan) ya da **Excel** (tam tablo).
