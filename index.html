@@ -226,12 +226,12 @@ html.play .pj>.btn.ghost,html.play .center>.btn.ghost{margin-top:.8rem}
 .brand .t{margin-top:.6rem}.brand{display:flex;flex-direction:column;align-items:center}
 .lob-l .brand2{font-size:2.3rem;white-space:nowrap;display:flex;align-items:center;justify-content:center}.lob-l .logo.md{width:3.2rem;height:3.2rem;margin-right:.6rem;flex:none}
 
-.fe{position:fixed;bottom:-4rem;z-index:40;pointer-events:none;font-size:3.6rem;text-align:center;animation:flo 4.1s ease-out forwards}
+.fe{position:fixed;bottom:-2rem;z-index:40;pointer-events:none;font-size:3rem;text-align:center;animation:flo 4.1s ease-out forwards}
 .fe small{display:block;font-size:1rem;font-weight:800;background:#000a;border-radius:99px;padding:0 .6rem;margin-top:.1rem;max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@keyframes flo{0%{transform:translateY(0) scale(.6);opacity:0}8%{opacity:1;transform:translateY(-6vh) scale(1)}85%{opacity:1}100%{transform:translateY(-92vh) scale(1.15);opacity:0}}
+@keyframes flo{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.55;transform:translateY(-6vh) scale(1)}70%{opacity:.5}100%{transform:translateY(-46vh) scale(1.1);opacity:0}}
 .emr{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1rem;max-width:22rem}
 .emr button{font-size:1.9rem;line-height:1;width:3.1rem;height:3.1rem;border-radius:50%;border:0;background:#ffffff1f;cursor:pointer;padding:0}
-.emr button.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.35)}}
+.emr.cd button{opacity:.35;filter:grayscale(1)}.emr.cd button.pop{opacity:1;filter:none}.emr button.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.35)}}
 .whobox{width:100%;max-width:24rem;margin-top:.8rem}.whoh{font-weight:800;opacity:.8;font-size:.95rem;margin-bottom:.3rem}
 .who{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;max-height:11rem;overflow:auto}
 .wc{background:#ffffff1c;border-radius:99px;padding:.15rem .7rem;font-size:.95rem;font-weight:700}.wc.me{background:#fbbf24;color:#3b2a00}.wc0{opacity:.5}
@@ -381,6 +381,36 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .mr .mq{font-size:1.9rem;font-weight:800;display:flex;align-items:center;gap:.8rem}.mr .mp svg{width:3.2rem;height:3.2rem}
 .mr .ma{grid-column:1;font-size:2.1rem;font-weight:900;color:var(--ok)}
 .mr .mn{grid-column:2;grid-row:1/3;font-size:1.5rem;font-weight:900;color:var(--bad);white-space:nowrap}
+/* sıralama animasyonu */
+.lbx{display:flex;flex-direction:column;gap:.5rem;position:relative}
+.lbr.got em{animation:lbem .5s ease forwards}@keyframes lbem{to{opacity:.55;transform:scale(.9)}}
+.lbr.got .pt{animation:lbpt .45s ease}@keyframes lbpt{40%{transform:scale(1.35);color:#86efac}}
+.lbr.upw{background:#22c55e44;z-index:2;position:relative}
+.lbr.out{opacity:0}
+.lbr.champ{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#3b1d00;animation:lbch .5s ease}.lbr.champ b{color:#3b1d00}.lbr.champ em{color:#14532d}
+@keyframes lbch{0%{scale:1}35%{scale:1.12}100%{scale:1}}
+.lbr.ko{animation:lbko .8s ease}
+@keyframes lbko{0%{translate:0 0;rotate:0deg}12%{translate:2.6rem .5rem;rotate:9deg;background:#ef4444}30%{translate:-1.2rem .2rem;rotate:-5deg;background:#ef4444aa}50%{translate:1.2rem 0;rotate:4deg}70%{translate:-.5rem 0;rotate:-2deg}100%{translate:0 0;rotate:0deg}}
+.lbpow{position:absolute;right:.4rem;top:1.6rem;font-size:5rem;line-height:1;pointer-events:none;animation:lbpow .8s ease-out forwards;z-index:3}
+@keyframes lbpow{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.4);opacity:1}100%{transform:scale(1.9);opacity:0}}
+/* ders: diyalog ve yıl takvimi */
+.cx{display:flex;flex-direction:column;gap:.55rem;width:100%;max-width:66rem}
+.cxl{display:flex;align-items:center;gap:.8rem;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left;padding:0;max-width:88%}
+.cxl.r{flex-direction:row-reverse;align-self:flex-end;text-align:right}
+.cxa{flex:none;width:4.2rem;display:flex;flex-direction:column;align-items:center;font-size:2.8rem;line-height:1}.cxa small{font-size:.95rem;font-weight:800;color:#c7d2fe;margin-top:.15rem}
+.cxb{background:var(--card);color:var(--ink);border-radius:1.4rem;padding:.6rem 1.3rem;font-size:2.2rem;font-weight:700;line-height:1.2;box-shadow:0 .3rem 0 #c7d2fe}
+.cxl.r .cxb{background:#dcfce7;box-shadow:0 .3rem 0 #86efac}
+.cxb mark{background:#fde68a;color:#7c2d12;font-weight:900;border-radius:.4rem;padding:0 .3rem}
+.cxs{flex:none;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;background:#ffffff14;border-radius:1.2rem;padding:.55rem 1.2rem;font-size:1.4rem;font-weight:700;color:#e0e7ff;line-height:1.25}
+.cxs b{color:#a5b4fc}.cxs mark{background:none;color:#fde68a;font-weight:900}
+.cxs+.qcard{min-height:8rem;padding-top:.9rem}.cxs+.qcard .qm{font-size:2.9rem;margin-top:1.2rem}.cxs+.qcard .qm.mid{font-size:2.5rem}.cxs+.qcard .qm.sm{font-size:2.1rem}
+.yr{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;width:100%;max-width:84rem}
+.ym{position:relative;border:0;border-radius:1.2rem;padding:.6rem .3rem .55rem;display:flex;flex-direction:column;align-items:center;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 .35rem 0 #0004}
+.ym i{position:absolute;left:.5rem;top:.4rem;font-style:normal;font-weight:900;font-size:1.5rem;background:#1e1b4b;color:#fff;border-radius:99rem;min-width:2.3rem;height:2.3rem;line-height:2.3rem;text-align:center}
+.ym .ye{font-size:2.4rem;line-height:1.1}.ym b{font-size:1.9rem;font-weight:900;line-height:1.1}.ym small{font-size:1.2rem;font-weight:700;color:#475569}
+.ym em{font-style:normal;font-size:.95rem;font-weight:900;color:#b45309}
+.s0{background:#bbf7d0}.s1{background:#fef08a}.s2{background:#fed7aa}.s3{background:#bfdbfe}
+.yl{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .8rem}.yl span{color:#0f172a;border-radius:99rem;padding:.25rem 1rem;font-size:1.25rem;font-weight:700}
 /* klasörlü ana sayfa */
 .fo-item{position:relative}.fo-u{align-self:center;background:linear-gradient(160deg,#fde68a,#f59e0b);color:#3b1d00;font-weight:900;font-size:1.05rem;border-radius:99rem;padding:.25rem .9rem;margin-bottom:.2rem}
 .fo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;width:100%;max-width:64rem;padding:0 1rem}
@@ -3105,7 +3135,7 @@ function beep(seq){
     }
   }catch(e){}
 }
-const SND={ok:[[660,.1],[880,.18]],bad:[[220,.18,'sawtooth',.1],[165,.3,'sawtooth',.1]],lose:[[330,.14,'square',.08],[247,.14,'square',.08],[165,.34,'square',.08]],lvl:[[523,.1],[659,.1],[784,.1],[1047,.28]],win:[[523,.12],[659,.12],[784,.12],[1047,.12],[784,.1],[1047,.4]],tap:[[520,.035,'sine',.08]]};
+const SND={coin:[[988,.06,'square',.06],[1319,.16,'square',.06]],swap:[[420,.06,'sine',.12],[620,.06,'sine',.12],[840,.09,'sine',.12]],punch:[[170,.07,'square',.24],[95,.18,'sawtooth',.24]],ok:[[660,.1],[880,.18]],bad:[[220,.18,'sawtooth',.1],[165,.3,'sawtooth',.1]],lose:[[330,.14,'square',.08],[247,.14,'square',.08],[165,.34,'square',.08]],lvl:[[523,.1],[659,.1],[784,.1],[1047,.28]],win:[[523,.12],[659,.12],[784,.12],[1047,.12],[784,.1],[1047,.4]],tap:[[520,.035,'sine',.08]]};
 
 // ---------- Almanca ses ----------
 let deVoices=[];
@@ -3983,9 +4013,9 @@ let whoT=0;
 function whoSoon(){clearTimeout(whoT);whoT=setTimeout(()=>{if(H.phase!=='lobby')return;const l=onl().map(p=>p.name).slice(0,80);bcast({t:'who',l})},500)}
 function hEmo(p,m){
   if(!EMOS.includes(m.e)||H.phase==='q')return;
-  const now=Date.now();if(now-(p.eAt||0)<600)return;p.eAt=now;
+  const now=Date.now();if(now-(p.eAt||0)<2800)return;p.eAt=now;
   if(MODE!=='host'||document.querySelectorAll('.fe').length>=40)return;
-  const d=document.createElement('div');d.className='fe';d.style.left=(6+Math.random()*84)+'vw';d.innerHTML=m.e+'<small></small>';d.lastChild.textContent=p.name;
+  const d=document.createElement('div');d.className='fe';d.style.left=(80+Math.random()*13)+'vw';d.innerHTML=m.e+'<small></small>';d.lastChild.textContent=p.name;
   document.body.appendChild(d);setTimeout(()=>d.remove(),4200);
 }
 const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
@@ -4169,7 +4199,7 @@ function pickN(all,n){
   return idx.map(i=>all[i]);
 }
 function startGame(){
-  H.gid=Date.now();H.rows=[];H.fxQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
+  H.gid=Date.now();H.rows=[];H.fxQ=-9;H.lbQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
   if(!onl().length)return;H.mgT0=Date.now();
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
   const base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
@@ -4264,7 +4294,7 @@ function reveal(){
     if(p.ans&&p.ans.ok){p.streak++;p.right++;p.last={ok:true,pts:PTS+streakBonus(p.streak),answered:true}}
     else{p.streak=0;p.last={ok:false,pts:0,answered:!!p.ans}}
     if(p.toNow){p.last.pts=0;p.last.to=1}
-    p.score+=p.last.pts;
+    p.ps=p.score;p.score+=p.last.pts;
   });
   ranked();
   logQ(q);
@@ -4341,7 +4371,7 @@ function revealNew(q){
         p.last={ok:a.ok,pts:Math.round(PTS*a.ratio)+(a.ok?streakBonus(p.streak):0),answered:true};
       }else{p.streak=0;p.last={ok:false,pts:0,answered:!!a}}
       if(p.toNow){p.last.pts=0;p.last.to=1}
-      p.score+=p.last.pts;
+      p.ps=p.score;p.score+=p.last.pts;
     }else p.last={ok:true,pts:0,answered:!!p.ans};
   });
   ranked();
@@ -4369,6 +4399,7 @@ function render(){
   app.style.overflowY=(MODE==='home')?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
+  if(MODE==='host'&&H.phase==='rev'&&H.q&&!ACTT.has(H.q.t))lbAnim();
   sideSync();
   if(MODE==='host'&&H.phase==='rev'&&H.fxQ!==H.qi){H.fxQ=H.qi;const a=plist().filter(p=>p.ans),ok=a.filter(p=>p.last&&p.last.ok).length;if(a.length>=2&&ok/a.length>=.7)confetti(22)}
 }
@@ -4439,17 +4470,16 @@ function qHTML(){
   const m=H.qm;
   if(H.sub==='vote')return voteBoardHTML();
   return `<div class="bq"><div class="bq-top"><span class="pill">Soru <b>${m.k||m.n+1}</b>/${m.N}</span><div class="tm"><i id="tbar" style="width:100%"></i></div><span class="tn" id="tnum">${H.T}</span><span class="pill" id="ansc">${ansTxt()}</span></div>
-  ${cardHTML(m)}<div class="bq-mid">${bOptsHTML(m,false)}</div>
+  ${cxStrip(H.q)}${cardHTML(m)}<div class="bq-mid">${bOptsHTML(m,false)}</div>
   <div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span>${m.ty==='listen'?`<button class="btn ghost" data-a="hear">🔊 Tekrar dinle</button>`:''}<button class="btn y" data-a="skip">⏭ Süreyi bitir</button></div></div>`;
 }
 const lbRow=p=>`<div class="lbr"><b>${p.rank}</b>${avImg(p.av)}<span class="nm">${esc(p.name)}</span><i>${p.cls}</i><span class="pt">${p.score}</span>${p.last&&p.last.pts?`<em>+${p.last.pts}</em>`:''}</div>`;
 function revHTML(){
   if(ACTT.has(H.q.t))return actRevHTML();
   const m=H.qm,ev=H.ev,all=plist(),ans=all.filter(p=>p.ans).length,ok=all.filter(p=>p.last&&p.last.ok).length;
-  const top=ranked().slice(0,5);
   return `<div class="bq rv"><div class="bq-top"><span class="pill">Soru <b>${m.k||m.n+1}</b>/${m.N}</span><span class="pill g">✔ ${ok} doğru</span><span class="pill r">✘ ${ans-ok} yanlış</span><span class="pill">⏰ ${all.length-ans} boş</span></div>
   <div class="rv-body"><div class="rv-l">${cardHTML(m)}<div class="ansbox"><div class="a1">${esc(ev.f1)}</div>${ev.f2?`<div class="a2">${esc(ev.f2)}</div>`:''}</div><div class="bq-mid">${NEWT.has(H.q.t)?actResultHTML(H.q):bOptsHTML(m,true)}</div></div>
-  <div class="rv-r"><div class="lb-h">🏆 Sıralama</div>${top.map(lbRow).join('')||'<div class="empty">Oyuncu yok</div>'}</div></div>
+  <div class="rv-r"><div class="lb-h" id="lbh">🏆 Sıralama</div>${lbBoxHTML()}</div></div>
   ${revFoot(H.qi+1>=H.qs.length?'Sonuçlar 🏆':'Sonraki soru ▶')}</div>`;
 }
 function endHTML(){
@@ -4473,6 +4503,58 @@ function podiumHTML(list){
   }
   const groups=[1,2,3].map(r=>top.filter(x=>x.rank===r)).filter(g=>g.length);
   return `<div class="medals">${groups.map(g=>`<div class="mrow r${g[0].rank}"><div class="mm"><span>${med[g[0].rank-1]}</span><b>${g[0].pts}</b><small>${g.length} kişi</small></div><div class="ml">${g.slice(0,14).map(x=>`<span class="mc">${avImg(x.av)}<b>${esc(x.name)}</b></span>`).join('')}${g.length>14?`<span class="mc more">+${g.length-14}</span>`:''}</div></div>`).join('')}</div>`;
+}
+// ---------- sıralama: puanlar sayılarak eklenir, sıra değişimi kayarak gösterilir, yeni lider eskisini 1.likten "vurarak" atar ----------
+const lbPs=p=>p.ps==null?p.score:p.ps;
+function lbOld(){const o=plist().sort((x,y)=>lbPs(y)-lbPs(x)||x.name.localeCompare(y.name,'tr'));let r=0,pv=null;o.forEach((p,i)=>{const v=lbPs(p);if(v!==pv){r=i+1;pv=v}p.pr=r});return o}
+function lbBoxHTML(){
+  const a=ranked();
+  if(!a.length)return '<div class="empty">Oyuncu yok</div>';
+  if(H.lbQ===H.qi)return `<div class="lbx">${a.slice(0,5).map(lbRow).join('')}</div>`;
+  const old=lbOld(),show=new Set(a.slice(0,5).concat(old.slice(0,5)));
+  return `<div class="lbx" id="lbx">${old.filter(p=>show.has(p)).map(p=>`<div class="lbr" data-u="${esc(p.uid)}"><b>${p.pr}</b>${avImg(p.av)}<span class="nm">${esc(p.name)}</span><i>${p.cls}</i><span class="pt">${lbPs(p)}</span>${p.last&&p.last.pts?`<em>+${p.last.pts}</em>`:''}</div>`).join('')}</div>`;
+}
+function lbAnim(){
+  if(H.lbQ===H.qi)return;
+  H.lbQ=H.qi;
+  const box=$('#lbx'),qi=H.qi;if(!box)return;
+  const a=ranked(),old=lbOld();
+  const live=()=>MODE==='host'&&H.phase==='rev'&&H.qi===qi&&document.body.contains(box);
+  const rowOf=p=>[...box.children].find(r=>r.dataset&&r.dataset.u===p.uid);
+  const oldL=old[0],newL=a[0];
+  const ko=!!(oldL&&newL&&oldL!==newL&&lbPs(oldL)>0&&newL.score>oldL.score&&rowOf(oldL)&&rowOf(newL));
+  // 1) puanlar sayılarak eklenir
+  setTimeout(()=>{
+    if(!live())return;
+    const up=a.filter(p=>p.last&&p.last.pts>0&&rowOf(p));if(!up.length)return;
+    beep(SND.coin);setTimeout(()=>{if(live())beep(SND.coin)},260);
+    const t0=performance.now(),D=700;
+    const step=t=>{if(!live())return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+      up.forEach(p=>{const r=rowOf(p);if(r){r.querySelector('.pt').textContent=Math.round(lbPs(p)+(p.score-lbPs(p))*e);if(k>=1)r.classList.add('got')}});
+      if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  },650);
+  // 2) sıra değişir (kayarak)
+  setTimeout(()=>{
+    if(!live())return;
+    const rows=[...box.children],first=new Map(rows.map(r=>[r,r.getBoundingClientRect().top]));
+    const ord=a.filter(p=>rowOf(p)).map(p=>rowOf(p));
+    const moved=ord.some((r,i)=>r!==rows[i]);
+    ord.forEach((r,i)=>{box.appendChild(r);const p=a.find(x=>x.uid===r.dataset.u);r.querySelector('b').textContent=p.rank;r.querySelector('.pt').textContent=p.score;if(i>=5)r.classList.add('out')});
+    ord.forEach(r=>{const d=first.get(r)-r.getBoundingClientRect().top;if(d){r.style.transition='none';r.style.transform=`translateY(${d}px)`;if(d>0)r.classList.add('upw')}});
+    void box.offsetWidth;
+    ord.forEach(r=>{r.style.transition='transform .6s cubic-bezier(.2,.9,.3,1.15),opacity .5s';r.style.transform=''});
+    if(moved)beep(SND.swap);
+    // 3) yeni lider eski lideri 1.likten atar
+    if(ko)setTimeout(()=>{
+      if(!live())return;
+      const ro=rowOf(oldL),rn=rowOf(newL);if(!ro||!rn)return;
+      ro.classList.add('ko');rn.classList.add('champ');
+      const b=document.createElement('span');b.className='lbpow';b.textContent='💥';box.appendChild(b);setTimeout(()=>b.remove(),900);
+      const h=$('#lbh');if(h)h.innerHTML='👑 Yeni lider: '+esc(newL.name);
+      beep(SND.punch);setTimeout(()=>{if(live()){beep(SND.lvl);confetti(16)}},320);
+    },430);
+  },1750);
 }
 // kısmi güncelleme
 function upd(){
@@ -4642,7 +4724,8 @@ function playHTML(){
   return '';
 }
 const whoHTML=()=>(P.who&&P.who.length)?P.who.map(n=>`<span class="wc${n===P.name?' me':''}">${esc(n)}</span>`).join(''):'<span class="wc0">…</span>';
-const emoRow=()=>`<div class="emr">${EMOS.map(e=>`<button data-a="emo" data-e="${e}">${e}</button>`).join('')}</div>`;
+const EMO_CD=3000;
+const emoRow=()=>`<div class="emr${Date.now()-(P.eAt||0)<EMO_CD?' cd':''}">${EMOS.map(e=>`<button data-a="emo" data-e="${e}">${e}</button>`).join('')}</div>`;
 function gmHTML(){
   const n=P.gl.length;
   return `<div class="pj"><div class="pj-t">👥 <b>Ortak telefon</b></div>${P.msg?`<div class="perr">${esc(P.msg)}</div>`:''}
@@ -5270,7 +5353,7 @@ function libStart(id){
 //   teach = tahtada kelime kartları · banner = bölüm başlığı · mola = 3 dk mola (+ mini oyun) · miss = hata analizi
 //   diğerleri soru/etkinliktir. Özel sorular "c" alanı taşır ve kelime listesine (ITEMS) bağlı değildir.
 // Öğretme içeriği yalnızca tahtada gösterilir; telefona sadece "Tahtaya bak" ekranı gider.
-const STEPT=new Set(['teach','banner','mola','miss']);
+const STEPT=new Set(['teach','ctx','banner','mola','miss']);
 const isQ=x=>!STEPT.has(x.t);
 const CTAG={cloze:'Hangisi doğru?',tf:'Doğru mu, yanlış mı?',order:'Sıraya diz',type:'✍️ Almanca yaz',pin:'🎯 Resimde bul ve dokun'};
 
@@ -5375,7 +5458,9 @@ function teachHTML(){
   const s=H.q;if(!s)return '';
   const top=`<div class="bq-top"><span class="pill">${esc(H.quiz?H.quiz.n:'')}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span><span class="pill">👥 ${onl().length}</span></div>`;
   let body='';
-  if(s.t==='teach'){
+  if(s.t==='ctx'){body=ctxBody(s)}
+  else if(s.t==='teach'&&s.year){body=yearBody(s)}
+  else if(s.t==='teach'){
     const n=s.cards.length;
     body=`<div class="tc-t">${esc(s.title)}</div>
     <div class="tc-g${n<=4?' big':''}">${s.cards.map(c=>`<button class="tc${c[3]==='bonus'?' bn':''}" data-a="tsay" data-w="${esc(c[1])}">${c[3]==='bonus'?'<i class="tb">⭐ bonus</i>':''}${tPic(c[0])}${c[3]&&c[3]!=='bonus'?`<small class="tf">${esc(c[3])} →</small>`:''}<b class="td${c[1].replace(/^(der|die|das) /,'').length>9?' lg':''}">${deH(c[1])}</b><span class="tt">${esc(c[2])}</span></button>`).join('')}</div>
@@ -5395,68 +5480,110 @@ const teachPlayHTML=()=>P.tch&&P.tch.mola
   ?`<div class="center"><div class="em2">☕</div><div class="big2">Mola!</div><div class="msg2">3 dakika dinlen. Mini oyun başlarsa bu ekrana gelir.</div>${emoRow()}</div>`
   :`<div class="center"><div class="em2">👀</div><div class="big2">Tahtaya bak!</div><div class="msg2">Öğretmenini dinle ve sesli tekrar et. Soru birazdan telefonuna gelecek.</div></div>`;
 
-// ---- Ders içerikleri (Deutschreise 6 · 3. ünite kelimeleri; metinler ve çizimler bize ait) ----
+// ---- bağlam (diyalog) ekranı: kelimeler önce bir konuşmanın içinde görülür, anlamı öğrenci çıkarır ----
+const SPK={M:['🧒','Max'],E:['👧','Elif'],A:['👩','Mama']};
+const cxMark=t=>esc(t).replace(/\*([^*]+)\*/g,'<mark>$1</mark>');
+const cxSay=t=>String(t).replace(/\*/g,'').replace(/[^\p{L}\p{N}\s.,!?:\-]/gu,' ').replace(/\s+/g,' ').trim();
+function ctxBody(s){
+  const left=s.lines[0][0];
+  return `<div class="tc-t">${esc(s.title)}</div>
+  <div class="cx">${s.lines.map(l=>`<button class="cxl${l[0]===left?'':' r'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}"><span class="cxa">${SPK[l[0]][0]}<small>${SPK[l[0]][1]}</small></span><span class="cxb">${cxMark(l[1])}</span></button>`).join('')}</div>
+  <div class="tc-p"><button class="tpp" data-a="tsay" data-w="${esc(s.lines.map(l=>cxSay(l[1])).join(' '))}"><span>🔊 Hepsini dinle</span></button></div>
+  <div class="tc-n">👩‍🏫 ${esc(s.note||'Önce dinleyin, sonra sınıfa sorun: Sarı kelimeler ne demek olabilir? Cevabı söylemeyin; resimlerden ve bildikleri kelimelerden bulsunlar.')}</div>`;
+}
+// keşfet sorularında diyalog tahtada görünür kalır (öğrenci ipucunu oradan bulur)
+const cxStrip=q=>q&&q.cx?`<div class="cxs">${q.cx.map(l=>`<span><b>${SPK[l[0]][1]}:</b> ${cxMark(l[1])}</span>`).join('')}</div>`:'';
+const kq=(cx,pr,right,wrong,o)=>Object.assign(mc('🔍 Keşfet',pr,right,wrong,25,o),{cx});
+// ---- yıl takvimi: 12 ay sırayla, numaralı, mevsim renginde ----
+const MONS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const SEAS=[['🌸','Frühling','ilkbahar'],['☀️','Sommer','yaz'],['🍂','Herbst','sonbahar'],['❄️','Winter','kış']];
+const seaOf=i=>[3,3,0,0,0,1,1,1,2,2,2,3][i];
+function yearBody(s){
+  return `<div class="tc-t">${esc(s.title)}</div>
+  <div class="yr">${MONS.map((m,i)=>`<button class="ym s${seaOf(i)}" data-a="tsay" data-w="${m}"><i>${i+1}</i><span class="ye">${SEAS[seaOf(i)][0]}</span><b>${m}</b><small>${MON_TR[m]}</small>${i===11?'<em>🎄 Weihnachten ⭐</em>':''}</button>`).join('')}</div>
+  <div class="yl">${SEAS.map((x,k)=>`<span class="s${k}">${x[0]} <b>${x[1]}</b> (${x[2]}): ${MONS.filter((m,i)=>seaOf(i)===k).sort((p,q)=>((MONS.indexOf(p)+1)%12)-((MONS.indexOf(q)+1)%12)).join(' · ')}</span>`).join('')}</div>
+  ${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}`;
+}
+
+// ---- Ders içerikleri (Deutschreise 6 · 3. ünite kelimeleri; diyaloglar ve çizimler bize ait) ----
+// Her blok aynı sırayla ilerler: 1) diyalog (bağlam) 2) keşfet soruları (anlamı öğrenci çıkarır) 3) toparlama kartları 4) alıştırma.
+// Kural: bir soruda yalnızca o ana kadar tahtada görülmüş kelimeler ve bilgiler sorulur; yanlış şıklar da öğretilmiş kelimelerdir.
 const MON_TR={Januar:'Ocak',Februar:'Şubat',März:'Mart',April:'Nisan',Mai:'Mayıs',Juni:'Haziran',Juli:'Temmuz',August:'Ağustos',September:'Eylül',Oktober:'Ekim',November:'Kasım',Dezember:'Aralık'};
-const MON_E={Januar:'🎆',Februar:'⛸️',März:'🌱',April:'☔',Mai:'🌼',Juni:'🍓',Juli:'🏖️',August:'🌴',September:'🎒',Oktober:'🍁',November:'🌫️',Dezember:'🎄'};
-const mon=m=>[MON_E[m],m,MON_TR[m]];
-const KORO='Öğretmen söyler, sınıf koro tekrar eder. Karta dokununca sesli okunur.';
+const KORO='Şimdi toparlayın: siz söyleyin, sınıf koro tekrar etsin. Karta dokununca sesli okunur.';
+const ctx=(sg,title,lines,note)=>({t:'ctx',sg,title,lines,note});
 
 function lesson1(){
   const S=[];const add=a=>a.forEach(x=>S.push(x));
-  add([{t:'poll',sg:'Isınma',q:'Welche Jahreszeit magst du?',g:'Hangi mevsimi seviyorsun?',o:['🌸 Frühling','☀️ Sommer','🍂 Herbst','❄️ Winter'],T:20}]);
+  const D1=[['M','Schau, Elif! Vier Fotos. 📸'],['M','🌸 Das ist der *Frühling*.'],['M','☀️ Das ist der *Sommer*. Ich schwimme gern! 🏊'],['M','🍂 Das ist der *Herbst*.'],['M','❄️ Das ist der *Winter*. ⛄'],['E','Vier *Jahreszeiten*! Ich mag den Sommer. 😎']];
+  const D2=[['E','Max, welcher *Monat* ist es?'],['M','Es ist *Dezember* 🎄. Es ist Winter. ❄️'],['E','Und im *Juli*?'],['M','Im Juli ist Sommer ☀️. Ich schwimme!'],['E','Im *April* 🌸 ist Frühling.']];
+  const D3=[['M','*Heute* ist *Montag*. 😴 Schule!'],['E','Und *morgen*?'],['M','Morgen ist *Dienstag*.'],['E','Am *Samstag* und *Sonntag* ist keine Schule! 🎉']];
+  const D4=[['E','Hallo Max! Wie ist das *Wetter* in Berlin?'],['M','Es *schneit* ❄️. Der *Schnee* ist toll! ⛄'],['M','Und in Izmir?'],['E','Es *regnet* 🌧️. Der *Regen* ist nicht toll. ☔']];
+  const D5=[['M','Heute ist es *sonnig* ☀️ und *warm*: 20 Grad. 🌡️'],['E','In Izmir ist es *heiß*: 35 Grad! 🥵'],['M','Im Winter ist es *kalt*: 0 Grad. 🥶'],['E','Und heute ist es *windig*. 💨']];
   add(blk('b1',0,[
+    ctx('Blok 1','Vier Fotos · Dört fotoğraf',D1),
+    kq(D1,'„Jahreszeit“ ne demek olabilir?','mevsim',['ay','fotoğraf','hava'],{f1:'die Jahreszeit = mevsim (🌸 ☀️ 🍂 ❄️ → vier Jahreszeiten)',say:'die Jahreszeit'}),
+    kq(D1,'Max hangi mevsimde yüzüyor? 🏊','Sommer',['Winter','Herbst','Frühling'],{f1:'im Sommer = yazın',say:'der Sommer'}),
     teach('Blok 1','Die Jahreszeiten · Mevsimler',[['🌸☀️🍂❄️','die Jahreszeit','mevsim'],['🌸','der Frühling','ilkbahar'],['☀️','der Sommer','yaz'],['🍂','der Herbst','sonbahar'],['❄️','der Winter','kış']],{note:KORO+' Hareket: Winter → titre 🥶 · Sommer → yelpazelen 🥵'}),
     mc('Blok 1',EM('⛄','Hangisi?'),'Winter',['Sommer','Herbst','Frühling'],20,{f1:'der Winter = kış',say:'der Winter'}),
-    tf('Blok 1',EM('🌸','„Das ist Herbst.“'),false,'Yanlış → Das ist Frühling. (ilkbahar)',15,{say:'der Frühling'}),
-    mc('Blok 1',EM('🌸☀️🍂❄️','Was ist das?'),'die Jahreszeit',['der Monat','das Wetter','der Winter'],20,{f1:'die Jahreszeit = mevsim',say:'die Jahreszeit'})]));
+    tf('Blok 1',EM('🌸','„Das ist der Herbst.“'),false,'Yanlış → Das ist der Frühling. (ilkbahar)',15,{say:'der Frühling'}),
+    {t:'poll',sg:'Blok 1',q:'Welche Jahreszeit magst du?',g:'Hangi mevsimi seviyorsun?',o:['🌸 Frühling','☀️ Sommer','🍂 Herbst','❄️ Winter'],T:20}]));
   add(blk('b2',0,[
-    teach('Blok 2','Die Monate · Winter ❄️',[['📅','der Monat','ay'],mon('Dezember'),mon('Januar'),mon('Februar'),['🎁','Weihnachten','Noel (Dezember)','bonus'],['🎇','Silvester','yılbaşı gecesi (Dezember)','bonus'],['🎭','Karneval','karnaval (Februar)','bonus']],{note:KORO}),
-    teach('Blok 2','Die Monate · Frühling 🌸',[mon('März'),mon('April'),mon('Mai'),['🐣','Ostern','Paskalya (April)','bonus']],{note:KORO}),
-    teach('Blok 2','Die Monate · Sommer ☀️',[mon('Juni'),mon('Juli'),mon('August')],{note:KORO}),
-    teach('Blok 2','Die Monate · Herbst 🍂',[mon('September'),mon('Oktober'),mon('November')],{note:KORO+' Sonra 12 ayı sırayla birlikte sayın.'}),
-    mc('Blok 2','„Juli“ = ?','Temmuz',['Haziran','Mayıs','Ağustos'],20,{f1:'Juli = Temmuz',say:'Juli'}),
+    ctx('Blok 2','Welcher Monat ist es? · Hangi aydayız?',D2),
+    kq(D2,'„Monat“ ne demek olabilir?','ay',['mevsim','fotoğraf','kış'],{f1:'der Monat = ay (Dezember, Juli, April …)',say:'der Monat'}),
+    kq(D2,'„Juli“ hangi mevsimde?','Sommer',['Winter','Frühling','Herbst'],{f1:'Im Juli ist Sommer.',say:'Im Juli ist Sommer.'}),
+    teach('Blok 2','Das Jahr · 12 Monate',[],{year:1,note:'1’den 12’ye birlikte sayın: „Januar, Februar, März …“ Sonra renklerle sorun: „Im April ist …?“ → Frühling. Ay kutusuna dokununca sesli okunur.'}),
+    mc('Blok 2','„Juli“ = ?','Temmuz',['Haziran','Mayıs','Ağustos'],20,{f1:'Juli = Temmuz (7. ay)',say:'Juli'}),
     ordq('Blok 2',['März','April','Mai'],30,{sep:', ',pr:'Ayları sıraya diz'}),
-    mc('Blok 2',EM('📅','Was ist das?'),'der Monat',['die Jahreszeit','das Wetter','der Sommer'],20,{f1:'der Monat = ay',say:'der Monat'})]));
+    mc('Blok 2','„April“ hangi mevsimde?','Frühling',['Winter','Sommer','Herbst'],20,{f1:'Im April ist Frühling. (ilkbahar)',say:'Im April ist Frühling.'})]));
   add(blk('b3',1,[
+    ctx('Blok 3','Heute und morgen · Bugün ve yarın',D3),
+    kq(D3,'„morgen“ ne demek olabilir?','yarın',['bugün','okul','pazartesi'],{f1:'heute = bugün · morgen = yarın',say:'morgen'}),
+    kq(D3,'Hangi günler okul yok? 🎉','Samstag und Sonntag',['Montag und Dienstag','Heute und morgen'],{f1:'Samstag und Sonntag = cumartesi ve pazar'}),
     teach('Blok 3','Die Woche · Haftanın günleri',[['Mo','Montag','Pazartesi'],['Di','Dienstag','Salı'],['Mi','Mittwoch','Çarşamba'],['Do','Donnerstag','Perşembe'],['Fr','Freitag','Cuma'],['Sa','Samstag','Cumartesi'],['So','Sonntag','Pazar'],['👇','heute','bugün','bonus'],['👉','morgen','yarın','bonus']],{pat:[['Heute ist Montag. Morgen ist Dienstag.','Bugün pazartesi. Yarın salı.']],note:'Günleri sırayla gösterin, sınıf koro okur. Sonra zincir: „Heute ist … Morgen ist …“'}),
     mc('Blok 3','„Mittwoch“ = ?','Çarşamba',['Perşembe','Salı','Cuma'],20,{f1:'Mittwoch = Çarşamba',say:'Mittwoch'}),
     ordq('Blok 3',['Montag','Dienstag','Mittwoch','Freitag'],30,{sep:', ',pr:'Günleri sıraya diz'}),
     pinS('Blok 3','„Wo ist Samstag?“','cal',CALX[5],30,9,'Samstag = Cumartesi (Sa)')]));
-  add([banner('⚡','Mini yarış','6 hızlı soru · ilk yarının kelimeleri · puanlar birikir'),
+  add([banner('⚡','Mini yarış','6 hızlı soru · şimdiye kadar öğrendiklerimiz · puanlar birikir'),
     mc('⚡ Mini yarış','„Winter“ = ?','kış',['yaz','sonbahar','ilkbahar'],15,{f1:'Winter = kış',say:'der Winter'}),
     mc('⚡ Mini yarış','Montag, Dienstag, _____','Mittwoch',['Freitag','Sonntag','Samstag'],15,{f1:'Montag, Dienstag, Mittwoch'}),
     ordq('⚡ Mini yarış',['August','September','Oktober','November'],30,{sep:', ',pr:'Ayları sıraya diz'}),
     sa('⚡ Mini yarış',EM('🍂','sonbahar'),['Herbst'],25),
     sld('⚡ Mini yarış','„Oktober“ kaçıncı ay?','1–12 arası kaydır',1,12,10,0,15),
-    mc('⚡ Mini yarış','„April“ hangi mevsimde?','Frühling',['Winter','Sommer','Herbst'],15,{f1:'April → der Frühling (ilkbahar)'}),
+    mc('⚡ Mini yarış','„Oktober“ hangi mevsimde?','Herbst',['Winter','Sommer','Frühling'],15,{f1:'Im Oktober ist Herbst. (sonbahar)'}),
     {t:'mola',sg:'Mola'}]);
   add(blk('b4',0,[
-    teach('Blok 4','Das Wetter · Hava durumu',[['🌦️','das Wetter','hava'],['☀️','die Sonne','güneş'],['🌧️','der Regen','yağmur'],['❄️','der Schnee','kar'],['💨','der Wind','rüzgâr'],['🌫️','der Nebel','sis'],['☁️','die Wolke','bulut']],{pat:[['Wie ist das Wetter?','Hava nasıl?'],['Es regnet.','Yağmur yağıyor.'],['Es schneit.','Kar yağıyor.']],note:'Resmi gösterip söyleyin; sınıf hareketle tekrar eder (yağmur: parmaklar, rüzgâr: üfle). Sonra „Wie ist das Wetter?“ diye sorun.'}),
-    mc('Blok 4',EM('☔','Wie ist das Wetter?'),'Es regnet.',['Es schneit.','Es ist sonnig.','Es ist windig.'],20,{say:'Es regnet.'}),
+    ctx('Blok 4','Am Telefon · Telefonda',D4),
+    kq(D4,'Berlin’de hava nasıl? ❄️','Kar yağıyor.',['Yağmur yağıyor.','Hava çok sıcak.','Yaz geldi.'],{f1:'Es schneit. = Kar yağıyor.',say:'Es schneit.'}),
+    kq(D4,'„Es regnet.“ ne demek olabilir? 🌧️','Yağmur yağıyor.',['Kar yağıyor.','Kış geldi.','Hava nasıl?'],{f1:'Es regnet. = Yağmur yağıyor.',say:'Es regnet.'}),
+    teach('Blok 4','Das Wetter · Hava durumu',[['🌦️','das Wetter','hava'],['☀️','die Sonne','güneş'],['🌧️','der Regen','yağmur'],['❄️','der Schnee','kar'],['💨','der Wind','rüzgâr'],['🌫️','der Nebel','sis'],['☁️','die Wolke','bulut']],{pat:[['Wie ist das Wetter?','Hava nasıl?'],['Es regnet.','Yağmur yağıyor.'],['Es schneit.','Kar yağıyor.']],note:KORO+' Hareket: yağmur → parmaklar, rüzgâr → üfle. Sonra „Wie ist das Wetter?“ diye sorun.'}),
+    mc('Blok 4',EM('☔','Wie ist das Wetter?'),'Es regnet.',['Es schneit.','Das ist die Sonne.','Das ist der Nebel.'],20,{say:'Es regnet.'}),
     sa('Blok 4',EM('❄️','kar'),['Schnee'],25),
     pinE('Blok 4','„Wo ist die Wolke?“',['☁️','☀️','⛄','🌈','☂️'],0,'die Wolke = bulut ☁️')]));
   add(blk('b5',0,[
-    teach('Blok 5','Wie ist das Wetter? · Hava nasıl?',[['☀️','sonnig','güneşli','die Sonne'],['💨','windig','rüzgârlı','der Wind'],['🌫️','neblig','sisli','der Nebel'],['🌧️','regnerisch','yağmurlu','der Regen'],['🌤️','warm','ılık'],['🥵','heiß','sıcak'],['🥶','kalt','soğuk']],{pat:[['Es ist sonnig.','Hava güneşli.'],['Es ist kalt.','Hava soğuk.']],note:'İsimden sıfata: Sonne → sonnig (-ig), Regen → regnerisch (-isch). Termometreyle warm – heiß – kalt. Siz sorun, sınıf cevap versin.'}),
+    ctx('Blok 5','Wie viel Grad? · Kaç derece?',D5),
+    kq(D5,'„heiß“ kaç derece? 🥵','35 °C',['0 °C','20 °C'],{f1:'heiß = sıcak (35 Grad)',say:'heiß'}),
+    kq(D5,'„kalt“ ne demek olabilir? 🥶','soğuk',['sıcak','ılık','güneşli'],{f1:'kalt = soğuk (0 Grad)',say:'kalt'}),
+    teach('Blok 5','Wie ist das Wetter? · Hava nasıl?',[['☀️','sonnig','güneşli','die Sonne'],['💨','windig','rüzgârlı','der Wind'],['🌫️','neblig','sisli','der Nebel'],['🌧️','regnerisch','yağmurlu','der Regen'],['🌤️','warm','ılık · 20 °C'],['🥵','heiß','sıcak · 35 °C'],['🥶','kalt','soğuk · 0 °C']],{pat:[['Es ist sonnig.','Hava güneşli.'],['Es ist kalt.','Hava soğuk.']],note:KORO+' İsimden sıfata: Sonne → sonnig, Wind → windig, Nebel → neblig, Regen → regnerisch.'}),
     mc('Blok 5',EM('🌧️','„Es ist _____.“'),'regnerisch',['sonnig','windig','neblig'],20,{f1:'Es ist regnerisch. = Hava yağmurlu.',say:'Es ist regnerisch.'}),
     sld('Blok 5','„Es ist heiß.“ 🌡️','Termometreyi ayarla (°C)',0,45,35,5,20,'30–40 °C'),
-    mc('Blok 5',EM('🌡️','22 °C → „Es ist _____.“'),'warm',['heiß','kalt','windig'],20,{f1:'Es ist warm. = Hava ılık.',say:'Es ist warm.'})]));
+    mc('Blok 5',EM('🌡️','20 °C → „Es ist _____.“'),'warm',['heiß','kalt','windig'],20,{f1:'Es ist warm. = Hava ılık.',say:'Es ist warm.'})]));
   add([banner('🏆','Ana yarışma','10 soru · bugünün bütün kelimeleri'),
     mc('🏆 Ana yarışma','„Sommer“ = ?','yaz',['kış','sonbahar','ilkbahar'],20,{f1:'Sommer = yaz',say:'der Sommer'}),
     mc('🏆 Ana yarışma','Mai, Juni, _____, August','Juli',['April','März','September'],20,{f1:'Mai, Juni, Juli, August'}),
     mc('🏆 Ana yarışma','Dezember, Januar, _____','Februar',['März','November','Juni'],20,{f1:'Dezember, Januar, Februar'}),
     mc('🏆 Ana yarışma',EM('🌫️','„Es ist _____.“'),'neblig',['windig','sonnig','regnerisch'],20,{f1:'Es ist neblig. = Hava sisli.',say:'Es ist neblig.'}),
-    ordq('🏆 Ana yarışma',['Es','ist','heiß'],30,{f1:'Es ist heiß.',pr:'Cümleyi kur',say:'Es ist heiß.'}),
+    ordq('🏆 Ana yarışma',['Es','ist','heiß'],30,{f1:'Es ist heiß.',pr:'Cümleyi kur',sub:'Hava sıcak.',say:'Es ist heiß.'}),
     tf('🏆 Ana yarışma',EM('🌫️','„Das ist der Wind.“'),false,'Yanlış → Das ist der Nebel. (sis)',15,{say:'der Nebel'}),
     mc('🏆 Ana yarışma',EM('☀️','Wie ist das Wetter?'),'Es ist sonnig.',['Es regnet.','Es schneit.','Es ist neblig.'],20,{say:'Es ist sonnig.'}),
-    sa('🏆 Ana yarışma','yağmur',['Regen'],25),
+    sa('🏆 Ana yarışma',EM('🌧️','yağmur'),['Regen'],25),
     sld('🏆 Ana yarışma','„Es ist kalt.“ 🌡️','Termometreyi ayarla (°C)',-10,45,0,10,20,'−10 ile 10 °C arası'),
-    mc('🏆 Ana yarışma','„Es schneit.“ = ?','kar yağıyor',['yağmur yağıyor','rüzgâr var','sis var'],20,{f1:'Es schneit. = Kar yağıyor.',say:'Es schneit.'}),
-    banner('⭐','Bonus turu','Kitapta olmayan 2 kelime · bilen ekstra puan alır'),
-    mc('⭐ Bonus','„Weihnachten“ hangi ayda?','Dezember',['Juli','Mai','September'],20,{f1:'Weihnachten (Noel) → Dezember'}),
+    mc('🏆 Ana yarışma','„Es schneit.“ = ?','Kar yağıyor.',['Yağmur yağıyor.','Hava rüzgârlı.','Hava sisli.'],20,{f1:'Es schneit. = Kar yağıyor.',say:'Es schneit.'}),
+    banner('⭐','Bonus turu','Kitapta olmayan 2 kelime · tahtada gördük, hatırlayan ekstra puan alır'),
+    mc('⭐ Bonus','„Weihnachten“ 🎄 hangi ayda?','Dezember',['Juli','Mai','September'],20,{f1:'Weihnachten (Noel) → Dezember'}),
     mc('⭐ Bonus','„Heute ist Montag. Morgen ist _____.“','Dienstag',['Sonntag','Mittwoch','Freitag'],20,{f1:'Morgen ist Dienstag.',say:'Heute ist Montag. Morgen ist Dienstag.'}),
     {t:'miss',sg:'Hata analizi'},
     mc('🚪 Çıkış','„Mai“ = ?','Mayıs',['Mart','Ağustos','Haziran'],15,{f1:'Mai = Mayıs',say:'Mai'}),
-    tf('🚪 Çıkış',EM('🌬️🌳','„Es ist windig.“'),true,'Doğru · Es ist windig. = Hava rüzgârlı.',15,{say:'Es ist windig.'}),
+    tf('🚪 Çıkış',EM('💨🌳','„Es ist windig.“'),true,'Doğru · Es ist windig. = Hava rüzgârlı.',15,{say:'Es ist windig.'}),
     mc('🚪 Çıkış','„das Wetter“ = ?','hava',['ay','mevsim','yağmur'],15,{f1:'das Wetter = hava',say:'das Wetter'}),
     {t:'scale',sg:'🚪 Çıkış',q:'Bugünkü kelimeleri ne kadar biliyorum?',g:'1 = hiç · 5 = çok iyi',lo:'hiç',hi:'çok iyi',T:15}]);
   return S;
@@ -5467,44 +5594,61 @@ const colHex=n=>COL.find(c=>c[0]===n)[2];
 function lesson2(){
   const S=[];const add=a=>a.forEach(x=>S.push(x));
   const colQ=(n,wrong)=>mc('Blok 4',SV('sq:'+colHex(n),'Hangi renk?'),n,wrong,10,{f1:n+' = '+COL.find(c=>c[0]===n)[1],say:n,key:'Renk karesi: '+n});
-  add([mc('🔁 Tekrar',EM('🌧️','Wie ist das Wetter?'),'Es regnet.',['Es schneit.','Es ist sonnig.','Es ist windig.'],15,{say:'Es regnet.'}),
+  const D1=[['A','Max, es schneit! Es ist kalt. 🥶'],['M','Ich *ziehe* einen *Anorak* *an*. 🧥'],['A','Und die *Mütze*? Und der *Schal*? 🧣'],['M','Ja! Und die *Handschuhe* 🧤 und die *Stiefel*. 🥾']];
+  const D2=[['E','Es ist heiß! ☀️ Ich ziehe ein *T-Shirt* und einen *Rock* an.'],['M','Ich ziehe eine *Hose* und *Sandalen* an. 👡'],['E','Und die *Sonnenbrille*! 🕶️'],['M','Und der *Hut*! 👒']];
+  const D3=[['M','Ich fahre nach Izmir! Mein *Koffer* ist fertig. 🧳'],['A','In Izmir regnet es. Nimm den *Regenschirm*! ☂️'],['M','Okay. Und der *Pulli* und die *Schuhe*. 👟']];
+  const D4=[['E','Die Sonne ☀️ ist *gelb*.'],['M','Der Schnee ❄️ ist *weiß*.'],['E','Die Wolke 🌧️ ist *grau*.'],['M','Und die Tomate 🍅 ist *rot*!'],['E','Der Frühling 🌿 ist *grün*.']];
+  const D5=[['E','Es ist kalt. Was *brauchst* du?'],['M','Ich *brauche* eine Mütze. 🥶'],['E','Ich *trage* heute einen Pulli. Der Pulli ist blau. 💙'],['M','Im Winter ziehe ich einen Anorak an.']];
+  add([banner('🔁','Tekrar','1. dersten 3 soru'),
+    mc('🔁 Tekrar',EM('🌧️','Wie ist das Wetter?'),'Es regnet.',['Es schneit.','Es ist sonnig.','Es ist windig.'],15,{say:'Es regnet.'}),
     sld('🔁 Tekrar','„Es ist warm.“ 🌡️','Termometreyi ayarla (°C)',-10,45,20,5,15,'15–25 °C'),
     ordq('🔁 Tekrar',['September','Oktober','November'],30,{sep:', ',pr:'Ayları sıraya diz'})]);
   add(blk('b1',0,[
-    teach('Blok 1','Die Kleidung · Kışlık giysiler ❄️',[['👕👖👗','die Kleidung','kıyafet'],['svg:anorak','der Anorak','mont'],['svg:muetze','die Mütze','bere'],['🧣','der Schal','atkı'],['🧤','der Handschuh','eldiven'],['🥾','die Stiefel','bot (çoğul)'],['svg:jacke','die Jacke','ceket']],{pat:[['anziehen','giymek'],['Ich ziehe einen Anorak an.','Bir mont giyiyorum.']],note:'Siz söyleyin, sınıf giyme hareketi yapsın (başa bere, boyna atkı). „Ich ziehe … an“ hareketle öğretilir.'}),
+    ctx('Blok 1','Es schneit! · Kar yağıyor!',D1),
+    kq(D1,'Max neden mont giyiyor? 🧥','Kar yağıyor, hava soğuk.',['Hava çok sıcak.','Yağmur yağıyor.'],{f1:'Es schneit. Es ist kalt.',say:'Es schneit. Es ist kalt.'}),
+    kq(D1,'„Ich ziehe einen Anorak an.“ ne demek olabilir?','Bir mont giyiyorum.',['Bir mont alıyorum.','Montum yok.','Montu sevmiyorum.'],{f1:'anziehen = giymek → Ich ziehe … an.',say:'Ich ziehe einen Anorak an.'}),
+    teach('Blok 1','Die Kleidung · Kışlık giysiler ❄️',[['👕👖👗','die Kleidung','kıyafet'],['svg:anorak','der Anorak','mont'],['svg:muetze','die Mütze','bere'],['🧣','der Schal','atkı'],['🧤','der Handschuh','eldiven'],['🥾','die Stiefel','bot (çoğul)'],['svg:jacke','die Jacke','ceket']],{pat:[['anziehen','giymek'],['Ich ziehe einen Anorak an.','Bir mont giyiyorum.']],note:KORO+' Sınıf giyme hareketi yapsın (başa bere, boyna atkı).'}),
     mc('Blok 1',SV('muetze','Hangisi?'),'Mütze',['Schal','Handschuh','Anorak'],20,{f1:'die Mütze = bere',say:'die Mütze'}),
     pinE('Blok 1','„Wo ist der Schal?“',['🧣','🧤','🥾','👖','🧥'],0,'der Schal = atkı 🧣'),
-    mc('Blok 1',EM('👕👖👗','Was ist das?'),'die Kleidung',['der Anorak','die Mütze','der Schal'],20,{f1:'die Kleidung = kıyafet',say:'die Kleidung'}),
     mc('Blok 1',SV('jacke','Hangisi?'),'die Jacke',['der Anorak','die Mütze','der Schal'],20,{f1:'die Jacke = ceket',say:'die Jacke'})]));
   add(blk('b2',0,[
-    teach('Blok 2','Die Kleidung · Yazlık giysiler ☀️',[['svg:tshirt:#ef4444','das T-Shirt','tişört'],['👗','das Kleid','elbise'],['svg:rock','der Rock','etek'],['svg:hose:#3b82f6','die Hose','pantolon'],['👡','die Sandalen','sandalet (çoğul)'],['🕶️','die Sonnenbrille','güneş gözlüğü','Sonne + Brille'],['👒','der Hut','şapka']],{note:'Aynı yöntem. Sınıfa sorun: „Kış mı, yaz mı?“ Sonnenbrille = Sonne + Brille (1. dersteki Sonne).'}),
+    ctx('Blok 2','Es ist heiß! · Hava sıcak!',D2),
+    kq(D2,'„Sonnenbrille“ = Sonne + Brille 🕶️ Ne olabilir?','güneş gözlüğü',['şemsiye','bere','atkı'],{f1:'die Sonnenbrille = güneş gözlüğü',say:'die Sonnenbrille'}),
+    kq(D2,'Bu giysiler hangi mevsim için? ☀️','Sommer',['Winter','Herbst'],{f1:'Es ist heiß → Sommer (yaz)'}),
+    teach('Blok 2','Die Kleidung · Yazlık giysiler ☀️',[['svg:tshirt:#ef4444','das T-Shirt','tişört'],['👗','das Kleid','elbise'],['svg:rock','der Rock','etek'],['svg:hose:#3b82f6','die Hose','pantolon'],['👡','die Sandalen','sandalet (çoğul)'],['🕶️','die Sonnenbrille','güneş gözlüğü','Sonne + Brille'],['👒','der Hut','şapka']],{note:KORO+' Sınıfa sorun: „Winter oder Sommer?“'}),
     mc('Blok 2',SV('rock','Hangisi?'),'Rock',['Kleid','Hose','T-Shirt'],20,{f1:'der Rock = etek',say:'der Rock'}),
     sa('Blok 2',SV('hose:#3b82f6','pantolon'),['Hose'],25),
-    mc('Blok 2',EM('🕶️','Hangisi?'),'die Sonnenbrille',['der Hut','die Mütze','der Schal'],20,{f1:'die Sonnenbrille = güneş gözlüğü',say:'die Sonnenbrille'}),
+    mc('Blok 2',EM('👗','Hangisi?'),'das Kleid',['der Rock','die Hose','der Hut'],20,{f1:'das Kleid = elbise',say:'das Kleid'}),
     mc('Blok 2',SV('tshirt:#ef4444','Hangisi?'),'das T-Shirt',['der Rock','die Hose','das Kleid'],20,{f1:'das T-Shirt = tişört',say:'das T-Shirt'})]));
   add(blk('b3',1,[
-    teach('Blok 3','Noch mehr · Diğerleri',[['svg:pulli','der Pulli','kazak'],['👟','der Schuh','ayakkabı'],['☂️','der Regenschirm','şemsiye','Regen + Schirm'],['🧳','der Koffer','bavul']],{note:KORO+' Regenschirm = Regen + Schirm (1. dersteki Regen).'}),
+    ctx('Blok 3','Die Reise · Yolculuk',D3),
+    kq(D3,'„Regenschirm“ = Regen + Schirm ☂️ Ne olabilir?','şemsiye',['bavul','bere','güneş gözlüğü'],{f1:'der Regenschirm = şemsiye',say:'der Regenschirm'}),
+    teach('Blok 3','Noch mehr · Diğerleri',[['svg:pulli','der Pulli','kazak'],['👟','der Schuh','ayakkabı'],['☂️','der Regenschirm','şemsiye','Regen + Schirm'],['🧳','der Koffer','bavul']],{note:KORO}),
     mc('Blok 3',SV('pulli','Hangisi?'),'der Pulli',['die Jacke','das T-Shirt','der Anorak'],20,{f1:'der Pulli = kazak',say:'der Pulli'}),
     sa('Blok 3',EM('👟','ayakkabı'),['Schuh','Schuhe'],25),
-    mc('Blok 3',EM('☂️','Hangisi?'),'der Regenschirm',['der Koffer','der Hut','der Schal'],20,{f1:'der Regenschirm = şemsiye',say:'der Regenschirm'}),
     pinE('Blok 3','„Wo ist der Koffer?“',['🧳','☂️','👟','👒','🕶️'],0,'der Koffer = bavul 🧳')]));
   add([banner('⚡','Mini yarış','6 hızlı soru · giysiler · puanlar birikir'),
-    mc('⚡ Mini yarış','„die Jacke“ = ?','ceket',['mont','kazak','elbise'],15,{f1:'die Jacke = ceket',say:'die Jacke'}),
-    mc('⚡ Mini yarış',EM('🥾','Hangisi?'),'die Stiefel',['der Schuh','die Sandalen','der Handschuh'],20,{f1:'die Stiefel = bot',say:'die Stiefel'}),
-    tf('⚡ Mini yarış',EM('🧳','„Das ist ein Koffer.“'),true,'Doğru · der Koffer = bavul',15,{say:'Das ist ein Koffer.'}),
+    mc('⚡ Mini yarış','„die Jacke“ = ?','ceket',['mont','bere','elbise'],15,{f1:'die Jacke = ceket',say:'die Jacke'}),
+    mc('⚡ Mini yarış',EM('🥾','Hangisi?'),'die Stiefel',['die Sandalen','der Handschuh','der Schal'],20,{f1:'die Stiefel = bot',say:'die Stiefel'}),
+    tf('⚡ Mini yarış',EM('🧣','„Das ist ein Schal.“'),true,'Doğru · der Schal = atkı',15,{say:'Das ist ein Schal.'}),
     sa('⚡ Mini yarış',EM('🧤','eldiven'),['Handschuh','Handschuhe'],25),
-    pinE('⚡ Mini yarış','„Wo ist der Hut?“',['👒','👗','👡','🕶️','👟'],0,'der Hut = şapka 👒'),
+    pinE('⚡ Mini yarış','„Wo ist der Hut?“',['👒','👗','👡','🕶️','🧣'],0,'der Hut = şapka 👒'),
     mc('⚡ Mini yarış','„das Kleid“ = ?','elbise',['etek','pantolon','kıyafet'],15,{f1:'das Kleid = elbise',say:'das Kleid'}),
     {t:'mola',sg:'Mola'}]);
   add(blk('b4',0,[
-    teach('Blok 4','Die Farben · Renkler',COL.map(c=>['svg:sq:'+c[2],c[0],c[1]]).concat([['svg:sq:#a855f7','lila','mor (= violett)','bonus']]),{note:'Rengi söyleyin; herkes sırasında o renkte bir şeye dokunsun. Sonra karta dokunun, sınıf rengi söylesin.'}),
+    ctx('Blok 4','Welche Farbe? · Hangi renk?',D4),
+    kq(D4,'„weiß“ hangi renk? ❄️','beyaz',['sarı','gri','kırmızı'],{f1:'Der Schnee ist weiß. → weiß = beyaz',say:'weiß'}),
+    kq(D4,'„gelb“ hangi renk? ☀️','sarı',['beyaz','yeşil','kırmızı'],{f1:'Die Sonne ist gelb. → gelb = sarı',say:'gelb'}),
+    teach('Blok 4','Die Farben · Renkler',COL.map(c=>['svg:sq:'+c[2],c[0],c[1]]).concat([['svg:sq:#a855f7','lila','mor (= violett)','bonus']]),{note:KORO+' Rengi söyleyin; herkes sırasında o renkte bir şeye dokunsun.'}),
     colQ('rot',['blau','gelb','grün']),colQ('grün',['blau','gelb','schwarz']),colQ('grau',['braun','schwarz','weiß']),colQ('braun',['grau','schwarz','gelb']),colQ('violett',['blau','rot','grau']),
     pinS('Blok 4','„Wo ist schwarz?“','col',60,30,9.5,'schwarz = siyah',15)]));
   add(blk('b5',0,[
-    teach('Blok 5','Sätze · Cümleler',[['🧍','tragen','giymek, taşımak'],['🙋','brauchen','ihtiyacı olmak']],{pat:[['Es ist kalt. Ich ziehe einen Anorak an.','Hava soğuk. Bir mont giyiyorum.'],['Im Winter ziehe ich einen Anorak an.','Kışın mont giyerim.'],['Die Mütze ist rot.','Bere kırmızı.']],note:'Siz havayı söyleyin, sınıf giysiyi hareketle göstersin; sonra rengini söylesin.'}),
-    mc('Blok 5','„Es ist heiß. Ich ziehe _____ an.“','Sandalen',['Stiefel','Handschuhe','Mützen'],20,{f1:'Es ist heiß. Ich ziehe Sandalen an.',say:'Es ist heiß. Ich ziehe Sandalen an.'}),
+    ctx('Blok 5','Was brauchst du? · Neye ihtiyacın var?',D5),
+    kq(D5,'„Ich brauche eine Mütze.“ ne demek olabilir? 🥶','Bir bereye ihtiyacım var.',['Bir bere giyiyorum.','Berem mavi.','Bere sevmiyorum.'],{f1:'brauchen = ihtiyacı olmak',say:'Ich brauche eine Mütze.'}),
+    teach('Blok 5','Sätze · Cümleler',[['🙋','brauchen','ihtiyacı olmak'],['🧍','tragen','giymek, taşımak']],{pat:[['Ich brauche eine Mütze.','Bir bereye ihtiyacım var.'],['Ich trage einen Pulli.','Kazak giyiyorum.'],['Der Pulli ist blau.','Kazak mavi.'],['Im Winter ziehe ich einen Anorak an.','Kışın mont giyerim.']],note:'Siz havayı söyleyin („Es ist kalt.“), sınıf giysiyi hareketle göstersin ve söylesin: „Ich ziehe … an.“'}),
+    mc('Blok 5','„Es ist heiß. Ich ziehe _____ an.“','Sandalen',['Stiefel','einen Anorak','einen Schal'],20,{f1:'Es ist heiß. Ich ziehe Sandalen an.',say:'Es ist heiß. Ich ziehe Sandalen an.'}),
     ordq('Blok 5',['Im Winter','ziehe','ich','einen Anorak an'],35,{f1:'Im Winter ziehe ich einen Anorak an.',pr:'Cümleyi kur',sub:'Kışın mont giyerim.',say:'Im Winter ziehe ich einen Anorak an.'}),
-    mc('Blok 5','„brauchen“ = ?','ihtiyacı olmak',['giymek','taşımak','sevmek'],15,{f1:'brauchen = ihtiyacı olmak',say:'brauchen'}),
+    mc('Blok 5','„brauchen“ = ?','ihtiyacı olmak',['giymek','taşımak','yüzmek'],15,{f1:'brauchen = ihtiyacı olmak',say:'brauchen'}),
     tf('Blok 5','„tragen“ = giymek, taşımak',true,'Doğru · tragen = giymek, taşımak',10,{say:'tragen'})]));
   add([banner('🏆','Ana yarışma','12 soru · son 4 soru 1. dersten'),
     mc('🏆 Ana yarışma',SV('tshirt:#facc15','„Das T-Shirt ist …“'),'gelb',['rot','blau','grün'],20,{f1:'Das T-Shirt ist gelb. (sarı)',say:'Das T-Shirt ist gelb.'}),
@@ -5519,7 +5663,7 @@ function lesson2(){
     sld('🏆 Ana yarışma · Ders 1','„Es ist heiß.“ 🌡️','Termometreyi ayarla (°C)',0,45,35,5,15,'30–40 °C'),
     ordq('🏆 Ana yarışma · Ders 1',['Dezember','Januar','Februar'],30,{sep:', ',pr:'Ayları sıraya diz'}),
     mc('🏆 Ana yarışma · Ders 1',EM('🌨️','Wie ist das Wetter?'),'Es schneit.',['Es regnet.','Es ist windig.','Es ist neblig.'],15,{say:'Es schneit.'}),
-    banner('⭐','Bonus turu','Kitapta olmayan 1 kelime'),
+    banner('⭐','Bonus turu','Kitapta olmayan 1 kelime · renk kartlarında gördük'),
     mc('⭐ Bonus','„lila“ = ?','mor',['yeşil','kahverengi','gri'],15,{f1:'lila = mor (violett ile aynı renk)',say:'lila'}),
     {t:'miss',sg:'Hata analizi'},
     mc('🚪 Çıkış','„die Mütze“ = ?','bere',['atkı','mont','eldiven'],15,{f1:'die Mütze = bere',say:'die Mütze'}),
@@ -5530,8 +5674,8 @@ function lesson2(){
   return S;
 }
 QUIZZES.push(
-  {id:'jahreszeiten-wetter',folder:'6',e:'🌦️',u:3,o:1,ul:'3. Ünite · Ders 1',n:'Jahreszeiten & Wetter',d:'mevsimler, aylar, günler, hava durumu · öğret + yarış · 40 dk',lesson:1,topics:null,build:lesson1},
-  {id:'kleidung-farben',folder:'6',e:'🧥',u:3,o:2,ul:'3. Ünite · Ders 2',n:'Kleidung & Farben',d:'giysiler ve renkler · öğret + yarış · 40 dk',lesson:1,topics:null,build:lesson2});
+  {id:'jahreszeiten-wetter',folder:'6',e:'🌦️',u:3,o:1,ul:'3. Ünite · Ders 1',n:'Jahreszeiten & Wetter',d:'mevsimler, aylar, günler, hava durumu · diyalogla keşfet + yarış · 40 dk',lesson:1,topics:null,build:lesson1},
+  {id:'kleidung-farben',folder:'6',e:'🧥',u:3,o:2,ul:'3. Ünite · Ders 2',n:'Kleidung & Farben',d:'giysiler ve renkler · diyalogla keşfet + yarış · 40 dk',lesson:1,topics:null,build:lesson2});
 
 // ---- Mini oyunlar klasöründen tek başına oyun (quiz yok): lobi → oyun → sonuç ----
 function soloStart(id){
@@ -5733,7 +5877,7 @@ function act(a,el,ev){
     case'msolo':if(H.phase==='mg'&&H.mg&&H.mg.ph==='result')mgBack();soloGo();break;
     case'gojoin':MODE='play';P.scr='join';render();break;
     case'topic':{H.solo=null;H.quiz=null;const n=+el.dataset.n;const t=TOPICS.find(x=>x.n===n);TOPIC=t?new Set([n]):null;TOPICN=t?t.em+' '+t.tr:'';MODE='host';hostStart();break}
-    case'emo':{const t=Date.now();if(t-(P.eAt||0)<600)break;P.eAt=t;sendSafe(P.conn,{t:'emo',e:el.dataset.e});el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');break}
+    case'emo':{const t=Date.now();if(t-(P.eAt||0)<EMO_CD)break;P.eAt=t;sendSafe(P.conn,{t:'emo',e:el.dataset.e});el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');document.querySelectorAll('.emr').forEach(x=>x.classList.add('cd'));setTimeout(()=>document.querySelectorAll('.emr').forEach(x=>x.classList.remove('cd')),EMO_CD);break}
     case'nrnd':{const nm=$('#in-name');if(nm){nm.value=nickRandom();P.name=nm.value}break}
     case'gmode':{{const nm=$('#in-name');if(nm)P.name=nm.value.replace(/\s+/g,' ').trim()}P.gmode=!P.gmode;if(!P.gmode){P.gl=[];P.grp=null;try{localStorage.removeItem('dr6q.grp')}catch(e){}}P.msg='';render();break}
     case'gdel':{P.gl.splice(+d.i,1);if(!P.gl.length){P.scr='join'}render();break}
