@@ -6933,7 +6933,8 @@ const GATE={pend:false};
 try{GATE.pend=AUTH.secure&&!AUTH.done&&!!localStorage.getItem('hq.auth.t')}catch(e){}
 const stuView=()=>AUTH.secure&&!AUTH.teacher;
 const hwVisible=()=>MODE==='home'&&!TPN.on&&(LIB.open==='odev'||stuView());
-AUTH.ready.then(()=>{const p=GATE.pend;GATE.pend=false;if(p&&MODE==='home')render()});
+// ?ogretmen ile açılırsa (öğretmen kısayolu) ve giriş yapılmamışsa doğrudan öğretmen girişi açılır
+AUTH.ready.then(()=>{const p=GATE.pend;GATE.pend=false;const t=MODE==='home'&&QS.get('ogretmen')!=null&&stuView()&&!TPN.on;if(t){TPN.on=true;TPN.msg='';TPN.draft={}}if((p||t)&&MODE==='home')render()});
 const hwNo=s=>String(s==null?'':s).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,6);
 async function hwToken(cls,no,pw){
   const b=new TextEncoder().encode('hq1|'+cls+'|'+hwNo(no)+'|'+String(pw).trim());
