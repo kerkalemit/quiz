@@ -212,6 +212,11 @@ html.host .tp{font-size:1.1rem}
 .pn2{background:#fff;color:#1e1b4b;border-radius:.9rem;padding:.85rem 1rem;font-weight:800;font-size:1.1rem;text-align:left}.pn2.tk{opacity:.4}.pn2 small{font-weight:600}
 
 .tp-d{margin-top:.7rem}.tp-d summary{cursor:pointer;opacity:.8;margin-bottom:.5rem}.tp-pre{background:#0006;border-radius:.7rem;padding:.7rem;font-size:.85rem;white-space:pre-wrap;word-break:break-all}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem;max-width:70rem;margin:1.4rem auto;padding:0 1rem}
+.tcard{background:#ffffff14;border:0;border-radius:1.4rem;padding:1.1rem .8rem;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:.3rem;cursor:pointer}
+.tcard:active{transform:scale(.97)}.tcard:hover{background:#ffffff26}.te{font-size:2.4rem}.tn{font-weight:800;font-size:1.15rem;text-align:center}.tk{opacity:.7;font-size:.85rem}
+.btn.big{font-size:1.5rem;padding:1rem 2.4rem}.tchip{margin:.3rem 0 .6rem;background:#ffffff1f;border-radius:99px;padding:.3rem 1rem;font-weight:800;display:inline-block}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -2867,7 +2872,7 @@ const MK={
   typec(it){return{t:'typec',id:it.id,w:tcWord(it)}}
 };
 function pickItem(t,lv,star,used){
-  const ok=ELIG[t];const pool=ITEMS.filter(it=>!!it.x===star&&!used.has(it.id)&&ok(it));
+  const ok=ELIG[t];const pool=ITEMS.filter(it=>TOPICOK(it)&&!!it.x===star&&!used.has(it.id)&&ok(it));
   if(!pool.length)return null;
   let c=[];
   for(let w=0;w<=3.2;w+=.4){c=pool.filter(it=>it.df>=lv.lo-w&&it.df<=lv.hi+w);if(c.length>=4)break}
@@ -2875,7 +2880,7 @@ function pickItem(t,lv,star,used){
   return c.map(it=>[it,(SEEN[it.id]||0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1])[0][0];
 }
 function mkMatch(lv,used){
-  const pool=ITEMS.filter(it=>!it.x&&!used.has(it.id)&&matchOk(it)&&TC[it.tsx]===1);
+  const pool=ITEMS.filter(it=>TOPICOK(it)&&!it.x&&!used.has(it.id)&&matchOk(it)&&TC[it.tsx]===1);
   let c=[];for(let w=0;w<=3.2;w+=.4){c=pool.filter(it=>it.df>=lv.lo-w&&it.df<=lv.hi+w);if(c.length>=14)break}
   c=c.map(it=>[it,(SEEN[it.id]||0)+Math.random()*1.5]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
   const sel=[];for(const it of c){if(sel.some(s=>clash(s,it)))continue;sel.push(it);if(sel.length===4)break}
@@ -3016,6 +3021,11 @@ const sendSafe=(c,m)=>{try{c&&c.open&&c.send(m);return true}catch(e){return fals
 function qrSvg(url){
   try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}
 }
+
+// ---- konu seçimi ----
+const TOPICS=[{"n": 1, "tr": "Saatler", "em": "⏰", "c": 13}, {"n": 2, "tr": "Sabah", "em": "🌅", "c": 19}, {"n": 3, "tr": "Öğle yemeği", "em": "🍽️", "c": 21}, {"n": 4, "tr": "Öğleden sonra", "em": "🎸", "c": 21}, {"n": 5, "tr": "Akşam", "em": "🌙", "c": 16}, {"n": 6, "tr": "Mevsimler", "em": "🌸", "c": 14}, {"n": 7, "tr": "Aylar 1", "em": "🎂", "c": 12}, {"n": 8, "tr": "Aylar 2", "em": "📅", "c": 15}, {"n": 9, "tr": "Haftanın günleri", "em": "🌈", "c": 18}, {"n": 10, "tr": "Hava durumu 1", "em": "🌦️", "c": 15}, {"n": 11, "tr": "Hava durumu 2", "em": "☀️", "c": 14}, {"n": 12, "tr": "Kış giysileri", "em": "🧣", "c": 15}, {"n": 13, "tr": "Yaz giysileri", "em": "👕", "c": 14}, {"n": 14, "tr": "Giyinme", "em": "👟", "c": 10}];
+let TOPIC=null,TOPICN='';
+const TOPICOK=it=>!TOPIC||TOPIC.has(it.th);
 
 // ===== Yeni soru / etkinlik türleri =====
 const NEWT=new Set(['slider','pin','poll','cloud','open','brain','scale','nps','drop']);
@@ -3659,9 +3669,11 @@ function render(){
 }
 function homeHTML(){
   if(TPN.on)return teacherHTML();
-  return `<div class="home"><div class="brand"><div class="t">🎮 <b>Canlı Quiz</b></div><div class="s">Deutschreise 6 · Telefonla yarışma</div></div>
-  <div class="hrow"><div class="hcard"><div class="hi">👩‍🏫</div><div class="ht">Öğretmen</div><div class="hs">Tahtada oyunu aç</div><button class="btn go" data-a="hoststart">Oyun aç</button></div>
-  <div class="hcard"><div class="hi">📱</div><div class="ht">Öğrenci</div><div class="hs">Kodu yazıp katıl</div><button class="btn y" data-a="gojoin">Katıl</button></div></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
+  const tc=TOPICS.map(t=>`<button class="tcard" data-a="topic" data-n="${t.n}"><span class="te">${t.em}</span><span class="tn">${esc(t.tr)}</span><span class="tk">${t.c} kelime</span></button>`).join('');
+  return `<div class="home"><div class="brand"><div class="t">🎮 <b>Canlı Quiz</b></div><div class="s">Deutschreise 6 · Bir konu seç, oyunu aç</div></div>
+  <div class="hrow2"><button class="btn go big" data-a="topic" data-n="0">▶ Tüm konular · karışık</button></div>
+  <div class="tgrid">${tc}</div>
+  <div class="hrow2"><button class="btn ghost" data-a="gojoin">📱 Öğrenci: kodla katıl</button></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
 function hostHTML(){
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div></div>`;
@@ -3685,7 +3697,7 @@ function lobbyHTML(){
   const file=location.protocol==='file:';
   const url=location.host+location.pathname.replace(/index\.html$/,'');
   const on=onl().length;
-  return `<div class="lob"><div class="lob-l"><div class="brand2">🎮 <b>Canlı Quiz</b></div><div class="how">Telefonundan katıl</div>
+  return `<div class="lob"><div class="lob-l"><div class="brand2">🎮 <b>Canlı Quiz</b></div><div class="tchip">${TOPIC?esc(TOPICN):'Tüm konular · karışık'}</div><div class="how">Telefonundan katıl</div>
   ${file?`<div class="warn">⚠ Bu sayfa bilgisayardaki dosyadan açıldı. Öğrencilerin telefonundan bağlanabilmesi için sayfayı internetten (ör. GitHub Pages adresinden) açın.</div>`:`<div class="qr">${qrSvg(joinUrl())}</div><div class="url">${esc(url)}</div>`}
   <div class="how2">Oyun kodu</div><div class="code">${H.code}</div></div>
   <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b></div><div class="roster" id="roster">${rosterHTML()}</div>
@@ -4022,6 +4034,7 @@ function act(a,el,ev){
   switch(a){
     case'hoststart':MODE='host';hostStart();break;
     case'gojoin':MODE='play';P.scr='join';render();break;
+    case'topic':{const n=+el.dataset.n;const t=TOPICS.find(x=>x.n===n);TOPIC=t?new Set([n]):null;TOPICN=t?t.em+' '+t.tr:'';MODE='host';hostStart();break}
     case'stop':hostStop();MODE='home';render();break;
     case'full':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
     case'set':{const k=d.k,v=+d.v;H.set[k]=v;saveSet();ST.set.sfx=H.set.sfx;const s=$('.sets');if(s)s.innerHTML=setsHTML();break}
