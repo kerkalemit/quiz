@@ -465,6 +465,10 @@ html.bgi .fo-empty{background:#0b1026d9;border-radius:2rem;padding:1.6rem 2.4rem
 .bq-foot .advp{padding:.7rem 1rem}
 .bq-foot .pill{flex:none}
 @media (max-width:700px){html.bgi .brand{padding:1rem 1.2rem 1.2rem;max-width:100%;border-radius:2rem}html.bgi .brand .t{font-size:3.6rem}}
+
+.bh-b.to{background:#78350f;color:#fef3c7;border:.1rem solid #f59e0b;width:100%}
+.bh-b.to:disabled{opacity:.45}
+.over.to{background:#78350f}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3979,13 +3983,13 @@ function ranked(){
   const a=plist().sort((x,y)=>y.score-x.score||x.name.localeCompare(y.name,'tr'));
   let r=0,pv=null;a.forEach((p,i)=>{if(p.score!==pv){r=i+1;pv=p.score}p.rank=r});return a;
 }
-function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',info:!!(H.q&&ACTT.has(H.q.t))}}
+function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',to:!!(p.last&&p.last.to),info:!!(H.q&&ACTT.has(H.q.t))}}
 function sendState(p){
   if(H.phase==='lobby')sendSafe(p.conn,{t:'lobby'});
   else if(H.phase==='q'){
     const left=Math.max(0,H.T-(Date.now()-H.t0)/1000);
     if(H.sub==='vote'){sendSafe(p.conn,voteMsg(left));if(p.voted)sendSafe(p.conn,{t:'got'})}
-    else{sendSafe(p.conn,Object.assign({},H.qm,{left},jkInfo(p)));if(p.ans)sendSafe(p.conn,{t:'got'})}}
+    else{sendSafe(p.conn,Object.assign({},H.qm,{left},qExtra(p)));if(p.ans)sendSafe(p.conn,{t:'got'})}}
   else if(H.phase==='rev'){ranked();sendSafe(p.conn,resMsg(p))}
   else if(H.phase==='end'){ranked();sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size})}
   else if(H.phase==='mg')mgSync(p);
@@ -4000,6 +4004,7 @@ const streakBonus=n=>n>=2?Math.min(n-1,5)*10:0;
 const jkElig=q=>!!q&&H.set.jk>0&&!NEWT.has(q.t)&&q.t!=='tf'&&optVals(q).length>=3;
 const jkOf=p=>p.jk||(p.jk={h:1,d:1});
 const jkInfo=p=>jkElig(H.q)?{jk:{h:jkOf(p).h,d:jkOf(p).d},jq:p.jq||null}:{};
+const qExtra=p=>Object.assign({},jkInfo(p),p.toNow?{to:1}:{});
 const jkSend=p=>sendSafe(p.conn,{t:'jk',n:H.qi,jk:{h:jkOf(p).h,d:jkOf(p).d},jq:p.jq||null});
 function joker(p,m){
   const q=H.q;
@@ -4075,7 +4080,9 @@ function nextQ(){
   advStop();
   plist().forEach(p=>{p.ans=null;p.last=null;p.voted=false;p.votes=null;p.jq=null});
   H.phase='q';H.t0=Date.now();
-  plist().forEach(p=>p.online&&sendSafe(p.conn,Object.assign({},H.qm,{left:H.T},jkInfo(p))));
+  // time out: öğretmenin verdiği ceza, sıradaki puanlı soruda geçerli (cevaplar ama puan almaz)
+  {const sc=!ACTT.has(H.q.t);plist().forEach(p=>{p.toNow=!!(sc&&p.to>0);if(p.toNow)p.to--})}
+  plist().forEach(p=>p.online&&sendSafe(p.conn,Object.assign({},H.qm,{left:H.T},qExtra(p))));
   render();
   if(H.q.t==='listen')say(sayText(ITEMS[H.q.id]));
   clearInterval(H.timer);H.timer=setInterval(tick,150);
@@ -4148,6 +4155,7 @@ function reveal(){
     // puan hıza bağlı değil: her doğru cevap aynı puan + seri bonusu
     if(p.ans&&p.ans.ok){p.streak++;p.right++;p.last={ok:true,pts:PTS+streakBonus(p.streak),answered:true}}
     else{p.streak=0;p.last={ok:false,pts:0,answered:!!p.ans}}
+    if(p.toNow){p.last.pts=0;p.last.to=1}
     p.score+=p.last.pts;
   });
   ranked();
@@ -4224,6 +4232,7 @@ function revealNew(q){
         if(a.ok){p.streak++;p.right++}else p.streak=0;
         p.last={ok:a.ok,pts:Math.round(PTS*a.ratio)+(a.ok?streakBonus(p.streak):0),answered:true};
       }else{p.streak=0;p.last={ok:false,pts:0,answered:!!a}}
+      if(p.toNow){p.last.pts=0;p.last.to=1}
       p.score+=p.last.pts;
     }else p.last={ok:true,pts:0,answered:!!p.ans};
   });
@@ -4566,7 +4575,7 @@ function qPlayHTML(){
     const arts=q.m==='n'?`<div class="parts">${['der','die','das'].map(a=>`<button class="ab ${a}${u.art===a?' on':''}" data-a="partsel" data-v="${a}"${dis}>${a}</button>`).join('')}</div>`:'';
     ans=`<div class="pty">${arts}<input id="ti" class="ti" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="40" placeholder="${q.ty==='typec'?'eksik kelimeyi yaz':'yaz…'}" value="${esc(u.text)}"${dis}><button class="btn go big" data-a="sendt" id="sendt"${dis}>Gönder ✓</button></div>`;
   }
-  return `<div class="pq"><div class="ptop"><span>Soru <b>${q.n+1}</b>/${q.N}</span><span class="ptn" id="ptn">${Math.ceil(q.left)}</span></div><div class="pbar"><i id="pb"></i></div>${card}${u.over?`<div class="over">⏰ Süre doldu</div>`:''}${ans}</div>`;
+  return `<div class="pq"><div class="ptop"><span>Soru <b>${q.n+1}</b>/${q.N}</span><span class="ptn" id="ptn">${Math.ceil(q.left)}</span></div><div class="pbar"><i id="pb"></i></div>${q.to?`<div class="over to">⏸ Time out: bu soruyu cevapla ama puan yok</div>`:''}${card}${u.over?`<div class="over">⏰ Süre doldu</div>`:''}${ans}</div>`;
 }
 // Jokerler: ½ yarı yarıya (iki yanlış şık elenir) · ✌️ çift cevap (iki şık seçilir, biri doğruysa doğru sayılır)
 function jkBarHTML(q,u){
@@ -4601,7 +4610,7 @@ function resPlayHTML(){
   const combo=r.ok&&r.streak>=3?`<div class="combo">🔥 KOMBO ×${r.streak}</div>`:(r.streak>=2?`<div class="rs">🔥 ${r.streak} üst üste</div>`:'');
   const badges=(r.up>0?`<span class="bdg b2">📈 ${r.up} sıra yükseldin</span>`:'')+(r.ok&&r.rank===1?'<span class="bdg b3">👑 Birincisin</span>':'');
   const cheer=(!good&&!near)?`<div class="cheer">${CHEER[(r.score+r.rank)%CHEER.length]}</div>`:'';
-  return `<div class="pres ${good?'good':(near?'near':'bad')} fx"><div class="rt">${t}</div>${r.pts>0?`<div class="rp" id="rp">+0</div>`:''}${combo}${badges?`<div class="bdgs">${badges}</div>`:''}
+  return `<div class="pres ${good?'good':(near?'near':'bad')} fx"><div class="rt">${t}</div>${r.pts>0?`<div class="rp" id="rp">+0</div>`:''}${r.to?`<div class="rs">⏸ Time out: bu sorudan puan yok</div>`:''}${combo}${badges?`<div class="bdgs">${badges}</div>`:''}
   ${!r.ok&&r.right?`<div class="rr">${esc(r.right)}</div>`:''}${cheer}
   <div class="rb"><div><small>Puanın</small><b>${r.score}</b></div><div><small>Sıran</small><b>${r.rank}<span>/${r.of}</span></b></div></div><div class="msg2">Sıradaki soruyu bekle…</div>${emoRow()}</div>`;
 }
@@ -5251,6 +5260,7 @@ function behOptsHTML(s){
   const mine=H.brows.map((r,i)=>({r,i})).filter(x=>behKey(x.r[1],x.r[2],x.r[3])===s.k);
   return `<div class="bh-o"><div class="bh-g"><div class="bh-c"><div class="bh-t p">👍 Olumlu</div>${BEH.pos.map((t,i)=>`<button class="bh-b p" data-a="badd" data-s="1" data-i="${i}">${esc(t)}</button>`).join('')}</div>
   <div class="bh-c"><div class="bh-t n">⚠️ Olumsuz</div>${BEH.neg.map((t,i)=>`<button class="bh-b n" data-a="badd" data-s="-1" data-i="${i}">${esc(t)}</button>`).join('')}</div></div>
+  ${(()=>{const p=behPlayer(s);return `<button class="bh-b to" data-a="bto"${p?'':' disabled'}>⏸ Time out · sıradaki sorudan puan alamaz${p&&p.to>0?` (bekleyen: ${p.to})`:''}${p?'':' · oyunda değil'}</button>`})()}
   ${mine.length?`<div class="bh-m">${mine.map(x=>`<span class="${x.r[4]>0?'p':'n'}">${x.r[4]>0?'👍':'⚠️'} ${esc(x.r[5])}<b data-a="bdel" data-i="${x.i}" title="Notu sil">✕</b></span>`).join('')}</div>`:''}</div>`;
 }
 function behHTML(){
@@ -5273,7 +5283,19 @@ function behAdd(sign,i){
   H.brows.push([Date.now(),s.cls,s.no,s.n,sign>0?1:-1,t]);
   behChanged();toast((sign>0?'👍 ':'⚠️ ')+s.n+': '+t);
 }
-function behDel(i){if(Number.isInteger(i)&&i>=0&&i<H.brows.length){H.brows.splice(i,1);behChanged()}}
+function behDel(i){if(Number.isInteger(i)&&i>=0&&i<H.brows.length){const r=H.brows[i];
+  if(r[6]==='to'){const p=behPlayer({k:behKey(r[1],r[2],r[3])});if(p&&p.to>0)p.to--}   // henüz uygulanmadıysa time out da geri alınır
+  H.brows.splice(i,1);behChanged()}}
+// öğrencinin oynadığı telefon (ortak telefondaysa o grup)
+function behPlayer(s){return plist().find(p=>(p.members&&p.members.length)?p.members.some(m=>behKey(m.cls,m.no,m.rn)===s.k):behKey(p.cls,p.no,p.rn||p.name)===s.k)}
+const TO_TXT='Time out (1 soru puansız)';
+function behTimeout(){
+  const s=behList(SIDE.cls).find(x=>x.k===SIDE.sel),p=s&&behPlayer(s);
+  if(!p)return;
+  p.to=(p.to||0)+1;
+  H.brows.push([Date.now(),s.cls,s.no,s.n,-1,TO_TXT,'to']);
+  behChanged();toast('⏸ '+s.n+': time out · sıradaki sorudan puan yok');
+}
 const repScreen=()=>MODE==='host'&&(H.phase==='end'||(H.phase==='mg'&&!!H.solo&&H.mg&&H.mg.ph==='result'));
 function behChanged(){
   sideRender();dockUpd();pushBLogSoon();
@@ -5331,6 +5353,7 @@ function act(a,el,ev){
     case'bsel':{SIDE.sel=SIDE.sel===d.k?null:d.k;sideRender();const e=document.querySelector('#side .bh-s.open');if(e)e.scrollIntoView({block:'nearest'});break}
     case'badd':behAdd(+d.s,+d.i);break;
     case'bdel':behDel(+d.i);break;
+    case'bto':behTimeout();break;
     case'advp':advPause();break;
     case'kick':{releaseUid(d.u);const p=H.players.get(d.u);if(p){sendSafe(p.conn,{t:'kick'});setTimeout(()=>{try{p.conn&&p.conn.close()}catch(e){}},200);H.players.delete(d.u);upd()}break}
     case'start':startGame();break;
