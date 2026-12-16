@@ -4498,7 +4498,7 @@ function homeHTML(){
 }
 function hostHTML(){
   const ofb=H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart">📝 Telefonsuz başlat</button>`:'';
-  if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button>${ofb}</div></div>`;
+  if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
   if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button>${ofb}<button class="btn ghost" data-a="stop">Geri</button></div></div>`;
   if(LIB.pv&&H.phase==='lobby')return pvHTML();
   switch(H.phase){case'lobby':return lobbyHTML();case'q':return H.off?offQHTML():qHTML();case'teach':return teachHTML();case'x2':return x2HTML();case'rev':return H.off?offRevHTML():revHTML();case'end':return H.off?offEndHTML():endHTML();case'mg':return mgHTML()}
