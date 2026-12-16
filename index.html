@@ -2724,7 +2724,7 @@ function deHtml(it,txt){
 
 // ---------- kayıt (localStorage) ----------
 const KEY='deutschreise6.sinifoyunu.v1';
-const CLASSES=['6A','6B','6C','6D','6E'];
+const CLASSES=['5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'];
 let ST,storeOK=true;
 function loadST(){
   let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){storeOK=false}
@@ -3285,7 +3285,7 @@ function readXlsx(u8){
         if(t==='s'&&v)val=ss[+v.textContent]||'';
         else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
         else if(v)val=v.textContent;
-        a[ci]=String(val).trim();
+        val=String(val).trim();if(/^-?\d+\.0+$/.test(val))val=val.replace(/\.0+$/,'');a[ci]=val;
       });
       if(a.some(x=>x))rows.push(Array.from(a,x=>x||''));
     });
@@ -3293,7 +3293,7 @@ function readXlsx(u8){
   });
   return out;
 }
-const normCls=s=>{const m=String(s||'').toUpperCase().replace(/\s/g,'').match(/6[\/\-.]?([A-E])/);return m?'6'+m[1]:''};
+const normCls=s=>{const m=String(s||'').toUpperCase().replace(/\s/g,'').match(/([5-7])[\/\-.]?([A-E])/);return m?m[1]+m[2]:''};
 const hn=s=>String(s||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü ]/g,'').trim();
 function genPw(used){for(let k=0;k<500;k++){const v=String(1000+Math.floor(Math.random()*9000));if(used.has(v)||/^(\d)\1{3}$/.test(v)||'01234567890'.includes(v)||'9876543210'.includes(v))continue;used.add(v);return v}return String(Math.floor(Math.random()*9000+1000))}
 function importSheets(sheets,old){
@@ -3304,7 +3304,7 @@ function importSheets(sheets,old){
     if(!sh.rows.length)return;
     const hdr=sh.rows[0].map(hn);
     const find=re=>hdr.findIndex(h=>re.test(h));
-    let iC=find(/^(sınıf|sinif|şube|sube)/),iNo=find(/^(no|numara|okul no|öğrenci no|ogrenci no|okul numarası|okul numarasi)$/),iS=find(/soyad/),iN=hdr.findIndex(h=>/^(ad|adı|adi|isim|öğrenci adı|ogrenci adi)$/.test(h)),iCb=hdr.findIndex(h=>/(ad.*soyad|öğrenci|ogrenci|isim soyisim)/.test(h)&&!/^(ad|adı|adi)$/.test(h));
+    let iC=find(/^(sınıf|sinif|şube|sube)/),iNo=find(/^(no|numara|okul no|öğrenci no|ogrenci no|okul numarası|okul numarasi)$/),iS=find(/soyad/),iN=hdr.findIndex(h=>/^(ad|adı|adi|isim|öğrenci adı|ogrenci adi)$/.test(h)),iCb=hdr.findIndex((h,i)=>i!==iNo&&/(ad.*soyad|öğrenci|ogrenci|isim soyisim)/.test(h)&&!/\bno$|numara/.test(h)&&!/^(ad|adı|adi)$/.test(h));
     let rows=sh.rows,hasHdr=iNo>=0||iN>=0||iCb>=0;
     if(hasHdr)rows=rows.slice(1);
     else{ // başlıksız: sayısal sütun=no, ardından ad, soyad
@@ -3661,7 +3661,7 @@ function homeHTML(){
   if(TPN.on)return teacherHTML();
   return `<div class="home"><div class="brand"><div class="t">🎮 <b>Canlı Quiz</b></div><div class="s">Deutschreise 6 · Telefonla yarışma</div></div>
   <div class="hrow"><div class="hcard"><div class="hi">👩‍🏫</div><div class="ht">Öğretmen</div><div class="hs">Tahtada oyunu aç</div><button class="btn go" data-a="hoststart">Oyun aç</button></div>
-  <div class="hcard"><div class="hi">📱</div><div class="ht">Öğrenci</div><div class="hs">Kodu yazıp katıl</div><button class="btn y" data-a="gojoin">Katıl</button></div></div><div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div></div>`;
+  <div class="hcard"><div class="hi">📱</div><div class="ht">Öğrenci</div><div class="hs">Kodu yazıp katıl</div><button class="btn y" data-a="gojoin">Katıl</button></div></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
 function hostHTML(){
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div></div>`;
