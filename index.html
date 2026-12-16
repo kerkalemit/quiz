@@ -375,6 +375,96 @@ button.dpb:active:not(:disabled){transform:translateY(.25rem);box-shadow:none}
 .lob-f .btn{white-space:nowrap}
 
 @media (max-width:700px){.fo-card{padding:1.4rem .4rem}.fo-card .fo-n{font-size:1.35rem;white-space:nowrap}.fo-card .fo-k{font-size:.9rem}.fo-card .fo-num{width:4.4rem;height:4.4rem;font-size:2.8rem}.fo-card .fo-e:not(.fo-num){font-size:3.2rem}.fo-grid{gap:1rem}}
+
+/* ===== giriş arka planı (yalnızca klasörlü ana sayfa; oyun başlayınca yok) ===== */
+html.bgi #app{background:linear-gradient(180deg,#0b1026a6 0%,#1e1b4b73 42%,#0b1026c7 100%),url(bg.jpg) center/cover no-repeat,#0b1026}
+@media (max-width:700px){html.bgi #app{background:linear-gradient(180deg,#0b1026b3 0%,#1e1b4b8c 42%,#0b1026d4 100%),url(bg-m.jpg) center/cover no-repeat,#0b1026}}
+html.bgi .brand{padding:1.3rem 3.2rem 1.5rem;border-radius:2.6rem;background:#0b1026e0;border:.12rem solid #ffffff2e;box-shadow:0 1rem 2.6rem #000a}
+html.bgi .fo-card,html.bgi .fo-item{background:#1b1946eb;border:.12rem solid #ffffff38;box-shadow:0 .4rem 0 #0007,0 1rem 2.4rem #0009}
+html.bgi .fo-card:hover,html.bgi .fo-item:hover{background:#27246af2}
+html.bgi .fo-card[data-f=mini]{background:linear-gradient(160deg,#5b21b6f5,#9d174df5)}
+html.bgi .home .btn.ghost,html.bgi .fo-head .btn.ghost{background:#1b1946eb;border:.1rem solid #ffffff38}
+html.bgi .fo-title{flex:none;margin:0 auto;background:#0b1026e0;border:.12rem solid #ffffff2e;border-radius:1.6rem;padding:.3rem 1.6rem}
+html.bgi .fo-head .fo-sp{display:none}
+html.bgi .fo-head{position:relative;justify-content:center;min-height:4rem}
+html.bgi .fo-head .btn{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+html.bgi .fo-head .btn:active:not(:disabled){transform:translateY(-45%)}
+html.bgi .fo-empty{background:#0b1026d9;border-radius:2rem;padding:1.6rem 2.4rem}
+
+/* ===== köşe araçları (oyun kodu · ayarlar · davranış) ===== */
+.dock{display:inline-flex;align-items:center;gap:.5rem;flex:none}
+.dk-code{background:#ffffff14;border-radius:.9rem;padding:0 .8rem;height:2.9rem;display:inline-flex;align-items:center;font-size:1.35rem;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.dk{position:relative;background:#ffffff1f;border-radius:.9rem;height:2.9rem;min-width:2.9rem;padding:0 .6rem;font-size:1.5rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;white-space:nowrap}
+.dk.w{font-size:1.3rem;padding:0 .9rem}
+.dk.on{background:#fbbf24;color:#451a03}
+.dk i{font-style:normal;background:#ef4444;color:#fff;border-radius:99px;min-width:1.5rem;height:1.5rem;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;padding:0 .3rem}
+.advn{font-style:normal;font-variant-numeric:tabular-nums}
+
+/* ===== yan panel (oyunu durdurmaz) ===== */
+#side{position:fixed;right:1rem;top:4.8rem;bottom:6.4rem;width:27rem;max-width:calc(100vw - 2rem);z-index:15;background:#0f172af7;border:.15rem solid #818cf8;border-radius:1.4rem;box-shadow:0 1rem 3rem #000b;display:none;flex-direction:column;overflow:hidden;color:#fff}
+#side.on{display:flex}
+.sd-h{display:flex;align-items:center;justify-content:space-between;padding:.6rem .7rem .6rem 1.1rem;font-size:1.6rem;font-weight:900;background:#ffffff10;flex:none}
+.sd-x{background:#ffffff22;border-radius:.8rem;width:2.6rem;height:2.6rem;font-size:1.3rem;font-weight:900}
+.sd-tabs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem .8rem 0;flex:none}
+.sd-b{flex:1;overflow-y:auto;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.45rem;min-height:0}
+.sd-n{font-size:1.05rem;color:#a5b4fc;font-weight:600;margin:-.1rem .3rem .35rem;line-height:1.3}
+.sd-e{font-size:1.3rem;color:#c7d2fe;font-weight:700;padding:1rem .4rem;line-height:1.4}
+.sd-full{font-size:1.3rem;padding:.5rem 1rem;align-self:flex-start;margin-top:.3rem}
+#side .seg{flex-wrap:wrap;flex:none;padding:.4rem .5rem .5rem}
+#side .seg .sl{flex:0 0 100%;margin:0 0 .1rem;padding-left:.3rem}
+#side .seg .sb{flex:1;padding:.4rem .3rem}
+#side.gear{top:1rem}
+.bh-s{background:#ffffff10;border-radius:1rem;overflow:hidden;flex:none}
+.bh-s.open{background:#ffffff1c;outline:.12rem solid #818cf8;outline-offset:-.12rem}
+.bh-r{width:100%;background:none;display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;font-size:1.45rem;font-weight:800;text-align:left}
+.bh-r small{opacity:.6;font-size:1.05rem;min-width:2.2rem}
+.bh-r .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bh-r i.on{width:.7rem;height:.7rem;border-radius:50%;background:#4ade80;flex:none}
+.bh-r b{border-radius:.6rem;padding:0 .45rem;font-size:1.15rem;flex:none}.bh-r b.p{background:#16a34a}.bh-r b.n{background:#dc2626}
+.bh-o{padding:.1rem .6rem .7rem;display:flex;flex-direction:column;gap:.45rem}
+.bh-g{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.bh-c{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.bh-t{font-size:1rem;font-weight:900;padding:.1rem .3rem}.bh-t.p{color:#86efac}.bh-t.n{color:#fca5a5}
+.bh-b{border-radius:.8rem;padding:.45rem .6rem;font-size:1.08rem;font-weight:800;text-align:left;line-height:1.2}
+.bh-b.p{background:#14532d;color:#dcfce7;border:.1rem solid #22c55e}.bh-b.n{background:#7f1d1d;color:#fee2e2;border:.1rem solid #ef4444}
+.bh-b:active{transform:scale(.96)}
+.bh-m{display:flex;flex-direction:column;gap:.25rem;border-top:.1rem dashed #ffffff33;padding-top:.45rem}
+.bh-m span{display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:700}
+.bh-m span.p{color:#86efac}.bh-m span.n{color:#fca5a5}
+.bh-m b{margin-left:auto;background:#ffffff22;border-radius:50%;width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;color:#fff;flex:none}
+
+/* ===== eşit puanlı podyum ===== */
+.medals{align-self:center;width:100%;display:flex;flex-direction:column;gap:.9rem;padding:0 1rem}
+.mrow{display:flex;align-items:center;gap:1rem;background:#ffffff12;border-radius:1.4rem;padding:.7rem 1rem}
+.mrow.r1{background:linear-gradient(90deg,#b4530966,#ffffff12 60%)}
+.mm{display:flex;flex-direction:column;align-items:center;min-width:6rem}.mm span{font-size:3.4rem;line-height:1}.mm b{font-size:1.9rem;color:#fde68a}.mm small{font-size:1rem;opacity:.75;font-weight:700}
+.ml{display:flex;flex-wrap:wrap;gap:.5rem;flex:1}
+.mc{display:inline-flex;align-items:center;gap:.4rem;background:#fff;color:var(--ink);border-radius:1rem;padding:.25rem .8rem .25rem .3rem;font-size:1.5rem}
+.mc.more{padding:.25rem .8rem;font-weight:900}
+
+/* ===== telefon: takma ad + jokerler ===== */
+.nkr{display:flex;gap:.5rem}.nkr input{flex:1;min-width:0}
+.nkd{background:#fbbf24;border-radius:1rem;width:3.4rem;font-size:1.5rem;flex:none;box-shadow:0 .2rem 0 #b45309}
+.jkb{display:flex;gap:.5rem}
+.jk{flex:1;background:#4338ca;color:#fff;border:.12rem solid #a5b4fc;border-radius:1rem;padding:.6rem .3rem;font-size:1.05rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 .2rem 0 #312e81}
+.jk:active:not(:disabled){transform:translateY(.15rem);box-shadow:none}
+.jk i{font-style:normal;background:#fbbf24;color:#451a03;border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.jk:disabled{opacity:.4}
+.jkn{background:#4338ca;border-radius:.9rem;text-align:center;font-weight:800;padding:.5rem;font-size:1.05rem}.jkn b{color:#fde68a}
+.po.gone{opacity:.2;box-shadow:none}.po.gone span{text-decoration:line-through}
+.po.sel{outline:.28rem solid #fbbf24;background:#fef3c7}
+.po.art.sel{outline:.32rem solid #fde68a;filter:brightness(1.15)}
+
+.lob-r{min-width:0}
+#side.lb{bottom:8.6rem}
+
+/* alt çubuk: düğmeler tek satır, sıkışınca taşmasın */
+.bq-foot{gap:.7rem}
+.bq-foot .btn{white-space:nowrap;padding:.7rem 1.2rem;flex:none}
+.bq-foot .go{font-size:2rem;padding:.7rem 2rem}
+.bq-foot .advp{padding:.7rem 1rem}
+.bq-foot .pill{flex:none}
+@media (max-width:700px){html.bgi .brand{padding:1rem 1.2rem 1.2rem;max-width:100%;border-radius:2rem}html.bgi .brand .t{font-size:3.6rem}}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -3500,36 +3590,47 @@ function sheetXML(head,data,widths){
   const rows=[head].concat(data).map((r,i)=>`<row r="${i+1}">${r.map((v,ci)=>cell(v,ci,i+1,i===0)).join('')}</row>`).join('');
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData><autoFilter ref="A1:${colName(head.length-1)}${data.length+1}"/></worksheet>`;
 }
-function repSheets(rows,roster,mrows){
-  // rows: [ts,cls,no,name,t,w,ok,a,g,f,sec,gid]
+function repSheets(rows,roster,mrows,brows){
+  // rows: [ts,cls,no,ad,tür,kelime,doğru,cevapladı,verilen,doğrusu,sn,(grup,misafir,) oyunId] · oyunId hep sondadır
+  // brows (davranış notları): [ts,cls,no,ad,+1/-1,yorum]
   const key=(c,no,n)=>c+'|'+(no||n);
-  const S=new Map();
-  CLASSES.forEach(c=>(roster[c]||[]).forEach(x=>S.set(key(c,x.no,x.n),{c,no:x.no||'',n:x.n,g:new Set(),q:0,ok:0,bad:0,blank:0,last:0})));
+  const gidOf=r=>r[r.length-1],grpOf=r=>r.length>=14?(r[11]||''):'',guestOf=r=>r.length>=14&&!!r[12];
+  const S=new Map(),mk=(c,no,n)=>({c,no:no||'',n,g:new Set(),q:0,ok:0,bad:0,blank:0,last:0,bp:0,bn:0});
+  CLASSES.forEach(c=>(roster[c]||[]).forEach(x=>S.set(key(c,x.no,x.n),mk(c,x.no,x.n))));
   rows.forEach(r=>{
     const k=key(r[1],r[2],r[3]);let s=S.get(k);
-    if(!s){s={c:r[1],no:r[2]||'',n:r[3],g:new Set(),q:0,ok:0,bad:0,blank:0,last:0};S.set(k,s)}
-    s.g.add(r[11]);s.q++;if(r[6])s.ok++;else if(r[7])s.bad++;else s.blank++;if(r[0]>s.last)s.last=r[0];
+    if(!s){s=mk(r[1],r[2],r[3]);S.set(k,s)}
+    s.g.add(gidOf(r));s.q++;if(r[6])s.ok++;else if(r[7])s.bad++;else s.blank++;if(r[0]>s.last)s.last=r[0];
+  });
+  (brows||[]).forEach(r=>{
+    const k=key(r[1],r[2],r[3]);let s=S.get(k);
+    if(!s){s=mk(r[1],r[2],r[3]);S.set(k,s)}
+    if(r[4]>0)s.bp++;else s.bn++;
   });
   const cmp=(a,b)=>a.c.localeCompare(b.c)||(a.no&&b.no?(+a.no-+b.no):0)||a.n.localeCompare(b.n,'tr');
-  const sum=[...S.values()].sort(cmp).map(s=>[s.c,s.no,s.n,s.g.size,s.q,s.ok,s.bad,s.blank,s.q?Math.round(s.ok/s.q*100):0,s.last?dt(s.last):'',s.q?'':'Katılmadı']);
+  const sum=[...S.values()].sort(cmp).map(s=>[s.c,s.no,s.n,s.g.size,s.q,s.ok,s.bad,s.blank,s.q?Math.round(s.ok/s.q*100):0,s.last?dt(s.last):'',s.q?'':'Katılmadı',s.bp,s.bn]);
   const wrong=rows.filter(r=>!r[6]).slice().sort((a,b)=>a[1].localeCompare(b[1])||String(a[3]).localeCompare(String(b[3]),'tr')||a[0]-b[0])
-    .map(r=>[dt(r[0]),r[1],r[2],r[3],TYPE_TR[r[4]]||r[4],r[5],r[9],r[7]?(r[8]||'(yanlış)'):'Boş (süre bitti)',typeof r[10]==='number'?r[10]:'',r[11]||'']);
+    .map(r=>[dt(r[0]),r[1],r[2],r[3],TYPE_TR[r[4]]||r[4],r[5],r[9],r[7]?(r[8]||'(yanlış)'):'Boş (süre bitti)',typeof r[10]==='number'?r[10]:'',grpOf(r)]);
   const G=new Map();
-  rows.forEach(r=>{if(r[12])return;const k=r[4]+'|'+r[5];let g=G.get(k);if(!g){g={w:r[5],t:TYPE_TR[r[4]]||r[4],n:0,bad:0,blank:0};G.set(k,g)}g.n++;if(!r[6]){if(r[7])g.bad++;else g.blank++}});
+  rows.forEach(r=>{if(guestOf(r))return;const k=r[4]+'|'+r[5];let g=G.get(k);if(!g){g={w:r[5],t:TYPE_TR[r[4]]||r[4],n:0,bad:0,blank:0};G.set(k,g)}g.n++;if(!r[6]){if(r[7])g.bad++;else g.blank++}});
   const words=[...G.values()].filter(g=>g.bad+g.blank>0).map(g=>[g.w,g.t,g.n,g.bad,g.blank,Math.round((g.bad+g.blank)/g.n*100)]).sort((a,b)=>b[5]-a[5]||b[2]-a[2]);
   // mini oyunlar: quiz puanından ayrı, öğrenci başına toplam ([ts,sınıf,no,ad,oyun,G,B,M,puan,molaId])
   const MS=new Map();
   (mrows||[]).forEach(r=>{const k=key(r[1],r[2],r[3])+'|'+r[4];let s=MS.get(k);if(!s){s={c:r[1],no:r[2]||'',n:r[3],gm:r[4],g:new Set(),w:0,d:0,l:0,pts:0,last:0};MS.set(k,s)}s.g.add(r[9]);s.w+=r[5]||0;s.d+=r[6]||0;s.l+=r[7]||0;s.pts+=r[8]||0;if(r[0]>s.last)s.last=r[0]});
   const mini=[...MS.values()].sort((a,b)=>cmp(a,b)||String(a.gm).localeCompare(String(b.gm))).map(s=>[s.c,s.no,s.n,(typeof mgGet==='function'&&mgGet(s.gm)||{}).n||s.gm,s.g.size,s.w+s.d+s.l,s.w,s.d,s.l,s.pts,s.last?dt(s.last):'']);
   const sheets=[
-    ['Özet',['Sınıf','No','Ad','Oyun','Soru','Doğru','Yanlış','Boş','Başarı %','Son oyun','Not'],sum,[8,8,24,7,7,8,8,7,10,18,12]],
+    ['Özet',['Sınıf','No','Ad','Oyun','Soru','Doğru','Yanlış','Boş','Başarı %','Son oyun','Not','Olumlu davranış','Olumsuz davranış'],sum,[8,8,24,7,7,8,8,7,10,18,12,16,17]],
     ['Yanlışlar',['Tarih','Sınıf','No','Ad','Soru türü','Soru / Kelime','Doğru cevap','Öğrencinin cevabı','Süre (sn)','Ortak telefon grubu'],wrong,[17,8,8,24,20,34,30,30,10,18]],
     ['Kelime analizi',['Soru / Kelime','Soru türü','Sorulma','Yanlış','Boş','Hata %'],words,[40,20,10,9,7,9]],
   ];
   if(mini.length)sheets.push(['Mini oyunlar',['Sınıf','No','Ad','Oyun','Mola sayısı','Maç','Galibiyet','Beraberlik','Mağlubiyet','Puan','Son oyun'],mini,[8,8,24,10,11,7,11,12,13,8,18]]);
+  // davranış notları: öğretmenin ders içinde verdiği olumlu / olumsuz yorumlar
+  const beh=(brows||[]).slice().sort((a,b)=>String(a[1]).localeCompare(String(b[1]))||((a[2]&&b[2])?(+a[2]-+b[2]):0)||String(a[3]).localeCompare(String(b[3]),'tr')||a[0]-b[0])
+    .map(r=>[dt(r[0]),r[1],r[2]||'',r[3],r[4]>0?'Olumlu':'Olumsuz',r[5]]);
+  if(beh.length)sheets.push(['Davranış',['Tarih','Sınıf','No','Ad','Tür','Yorum'],beh,[17,8,8,24,11,36]]);
   return sheets;
 }
-function buildXlsx(rows,roster,mrows){return xlsxFromSheets(repSheets(rows,roster,mrows))}
+function buildXlsx(rows,roster,mrows,brows){return xlsxFromSheets(repSheets(rows,roster,mrows,brows))}
 function xlsxStatic(sheets){
   const ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
   const f={};const e=fflate.strToU8;
@@ -3547,8 +3648,8 @@ function xlsxFromSheets(sheets){
 }
 // arka plan için: adımlar arasında nefes alır, sıkıştırma worker'da yapılır (tahta takılmasın)
 const rtick=()=>new Promise(r=>setTimeout(r,0));
-async function buildXlsxAsync(rows,roster,mrows){
-  const sheets=repSheets(rows,roster,mrows);await rtick();
+async function buildXlsxAsync(rows,roster,mrows,brows){
+  const sheets=repSheets(rows,roster,mrows,brows);await rtick();
   const f=xlsxStatic(sheets);
   for(let i=0;i<sheets.length;i++){const s=sheets[i];f['xl/worksheets/sheet'+(i+1)+'.xml']=fflate.strToU8(sheetXML(s[1],s[2],s[3]));await rtick()}
   return await new Promise((res,rej)=>{
@@ -3560,7 +3661,7 @@ async function buildXlsxAsync(rows,roster,mrows){
 }
 
 function xlsxName(){const d=new Date();return 'Quiz Raporu '+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx'}
-function dlXlsx(rows,roster,mrows){dlU8(buildXlsx(rows,roster,mrows),xlsxName())}
+function dlXlsx(rows,roster,mrows,brows){dlU8(buildXlsx(rows,roster,mrows,brows),xlsxName())}
 function dlU8(u8,nm){
   const b=new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();
@@ -3577,8 +3678,8 @@ async function fetchAllMRows(){
   return rows;
 }
 async function makeReport(){
-  if(TQ.code){await pushLog();await pushMLog();const rows=await fetchAllRows(),mrows=await fetchAllMRows();dlXlsx(rows,H.roster,mrows);return rows.length+mrows.length}
-  const rows=H.rows.map(r=>r.concat('g'+H.gid));dlXlsx(rows,H.roster,H.mrows);return rows.length+H.mrows.length;
+  if(TQ.code){await pushLog();await pushMLog();await pushBLog();const rows=await fetchAllRows(),mrows=await fetchAllMRows(),brows=await fetchAllBRows();dlXlsx(rows,H.roster,mrows,brows);return rows.length+mrows.length+brows.length}
+  const rows=H.rows.map(r=>r.concat('g'+H.gid));dlXlsx(rows,H.roster,H.mrows,H.brows);return rows.length+H.mrows.length+H.brows.length;
 }
 
 // ---- oyun bitince arka planda rapor ----
@@ -3603,21 +3704,21 @@ function repPrep(want,delay){
   const rep=H.rep={st:'busy',want:!!want},t0=Date.now();
   rep.p=(async()=>{
     try{
-      const loc=()=>[H.rows.map(r=>r.concat('g'+H.gid)),H.mrows.slice()];
-      let rows,mrows;
+      const loc=()=>[H.rows.map(r=>r.concat('g'+H.gid)),H.mrows.slice(),H.brows.slice()];
+      let rows,mrows,brows;
       // 1) ağ: kayıtları çek (işlemciyi yormaz)
       if(TQ.code){
-        try{await pushLog();await pushMLog();[rows,mrows]=await Promise.all([fetchAllRows(),fetchAllMRows()])}
-        catch(e){[rows,mrows]=loc();rep.local=true}
-      }else{[rows,mrows]=loc();rep.local=true}
+        try{await pushLog();await pushMLog();await pushBLog();[rows,mrows,brows]=await Promise.all([fetchAllRows(),fetchAllMRows(),fetchAllBRows()])}
+        catch(e){[rows,mrows,brows]=loc();rep.local=true}
+      }else{[rows,mrows,brows]=loc();rep.local=true}
       if(H.rep!==rep)return rep;
       // 2) ağır iş: konfeti/podyum animasyonu bitene kadar bekle (öğretmen dokunduysa hemen başla)
       const w=(delay||0)-(Date.now()-t0);
       if(w>0&&!rep.want)await new Promise(r=>{rep.go=r;setTimeout(r,w)});
       rep.go=null;
       if(H.rep!==rep)return rep;
-      rep.n=rows.length+mrows.length;rep.name=xlsxName();
-      if(rep.n){const u8=await buildXlsxAsync(rows,H.roster,mrows);if(H.rep!==rep)return rep;rep.u8=u8;rep.st='ready'}else rep.st='none';
+      rep.n=rows.length+mrows.length+brows.length;rep.name=xlsxName();
+      if(rep.n){const u8=await buildXlsxAsync(rows,H.roster,mrows,brows);if(H.rep!==rep)return rep;rep.u8=u8;rep.st='ready'}else rep.st='none';
     }catch(e){console.warn(e);rep.st='err'}
     if(H.rep!==rep)return rep;
     repUpd();
@@ -3724,7 +3825,7 @@ async function connDiag(){
 }
 
 // ===== TAHTA (öğretmen) =====
-const H={sub:'',ideas:[],plan:[],menu:null,status:'idle',phase:'home',code:'',peer:null,err:'',players:new Map(),set:{n:15,tm:1,star:1,sfx:1,auto:1,mg:20},qs:[],qi:-1,q:null,qm:null,T:0,t0:0,timer:null,counts:[],endArm:0,ev:null,conTo:null,roster:{},claims:{},tries:{},rows:[],gid:0,pt:null};
+const H={sub:'',ideas:[],plan:[],menu:null,status:'idle',phase:'home',code:'',peer:null,err:'',players:new Map(),set:{n:15,tm:1,star:1,sfx:1,auto:1,mg:20,adv:0,jk:1},qs:[],qi:-1,q:null,qm:null,T:0,t0:0,timer:null,counts:[],endArm:0,ev:null,conTo:null,roster:{},claims:{},tries:{},rows:[],gid:0,pt:null};
 try{Object.assign(H.set,JSON.parse(localStorage.getItem('dr6q.set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('dr6q.set',JSON.stringify(H.set))}catch(e){}};
 const plist=()=>[...H.players.values()];
@@ -3747,7 +3848,7 @@ function hostStart(){
     if(H.status==='connecting'){clearTimeout(H.conTo);H.status='error';H.err=(ERRS[e.type]||'Bağlantı hatası.')+(e.type==='server-error'||e.type==='socket-error'||e.type==='network'?' Okul ağı bağlantı sitesini (firebasedatabase.app) engelliyor olabilir.':'');render()}
   });
 }
-function hostStop(){clearInterval(H.timer);mgKill();H.rep=null;H.solo=null;H.soloGid=null;H.quiz=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
+function hostStop(){clearInterval(H.timer);advStop();mgKill();H.rep=null;H.solo=null;H.soloGid=null;H.quiz=null;clearTimeout(H.conTo);try{H.peer&&H.peer.destroy()}catch(e){}H.peer=null;H.players=new Map();H.status='idle';H.phase='home';H.q=null;render()}
 
 function onConn(c){
   c.on('data',m=>{try{onMsg(c,m)}catch(e){console.warn(e)}});
@@ -3764,6 +3865,7 @@ function onMsg(c,m){
   if(m.t==='vfy')return vfy(c,m);
   const p=plist().find(x=>x.conn===c);if(!p)return;
   if(m.t==='ans')answer(p,m);
+  else if(m.t==='jk')joker(p,m);
   else if(m.t==='emo')hEmo(p,m);
   else if(m.t==='mgc'||m.t==='mgv')mgOnMsg(p,m);
   else if(m.t==='av'){if(avParse(m.a)&&!(p.members&&p.members.length)){p.av=m.a;upd()}}
@@ -3791,11 +3893,18 @@ function chkMem(uid,cls,i,pw){
   if(cur&&cur!==uid&&!secret)return{e:r.n+' başka bir telefonda seçildi. Öğretmene söyle.'};
   return{r,key,i};
 }
-const grpLabel=ms=>ms.length>1?ms[0].rn.split(' ')[0].slice(0,10)+' +'+(ms.length-1):ms[0].rn.slice(0,16);
+// Tahtada gerçek isim görünmez: herkes takma adla oynar (raporda gerçek isim kalır).
+function nickFor(uid,want,pre){
+  const taken=n=>plist().some(x=>x.uid!==uid&&x.name.toLowerCase()===n.toLowerCase());
+  const base=cleanName(want);
+  if(!base){let k=1,n;do{n=(pre||'Oyuncu')+' '+k++}while(taken(n));return n}
+  let nm=base,k=2;while(taken(nm))nm=base.slice(0,10)+' '+k++;
+  return nm;
+}
 function takeOver(key,uid){
   const cur=H.claims[key];if(!cur||cur===uid)return null;
   delete H.claims[key];const old=H.players.get(cur);if(!old)return null;
-  if(old.members&&old.members.length>1){const gone=old.members.find(x=>x.key===key);old.members=old.members.filter(x=>x.key!==key);if(gone)sendSafe(old.conn,{t:'drop',cls:gone.cls,rid:gone.rid});old.cls=old.members[0].cls;old.name=grpLabel(old.members);return null}
+  if(old.members&&old.members.length>1){const gone=old.members.find(x=>x.key===key);old.members=old.members.filter(x=>x.key!==key);if(gone)sendSafe(old.conn,{t:'drop',cls:gone.cls,rid:gone.rid});old.cls=old.members[0].cls;return null}
   const oc=old.conn;sendSafe(oc,{t:'kick',m:'Başka bir telefonda giriş yapıldı.'});old.conn=null;old.online=false;try{oc&&oc.close()}catch(e){}H.players.delete(cur);return old;
 }
 function vfy(c,m){
@@ -3815,13 +3924,12 @@ function joinGrp(c,m){
   }
   if(!ms.length){sendSafe(c,{t:'err',m:'Önce en az bir öğrenci ekle.'});return}
   ms.forEach(x=>takeOver(x.key,uid));releaseUid(uid);ms.forEach(x=>{H.claims[x.key]=uid});
-  const label=grpLabel(ms);
+  const label=nickFor(uid,m.name,'Takım');
   let p=H.players.get(uid);
   if(p){if(p.conn&&p.conn!==c){const o=p.conn;p.conn=null;try{o.close()}catch(e){}}p.name=label}
   else{
     if(H.players.size>=100){sendSafe(c,{t:'err',m:'Oyun dolu.'});return}
-    let nm=label,k=2;while(plist().some(x=>x.name.toLowerCase()===nm.toLowerCase()))nm=label+' '+k++;
-    p={uid,name:nm,cls:ms[0].cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid:null,no:'',rn:''};H.players.set(uid,p);
+    p={uid,name:label,cls:ms[0].cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid:null,no:'',rn:''};H.players.set(uid,p);
   }
   p.members=ms;p.av='';p.cls=ms[0].cls;p.conn=c;p.online=true;p.rid=null;p.no='';p.rn='';
   sendSafe(c,{t:'ok',name:p.name,cls:p.cls,rid:null,grp:ms.length});
@@ -3848,21 +3956,20 @@ function join(c,m){
       const old=takeOver(key,uid);
       if(old&&!H.players.has(uid)){old.uid=uid;H.players.set(uid,old)}
     }
-    H.claims[key]=uid;name=r.n.slice(0,16);rid=i;no=r.no||'';rn=r.n;
+    H.claims[key]=uid;name=cleanName(m.name);rid=i;no=r.no||'';rn=r.n;
   }else{
     if(m.gm){sendSafe(c,{t:'err',m:'Ortak telefon için bu sınıfın öğrenci listesi gerekli.'});return}
     name=cleanName(m.name);
-    if(!name){sendSafe(c,{t:'err',m:'Adını yaz.'});return}
+    if(!name){sendSafe(c,{t:'err',m:'Takma adını yaz.'});return}
   }
   let p=H.players.get(uid);
   if(p){
     if(p.conn&&p.conn!==c){const o=p.conn;p.conn=null;try{o.close()}catch(e){}}
-    if(rid!=null){if(p.rid!=null&&p.rid!==rid)delete H.claims[p.cls+':'+p.rid];p.name=name;p.cls=cls;p.rid=rid;p.no=no;p.rn=rn}
+    if(rid!=null){if(p.rid!=null&&p.rid!==rid)delete H.claims[p.cls+':'+p.rid];if(name||!p.name)p.name=nickFor(uid,name);p.cls=cls;p.rid=rid;p.no=no;p.rn=rn}
     p.conn=c;p.online=true;p.members=null;if(avParse(m.av))p.av=m.av;
   }else{
     if(H.players.size>=100){sendSafe(c,{t:'err',m:'Oyun dolu.'});return}
-    let nm=name,k=2;while(plist().some(x=>x.name.toLowerCase()===nm.toLowerCase()))nm=name.slice(0,10)+' '+k++;
-    p={uid,name:nm,cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid,no,rn,av:avParse(m.av)?m.av:''};H.players.set(uid,p);
+    p={uid,name:nickFor(uid,name),cls,conn:c,online:true,score:0,streak:0,ans:null,last:null,right:0,rid,no,rn,av:avParse(m.av)?m.av:''};H.players.set(uid,p);
   }
   sendSafe(c,{t:'ok',name:p.name,cls:p.cls,rid});
   sendState(p);upd();
@@ -3872,13 +3979,13 @@ function ranked(){
   const a=plist().sort((x,y)=>y.score-x.score||x.name.localeCompare(y.name,'tr'));
   let r=0,pv=null;a.forEach((p,i)=>{if(p.score!==pv){r=i+1;pv=p.score}p.rank=r});return a;
 }
-function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',fast:!!(p.last&&p.last.ok&&p.ans&&typeof p.ans.el==='number'&&p.ans.el<H.T*.3),info:!!(H.q&&ACTT.has(H.q.t))}}
+function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',info:!!(H.q&&ACTT.has(H.q.t))}}
 function sendState(p){
   if(H.phase==='lobby')sendSafe(p.conn,{t:'lobby'});
   else if(H.phase==='q'){
     const left=Math.max(0,H.T-(Date.now()-H.t0)/1000);
     if(H.sub==='vote'){sendSafe(p.conn,voteMsg(left));if(p.voted)sendSafe(p.conn,{t:'got'})}
-    else{sendSafe(p.conn,Object.assign({},H.qm,{left}));if(p.ans)sendSafe(p.conn,{t:'got'})}}
+    else{sendSafe(p.conn,Object.assign({},H.qm,{left},jkInfo(p)));if(p.ans)sendSafe(p.conn,{t:'got'})}}
   else if(H.phase==='rev'){ranked();sendSafe(p.conn,resMsg(p))}
   else if(H.phase==='end'){ranked();sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size})}
   else if(H.phase==='mg')mgSync(p);
@@ -3886,6 +3993,26 @@ function sendState(p){
 const bcast=m=>plist().forEach(p=>p.online&&sendSafe(p.conn,m));
 
 // ---- oyun akışı ----
+// Puan: hızlı cevap ödüllendirilmez. Doğru cevap PTS, üst üste doğrularda küçük seri bonusu.
+const PTS=100;
+const streakBonus=n=>n>=2?Math.min(n-1,5)*10:0;
+// Jokerler (oyun başına birer hak): h = yarı yarıya (iki yanlış şık elenir), d = çift cevap (iki şık seçilir)
+const jkElig=q=>!!q&&H.set.jk>0&&!NEWT.has(q.t)&&q.t!=='tf'&&optVals(q).length>=3;
+const jkOf=p=>p.jk||(p.jk={h:1,d:1});
+const jkInfo=p=>jkElig(H.q)?{jk:{h:jkOf(p).h,d:jkOf(p).d},jq:p.jq||null}:{};
+const jkSend=p=>sendSafe(p.conn,{t:'jk',n:H.qi,jk:{h:jkOf(p).h,d:jkOf(p).d},jq:p.jq||null});
+function joker(p,m){
+  const q=H.q;
+  if(H.phase!=='q'||m.n!==H.qi||H.sub==='vote'||!jkElig(q))return;
+  if(p.ans||p.jq)return jkSend(p);
+  const J=jkOf(p),v=optVals(q);
+  if(m.k==='h'&&J.h>0){
+    const ci=correctIdx();if(ci<0)return;
+    const wrong=shuffle(v.map((x,i)=>i).filter(i=>i!==ci));
+    p.jq={k:'h',hide:wrong.slice(0,v.length-2).sort()};J.h--;
+  }else if(m.k==='d'&&J.d>0){p.jq={k:'d',first:null};J.d--}
+  jkSend(p);
+}
 function qMsg(q){
   const it=ITEMS[q.id]||{},m={t:'q',n:H.qi,N:H.qs.length,ty:q.t,T:H.T,star:!!q.star,tag:TAG[q.t],lv:q.lv};
   const A=id=>artSplit(ITEMS[id],sd(ITEMS[id]));
@@ -3934,20 +4061,21 @@ function startGame(){
   if(!onl().length)return;H.mgT0=Date.now();
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
   const base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
-  const auto=[];if(H.set.auto){const k=H.set.n>=20?2:1;for(let i=0;i<k;i++){auto.push(mkSlider());auto.push(mkPin())}}
+  const auto=[];if(H.set.auto&&!(H.quiz&&typeof H.quiz.build==='function')){const k=H.set.n>=20?2:1;for(let i=0;i<k;i++){auto.push(mkSlider());auto.push(mkPin())}}
   const ex=[];const pl=H.plan.slice(),au=shuffle(auto);while(pl.length||au.length){if(pl.length)ex.push(pl.shift());if(au.length)ex.push(au.shift())}
   H.qs=[];let bi=0;const m=ex.length;
   for(let j=0;j<=m;j++){const upto=j===m?base.length:Math.round((j+1)*base.length/(m+1));while(bi<upto)H.qs.push(base[bi++]);if(j<m)H.qs.push(ex[j])}
-  plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
+  plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0;p.jk={h:1,d:1};p.jq=null});
   H.qi=-1;nextQ();
 }
 function nextQ(){
   H.qi++;
   if(H.qi>=H.qs.length)return endGame();
   H.q=H.qs[H.qi];H.T=timeFor(H.q);H.qm=qMsg(H.q);H.ev=null;H.counts=[];H.sub=H.q.t==='brain'?'collect':'';H.ideas=[];H.menu=null;
-  plist().forEach(p=>{p.ans=null;p.last=null;p.voted=false;p.votes=null});
+  advStop();
+  plist().forEach(p=>{p.ans=null;p.last=null;p.voted=false;p.votes=null;p.jq=null});
   H.phase='q';H.t0=Date.now();
-  bcast(Object.assign({},H.qm,{left:H.T}));
+  plist().forEach(p=>p.online&&sendSafe(p.conn,Object.assign({},H.qm,{left:H.T},jkInfo(p))));
   render();
   if(H.q.t==='listen')say(sayText(ITEMS[H.q.id]));
   clearInterval(H.timer);H.timer=setInterval(tick,150);
@@ -3969,8 +4097,17 @@ function answer(p,m){
   if(NEWT.has(q.t))return answerNew(p,m);
   const ui={},v=optVals(q);let raw=null;
   if(['mean','rev','pic','listen','odd','cloze','art','tf'].includes(q.t)){
+    const jq=p.jq;
+    if(jq&&jq.k==='d'&&m.part){jq.first=Number.isInteger(m.i)&&m.i>=0&&m.i<v.length?m.i:null;return}   // çift cevap: ilk seçim, henüz cevap sayılmaz
     if(!Number.isInteger(m.i)||m.i<0||m.i>=v.length)return;
+    if(jq&&jq.k==='h'&&jq.hide.includes(m.i))return;   // yarı yarıya ile elenmiş şık
     ui.sel=v[m.i];raw=m.i;
+    if(jq&&jq.k==='d'&&Number.isInteger(m.i2)&&m.i2>=0&&m.i2<v.length&&m.i2!==m.i){
+      // çift cevap: iki şıktan biri doğruysa doğru sayılır
+      const u2={sel:v[m.i2]},ok=evalQ(q,ui).ok||evalQ(q,u2).ok;
+      p.ans={ok,el:Math.min(H.T,(Date.now()-H.t0)/1000),i:raw,i2:m.i2,g:givenOf(q,ui)+' / '+givenOf(q,u2)};
+      sendSafe(p.conn,{t:'got'});upd();checkAll();return;
+    }
   }else if(q.t==='order'||q.t==='scramble'){
     const tot=(q.toks||q.letters).length;
     if(!Array.isArray(m.ch)||m.ch.length>tot||m.ch.some(x=>!Number.isInteger(x)||x<0||x>=tot)||new Set(m.ch).size!==m.ch.length)return;
@@ -3999,13 +4136,17 @@ function reveal(){
   clearInterval(H.timer);clearTimeout(H.allT);H.allT=null;
   const q=H.q;
   if(q.t==='brain'&&H.sub==='collect'&&startVote())return;
-  H.phase='rev';H.revAt=Date.now();
+  H.phase='rev';H.revAt=Date.now();advArm();
   if(NEWT.has(q.t))return revealNew(q);
   H.ev=evalQ(q,wrongUi(q));
-  const nOpt=optVals(q).length;H.counts=Array(nOpt).fill(0);
+  const ov=optVals(q),nOpt=ov.length;H.counts=Array(nOpt).fill(0);
   plist().forEach(p=>{
+    // çift cevap jokerinde tek şık seçip süreyi dolduran: o tek şık cevabı sayılır
+    const j=p.jq;if(!p.ans&&j&&j.k==='d'&&j.first!=null&&j.first<nOpt){const ui={sel:ov[j.first]};p.ans={ok:evalQ(q,ui).ok,el:H.T,i:j.first,g:givenOf(q,ui)}}
     if(p.ans&&p.ans.i!=null&&p.ans.i<nOpt)H.counts[p.ans.i]++;
-    if(p.ans&&p.ans.ok){p.streak++;p.right++;const bonus=p.streak>=2?Math.min(p.streak-1,5)*50:0;p.last={ok:true,pts:Math.round(1000*(1-.5*Math.min(1,p.ans.el/H.T)))+bonus,answered:true}}
+    if(p.ans&&p.ans.i2!=null&&p.ans.i2<nOpt)H.counts[p.ans.i2]++;
+    // puan hıza bağlı değil: her doğru cevap aynı puan + seri bonusu
+    if(p.ans&&p.ans.ok){p.streak++;p.right++;p.last={ok:true,pts:PTS+streakBonus(p.streak),answered:true}}
     else{p.streak=0;p.last={ok:false,pts:0,answered:!!p.ans}}
     p.score+=p.last.pts;
   });
@@ -4018,13 +4159,13 @@ function reveal(){
 }
 function endGame(){
   if(H.phase==='mg'&&H.mg){if(H.mg.ph==='play'){try{mgFinish()}catch(e){console.warn(e)}}mgKill()}
-  clearInterval(H.timer);H.phase='end';ranked();pushLog();
+  clearInterval(H.timer);advStop();H.phase='end';ranked();pushLog();
   H.rep=null;repPrep(false,4500);
   plist().forEach(p=>p.online&&sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
   render();beep(SND.win);confetti();
 }
 function toLobby(){
-  mgKill();H.rep=null;H.phase='lobby';H.q=null;plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
+  mgKill();advStop();H.rep=null;H.phase='lobby';H.q=null;plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
   plist().filter(p=>!p.online).forEach(p=>{releaseUid(p.uid);H.players.delete(p.uid)});
   bcast({t:'lobby'});render();
 }
@@ -4081,8 +4222,7 @@ function revealNew(q){
       const a=p.ans;
       if(a&&a.ratio>0){
         if(a.ok){p.streak++;p.right++}else p.streak=0;
-        const bonus=a.ok&&p.streak>=2?Math.min(p.streak-1,5)*50:0;
-        p.last={ok:a.ok,pts:Math.round(1000*a.ratio*(1-.5*Math.min(1,a.el/H.T)))+bonus,answered:true};
+        p.last={ok:a.ok,pts:Math.round(PTS*a.ratio)+(a.ok?streakBonus(p.streak):0),answered:true};
       }else{p.streak=0;p.last={ok:false,pts:0,answered:!!a}}
       p.score+=p.last.pts;
     }else p.last={ok:true,pts:0,answered:!!p.ans};
@@ -4107,17 +4247,18 @@ function confetti(n,sm){
 }
 function render(){
   const wide=innerWidth>innerHeight*1.1;
-  document.documentElement.className=(MODE==='host'||(MODE==='home'&&wide))?'host':'play';
+  document.documentElement.className=((MODE==='host'||(MODE==='home'&&wide))?'host':'play')+((MODE==='home'&&!TPN.on)?' bgi':'');
   const app=$('#app');
   app.style.overflowY=(MODE==='home')?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
+  sideSync();
   if(MODE==='host'&&H.phase==='rev'&&H.fxQ!==H.qi){H.fxQ=H.qi;const a=plist().filter(p=>p.ans),ok=a.filter(p=>p.last&&p.last.ok).length;if(a.length>=2&&ok/a.length>=.7)confetti(22)}
 }
 function homeHTML(){
   if(TPN.on)return teacherHTML();
   if(LIB.open)return folderHTML(LIB.open);
-  return `<div class="home"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div><div class="s">Bir klasör seç, quizi aç</div></div>
+  return `<div class="home"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>
   ${libHTML()}
   <div class="hrow2"><button class="btn ghost" data-a="gojoin">📱 Öğrenci: kodla katıl</button></div>${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
 }
@@ -4135,10 +4276,6 @@ function rosterHTML(){
   return a.map(p=>`<span class="pc${p.online?'':' off'}">${avImg(p.av)}${esc(p.name)}<i>${p.cls}</i><b class="x" data-a="kick" data-u="${esc(p.uid)}">✕</b></span>`).join('');
 }
 function seg(label,k,vals,cur){return `<div class="seg"><span class="sl">${label}</span>${vals.map(([v,t])=>`<button class="sb${cur==v?' on':''}" data-a="set" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`}
-function setsHTML(){
-  const s=H.set;
-  return seg('Soru','n',[[10,'10'],[15,'15'],[20,'20']],s.n)+seg('Süre','tm',[[0,'Kısa'],[1,'Normal'],[2,'Uzun']],s.tm)+seg('⭐ Yeni kelime','star',[[0,'Kapalı'],[1,'Açık']],s.star)+seg('Ses','sfx',[[1,'Açık'],[0,'Kapalı']],s.sfx)+seg('🎚️🎯 Otomatik','auto',[[1,'Açık'],[0,'Kapalı']],s.auto)+seg('🎮 Mola','mg',[[0,'Yok'],[10,'10dk'],[20,'20dk'],[30,'30dk']],s.mg);
-}
 function lobbyHTML(){
   const file=location.protocol==='file:';
   const url=location.host+location.pathname.replace(/index\.html$/,'');
@@ -4147,10 +4284,9 @@ function lobbyHTML(){
   ${file?`<div class="warn">⚠ Bu sayfa bilgisayardaki dosyadan açıldı. Öğrencilerin telefonundan bağlanabilmesi için sayfayı internetten (ör. GitHub Pages adresinden) açın.</div>`:`<div class="qr">${qrSvg(joinUrl())}</div><div class="url">${esc(url)}</div>`}
   <div class="how2">Oyun kodu</div><div class="code">${H.code}</div></div>
   <div class="lob-r"><div class="lob-h">👥 Oyuncular <b id="pc">${H.players.size}</b><span class="tchip">${solo?esc(solo.e+' '+solo.n):(TOPICN?esc(TOPICN):'Tüm konular · karışık')}</span></div><div class="roster" id="roster">${rosterHTML()}</div>
-  ${solo?'':`<div class="sets">${setsHTML()}</div>`}
   <div class="rinfo">${esc(rosterInfo())}</div>
-  ${solo?`<div class="solonote">${esc(solo.t||solo.d||'')}</div>`:`<div class="planrow"><button class="btn ghost" data-a="menu" data-w="plan">➕ Etkinlik ekle</button><div class="plist" id="plist">${planHTML()}</div></div>`}
-  <div class="lob-f"><button class="btn ghost" data-a="full">⛶ Tam ekran</button><button class="btn ghost" data-a="stop">← Geri</button><button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
+  ${solo?`<div class="solonote">${esc(solo.t||solo.d||'')}</div>`:''}
+  <div class="lob-f"><button class="btn ghost" data-a="stop">← Geri</button>${dockHTML('lob')}<button class="btn go" data-a="${solo?'msolo':'start'}" id="gob"${on?'':' disabled'}>${solo?'Oyunu başlat ▶':'Başlat ▶'}</button></div></div></div>`;
 }
 function cardHTML(m){
   const o=m.pr;
@@ -4178,7 +4314,8 @@ const LET=['A','B','C','D'];
 const ansTxt=()=>`✋ ${onl().filter(p=>H.sub==='vote'?p.voted:p.ans).length}/${onl().length}`;
 function revFoot(nextLbl){
   const due=mgDue();
-  return `<div class="bq-foot">${endBtn()}<span class="sp"></span>${due?`<span class="pill mgdue">⏰ ${H.set.mg} dk doldu</span><button class="btn ghost" data-a="mgsnz">Sonra</button>`:`<button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button>`}<button class="btn ghost" data-a="menu" data-w="next">➕ Etkinlik</button>${due?`<button class="btn go" data-a="mgopen">🎮 Mini oyun ▶</button>`:`<button class="btn go" data-a="next">${nextLbl}</button>`}</div>`;
+  const cd=`<i class="advn" id="advn">${advTxt()}</i>`,ps=H.advAt?`<button class="btn ghost advp" data-a="advp" title="Bu soruda bekle">⏸</button>`:'';
+  return `<div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span>${due?`<span class="pill mgdue">⏰ ${H.set.mg} dk doldu</span><button class="btn ghost" data-a="mgsnz">Sonra</button>`:`<button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button>`}${ps}${due?`<button class="btn go" data-a="mgopen">🎮 Mola ▶${cd}</button>`:`<button class="btn go" data-a="next">${nextLbl}${cd}</button>`}</div>`;
 }
 function endBtn(){return `<button class="btn ghost" data-a="endg">${Date.now()-H.endArm<4000?'Emin misin? Tekrar dokun':'⏹ Oyunu bitir'}</button>`}
 function qHTML(){
@@ -4186,7 +4323,7 @@ function qHTML(){
   if(H.sub==='vote')return voteBoardHTML();
   return `<div class="bq"><div class="bq-top"><span class="pill">Soru <b>${m.n+1}</b>/${m.N}</span><div class="tm"><i id="tbar" style="width:100%"></i></div><span class="tn" id="tnum">${H.T}</span><span class="pill" id="ansc">${ansTxt()}</span></div>
   ${cardHTML(m)}<div class="bq-mid">${bOptsHTML(m,false)}</div>
-  <div class="bq-foot">${endBtn()}<span class="sp"></span>${m.ty==='listen'?`<button class="btn ghost" data-a="hear">🔊 Tekrar dinle</button>`:''}<button class="btn y" data-a="skip">⏭ Süreyi bitir</button></div></div>`;
+  <div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span>${m.ty==='listen'?`<button class="btn ghost" data-a="hear">🔊 Tekrar dinle</button>`:''}<button class="btn y" data-a="skip">⏭ Süreyi bitir</button></div></div>`;
 }
 const lbRow=p=>`<div class="lbr"><b>${p.rank}</b>${avImg(p.av)}<span class="nm">${esc(p.name)}</span><i>${p.cls}</i><span class="pt">${p.score}</span>${p.last&&p.last.pts?`<em>+${p.last.pts}</em>`:''}</div>`;
 function revHTML(){
@@ -4199,15 +4336,26 @@ function revHTML(){
   ${revFoot(H.qi+1>=H.qs.length?'Sonuçlar 🏆':'Sonraki soru ▶')}</div>`;
 }
 function endHTML(){
-  const a=ranked(),top=a.slice(0,3),med=['🥇','🥈','🥉'];
+  const a=ranked();
   const cl=CLASSES.map(c=>{const ps=a.filter(p=>p.cls===c);return{c,n:ps.length,avg:ps.length?Math.round(ps.reduce((s,p)=>s+p.score,0)/ps.length):0}}).filter(x=>x.n).sort((x,y)=>y.avg-x.avg);
   const mx=Math.max(1,...cl.map(x=>x.avg));
-  const ord=[1,0,2].filter(i=>top[i]);
-  const pod=ord.map(i=>`<div class="pod p${i}"><div class="pav">${avImg(top[i].av)}</div><div class="pm">${med[i]}</div><div class="pn">${esc(top[i].name)}</div><div class="pcl">${top[i].cls}</div><div class="pp">${top[i].score}</div><div class="pb"></div></div>`).join('');
+  const pod=podiumHTML(a.filter(p=>p.score>0).map(p=>({rank:p.rank,av:p.av,name:p.name,cls:p.cls,pts:p.score})));
   return `<div class="bq en"><div class="en-t">🏁 Oyun bitti!</div>
-  <div class="en-body"><div class="podium">${pod||'<div class="empty">Oyuncu yok</div>'}</div>
+  <div class="en-body"><div class="podium">${pod||`<div class="empty">${a.length?'Bu oyunda puan alan olmadı':'Oyuncu yok'}</div>`}</div>
   <div class="cls2"><div class="lb-h">🏫 Sınıflar (ortalama puan)</div>${cl.map((x,i)=>`<div class="cr"><b>${x.c}</b><div class="cbar"><i style="width:${Math.max(6,x.avg/mx*100)}%" class="${i===0?'top':''}"></i></div><span>${x.avg}</span><small>${x.n} öğr.</small></div>`).join('')||'<div class="empty">—</div>'}</div></div>
-  <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button>${repBtnHTML()}<button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button><span class="sp"></span><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
+  <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button>${dockHTML('end')}<span class="sp"></span>${repBtnHTML()}<button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
+}
+// Podyum: puanlar hıza bağlı olmadığı için eşitlik sık olur; aynı puandakiler aynı madalyayı paylaşır.
+// list: sıralı [{rank,av,name,cls,pts}]
+function podiumHTML(list){
+  const med=['🥇','🥈','🥉'],top=list.filter(x=>x.rank<=3);
+  if(!top.length)return '';
+  if(top.length<=3){
+    const ord=top.length===3?[1,0,2]:(top.length===2?[1,0]:[0]);
+    return ord.map(i=>{const x=top[i];return `<div class="pod p${x.rank-1}"><div class="pav">${avImg(x.av)}</div><div class="pm">${med[x.rank-1]}</div><div class="pn">${esc(x.name)}</div><div class="pcl">${esc(x.cls)}</div><div class="pp">${x.pts}</div><div class="pb"></div></div>`}).join('');
+  }
+  const groups=[1,2,3].map(r=>top.filter(x=>x.rank===r)).filter(g=>g.length);
+  return `<div class="medals">${groups.map(g=>`<div class="mrow r${g[0].rank}"><div class="mm"><span>${med[g[0].rank-1]}</span><b>${g[0].pts}</b><small>${g.length} kişi</small></div><div class="ml">${g.slice(0,14).map(x=>`<span class="mc">${avImg(x.av)}<b>${esc(x.name)}</b></span>`).join('')}${g.length>14?`<span class="mc more">+${g.length-14}</span>`:''}</div></div>`).join('')}</div>`;
 }
 // kısmi güncelleme
 function upd(){
@@ -4238,7 +4386,7 @@ function voteBoardHTML(){
   return `<div class="bq"><div class="bq-top"><span class="pill">Etkinlik <b>${m.n+1}</b>/${m.N}</span><div class="tm"><i id="tbar" style="width:100%"></i></div><span class="tn" id="tnum">${H.T}</span><span class="pill" id="ansc">${ansTxt()}</span></div>
   <div class="qcard"><span class="qtag">💡 Oylama</span><div class="qm mid">Beğendiğin fikirlere oy ver (en çok 3)</div><div class="qs">${esc(m.pr.w)}</div></div>
   <div class="bq-mid"><div class="ideas">${H.ideas.map(x=>`<div class="idea">${esc(x.text)}</div>`).join('')}</div></div>
-  <div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn y" data-a="skip">⏭ Oylamayı bitir</button></div></div>`;
+  <div class="bq-foot">${endBtn()}${dockHTML()}<span class="sp"></span><button class="btn y" data-a="skip">⏭ Oylamayı bitir</button></div></div>`;
 }
 function actRevHTML(){
   const m=H.qm,q=H.q,all=plist(),ans=all.filter(p=>p.ans).length;
@@ -4290,12 +4438,12 @@ function menuHTML(){
 const P={gmode:false,gl:[],grp:null,adding:false,vno:'',scr:'join',code:QS.get('k')||'',name:'',cls:'',uid:'',rid:null,no:'',roster:null,pickI:null,peer:null,conn:null,q:null,ui:null,res:null,end:null,tEnd:0,msg:'',lost:false,kicked:false,retry:null,tries:0};
 try{
   P.uid=localStorage.getItem('dr6q.uid')||'';if(!P.uid){P.uid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem('dr6q.uid',P.uid)}
-  P.name=localStorage.getItem('dr6q.name')||'';P.cls=localStorage.getItem('dr6q.cls')||'';
+  P.name=localStorage.getItem('dr6q.nick')||'';P.cls=localStorage.getItem('dr6q.cls')||'';
   try{const g=JSON.parse(localStorage.getItem('dr6q.grp')||'null');if(Array.isArray(g)&&g.length){P.grp=g;P.gmode=true}}catch(e){}
   const sr=localStorage.getItem('dr6q.rid');if(sr!==null&&sr!==''){P.rid=+sr;P.no=localStorage.getItem('dr6q.no')||''}
 }catch(e){if(!P.uid)P.uid=Math.random().toString(36).slice(2,12)}
 P.av=(()=>{let a=null;try{a=avParse(localStorage.getItem('dr6q.av'))}catch(e){}if(!a){a=avRandom();try{localStorage.setItem('dr6q.av',avCode(a))}catch(e){}}return a})();
-const freshP=()=>({ch:[],text:'',art:null,over:false,v:null,pin:null,words:[],sel:[]});
+const freshP=()=>({ch:[],text:'',art:null,over:false,v:null,pin:null,words:[],sel:[],jq:null,first:null,jwait:false});
 function pConnect(){
   clearTimeout(P.retry);
   try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}
@@ -4307,7 +4455,7 @@ function pConnect(){
   peer.on('open',()=>{
     const c=peer.connect(CODE_PRE+P.code,{serialization:'json',reliable:true});
     c.on('open',()=>{clearTimeout(to);P.conn=c;P.tries=0;if(P.scr==='gm')return;
-      if(P.grp&&P.grp.length&&!P.adding)sendSafe(c,{t:'join',uid:P.uid,cls:P.grp[0].cls,grp:P.grp.map(x=>({cls:x.cls,rid:x.rid,no:x.no}))});
+      if(P.grp&&P.grp.length&&!P.adding)sendSafe(c,{t:'join',uid:P.uid,name:P.name,cls:P.grp[0].cls,grp:P.grp.map(x=>({cls:x.cls,rid:x.rid,no:x.no}))});
       else sendSafe(c,{t:'join',uid:P.uid,name:P.name,cls:P.cls,rid:P.rid,no:P.no,av:avCode(P.av),gm:P.gmode&&P.adding?1:0})});
     c.on('data',pMsg);
     c.on('close',()=>{if(P.conn===c||!P.conn){P.conn=null;pLost()}});
@@ -4332,7 +4480,7 @@ function pMsg(m){
   if(!m||typeof m!=='object')return;
   switch(m.t){
     case'roster':P.roster=m;P.scr='pick';P.lost=false;render();break;
-    case'ok':if(m.grp){if(P.gl.length)P.grp=P.gl.slice();try{localStorage.setItem('dr6q.grp',JSON.stringify(P.grp||[]))}catch(e){}}else{P.grp=null;P.gl=[];try{localStorage.removeItem('dr6q.grp')}catch(e){}}P.adding=false;P.name=m.name;P.cls=m.cls;P.lost=false;if(m.rid==null){P.rid=null;P.no=''}try{localStorage.setItem('dr6q.name',P.name);localStorage.setItem('dr6q.cls',P.cls);localStorage.setItem('dr6q.last',P.code);if(m.rid!=null){localStorage.setItem('dr6q.rid',String(m.rid));localStorage.setItem('dr6q.no',P.no||'')}else{localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}}catch(e){}
+    case'ok':if(m.grp){if(P.gl.length)P.grp=P.gl.slice();try{localStorage.setItem('dr6q.grp',JSON.stringify(P.grp||[]))}catch(e){}}else{P.grp=null;P.gl=[];try{localStorage.removeItem('dr6q.grp')}catch(e){}}P.adding=false;P.name=m.name;P.cls=m.cls;P.lost=false;if(m.rid==null){P.rid=null;P.no=''}try{localStorage.setItem('dr6q.nick',P.name);localStorage.setItem('dr6q.cls',P.cls);localStorage.setItem('dr6q.last',P.code);if(m.rid!=null){localStorage.setItem('dr6q.rid',String(m.rid));localStorage.setItem('dr6q.no',P.no||'')}else{localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}}catch(e){}
       if(P.scr==='join'||P.scr==='conn'){P.scr='lobby'}render();break;
     case'err':if(m.pick&&P.roster){P.scr='pick';P.msg=m.m||'';P.rid=null;P.no='';render();break}P.scr='join';P.msg=m.m||'Katılınamadı.';P.kicked=false;try{P.conn.close()}catch(e){}render();break;
     case'kick':P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}P.scr='join';P.msg=m.m||'Oyundan çıkarıldın.';try{P.conn&&P.conn.close()}catch(e){}render();break;
@@ -4342,11 +4490,12 @@ function pMsg(m){
     case'who':P.who=Array.isArray(m.l)?m.l.map(String).slice(0,80):[];if(P.scr==='lobby'){const w=$('#who');if(w)w.innerHTML=whoHTML()}break;
     case'q':
       if(P.q&&P.q.n===m.n&&P.ui&&P.scr!=='lobby'&&P.scr!=='res'&&P.scr!=='end'){P.tEnd=performance.now()+m.left*1000;break}
-      P.q=m;P.ui=freshP();P.scr='q';P.tEnd=performance.now()+m.left*1000;P.lost=false;render();try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}break;
+      P.q=m;P.ui=freshP();P.ui.jq=m.jq||null;if(m.jq&&m.jq.k==='d'&&m.jq.first!=null)P.ui.first=m.jq.first;P.scr='q';P.tEnd=performance.now()+m.left*1000;P.lost=false;render();try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}break;
     case'vote':
       if(P.scr==='vote'&&P.vote&&P.vote.n===m.n){P.tEnd=performance.now()+m.left*1000;break}
       P.vote=m;P.ui=freshP();P.scr='vote';P.tEnd=performance.now()+m.left*1000;P.lost=false;render();break;
     case'got':if(P.scr==='q'||P.scr==='vote'){P.scr='got';render()}break;
+    case'jk':if(P.q&&P.q.n===m.n&&P.ui){P.q.jk=m.jk;P.ui.jq=m.jq||null;P.ui.jwait=false;if(P.scr==='q')render()}break;
     case'res':m.up=(P.prevRank&&m.rank<P.prevRank)?P.prevRank-m.rank:0;P.prevRank=m.rank;P.res=m;P.scr='res';P.lost=false;render();if(!m.re){rewardFx(m);try{navigator.vibrate&&navigator.vibrate(m.ok?[30,40,30]:90)}catch(e){}}break;
     case'end':P.end=m;P.scr='end';render();break;
     case'mgm':case'mg':mgPMsg(m);break;
@@ -4387,7 +4536,7 @@ function gmHTML(){
 function joinHTML(){
   return `<div class="pj"><div class="pj-t">${logoImg('sm')}<b>${APP_NAME}</b></div>${P.msg?`<div class="perr">${esc(P.msg)}</div>`:''}
   ${QS.get('k')?`<div class="pj-c">Oyun kodu: <b>${esc(P.code)}</b></div>`:`<label class="fl">Oyun kodu<input id="in-code" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(P.code)}" placeholder="12345"></label>`}
-  ${P.gmode?'':`<label class="fl">Takma adın <small>(sınıf listesi varsa boş bırak)</small><input id="in-name" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(P.name)}" placeholder="adın"></label>`}
+  <div class="fl"><label for="in-name">${P.gmode?'Takım adınız':'Takma adın'} <small>(tahtada bu görünür)</small></label><div class="nkr"><input id="in-name" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(P.name)}" placeholder="ör. Kluge Eule"><button class="nkd" data-a="nrnd" title="Rastgele takma ad">🎲</button></div></div>
   <div class="fl">Sınıfın<div class="clsr">${CLASSES.map(c=>`<button class="cb2${P.cls===c?' on':''}" data-a="pcls" data-c="${c}">${c}</button>`).join('')}</div></div>
   <button class="btn go big" data-a="pjoin">${P.gmode&&P.gl.length?'Sınıfı seç ▶':'Katıl ▶'}</button>
   <button class="btn ghost" data-a="gmode">${P.gmode?'✅ Ortak telefon (grup) · kapatmak için dokun':'👥 Ortak telefon: birden fazla öğrenci'}</button>
@@ -4400,11 +4549,13 @@ function qPlayHTML(){
   const dis=u.over?' disabled':'';
   if(NEWT.has(q.ty)&&!q.opts){ans=newAns(q,u,dis)}
   else if(q.opts){
+    const jq=u.jq,gone=i=>!!(jq&&jq.k==='h'&&jq.hide.includes(i)),sel=i=>(jq&&jq.k==='d'&&u.first===i)?' sel':'';
     ans=`<div class="popts${q.ty==='tf'?' two':''}">`+q.opts.map((x,i)=>{
-      if(q.ty==='art')return `<button class="po art ${x.c}" data-a="pick" data-i="${i}"${dis}>${esc(x.w)}</button>`;
+      const g=gone(i),ex=(g?' gone':'')+sel(i),d2=g?' disabled':dis;
+      if(q.ty==='art')return `<button class="po art ${x.c}${ex}" data-a="pick" data-i="${i}"${d2}>${esc(x.w)}</button>`;
       if(q.ty==='tf')return `<button class="po tf ${x.c}" data-a="pick" data-i="${i}"${dis}>${esc(x.w)}</button>`;
-      return `<button class="po" data-a="pick" data-i="${i}"${dis}><b class="lt k${i}">${LET[i]}</b><span>${lbl(x)}</span></button>`;
-    }).join('')+`</div>`;
+      return `<button class="po${ex}" data-a="pick" data-i="${i}"${d2}><b class="lt k${i}">${LET[i]}</b><span>${lbl(x)}</span></button>`;
+    }).join('')+`</div>`+jkBarHTML(q,u);
   }else if(q.toks||q.lets){
     const arr=q.toks||q.lets,isL=!!q.lets;
     const line=u.ch.map(i=>{const t=arr.find(x=>x.i===i);return `<button class="tl in${isL?' lt':''}" data-a="un" data-i="${i}"${dis}>${esc(isL?t.c:t.w)}</button>`}).join('')||`<span class="ph">Parçalara dokun ↓</span>`;
@@ -4416,6 +4567,22 @@ function qPlayHTML(){
     ans=`<div class="pty">${arts}<input id="ti" class="ti" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="40" placeholder="${q.ty==='typec'?'eksik kelimeyi yaz':'yaz…'}" value="${esc(u.text)}"${dis}><button class="btn go big" data-a="sendt" id="sendt"${dis}>Gönder ✓</button></div>`;
   }
   return `<div class="pq"><div class="ptop"><span>Soru <b>${q.n+1}</b>/${q.N}</span><span class="ptn" id="ptn">${Math.ceil(q.left)}</span></div><div class="pbar"><i id="pb"></i></div>${card}${u.over?`<div class="over">⏰ Süre doldu</div>`:''}${ans}</div>`;
+}
+// Jokerler: ½ yarı yarıya (iki yanlış şık elenir) · ✌️ çift cevap (iki şık seçilir, biri doğruysa doğru sayılır)
+function jkBarHTML(q,u){
+  if(!q.jk||u.over)return '';
+  const j=u.jq;
+  if(j&&j.k==='d')return `<div class="jkn">✌️ Çift cevap: <b>${u.first==null?'iki şık seç':'bir şık daha seç'}</b></div>`;
+  if(j&&j.k==='h')return `<div class="jkn">½ Yarı yarıya: ${j.hide.length===1?'bir':'iki'} yanlış şık elendi</div>`;
+  if(!(q.jk.h>0)&&!(q.jk.d>0))return '';
+  const w=u.jwait?' disabled':'';
+  return `<div class="jkb"><button class="jk" data-a="jk" data-k="h"${q.jk.h>0?w:' disabled'}>½ Yarı yarıya<i>${q.jk.h}</i></button><button class="jk" data-a="jk" data-k="d"${q.jk.d>0?w:' disabled'}>✌️ Çift cevap<i>${q.jk.d}</i></button></div>`;
+}
+// 🎲 rastgele Almanca takma ad (sıfat + hayvan, en çok 12 harf)
+const NICK={a:['Rot','Blau','Grün','Klug','Cool','Wild','Lieb','Froh','Mutig','Stark','Flink','Süß','Schlau','Lustig'],m:['Fuchs','Bär','Löwe','Hase','Tiger','Wolf','Igel','Hund','Adler','Panda','Affe','Frosch'],f:['Eule','Katze','Maus','Ente','Biene','Robbe','Giraffe'],n:['Pferd','Lama','Zebra','Reh','Huhn','Schaf']};
+function nickRandom(){
+  for(let k=0;k<40;k++){const g=pickOne(['m','m','f','n']),s=pickOne(NICK.a)+(g==='m'?'er ':(g==='f'?'e ':'es '))+pickOne(NICK[g]);if(s.length<=12)return s}
+  return 'Kluge Eule';
 }
 const CHEER=['Olsun, bir sonrakini yakalarsın! 💪','Hata yapmak öğrenmenin parçası 🌱','Doğrusunu şimdi gördün, bir daha unutmazsın! 🧠','Hadi, sıradaki senin! 🚀'];
 function rewardFx(m){
@@ -4432,7 +4599,7 @@ function resPlayHTML(){
   const good=r.ok||r.info;
   const t=!r.ans?'⏰ Süre doldu':(r.info?'✔ Cevabın kaydedildi':(r.ok?'✔ Doğru!':(near?'👍 Yaklaştın!':'✘ Yanlış')));
   const combo=r.ok&&r.streak>=3?`<div class="combo">🔥 KOMBO ×${r.streak}</div>`:(r.streak>=2?`<div class="rs">🔥 ${r.streak} üst üste</div>`:'');
-  const badges=(r.ok&&r.fast?'<span class="bdg b1">⚡ Şimşek hızı</span>':'')+(r.up>0?`<span class="bdg b2">📈 ${r.up} sıra yükseldin</span>`:'')+(r.ok&&r.rank===1?'<span class="bdg b3">👑 Birincisin</span>':'');
+  const badges=(r.up>0?`<span class="bdg b2">📈 ${r.up} sıra yükseldin</span>`:'')+(r.ok&&r.rank===1?'<span class="bdg b3">👑 Birincisin</span>':'');
   const cheer=(!good&&!near)?`<div class="cheer">${CHEER[(r.score+r.rank)%CHEER.length]}</div>`:'';
   return `<div class="pres ${good?'good':(near?'near':'bad')} fx"><div class="rt">${t}</div>${r.pts>0?`<div class="rp" id="rp">+0</div>`:''}${combo}${badges?`<div class="bdgs">${badges}</div>`:''}
   ${!r.ok&&r.right?`<div class="rr">${esc(r.right)}</div>`:''}${cheer}
@@ -4609,13 +4776,13 @@ function mgSync(p){
   else if(M.ph==='play')M.game.sync(M,p);
   else mgEndMsg(M,p);
 }
-function mgBack(){
+function mgBack(full){
   const M=H.mg;if(!M)return;
   if(M.ph==='play'){try{M.game.stop(M)}catch(e){}}
   clearInterval(H.mgTimer);H.mgTimer=null;
-  if(M.ph!=='menu')H.mgT0=Date.now();
+  if(M.ph!=='menu'||full)H.mgT0=Date.now();
   else if(M.due)H.mgT0=Date.now()-Math.max(0,H.set.mg-5)*60000;
-  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();if(back==='end')repPrep(false,2500);
+  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();if(back==='end')repPrep(false,2500);if(back==='rev')advArm();
   plist().forEach(p=>{if(!p.online)return;if(back==='rev'){ranked();sendSafe(p.conn,Object.assign(resMsg(p),{re:1}))}else sendState(p)});
   render();
 }
@@ -4643,17 +4810,16 @@ function mgMenuHTML(M){
   return `<div class="bq mgb"><div class="bq-top"><span class="pill">🎮 ${M.back==='lobby'?'Mini oyun':'Mini oyun molası'}</span><span class="sp"></span>${M.due?`<span class="pill">⏰ ${H.set.mg} dakika doldu</span>`:''}</div>
   <div class="mgmid"><div class="mgh">${M.back==='lobby'?'Hazır mısınız?':'Dikkat molası!'}</div><div class="mgsub">${one?'Birazdan başlıyor · telefonlarında yön tuşlarıyla oynanacak 📱':'Telefonundan oyunu seç · en çok oy alan başlar 🗳️'}</div>
   <div class="mggs" id="mgg">${mgGamesHTML(M)}</div><div class="mgcd"><b id="mgc">${left}</b></div></div>
-  <div class="bq-foot"><button class="btn ghost" data-a="mgskip">${M.due?'⏭ Sonra (5 dk)':(M.back==='lobby'?'← Lobiye dön':'← Derse dön')}</button><span class="sp"></span><button class="btn go" data-a="mgnow">▶ Şimdi başlat</button></div></div>`;
+  <div class="bq-foot">${M.back==='lobby'?`<button class="btn ghost" data-a="mgskip">← Lobiye dön</button>`:(M.back==='end'?`<button class="btn ghost" data-a="mgskip">← Sonuçlara dön</button>`:(M.due?`<button class="btn ghost" data-a="mgskip">⏭ 5 dk sonra</button>`:''))}${dockHTML()}<span class="sp"></span>${M.back==='rev'?`<button class="btn y" data-a="mgcont">Oynamadan devam et ▶</button>`:''}<button class="btn go" data-a="mgnow">🎮 Şimdi başlat</button></div></div>`;
 }
 function mgResultHTML(M){
-  const a=M.rk||[],top=a.slice(0,3),med=['🥇','🥈','🥉'];
-  const ord=[1,0,2].filter(i=>top[i]);
-  const pod=ord.map(i=>`<div class="pod p${i}"><div class="pav">${avImg(top[i].p.av)}</div><div class="pm">${med[i]}</div><div class="pn">${esc(top[i].p.name)}</div><div class="pcl">${esc(top[i].p.cls)}</div><div class="pp">${top[i].pts}</div><div class="pb"></div></div>`).join('');
+  const a=M.rk||[];
+  const pod=podiumHTML(a.map(x=>({rank:x.rank,av:x.p.av,name:x.p.name,cls:x.p.cls,pts:x.pts})));
   const list=a.slice(0,8).map(x=>{const t=H.mgAll.get(x.uid);return `<div class="lbr"><b>${x.rank}</b>${avImg(x.p.av)}<span class="nm">${esc(x.p.name)}</span><i>🏆${x.w} 🤝${x.d} 💔${x.l}</i><span class="pt">${x.pts}</span>${t&&t.pts>x.pts?`<em>toplam ${t.pts}</em>`:''}</div>`}).join('');
   return `<div class="bq en"><div class="en-t">🏁 ${esc(M.game.n)} bitti!</div>
   <div class="en-body"><div class="podium">${pod||'<div class="empty">Maç oynanmadı</div>'}</div>
   <div class="cls2 mgl2"><div class="lb-h">🏆 ${M.back==='lobby'?'Bu oyunun puanları':'Bu molanın puanları'}</div>${M.back==='lobby'?'':'<div class="mgnote">Quiz puanından ayrı tutulur</div>'}${list||'<div class="empty">—</div>'}</div></div>
-  ${M.back==='lobby'?`<div class="bq-foot"><button class="btn ghost" data-a="stop">← Mini oyunlar</button><span class="sp"></span>${repBtnHTML()}<button class="btn ghost" data-a="mgback">Lobiye dön</button><button class="btn go" data-a="msolo">🔁 Yeniden oyna</button></div></div>`:`<div class="bq-foot">${endBtn()}<span class="sp"></span><button class="btn go" data-a="mgback">Derse dön ▶</button></div></div>`}`;
+  ${M.back==='lobby'?`<div class="bq-foot"><button class="btn ghost" data-a="stop">← Geri</button>${dockHTML('end')}<span class="sp"></span>${repBtnHTML()}<button class="btn ghost" data-a="mgback">Lobiye dön</button><button class="btn go" data-a="msolo">🔁 Yeniden oyna</button></div></div>`:`<div class="bq-foot">${endBtn()}${dockHTML(M.back==='end'?'end':'')}<span class="sp"></span><button class="btn go" data-a="mgback">${M.back==='end'?'Sonuçlara dön ▶':'Derse dön ▶'}</button></div></div>`}`;
 }
 
 // ---------- DÜELLO (kılıç ve kalkan) ----------
@@ -4803,7 +4969,7 @@ const DUEL={id:'duel',n:'Düello',e:'⚔️',dur:180,
     const left=Math.max(0,M.end-Date.now());
     return `<div class="bq mgb"><div class="bq-top"><span class="pill">⚔️ Düello</span><div class="tm"><i id="mgt" style="width:${left/M.dur*100}%"></i></div><span class="tn mgtn" id="mgtn">${mgFmt(left/1000)}</span><span class="pill" id="mgq">${duQTxt(M)}</span></div>
     <div class="mgbody"><div class="mga s${duScale(M.d.mt.size)}" id="mga">${duArenaHTML(M)}</div><div class="mgch"><div class="lb-h">🏆 Şampiyonlar</div><div id="mgl">${duChampHTML(M)}</div></div></div>
-    <div class="bq-foot"><button class="btn ghost" data-a="mgstop">${Date.now()-M.endArm<4000?'Emin misin? Tekrar dokun':'⏹ Molayı bitir'}</button><span class="sp"></span><span class="mghint" id="mgh">Telefonlarda yön tuşlarıyla oynanıyor 📱</span></div></div>`;
+    <div class="bq-foot"><button class="btn ghost" data-a="mgstop">${Date.now()-M.endArm<4000?'Emin misin? Tekrar dokun':(M.back==='lobby'?'⏹ Oyunu bitir':'⏹ Molayı bitir')}</button>${dockHTML()}<span class="sp"></span><span class="mghint" id="mgh">Telefonlarda yön tuşlarıyla oynanıyor 📱</span></div></div>`;
   }};
 MG_GAMES.push(DUEL);
 const duScale=n=>n<=4?1:(n<=9?2:(n<=15?3:4));
@@ -4981,6 +5147,156 @@ function soloGo(){
   mgOpen('lobby',H.solo);
 }
 
+// ===== Köşe araçları ve yan panel: 🔑 oyun kodu · ⚙️ ayarlar · 👥 davranış notları =====
+// Yan panel #app'in dışında durur: oyun ekranı yeniden çizilse de açık kalır ve oyunu durdurmaz.
+const SIDE={open:null,cls:'',sel:null,man:0};
+Object.assign(H,{brows:[],bt:null,bPushed:0,advAt:0,advT:null,repT:null});
+// Hazır davranış yorumları (ClassDojo benzeri). Liste buradan değiştirilir.
+const BEH={
+  pos:['Derse iyi katılıyor','Arkadaşına yardım ediyor','Çok gayretli','Söz alarak konuşuyor','Telaffuzu çok iyi','Ödevini yapmış'],
+  neg:['Ders düzenini bozuyor','İzinsiz konuşuyor','Dersi dinlemiyor','Arkadaşını rahatsız ediyor','Telefonu amaç dışı kullanıyor','Ödevini yapmamış']
+};
+
+// ---------- köşe araçları (her tahta ekranının alt çubuğunda) ----------
+// kind: 'lob' = lobi (kod zaten büyük yazıyor; yerine ⛶ tam ekran) · 'end' = oyun bitti (kod gerekmez) · boş = oyun içi (🔑 kod)
+function dockHTML(kind){
+  const n=H.brows.length,k=kind||'';
+  const first=k==='lob'?`<button class="dk" data-a="full" title="Tam ekran">⛶</button>`:(k==='end'?'':`<span class="dk-code" title="Oyun kodu">🔑 ${H.code}</span>`);
+  return `<span class="dock" data-k="${k}">${first}<button class="dk${SIDE.open==='gear'?' on':''}" data-a="gear" title="Ayarlar">⚙️</button><button class="dk w${SIDE.open==='beh'?' on':''}" data-a="beh" title="Davranış notu">👥 Davranış${n?`<i>${n}</i>`:''}</button></span>`;
+}
+function dockUpd(){document.querySelectorAll('#app .dock').forEach(e=>{e.outerHTML=dockHTML(e.dataset.k)})}
+
+// ---------- yan panel ----------
+const sideOK=()=>MODE==='host'&&H.status==='ready';
+function sideRender(){
+  let el=$('#side');
+  if(!SIDE.open||!sideOK()){SIDE.open=null;if(el){el.className='';el.innerHTML=''}return}
+  if(!el){el=document.createElement('div');el.id='side';document.body.appendChild(el)}
+  const sc=el.querySelector('.sd-b'),y=sc?sc.scrollTop:0;
+  el.className='on '+SIDE.open+(H.phase==='lobby'?' lb':'');
+  el.innerHTML=SIDE.open==='gear'?gearHTML():behHTML();
+  const s2=el.querySelector('.sd-b');if(s2)s2.scrollTop=y;
+}
+// oyun ekranı her çizildiğinde: tahta modundan çıkıldıysa paneli kapat
+function sideSync(){if(!SIDE.open)return;if(!sideOK())return sideRender();const el=$('#side');if(el)el.classList.toggle('lb',H.phase==='lobby')}
+function sideToggle(w){
+  SIDE.open=(w&&SIDE.open!==w)?w:null;
+  if(SIDE.open==='beh'&&!SIDE.man)SIDE.cls=behDefCls(behClasses());
+  sideRender();dockUpd();
+}
+
+// ---------- ⚙️ ayarlar ----------
+function gearHTML(){
+  const s=H.set;
+  return `<div class="sd-h"><b>⚙️ Ayarlar</b><button class="sd-x" data-a="sclose">✕</button></div>
+  <div class="sd-b">
+  ${seg('⏭ Otomatik geç','adv',[[0,'Kapalı'],[8,'8 sn'],[15,'15 sn']],s.adv)}
+  <div class="sd-n">${s.adv>0?'Sonuç ekranından sonraki soruya kendiliğinden geçer.':'Sonraki soruya sen dokununca geçilir.'}</div>
+  ${seg('⏱ Soru süresi','tm',[[0,'Kısa'],[1,'Normal'],[2,'Uzun']],s.tm)}
+  ${seg('🔢 Soru sayısı','n',[[10,'10'],[15,'15'],[20,'20']],s.n)}
+  <div class="sd-n">Soru sayısı yeni oyunda geçerli olur.</div>
+  ${seg('🃏 Jokerler','jk',[[1,'Açık'],[0,'Kapalı']],s.jk)}
+  <div class="sd-n">Yarı yarıya ve Çift cevap · her öğrenciye oyun başına birer hak.</div>
+  ${seg('🎮 Mola','mg',[[0,'Yok'],[10,'10dk'],[20,'20dk'],[30,'30dk']],s.mg)}
+  ${seg('🔊 Ses','sfx',[[1,'Açık'],[0,'Kapalı']],s.sfx)}
+  <button class="btn ghost sd-full" data-a="full">⛶ Tam ekran</button>
+  </div>`;
+}
+
+// ---------- otomatik geçiş (sonuç ekranı → sonraki soru) ----------
+const advTxt=()=>H.advAt?' '+Math.max(0,Math.ceil((H.advAt-Date.now())/1000)):'';
+function advStop(){clearInterval(H.advT);H.advT=null;H.advAt=0}
+function advArm(){
+  advStop();
+  if(MODE!=='host'||H.phase!=='rev'||!(H.set.adv>0))return;
+  H.advAt=Date.now()+H.set.adv*1000;H.advT=setInterval(advTick,250);
+}
+function advTick(){
+  if(MODE!=='host'||H.phase!=='rev'||!H.advAt){advStop();return}
+  const e=$('#advn');if(e)e.textContent=advTxt();
+  if(Date.now()>=H.advAt){advStop();if(mgDue())mgOpen('rev');else nextQ()}
+}
+function advPause(){advStop();if(MODE==='host'&&H.phase==='rev')render()}
+
+// ---------- 👥 davranış notları ----------
+// Satır: [zaman, sınıf, no, ad, +1/-1, yorum]. Sayfa açıkken tek anahtar altında saklanır (BKEY).
+const BKEY='s'+Date.now();
+const behKey=(c,no,n)=>c+'|'+(no||n);
+function behClasses(){
+  const s=new Set();
+  plist().forEach(p=>{if(p.members&&p.members.length)p.members.forEach(m=>s.add(m.cls));else s.add(p.cls)});
+  CLASSES.forEach(c=>{if((H.roster[c]||[]).length)s.add(c)});
+  H.brows.forEach(r=>s.add(r[1]));
+  return CLASSES.filter(c=>s.has(c));
+}
+function behDefCls(cs){
+  const cnt={};
+  plist().forEach(p=>{if(!p.online)return;((p.members&&p.members.length)?p.members:[p]).forEach(m=>{cnt[m.cls]=(cnt[m.cls]||0)+1})});
+  return cs.slice().sort((a,b)=>(cnt[b]||0)-(cnt[a]||0))[0]||'';
+}
+// Sınıf listesi varsa bütün sınıf (telefonu olmayan da not alabilsin); yoksa oyuna katılanlar.
+function behList(cls){
+  const R=H.roster[cls]||[];
+  if(R.length)return R.map((x,i)=>({k:behKey(cls,x.no,x.n),cls,no:x.no||'',n:x.n,on:!!H.claims[cls+':'+i]}));
+  const m=new Map();
+  plist().forEach(p=>{
+    if((p.members&&p.members.length)||p.cls!==cls)return;
+    const n=p.rn||p.name,k=behKey(cls,p.no,n);m.set(k,{k,cls,no:p.no||'',n,on:p.online});
+  });
+  H.brows.forEach(r=>{if(r[1]!==cls)return;const k=behKey(r[1],r[2],r[3]);if(!m.has(k))m.set(k,{k,cls,no:r[2]||'',n:r[3],on:false})});
+  return [...m.values()].sort((a,b)=>a.n.localeCompare(b.n,'tr'));
+}
+function behCnt(k){let p=0,n=0;H.brows.forEach(r=>{if(behKey(r[1],r[2],r[3])===k){if(r[4]>0)p++;else n++}});return{p,n}}
+function behOptsHTML(s){
+  const mine=H.brows.map((r,i)=>({r,i})).filter(x=>behKey(x.r[1],x.r[2],x.r[3])===s.k);
+  return `<div class="bh-o"><div class="bh-g"><div class="bh-c"><div class="bh-t p">👍 Olumlu</div>${BEH.pos.map((t,i)=>`<button class="bh-b p" data-a="badd" data-s="1" data-i="${i}">${esc(t)}</button>`).join('')}</div>
+  <div class="bh-c"><div class="bh-t n">⚠️ Olumsuz</div>${BEH.neg.map((t,i)=>`<button class="bh-b n" data-a="badd" data-s="-1" data-i="${i}">${esc(t)}</button>`).join('')}</div></div>
+  ${mine.length?`<div class="bh-m">${mine.map(x=>`<span class="${x.r[4]>0?'p':'n'}">${x.r[4]>0?'👍':'⚠️'} ${esc(x.r[5])}<b data-a="bdel" data-i="${x.i}" title="Notu sil">✕</b></span>`).join('')}</div>`:''}</div>`;
+}
+function behHTML(){
+  const cs=behClasses();
+  if(!cs.includes(SIDE.cls))SIDE.cls=behDefCls(cs);
+  const list=SIDE.cls?behList(SIDE.cls):[];
+  if(SIDE.sel&&!list.some(s=>s.k===SIDE.sel))SIDE.sel=null;
+  const tabs=cs.length>1?`<div class="sd-tabs">${cs.map(c=>`<button class="sb${c===SIDE.cls?' on':''}" data-a="bcls" data-c="${c}">${c}</button>`).join('')}</div>`:'';
+  const rows=list.map(s=>{
+    const c=behCnt(s.k),open=SIDE.sel===s.k;
+    return `<div class="bh-s${open?' open':''}"><button class="bh-r" data-a="bsel" data-k="${esc(s.k)}">${s.no?`<small>${esc(s.no)}</small>`:''}<span class="nm">${esc(s.n)}</span>${s.on?'<i class="on" title="Oyunda"></i>':''}${c.p?`<b class="p">+${c.p}</b>`:''}${c.n?`<b class="n">−${c.n}</b>`:''}</button>${open?behOptsHTML(s):''}</div>`;
+  }).join('');
+  return `<div class="sd-h"><b>👥 Davranış notu</b><button class="sd-x" data-a="sclose">✕</button></div>${tabs}
+  <div class="sd-b" id="bhl">${rows||'<div class="sd-e">Henüz öğrenci yok. Öğrenciler oyuna katılınca ya da sınıf listesi yüklenince burada görünür.</div>'}
+  ${rows?`<div class="sd-n">Öğrenciye dokun, yorumu seç. Notlar ders sonu raporunda görünür${TQ.code?'':' (öğretmen kodu olmadığı için yalnızca bu dersin raporunda)'}.</div>`:''}</div>`;
+}
+function behAdd(sign,i){
+  const s=behList(SIDE.cls).find(x=>x.k===SIDE.sel),t=(sign>0?BEH.pos:BEH.neg)[i];
+  if(!s||!t)return;
+  H.brows.push([Date.now(),s.cls,s.no,s.n,sign>0?1:-1,t]);
+  behChanged();toast((sign>0?'👍 ':'⚠️ ')+s.n+': '+t);
+}
+function behDel(i){if(Number.isInteger(i)&&i>=0&&i<H.brows.length){H.brows.splice(i,1);behChanged()}}
+const repScreen=()=>MODE==='host'&&(H.phase==='end'||(H.phase==='mg'&&!!H.solo&&H.mg&&H.mg.ph==='result'));
+function behChanged(){
+  sideRender();dockUpd();pushBLogSoon();
+  {const e=document.querySelector('#side .bh-s.open');if(e)e.scrollIntoView({block:'nearest'})}
+  // hazır rapor eskidi: bitiş ekranındaysak arka planda yeniden hazırla
+  if(H.rep){H.rep=null;repUpd()}
+  clearTimeout(H.repT);
+  if(repScreen())H.repT=setTimeout(()=>{if(!H.rep&&repScreen())repPrep(false,0)},3000);
+}
+function pushBLog(){
+  clearTimeout(H.bt);
+  if(!TQ.code||!window.FBX)return Promise.resolve();
+  if(!H.brows.length)return H.bPushed?FBX.del(tp()+'/blogs/'+BKEY).catch(()=>{}):Promise.resolve();
+  H.bPushed=1;
+  return FBX.put(tp()+'/blogs/'+BKEY,JSON.stringify(H.brows)).catch(()=>{});
+}
+function pushBLogSoon(){if(!TQ.code)return;clearTimeout(H.bt);H.bt=setTimeout(pushBLog,1500)}
+async function fetchAllBRows(){
+  const o=await FBX.get(tp()+'/blogs');const rows=[];
+  Object.keys(o||{}).forEach(g=>{try{JSON.parse(o[g]).forEach(r=>rows.push(r))}catch(e){}});
+  return rows;
+}
+
 // ===== olaylar =====
 function act(a,el,ev){
   const d=el.dataset;
@@ -4994,10 +5310,11 @@ function act(a,el,ev){
     case'gojoin':MODE='play';P.scr='join';render();break;
     case'topic':{H.solo=null;H.quiz=null;const n=+el.dataset.n;const t=TOPICS.find(x=>x.n===n);TOPIC=t?new Set([n]):null;TOPICN=t?t.em+' '+t.tr:'';MODE='host';hostStart();break}
     case'emo':{const t=Date.now();if(t-(P.eAt||0)<600)break;P.eAt=t;sendSafe(P.conn,{t:'emo',e:el.dataset.e});el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');break}
-    case'gmode':{P.gmode=!P.gmode;if(!P.gmode){P.gl=[];P.grp=null;try{localStorage.removeItem('dr6q.grp')}catch(e){}}P.msg='';render();break}
+    case'nrnd':{const nm=$('#in-name');if(nm){nm.value=nickRandom();P.name=nm.value}break}
+    case'gmode':{{const nm=$('#in-name');if(nm)P.name=nm.value.replace(/\s+/g,' ').trim()}P.gmode=!P.gmode;if(!P.gmode){P.gl=[];P.grp=null;try{localStorage.removeItem('dr6q.grp')}catch(e){}}P.msg='';render();break}
     case'gdel':{P.gl.splice(+d.i,1);if(!P.gl.length){P.scr='join'}render();break}
     case'gadd':{P.msg='';P.roster=null;P.scr='join';render();break}
-    case'gstart':{if(!P.gl.length)break;P.adding=false;P.msg='';if(sendSafe(P.conn,{t:'join',uid:P.uid,cls:P.gl[0].cls,grp:P.gl.map(x=>({cls:x.cls,rid:x.rid,no:x.no}))})){P.scr='conn';render()}else{P.lost=true;render()}break}
+    case'gstart':{if(!P.gl.length)break;P.adding=false;P.msg='';if(sendSafe(P.conn,{t:'join',uid:P.uid,name:P.name,cls:P.gl[0].cls,grp:P.gl.map(x=>({cls:x.cls,rid:x.rid,no:x.no}))})){P.scr='conn';render()}else{P.lost=true;render()}break}
     case'avopen':{P.avE=P.av.slice();P.avTab=0;P.scr='av';render();break}
     case'avtab':{P.avTab=+d.t;render();const b=document.querySelector('.avtb.on');if(b)b.scrollIntoView({inline:'center',block:'nearest'});break}
     case'avset':{const k=+d.k,v=+d.v;if(k>=0&&k<AV_N.length&&v>=0&&v<AV_N[k]){P.avE[k]=v;const sc=document.querySelector('.avtabs'),x=sc?sc.scrollLeft:0;render();const s2=document.querySelector('.avtabs');if(s2)s2.scrollLeft=x}break}
@@ -5007,7 +5324,14 @@ function act(a,el,ev){
     case'pexit':{P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;clearTimeout(P.retry);try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}P.conn=null;P.peer=null;P.roster=null;P.rid=null;P.no='';P.msg='';P.scr='join';try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}MODE='home';render();break}
     case'stop':hostStop();MODE='home';render();break;
     case'full':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}break;
-    case'set':{const k=d.k,v=+d.v;H.set[k]=v;saveSet();ST.set.sfx=H.set.sfx;const s=$('.sets');if(s)s.innerHTML=setsHTML();break}
+    case'set':{const k=d.k,v=+d.v;H.set[k]=v;saveSet();ST.set.sfx=H.set.sfx;if(k==='adv')advArm();sideRender();if((k==='adv'||k==='mg')&&MODE==='host'&&H.phase==='rev')render();break}
+    case'gear':case'beh':sideToggle(a);break;
+    case'sclose':sideToggle(null);break;
+    case'bcls':SIDE.cls=d.c;SIDE.man=1;SIDE.sel=null;sideRender();break;
+    case'bsel':{SIDE.sel=SIDE.sel===d.k?null:d.k;sideRender();const e=document.querySelector('#side .bh-s.open');if(e)e.scrollIntoView({block:'nearest'});break}
+    case'badd':behAdd(+d.s,+d.i);break;
+    case'bdel':behDel(+d.i);break;
+    case'advp':advPause();break;
     case'kick':{releaseUid(d.u);const p=H.players.get(d.u);if(p){sendSafe(p.conn,{t:'kick'});setTimeout(()=>{try{p.conn&&p.conn.close()}catch(e){}},200);H.players.delete(d.u);upd()}break}
     case'start':startGame();break;
     case'skip':reveal();break;
@@ -5015,6 +5339,7 @@ function act(a,el,ev){
     case'mgopen':mgOpen(H.phase);break;
     case'mgsnz':mgSnooze();break;
     case'mgskip':mgBack();break;
+    case'mgcont':mgBack(H.mg&&H.mg.due?1:0);break;
     case'mgnow':mgStart();break;
     case'mgback':mgBack();break;
     case'mgstop':{const M=H.mg;if(!M||M.ph!=='play')break;if(Date.now()-M.endArm<4000){M.endArm=0;mgFinish()}else{M.endArm=Date.now();render();setTimeout(()=>{if(H.phase==='mg'&&H.mg&&H.mg.ph==='play')render()},4100)}break}
@@ -5038,14 +5363,15 @@ function act(a,el,ev){
       if(nm)P.name=nm.value.replace(/\s+/g,' ').trim();
       if(cd)P.code=cd.value.replace(/\D/g,'');
       if(!P.code||P.code.length<5){P.msg='5 haneli oyun kodunu yaz.';render();break}
+      if(!P.name){P.msg=P.gmode?'Takım adınızı yazın.':'Takma adını yaz.';render();break}
       if(!P.cls){P.msg='Sınıfını seç.';render();break}
       P.msg='';P.kicked=false;P.rid=null;P.no='';P.roster=null;P.adding=P.gmode;if(P.gmode&&!P.gl.length)P.grp=null;P.scr='conn';render();wake();pConnect();break}
     case'rpick':{const x=P.roster&&P.roster.list.find(y=>y.i===+d.i);if(!x)break;P.pickI=x.i;P.msg='';
-      if(x.h){P.scr='no';render()}else if(P.gmode){P.vno='';if(sendSafe(P.conn,{t:'vfy',uid:P.uid,cls:P.cls,rid:x.i,no:''})){P.scr='conn';render()}else{P.lost=true;render()}}else{P.rid=x.i;P.no='';if(sendSafe(P.conn,{t:'join',uid:P.uid,name:'',cls:P.cls,rid:x.i,no:'',av:avCode(P.av)})){P.scr='conn';render()}else{P.lost=true;render()}}break}
+      if(x.h){P.scr='no';render()}else if(P.gmode){P.vno='';if(sendSafe(P.conn,{t:'vfy',uid:P.uid,cls:P.cls,rid:x.i,no:''})){P.scr='conn';render()}else{P.lost=true;render()}}else{P.rid=x.i;P.no='';if(sendSafe(P.conn,{t:'join',uid:P.uid,name:P.name,cls:P.cls,rid:x.i,no:'',av:avCode(P.av)})){P.scr='conn';render()}else{P.lost=true;render()}}break}
     case'rsend':{const v=(($('#in-no')||{}).value||'').replace(/\D/g,'');if(!v){P.msg='Şifreni yaz.';render();break}P.msg='';
       if(P.gmode){P.vno=v;if(sendSafe(P.conn,{t:'vfy',uid:P.uid,cls:P.cls,rid:P.pickI,no:v})){P.scr='conn';render()}else{P.lost=true;render()}break}
       P.rid=P.pickI;P.no=v;
-      if(sendSafe(P.conn,{t:'join',uid:P.uid,name:'',cls:P.cls,rid:P.pickI,no:v,av:avCode(P.av)})){P.scr='conn';render()}else{P.lost=true;render()}break}
+      if(sendSafe(P.conn,{t:'join',uid:P.uid,name:P.name,cls:P.cls,rid:P.pickI,no:v,av:avCode(P.av)})){P.scr='conn';render()}else{P.lost=true;render()}break}
     case'rback':case'rback2':P.msg='';P.scr=a==='rback'?'join':'pick';if(a==='rback'){P.rid=null;P.no='';P.roster=null;try{P.conn&&P.conn.close()}catch(e){}}render();break;
     // öğretmen paneli / rapor
     case'tpanel':TPN.on=true;TPN.msg='';TPN.draft={};render();loadRoster().then(()=>{if(TPN.on)render()});break;
@@ -5054,12 +5380,20 @@ function act(a,el,ev){
     case'tcls':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;TPN.cls=d.c;render();break}
     case'tsave':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;const o={};CLASSES.forEach(c=>{const arr=TPN.draft[c]!=null?parseRoster(TPN.draft[c]):(H.roster[c]||[]);if(arr.length)o[c]=arr});
       TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
-    case'trep':{TPN.msg='Rapor hazırlanıyor…';render();(async()=>{try{const rows=await fetchAllRows(),mrows=await fetchAllMRows();if(!rows.length&&!mrows.length){TPN.msg='Henüz kayıtlı oyun yok.';render();return}dlXlsx(rows,H.roster,mrows);TPN.msg='Rapor indirildi ('+rows.length+' kayıt'+(mrows.length?', '+mrows.length+' mini oyun satırı':'')+').';render()}catch(e){TPN.msg='Rapor alınamadı: '+(e&&e.message||e);render()}})();break}
-    case'tclr':{if(Date.now()-TPN.armClr<4000){TPN.armClr=0;Promise.all([FBX.del(tp()+'/logs'),FBX.del(tp()+'/mlogs')]).then(()=>{TPN.msg='Tüm kayıtlar silindi.';render()}).catch(()=>{TPN.msg='Silinemedi.';render()})}else{TPN.armClr=Date.now();render();setTimeout(()=>{if(TPN.on)render()},4100)}break}
+    case'trep':{TPN.msg='Rapor hazırlanıyor…';render();(async()=>{try{const rows=await fetchAllRows(),mrows=await fetchAllMRows(),brows=await fetchAllBRows();if(!rows.length&&!mrows.length&&!brows.length){TPN.msg='Henüz kayıtlı oyun yok.';render();return}dlXlsx(rows,H.roster,mrows,brows);TPN.msg='Rapor indirildi ('+rows.length+' kayıt'+(mrows.length?', '+mrows.length+' mini oyun satırı':'')+(brows.length?', '+brows.length+' davranış notu':'')+').';render()}catch(e){TPN.msg='Rapor alınamadı: '+(e&&e.message||e);render()}})();break}
+    case'tclr':{if(Date.now()-TPN.armClr<4000){TPN.armClr=0;Promise.all([FBX.del(tp()+'/logs'),FBX.del(tp()+'/mlogs'),FBX.del(tp()+'/blogs')]).then(()=>{TPN.msg='Tüm kayıtlar silindi.';render()}).catch(()=>{TPN.msg='Silinemedi.';render()})}else{TPN.armClr=Date.now();render();setTimeout(()=>{if(TPN.on)render()},4100)}break}
     case'tpw':{if(!(CLASSES.some(c=>(H.roster[c]||[]).length))){TPN.msg='Önce Excel listesini yükle.';render();break}dlU8(pwSheet(H.roster,TPN.sur),'Sifre Listesi.xlsx');break}
     case'tdiag':{TPN.diag='Test ediliyor…';render();connDiag().then(r=>{TPN.diag=r;render()});break}
     case'hrep':repDownload();break;
-    case'pick':if(P.scr==='q'&&!P.ui.over)pSend({i:+d.i});break;
+    case'pick':{if(P.scr!=='q'||P.ui.over)break;const i=+d.i,j=P.ui.jq;
+      if(j&&j.k==='h'&&j.hide.includes(i))break;
+      if(j&&j.k==='d'){   // çift cevap: önce birinci şık işaretlenir, ikinci şıkla birlikte gönderilir
+        if(P.ui.first==null){P.ui.first=i;sendSafe(P.conn,{t:'ans',n:P.q.n,i,part:1});render();break}
+        if(i===P.ui.first){P.ui.first=null;sendSafe(P.conn,{t:'ans',n:P.q.n,i:null,part:1});render();break}
+        pSend({i:P.ui.first,i2:i});break}
+      pSend({i});break}
+    case'jk':{const u=P.ui,q=P.q;if(P.scr!=='q'||!u||u.over||u.jq||u.jwait||!q.jk||!(q.jk[d.k]>0))break;
+      if(sendSafe(P.conn,{t:'jk',n:q.n,k:d.k})){u.jwait=true;render();setTimeout(()=>{if(P.ui===u&&u.jwait){u.jwait=false;if(P.scr==='q')render()}},4000)}else{P.lost=true;render()}break}
     case'tile':if(P.scr==='q'&&!P.ui.over&&!P.ui.ch.includes(+d.i)){P.ui.ch.push(+d.i);render()}break;
     case'un':if(P.scr==='q'&&!P.ui.over){P.ui.ch=P.ui.ch.filter(x=>x!==+d.i);render()}break;
     case'clr':if(P.scr==='q'){P.ui.ch=[];render()}break;
