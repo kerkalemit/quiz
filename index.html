@@ -5933,10 +5933,10 @@ function hwHTML(){
   const head=`<div class="fo-head"><button class="btn ghost" data-a="lback">← Geri</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}</div><span class="fo-sp"></span></div>`;
   if(!HW.tok){
     return `<div class="fo-page">${head}<div class="tp"><div class="tp-s"><div class="tp-l">Giriş yap</div>
-    <div class="tp-r"><select id="hc">${['','5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'].map(c=>`<option value="${c}"${c===HW.cls?' selected':''}>${c||'Sınıfın'}</option>`).join('')}</select>
-    <input id="hn" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Okul numaran" value="${esc(HW.no)}">
+    <div class="tp-r" style="flex-wrap:wrap;gap:.6rem"><select id="hc" style="font:inherit;font-size:1.15rem;font-weight:700;padding:.85rem 1rem;border-radius:1rem;border:0;background:#e9eefc;color:#111;min-width:9rem">${['','5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'].map(c=>`<option value="${c}"${c===HW.cls?' selected':''}>${c||'Sınıfını seç'}</option>`).join('')}</select>
+    <input id="hn" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Okul numaran (rakam)" value="${esc(HW.no)}">
     <input id="hp" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Şifren"><button class="btn go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?'Kontrol ediliyor…':'Giriş'}</button></div>
-    <div class="tp-n">Şifreni öğretmenin verdi. Canlı quizdeki şifrenle aynıdır.</div>${HW.msg?`<div class="tp-m">${esc(HW.msg)}</div>`:''}</div></div></div>`;
+    <div class="tp-n">1) Sınıfını seç · 2) Okul <b>numaranı</b> yaz (adını değil) · 3) Şifreni yaz. Şifreni öğretmenin verdi, canlı quizdeki şifrenle aynıdır.</div>${HW.msg?`<div class="tp-m">${esc(HW.msg)}</div>`:''}</div></div></div>`;
   }
   const ls=hwLinks();
   const rows=ls.map(l=>{
@@ -5999,7 +5999,9 @@ function act(a,el,ev){
     case'lgame':gameOpen(d.u,d.n);break;
     case'hwgame':HW.cur=d.id;gameOpen(d.u,d.n);break;
     case'hwlogin':{const c=($('#hc')||{}).value||'',n=(($('#hn')||{}).value||''),p=(($('#hp')||{}).value||'').trim();HW.cls=c;HW.no=hwNo(n);
-      if(!c||!hwNo(n)||!p){HW.msg='Sınıfını, numaranı ve şifreni yaz.';render();break}
+      if(!c){HW.msg='Önce sınıfını seç.';render();break}
+      if(!hwNo(n)){HW.msg='Okul numaranı rakamla yaz (adını değil).';render();break}
+      if(!p){HW.msg='Şifreni yaz.';render();break}
       HW.busy=true;HW.msg='';render();
       hwLogin(c,n,p).then(()=>{HW.busy=false;render();hwLoadStatus()}).catch(e=>{HW.busy=false;HW.msg=String(e&&e.message||e);render()});break}
     case'hwout':hwLogout();render();break;
