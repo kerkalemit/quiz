@@ -3,71 +3,81 @@
 <title>Lesezeit · Markus und seine Gäste</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b1026;color:#fff;min-height:100vh;padding:14px 14px 40px;line-height:1.6}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef2ff;color:#0f172a;min-height:100vh;padding:14px 14px 40px;line-height:1.5}
 .wrap{max-width:760px;margin:0 auto}
-h1{font-size:1.5rem;margin:.2rem 0 .1rem}h2{font-size:1.15rem;margin:1.4rem 0 .5rem}
-.sub{opacity:.75;font-size:.95rem;margin-bottom:.8rem}
-.card{background:#1e1b4b;border:2px solid #ffffff26;border-radius:18px;padding:16px 18px;margin:.7rem 0}
-.txt{font-size:1.2rem;line-height:2.1}
-.qa p{margin:.15rem 0;font-size:1.12rem;line-height:2}.qa .n{font-weight:800;color:#fde68a;margin-top:.8rem}.qa .q{font-weight:700}
-.w{background:#dbeafe1f;border-radius:6px;padding:1px 3px;cursor:pointer;border-bottom:2px solid #93c5fd66}
-.w.v{background:#fde68a33;border-bottom-color:#fbbf24aa}
-.w:hover,.w.on{background:#93c5fd55}.w.v.on,.w.v:hover{background:#fbbf2466}
-.s.say{background:#22c55e33;border-radius:6px}
-.tip{position:absolute;z-index:20;background:#fff;color:#1e1b4b;border-radius:12px;padding:8px 12px;box-shadow:0 6px 24px #0009;max-width:260px;font-size:1rem;line-height:1.35}
-.tip b{display:block;font-size:1.05rem}.tip i{font-style:normal;opacity:.7;font-size:.85rem}
-.tip button{margin-top:6px;border:0;background:#4338ca;color:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:.9rem;cursor:pointer}
-.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
-.btn{border:0;border-radius:14px;padding:.7rem 1.2rem;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;background:#4338ca;color:#fff}
-.btn.g{background:#16a34a}.btn.gh{background:#ffffff22}
-.big{display:block;width:100%;margin-top:1.2rem;padding:1rem;font-size:1.2rem}
-.prog{height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:.4rem 0 1rem}.prog i{display:block;height:100%;background:#a78bfa}
-.qq{font-size:1.35rem;font-weight:800;margin:.6rem 0 1rem;line-height:1.8}
-.opts{display:grid;gap:.6rem}.opts.two{grid-template-columns:1fr 1fr}
-.opt{border:2px solid #ffffff33;background:#312e81;color:#fff;border-radius:14px;padding:.9rem;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;text-align:center}
-.opt.ok{background:#16a34a;border-color:#86efac}.opt.bad{background:#dc2626;border-color:#fca5a5}.opt:disabled{cursor:default}
-.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:14px;font-size:1.05rem}.fb.ok{background:#14532d}.fb.bad{background:#7f1d1d}
-.res{text-align:center}.res .sc{font-size:3rem;font-weight:900;margin:.3rem 0}
-.wl{text-align:left;margin-top:1rem}.wl div{background:#ffffff14;border-radius:10px;padding:.5rem .8rem;margin:.35rem 0}
-.note{font-size:.85rem;opacity:.7}
+.top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+h1{font-size:1.45rem;margin:.2rem 0;flex:1}
+.sub{color:#475569;font-size:.95rem;margin:.2rem 0 .8rem}
+.card{background:#fff;border:1px solid #c7d2fe;border-radius:18px;padding:18px 20px;margin:.7rem 0;box-shadow:0 2px 10px #1e1b4b14}
+.lines p{margin:0;padding:.55rem .3rem;font-size:1.25rem;line-height:2;border-bottom:1px dashed #e2e8f0}
+.lines p:last-child{border-bottom:0}
+.w{background:#dbeafe;border-radius:6px;padding:2px 4px;cursor:pointer}
+.w.v{background:#fde68a}
+.w:hover,.w.on{background:#93c5fd}.w.v:hover,.w.v.on{background:#fbbf24}
+.say{background:#dcfce7;border-radius:10px;outline:2px solid #22c55e}
+.tip{position:absolute;z-index:20;background:#1e1b4b;color:#fff;border-radius:12px;padding:9px 13px;box-shadow:0 8px 28px #0006;max-width:260px;font-size:1rem;line-height:1.35}
+.tip b{display:block;font-size:1.1rem}.tip i{font-style:normal;color:#c7d2fe;font-size:.88rem}
+.tip button{margin-top:7px;border:0;background:#4f46e5;color:#fff;border-radius:8px;padding:4px 11px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn{border:0;border-radius:14px;padding:.7rem 1.2rem;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;background:#4f46e5;color:#fff}
+.btn.g{background:#16a34a}.btn.l{background:#fff;color:#3730a3;border:2px solid #c7d2fe}
+.big{display:block;width:100%;margin-top:1rem;padding:1.05rem;font-size:1.25rem}
+.hud{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 .6rem}
+.num{width:3.2rem;height:3.2rem;border-radius:50%;background:#4f46e5;color:#fff;font-size:1.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.of{color:#64748b;font-weight:700}.pts{margin-left:auto;background:#fef3c7;color:#92400e;border-radius:99px;padding:.3rem .8rem;font-weight:900}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:.2rem 0 .8rem}.dots i{width:16px;height:8px;border-radius:99px;background:#c7d2fe}.dots i.ok{background:#22c55e}.dots i.bad{background:#ef4444}.dots i.cur{background:#4f46e5}
+.kind{color:#475569;font-weight:700;font-size:.95rem}
+.qq{font-size:1.45rem;font-weight:800;margin:.5rem 0 1rem;line-height:1.9}
+.opts{display:grid;gap:.65rem}.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:2px solid #c7d2fe;background:#fff;color:#0f172a;border-radius:14px;padding:.9rem 1rem;font:inherit;font-size:1.12rem;font-weight:700;cursor:pointer;text-align:left;line-height:1.45}
+.opts.two .opt{text-align:center;font-size:1.25rem}
+.opt:hover:not(:disabled){border-color:#4f46e5;background:#eef2ff}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}.opt:disabled{cursor:default}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:14px;font-size:1.05rem}.fb.ok{background:#dcfce7;color:#14532d}.fb.bad{background:#fee2e2;color:#7f1d1d}
+.pop{font-size:2.4rem;text-align:center;animation:pop .5s ease}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.res{text-align:center}.res .sc{font-size:3.2rem;font-weight:900;margin:.3rem 0;color:#3730a3}
+.wl{text-align:left;margin-top:1rem}.wl div{background:#f1f5f9;border-radius:10px;padding:.55rem .8rem;margin:.35rem 0}
+.note{font-size:.85rem;color:#64748b}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
-// Lesezeit: kelimeye dokununca Türkçesi, sesli okuma, sonra basit sorular. Bitince sonuç ana sayfaya (öğrencinin hesabına) gider.
+// Lesezeit: kelimeye dokununca Türkçesi, sesli okuma, sonra mini oyun gibi sorular. Bitince sonuç öğrencinin hesabına gider.
 const TITLE='Markus und seine Gäste';
 const TEXT=['Markus steht jeden Tag um sechs Uhr auf.','Er macht Frühstück und trinkt einen Kaffee.','Markus fährt mit dem Auto zur Arbeit.','Seine Arbeit beginnt um sieben Uhr dreißig.','Markus ist Koch in einem Restaurant.','Die Gäste kommen aus vielen verschiedenen Ländern.','Die Gäste sind freundlich.','Markus kann viele freundliche Menschen kennenlernen.','Markus ist glücklich, wenn er mit seinen Gästen spricht.'];
-const QA=[
- ['Eins','Markus steht jeden Tag um sechs Uhr auf.','Steht Markus früh auf?','Ja, Markus steht jeden Morgen um sechs Uhr auf.'],
- ['Zwei','Er macht Frühstück und trinkt einen Kaffee.','Trinkt Markus in der Früh einen Tee?','Nein, Markus trinkt keinen Tee, er trinkt in der Früh einen Kaffee.'],
- ['Drei','Markus fährt mit dem Auto zur Arbeit.','Fährt Markus mit dem Auto zur Arbeit?','Ja, Markus fährt mit dem Auto zur Arbeit.'],
- ['Vier','Seine Arbeit beginnt um sieben Uhr dreißig.','Beginnt seine Arbeit um sieben Uhr?','Nein, seine Arbeit beginnt nicht um sieben Uhr, sondern um sieben Uhr dreißig.'],
- ['Fünf','Markus ist Koch in einem Restaurant.','Ist Markus Koch?','Ja, Markus ist Koch in einem Restaurant.'],
- ['Sechs','Die Gäste kommen aus vielen verschiedenen Ländern.','Kommen die Gäste nur aus einem Land?','Nein, die Gäste kommen nicht nur aus einem Land, sie kommen aus vielen verschiedenen Ländern.'],
- ['Sieben','Die Gäste sind freundlich.','Sind die Gäste freundlich?','Ja, die Gäste sind freundlich. Markus kann viele freundliche Menschen kennenlernen.'],
- ['Acht','Markus ist glücklich, wenn er mit seinen Gästen spricht.','Ist Markus glücklich, wenn er mit den Gästen spricht?','Ja, Markus ist glücklich, wenn er mit den Gästen spricht.']
+// [tür, soru, doğru cevap, [yanlış cevaplar], metindeki ilgili cümlenin sırası]
+const TEST=[
+ ['a','Steht Markus früh auf?','Ja, Markus steht jeden Morgen um sechs Uhr auf.',['Nein, Markus steht um zehn Uhr auf.'],0],
+ ['a','Trinkt Markus in der Früh einen Tee?','Nein, Markus trinkt keinen Tee, er trinkt in der Früh einen Kaffee.',['Ja, Markus trinkt in der Früh einen Tee.'],1],
+ ['a','Fährt Markus mit dem Auto zur Arbeit?','Ja, Markus fährt mit dem Auto zur Arbeit.',['Nein, Markus fährt mit dem Bus zur Arbeit.'],2],
+ ['a','Beginnt seine Arbeit um sieben Uhr?','Nein, seine Arbeit beginnt nicht um sieben Uhr, sondern um sieben Uhr dreißig.',['Ja, seine Arbeit beginnt um sieben Uhr.'],3],
+ ['a','Ist Markus Koch?','Ja, Markus ist Koch in einem Restaurant.',['Nein, Markus ist Lehrer.'],4],
+ ['a','Kommen die Gäste nur aus einem Land?','Nein, die Gäste kommen nicht nur aus einem Land, sie kommen aus vielen verschiedenen Ländern.',['Ja, die Gäste kommen nur aus einem Land.'],5],
+ ['a','Sind die Gäste freundlich?','Ja, die Gäste sind freundlich.',['Nein, die Gäste sind nicht freundlich.'],6],
+ ['a','Ist Markus glücklich, wenn er mit den Gästen spricht?','Ja, Markus ist glücklich, wenn er mit den Gästen spricht.',['Nein, Markus ist traurig.'],8],
+ ['rf','Markus steht um sieben Uhr auf.',false,null,0],
+ ['rf','Markus trinkt einen Kaffee.',true,null,1],
+ ['rf','Markus ist Lehrer.',false,null,4],
+ ['rf','Die Gäste kommen aus vielen Ländern.',true,null,5]
 ];
-// Sözlük: kelime → [Türkçesi, mastar/temel biçim (isteğe bağlı), fiil mi]
+// Sözlük: kelime → [Türkçesi, temel biçim (isteğe bağlı), fiil mi]
 const G={
  markus:['Markus (bir isim)'],steht:['kalkıyor (steht … auf)','aufstehen: kalkmak',1],auf:['kalkıyor (steht … auf)','aufstehen: kalkmak',1],
  jeden:['her (jeden Tag: her gün)'],tag:['gün'],morgen:['sabah (jeden Morgen: her sabah)'],um:['saat … -de (um sechs Uhr: saat altıda)'],uhr:['saat'],
- eins:['bir'],zwei:['iki'],drei:['üç'],vier:['dört'],fünf:['beş'],sechs:['altı'],sieben:['yedi'],acht:['sekiz'],dreißig:['otuz'],
+ sechs:['altı'],sieben:['yedi'],zehn:['on'],dreißig:['otuz'],
  er:['o (erkek)'],sie:['onlar'],macht:['yapıyor','machen: yapmak',1],frühstück:['kahvaltı'],und:['ve'],trinkt:['içiyor','trinken: içmek',1],
- einen:['bir'],ein:['bir'],einem:['bir'],keinen:['hiç … (kein: hiç, değil)'],kaffee:['kahve'],tee:['çay'],milch:['süt'],
- fährt:['gidiyor (araçla)','fahren: araçla gitmek',1],mit:['ile (mit dem Auto: arabayla)'],dem:['(artikel)'],der:['(artikel)'],den:['(artikel)'],die:['(artikel)'],das:['(artikel)'],
- auto:['araba'],bus:['otobüs'],fahrrad:['bisiklet'],zur:['-e (zur Arbeit: işe)'],arbeit:['iş'],seine:['onun (erkek)'],seinen:['onun (erkek)'],
- beginnt:['başlıyor','beginnen: başlamak',1],ist:['-dir, -dır (olmak)','sein: olmak',1],sind:['-dirler (olmak)','sein: olmak',1],
- koch:['aşçı'],lehrer:['öğretmen'],arzt:['doktor'],in:['-de, -da, içinde'],restaurant:['restoran'],
+ einen:['bir'],ein:['bir'],einem:['bir'],keinen:['hiç … (kein: hiç, değil)'],kaffee:['kahve'],tee:['çay'],
+ fährt:['gidiyor (araçla)','fahren: araçla gitmek',1],mit:['ile (mit dem Auto: arabayla)'],dem:['belirli artikel'],der:['belirli artikel'],den:['belirli artikel'],die:['belirli artikel'],
+ auto:['araba'],bus:['otobüs'],zur:['-e (zur Arbeit: işe)'],arbeit:['iş'],seine:['onun (erkek)'],seinen:['onun (erkek)'],
+ beginnt:['başlıyor','beginnen: başlamak',1],ist:['-dir, -dır','sein: olmak',1],sind:['-dirler','sein: olmak',1],
+ koch:['aşçı'],lehrer:['öğretmen'],in:['-de, -da, içinde'],restaurant:['restoran'],
  gäste:['misafirler, müşteriler','der Gast: misafir'],gästen:['misafirler, müşteriler','der Gast: misafir'],
- kommen:['geliyorlar','kommen: gelmek',1],aus:['-den, -dan (aus Deutschland: Almanya\'dan)'],vielen:['birçok'],viele:['birçok, çok'],
+ kommen:['geliyorlar','kommen: gelmek',1],aus:['-den, -dan (aus vielen Ländern: birçok ülkeden)'],vielen:['birçok'],viele:['birçok, çok'],
  verschiedenen:['farklı, çeşitli'],ländern:['ülkeler','das Land: ülke'],land:['ülke'],
- freundlich:['kibar, güler yüzlü'],freundliche:['kibar, güler yüzlü'],unfreundlich:['kaba, güler yüzsüz'],
- kann:['-ebilir (können: yapabilmek)','können: yapabilmek',1],menschen:['insanlar'],kennenlernen:['tanımak, tanışmak','kennenlernen: tanışmak',1],
- glücklich:['mutlu'],wenn:['-dığında, -dığı zaman'],spricht:['konuşuyor','sprechen: konuşmak',1],
- früh:['erken · in der Früh: sabahleyin'],ja:['evet'],nein:['hayır'],nicht:['değil'],sondern:['tersine, … değil … -dır'],nur:['sadece'],
- fragen:['sorular'],antworten:['cevaplar'],richtig:['doğru'],falsch:['yanlış'],wann:['ne zaman'],was:['ne'],wie:['nasıl'],wer:['kim'],wo:['nerede'],
- von:['-den'],beruf:['meslek (von Beruf: mesleği)']
+ freundlich:['kibar, güler yüzlü'],freundliche:['kibar, güler yüzlü'],
+ kann:['-ebilir','können: yapabilmek',1],menschen:['insanlar'],kennenlernen:['tanışmak','kennenlernen: tanışmak',1],
+ glücklich:['mutlu'],traurig:['üzgün'],wenn:['-dığında, -dığı zaman'],spricht:['konuşuyor','sprechen: konuşmak',1],
+ früh:['erken · in der Früh: sabahleyin'],ja:['evet'],nein:['hayır'],nicht:['değil'],sondern:['… değil, … -dır (bilakis)'],nur:['sadece'],
+ richtig:['doğru'],falsch:['yanlış']
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-// metni dokunulabilir kelimelere böl
 function tw(text){
   return String(text).split(/(\s+|[.,?!:;„“"]+)/).map(t=>{
     if(!t||/^\s+$/.test(t)||/^[.,?!:;„“"]+$/.test(t))return esc(t);
@@ -79,13 +89,16 @@ function tw(text){
 const SS=window.speechSynthesis;let VO=null;
 function pickVoice(){try{const v=SS.getVoices();VO=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
 if(SS){pickVoice();SS.onvoiceschanged=pickVoice}
-function say(t,rate,end){if(!SS){end&&end();return}const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VO)u.voice=VO;u.rate=rate||.85;u.onend=u.onerror=()=>end&&end();SS.speak(u)}
+function say(t,rate){if(!SS)return;try{SS.cancel()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VO)u.voice=VO;u.rate=rate||.85;SS.speak(u)}
 let reading=false;
-function readAll(sel,btn){
+function stopRead(){reading=false;try{SS&&SS.cancel()}catch(e){}document.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));const b=document.getElementById('rd');if(b)b.textContent='🔊 Vorlesen'}
+function readAll(btn){
   if(!SS){alert('Bu cihazda sesli okuma yok.');return}
-  if(reading){SS.cancel();reading=false;document.querySelectorAll('.s.say').forEach(x=>x.classList.remove('say'));document.querySelectorAll('[data-read]').forEach(b=>b.textContent='🔊 Vorlesen');return}
-  const ss=[...document.querySelectorAll(sel)];let i=0;reading=true;btn.textContent='⏹ Stopp';
-  const next=()=>{document.querySelectorAll('.s.say').forEach(x=>x.classList.remove('say'));if(!reading||i>=ss.length){reading=false;btn.textContent='🔊 Vorlesen';return}const s=ss[i++];s.classList.add('say');say(s.textContent,.85,next)};
+  if(reading){stopRead();return}
+  try{SS.cancel()}catch(e){}
+  const ps=[...document.querySelectorAll('.lines p')];let i=0;reading=true;btn.textContent='⏹ Stopp';
+  const next=()=>{document.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));if(!reading||i>=ps.length){stopRead();return}const p=ps[i++];p.classList.add('say');p.scrollIntoView({block:'nearest',behavior:'smooth'});
+    const u=new SpeechSynthesisUtterance(p.textContent);u.lang='de-DE';if(VO)u.voice=VO;u.rate=.85;u.onend=u.onerror=()=>{if(reading)setTimeout(next,250)};SS.speak(u)};
   next();
 }
 // ---- kelime balonu ----
@@ -94,6 +107,7 @@ function closeTip(){if(tipEl){tipEl.remove();tipEl=null}document.querySelectorAl
 document.addEventListener('click',e=>{
   const w=e.target.closest('.w');
   if(!w){if(!e.target.closest('.tip'))closeTip();return}
+  e.stopPropagation();e.preventDefault();
   if(w.classList.contains('on')){closeTip();return}
   closeTip();w.classList.add('on');
   const g=G[w.dataset.k];if(!g)return;
@@ -105,65 +119,54 @@ document.addEventListener('click',e=>{
   if(x+tr.width>window.scrollX+innerWidth-8)x=window.scrollX+innerWidth-tr.width-8;
   tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=y+'px';
   tipEl.querySelector('button').onclick=ev=>{ev.stopPropagation();say(w.dataset.t,.8)};
-  say(w.dataset.t,.8);
-});
-// ---- test ----
-const TEST=[
- ['rf','Markus steht um sieben Uhr auf.',false,'Markus steht um sechs Uhr auf.'],
- ['rf','Markus trinkt einen Kaffee.',true,'Er macht Frühstück und trinkt einen Kaffee.'],
- ['rf','Markus fährt mit dem Bus zur Arbeit.',false,'Markus fährt mit dem Auto zur Arbeit.'],
- ['rf','Die Arbeit beginnt um sieben Uhr dreißig.',true,'Seine Arbeit beginnt um sieben Uhr dreißig.'],
- ['rf','Markus ist Lehrer.',false,'Markus ist Koch in einem Restaurant.'],
- ['rf','Die Gäste kommen aus vielen Ländern.',true,'Die Gäste kommen aus vielen verschiedenen Ländern.'],
- ['rf','Die Gäste sind unfreundlich.',false,'Die Gäste sind freundlich.'],
- ['rf','Markus ist glücklich, wenn er mit den Gästen spricht.',true,'Markus ist glücklich, wenn er mit seinen Gästen spricht.'],
- ['mc','Wann steht Markus auf?',['um sechs Uhr','um sieben Uhr','um acht Uhr'],0,'Markus steht jeden Tag um sechs Uhr auf.'],
- ['mc','Was ist Markus von Beruf?',['Lehrer','Koch','Arzt'],1,'Markus ist Koch in einem Restaurant.'],
- ['mc','Wie fährt Markus zur Arbeit?',['🚌 mit dem Bus','🚗 mit dem Auto','🚲 mit dem Fahrrad'],1,'Markus fährt mit dem Auto zur Arbeit.'],
- ['mc','Was trinkt Markus?',['☕ einen Kaffee','🍵 einen Tee','🥛 eine Milch'],0,'Er macht Frühstück und trinkt einen Kaffee.']
-];
-const S={i:0,score:0,wrong:[]};
+  if(!reading)say(w.dataset.t,.8);
+},true);
+// ---- ekranlar ----
 const A=document.getElementById('app');
+const S={i:0,score:0,wrong:[],res:[],order:[]};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function readView(){
-  closeTip();window.scrollTo(0,0);
-  A.innerHTML=`<h1>📖 ${esc(TITLE)}</h1><div class="sub">Bilmediğin kelimeye dokun, Türkçesi çıksın. · Sarı kelimeler fiil.</div>
-  <div class="card"><div class="bar"><b style="flex:1">Text</b><button class="btn gh" data-read="t">🔊 Vorlesen</button></div>
-  <div class="txt">${TEXT.map(s=>`<span class="s st">${tw(s)}</span>`).join(' ')}</div></div>
-  <div class="card qa"><div class="bar"><b style="flex:1">Fragen und Antworten</b><button class="btn gh" data-read="q">🔊 Vorlesen</button></div>
-  ${QA.map(x=>`<p class="n">${tw(x[0])}: <span class="s sq">${tw(x[1])}</span></p><p class="q"><span class="s sq">${tw(x[2])}</span></p><p><span class="s sq">${tw(x[3])}</span></p>`).join('')}</div>
-  <button class="btn g big" id="go">Weiter zum Test ▶</button>
+  stopRead();closeTip();window.scrollTo(0,0);
+  A.innerHTML=`<div class="top"><h1>📖 ${esc(TITLE)}</h1><button class="btn l" id="rd">🔊 Vorlesen</button></div>
+  <div class="sub">Bilmediğin kelimeye dokun, Türkçesi çıksın. Sarı kelimeler fiil.</div>
+  <div class="card lines">${TEXT.map(s=>`<p>${tw(s)}</p>`).join('')}</div>
+  <button class="btn g big" id="go">Sorulara başla ▶</button>
   ${SS?'':'<div class="note">Bu cihazda sesli okuma desteklenmiyor.</div>'}`;
-  A.querySelector('[data-read="t"]').onclick=e=>readAll('.st',e.currentTarget);
-  A.querySelector('[data-read="q"]').onclick=e=>readAll('.sq',e.currentTarget);
-  A.querySelector('#go').onclick=()=>{if(reading){SS.cancel();reading=false}S.i=0;S.score=0;S.wrong=[];qView()};
+  A.querySelector('#rd').onclick=e=>readAll(e.currentTarget);
+  A.querySelector('#go').onclick=()=>{stopRead();S.i=0;S.score=0;S.wrong=[];S.res=[];qView()};
 }
 function qView(){
-  closeTip();window.scrollTo(0,0);
+  stopRead();closeTip();window.scrollTo(0,0);
   if(S.i>=TEST.length)return endView();
-  const q=TEST[S.i],rf=q[0]==='rf',opts=rf?['Richtig','Falsch']:q[2];
-  A.innerHTML=`<div class="bar"><b style="flex:1">Test · ${S.i+1} / ${TEST.length}</b><button class="btn gh" id="back">📖 Text</button></div>
-  <div class="prog"><i style="width:${S.i/TEST.length*100}%"></i></div>
-  <div class="card"><div class="sub">${rf?'Richtig oder falsch?':'Wähle die richtige Antwort.'}</div><div class="qq">${tw(q[1])}</div>
-  <div class="opts${rf?' two':''}">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${rf?(i?'❌ ':'✅ ')+o:esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  const q=TEST[S.i],rf=q[0]==='rf';
+  const opts=rf?[['Richtig',q[2]===true],['Falsch',q[2]===false]]:shuffle([[q[2],true],...q[3].map(x=>[x,false])]);
+  S.order=opts;
+  A.innerHTML=`<div class="hud"><div class="num">${S.i+1}</div><span class="of">/ ${TEST.length}</span><span class="pts">⭐ ${S.score}</span><button class="btn l" id="back" title="Metne dön">📖</button></div>
+  <div class="dots">${TEST.map((_,i)=>`<i class="${i<S.i?(S.res[i]?'ok':'bad'):i===S.i?'cur':''}"></i>`).join('')}</div>
+  <div class="card"><div class="kind">${rf?'Richtig oder falsch?':'Wähle die richtige Antwort.'}</div><div class="qq">${tw(q[1])}</div>
+  <div class="opts${rf?' two':''}">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${rf?(o[0]==='Richtig'?'✅ ':'❌ ')+o[0]:esc(o[0])}</button>`).join('')}</div><div id="fb"></div></div>`;
   A.querySelector('#back').onclick=readView;
-  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,right=rf?(q[2]?0:1):q[3],ok=i===right;
-    A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===right)x.classList.add('ok')});
+  A.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(b.disabled)return;
+    const i=+b.dataset.i,ok=!!S.order[i][1];
+    A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(S.order[+x.dataset.i][1])x.classList.add('ok')});
     if(!ok)b.classList.add('bad');
-    if(ok)S.score++;else S.wrong.push(q[1]+' → '+(rf?(q[2]?'Richtig':'Falsch'):q[2][q[3]]));
-    const hint=q[rf?3:4];
-    A.querySelector('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! 🎉':'Leider falsch.'} <br><span class="note">Im Text:</span> ${tw(hint)}</div><button class="btn big" id="nx">${S.i+1<TEST.length?'Weiter ▶':'Ergebnis ▶'}</button>`;
+    S.res[S.i]=ok;
+    if(ok)S.score++;else S.wrong.push(q[1]+' → '+(rf?(q[2]?'Richtig':'Falsch'):q[2]));
+    A.querySelector('.pts').textContent='⭐ '+S.score;
+    A.querySelector('#fb').innerHTML=`${ok?'<div class="pop">🎉</div>':''}<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Leider falsch.'}</b><br><span class="note">Im Text:</span> ${tw(TEXT[q[4]])}</div><button class="btn big" id="nx">${S.i+1<TEST.length?'Weiter ▶':'Ergebnis ▶'}</button>`;
     A.querySelector('#nx').onclick=()=>{S.i++;qView()};
-  });
+    A.querySelector('#nx').scrollIntoView({block:'nearest',behavior:'smooth'});
+  }));
 }
 function endView(){
   const pc=Math.round(S.score/TEST.length*100),st=pc>=90?'⭐⭐⭐':pc>=70?'⭐⭐':pc>=50?'⭐':'';
   A.innerHTML=`<div class="card res"><h1>${pc>=70?'Super gemacht! 🎉':'Gut gemacht! Lies noch einmal. 💪'}</h1><div class="sc">${S.score} / ${TEST.length}</div><div style="font-size:1.8rem">${st}</div>
   <div class="note">Sonucun kaydedildi.</div>
   ${S.wrong.length?`<div class="wl"><b>Noch einmal ansehen:</b>${S.wrong.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`:''}
-  <div class="bar" style="justify-content:center;margin-top:1rem"><button class="btn gh" id="rt">📖 Text noch einmal lesen</button><button class="btn" id="ag">🔁 Test wiederholen</button></div></div>`;
+  <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem"><button class="btn l" id="rt">📖 Text noch einmal lesen</button><button class="btn" id="ag">🔁 Noch einmal spielen</button></div></div>`;
   A.querySelector('#rt').onclick=readView;
-  A.querySelector('#ag').onclick=()=>{S.i=0;S.score=0;S.wrong=[];qView()};
+  A.querySelector('#ag').onclick=()=>{S.i=0;S.score=0;S.wrong=[];S.res=[];qView()};
   try{if(parent!==window)parent.postMessage({hq:'hw-done',score:S.score,total:TEST.length,wrong:S.wrong},location.origin)}catch(e){}
 }
 readView();
