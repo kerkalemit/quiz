@@ -227,6 +227,24 @@ html.host .tp{font-size:1.1rem}
 .hwa-m{background:#16a34a;border-radius:.8rem;padding:.6rem;text-align:center;font-weight:800}
 .stu .tp{width:100%;padding-bottom:0}.stu-hi{font-size:1.05rem;opacity:1;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;text-align:center}
 .stu-2{width:100%;max-width:80rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem;align-items:start}.stu-col{display:flex;flex-direction:column;align-items:center;gap:1rem;min-width:0}.stu-col .fo-items{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.hwt-bar0{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.hwt-l{font-weight:900;font-size:1.35rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:center}.hwt-l small{opacity:.6;font-weight:600;font-size:.9rem}.hwt-cn{font-size:1.8rem}
+.hwt-row{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:70rem}
+.hwt-cls{background:#ffffff14;border:.15rem solid #ffffff30;border-radius:1.2rem;color:#fff;font:inherit;padding:.8rem 1.2rem;min-width:9rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;cursor:pointer;box-shadow:0 .3rem 0 #0004}
+.hwt-cls b{font-size:2rem;font-weight:900}.hwt-cls span{font-size:.9rem;opacity:.8;font-weight:700}.hwt-cls.on{background:#16653488;border-color:#4ade80}.hwt-cls:active{transform:translateY(.2rem);box-shadow:none}
+.hwt-k{opacity:.75;font-size:1rem;text-align:center;font-weight:600}
+.hwt-list{width:100%;max-width:60rem;display:flex;flex-direction:column;gap:1rem;padding-bottom:2rem}
+.hwt-card{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1.1rem;padding:.9rem 1.1rem}
+.hwt-card summary{list-style:none;cursor:pointer}.hwt-card summary::-webkit-details-marker{display:none}
+.hwt-ch{display:flex;align-items:center;gap:.8rem}.hwt-e{font-size:2.4rem}.hwt-ct{flex:1;display:flex;flex-direction:column;min-width:0}.hwt-ct b{font-size:1.3rem}.hwt-ct span{opacity:.7;font-size:.9rem}
+.hwt-due{background:#16a34a;border-radius:.8rem;padding:.35rem .7rem;font-weight:900;display:flex;flex-direction:column;align-items:center;font-size:1rem}.hwt-due small{font-weight:700;font-size:.78rem;opacity:.9}.hwt-due.off{background:#64748b}
+.hwt-pr{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-weight:700}.hwt-pr b{font-size:1.2rem}
+.hwt-bar{flex:1;height:.8rem;background:#ffffff22;border-radius:99rem;overflow:hidden}.hwt-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
+.hwt-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin-top:.8rem}
+.hwt-col{background:#0b1026a0;border-radius:.9rem;padding:.6rem .8rem}.hwt-h{font-weight:900;margin-bottom:.4rem}.hwt-col.ok .hwt-h{color:#4ade80}.hwt-col.no .hwt-h{color:#fca5a5}
+.hwt-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem}.hwt-col li{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.hwt-no{min-width:2.4rem;text-align:center;background:#ffffff1f;border-radius:.5rem;padding:.05rem .3rem;font-size:.9rem}.hwt-nm{flex:1}
+.hwt-sc{font-weight:900}.hwt-late{background:#b45309;border-radius:.5rem;padding:0 .4rem;font-size:.8rem}.hwt-try{opacity:.6;font-size:.85rem}
 .stu-h{width:100%;max-width:46rem;font-weight:900;font-size:1.5rem;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;margin-top:.4rem}
 .stu-t{background:none;border:0;color:#fff;opacity:.55;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;margin-top:auto;padding:.6rem}
 .srp-l{width:100%;max-width:46rem;display:flex;flex-direction:column;gap:.7rem;padding-bottom:2rem}
@@ -8084,10 +8102,87 @@ function lsListHTML(){
   return `<div class="fo-items">${ls.map(l=>{const r=HW.done[l.id],st=r?`✅ Gelesen · ${r.best}/${r.total}`:'📖 Neu';return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📖'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)} · ${esc(l.d||'')}</span></button>`}).join('')}</div>`;
 }
 const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-top">${serHTML()}${mwHTML()}</div><div class="stu-2"><div class="stu-col"><div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}</div><div class="stu-col"><div class="stu-h">📖 Lesezeit</div>${lsListHTML()}</div></div><div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
-// öğretmen cihazında "Ev ödevi" klasörü (öğrencinin gördüğünün aynısı, deneme için)
+// öğretmen cihazında "Ev ödevi" klasörü: sınıf seç → o sınıfa verilen ödevler ve kimin yaptığı.
+// "Öğrenci gibi dene" ile öğrencinin gördüğü ekran (giriş + ödevler) açılır.
+const HWT={cls:'',stu:false,busy:false,init:false,err:'',res:{},at:0};
+const hwtTeacher=()=>!AUTH.secure||AUTH.teacher;
+const hwtDue=a=>hwDueT(a&&a.due);
+const hwtOpenOf=a=>{const d=hwtDue(a);return !d||Date.now()<=d};
+function hwtList(c){  // bu sınıfa verilmiş ödevler: süresi devam edenler önce (son güne göre), sonra bitenler (yeniden eskiye)
+  const ls=hwLinks().map(l=>({l,a:hwAsgOf(l.id,c)})).filter(x=>x.a);
+  const on=ls.filter(x=>hwtOpenOf(x.a)).sort((x,y)=>hwtDue(x.a)-hwtDue(y.a)),off=ls.filter(x=>!hwtOpenOf(x.a)).sort((x,y)=>hwtDue(y.a)-hwtDue(x.a));
+  return on.concat(off);
+}
+async function hwtLoad(force){
+  if(HWT.busy)return;HWT.busy=true;HWT.err='';
+  try{
+    const jobs=[hwAsgLoad()];
+    if(force||!CLASSES.some(c=>(H.roster[c]||[]).length))jobs.push(loadRoster());
+    await Promise.all(jobs);
+    if(HWT.cls)await hwtLoadCls(HWT.cls);
+    HWT.init=true;HWT.at=Date.now();
+  }catch(e){HWT.err='Veriler alınamadı ('+(e&&e.message||e)+'). İnterneti kontrol et.'}
+  HWT.busy=false;if(MODE==='home'&&LIB.open==='odev')render();
+}
+async function hwtLoadCls(c){
+  const o={};
+  await Promise.all(hwtList(c).map(async x=>{try{const r=await FBX.get('hw/res/'+x.l.id+'/'+c);o[x.l.id]=r&&typeof r==='object'?r:{}}catch(e){o[x.l.id]=null}}));
+  HWT.res[c]=o;
+}
+function hwtRows(c,id,a){  // sınıf listesindeki her öğrenci + listede olmayıp ödevi yapan numaralar
+  const res=(HWT.res[c]||{})[id]||{},due=hwtDue(a);
+  const list=(H.roster[c]||[]).filter(x=>!isTestName(x.n)).map(x=>({no:hwNo(x.no),n:x.n}));
+  const seen=new Set(list.map(x=>x.no));
+  Object.keys(res).forEach(no=>{if(!seen.has(no)){seen.add(no);list.push({no,n:''})}});
+  return list.map(x=>{
+    const m=res[x.no];
+    const rec=m&&typeof m==='object'?Object.values(m).filter(v=>v&&typeof v==='object'&&v.total).sort((p,q)=>(q.ts||0)-(p.ts||0))[0]:null;
+    return Object.assign(x,{rec,late:!!(rec&&due&&rec.first>due)});
+  }).sort((p,q)=>(+p.no||0)-(+q.no||0));
+}
+function hwtLeft(a){
+  const d=hwtDue(a);if(!d)return '';
+  const t=new Date();t.setHours(0,0,0,0);
+  const n=Math.round((new Date(a.due+'T00:00:00').getTime()-t.getTime())/864e5);
+  return d<Date.now()?'Süresi doldu':n<=0?'Bugün son gün':n===1?'Yarın son gün':n+' gün kaldı';
+}
+function hwtCardHTML(c,x){
+  const {l,a}=x,open=hwtOpenOf(a),loaded=HWT.res[c]&&(l.id in HWT.res[c]);
+  const head=`<div class="hwt-ch"><span class="hwt-e">${l.e||'📝'}</span><div class="hwt-ct"><b>${esc(l.n)}</b><span>${esc(l.d||'')}</span></div>
+    <span class="hwt-due${open?'':' off'}">📅 ${esc(hwDmy(a.due))}<small>${esc(hwtLeft(a))}</small></span></div>`;
+  if(!loaded)return `<div class="hwt-card">${head}<div class="hwt-k">${HWT.busy?'Yükleniyor…':'Sonuçlar alınamadı.'}</div></div>`;
+  if(HWT.res[c][l.id]===null)return `<div class="hwt-card">${head}<div class="hwt-k">Sonuçlar alınamadı. 🔄 Yenile'ye bas.</div></div>`;
+  const rows=hwtRows(c,l.id,a),done=rows.filter(r=>r.rec),miss=rows.filter(r=>!r.rec),N=rows.length,pc=N?Math.round(done.length/N*100):0;
+  const who=r=>`<span class="hwt-no">${esc(r.no||'?')}</span><span class="hwt-nm">${esc(r.n||'(listede yok)')}</span>`;
+  const dl=done.map(r=>{const p=r.rec.total?Math.round(r.rec.best/r.rec.total*100):0;
+    return `<li>${who(r)}<span class="hwt-sc" style="color:${rpCol(p)}">${r.rec.best}/${r.rec.total}</span>${r.late?'<span class="hwt-late">⏰ Geç</span>':''}${r.rec.n>1?`<span class="hwt-try">${r.rec.n}×</span>`:''}</li>`}).join('');
+  const ml=miss.map(r=>`<li>${who(r)}</li>`).join('');
+  return `<details class="hwt-card"${open?' open':''}><summary>${head}
+    <div class="hwt-pr"><span class="hwt-bar"><i style="width:${pc}%"></i></span><b>${done.length} / ${N}</b> yaptı${done.some(r=>r.late)?` · ${done.filter(r=>r.late).length} geç`:''}</div></summary>
+    <div class="hwt-2">
+      <div class="hwt-col ok"><div class="hwt-h">✅ Yaptı (${done.length})</div>${dl?`<ul>${dl}</ul>`:'<div class="hwt-k">Henüz kimse yapmadı.</div>'}</div>
+      <div class="hwt-col no"><div class="hwt-h">❌ Yapmadı (${miss.length})</div>${ml?`<ul>${ml}</ul>`:'<div class="hwt-k">Herkes yaptı 🎉</div>'}</div>
+    </div></details>`;
+}
+function hwtHTML(){
+  if(!HWT.init&&!HWT.busy)setTimeout(()=>hwtLoad(false),0);
+  const top=`<div class="hwt-bar0"><button class="btn ghost" data-a="hwtrf"${HWT.busy?' disabled':''}>${HWT.busy?'⏳ Yükleniyor…':'🔄 Yenile'}</button><button class="btn ghost" data-a="hwtstu">👀 Öğrenci gibi dene</button></div>`;
+  const err=HWT.err?`<div class="tp-m">${esc(HWT.err)}</div>`:'';
+  if(!HWT.cls){
+    const withList=CLASSES.filter(c=>(H.roster[c]||[]).length),cls=withList.length?withList:CLASSES;
+    const chip=c=>{const ls=HWT.init?hwtList(c):[],on=ls.filter(x=>hwtOpenOf(x.a)).length;
+      return `<button class="hwt-cls${on?' on':''}" data-a="hwtcls" data-c="${c}"><b>${c}</b><span>${!HWT.init?'…':ls.length?(on?on+' güncel ödev':'güncel ödev yok')+(ls.length>on?' · '+(ls.length-on)+' eski':''):'ödev yok'}</span></button>`};
+    return `${top}${err}<div class="hwt-l">Sınıfı seç</div>${['5','6','7'].map(n=>{const g=cls.filter(c=>c[0]===n);return g.length?`<div class="hwt-row">${g.map(chip).join('')}</div>`:''}).join('')}
+      <div class="hwt-k">Ödev vermek için bir konuyu aç, açılış ekranındaki <b>📚 Ev ödevi</b> düğmesine bas.</div>`;
+  }
+  const c=HWT.cls,ls=HWT.init?hwtList(c):[];
+  const body=!HWT.init?'<div class="hwt-k">Yükleniyor…</div>':ls.length?ls.map(x=>hwtCardHTML(c,x)).join(''):
+    `<div class="fo-empty"><div class="fo-ei">📭</div><div class="fo-et">${esc(c)} sınıfına henüz ödev verilmedi</div><div class="fo-es">Bir konuyu açıp 📚 Ev ödevi düğmesinden verebilirsin.</div></div>`;
+  return `${top}${err}<div class="hwt-l"><button class="btn ghost" data-a="hwtback">← Sınıflar</button> <b class="hwt-cn">${esc(c)}</b> · Ev ödevleri${HWT.at?` <small>(güncellendi ${esc(hwFmt(HWT.at).slice(11))})</small>`:''}</div>${(H.roster[c]||[]).length?'':'<div class="hwt-k">Bu sınıfın öğrenci listesi yok: yalnızca ödevi yapanların numaraları görünür.</div>'}<div class="hwt-list">${body}</div>`;
+}
 function hwHTML(){
-  const f=folderOf('odev');
-  return `<div class="fo-page stu"><div class="fo-head"><button class="btn ghost" data-a="lback">← Geri</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}</div><span class="fo-sp"></span></div>${hwBodyHTML()}</div>`;
+  const f=folderOf('odev'),t=hwtTeacher()&&!HWT.stu;
+  return `<div class="fo-page stu"><div class="fo-head"><button class="btn ghost" data-a="${HWT.stu?'hwtstu':'lback'}">← ${HWT.stu?'Öğretmen görünümü':'Geri'}</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}${HWT.stu?' · öğrenci görünümü':''}</div><span class="fo-sp"></span></div>${t?hwtHTML():hwBodyHTML()}</div>`;
 }
 // öğrencinin ana sayfası: giriş → ev ödevi + kendi raporu (quiz klasörleri yok)
 function stuHTML(){
@@ -9177,6 +9272,10 @@ function act(a,el,ev){
     case'mwnext':mwNextQ();break;
     case'mwsay':if(MWO&&MWO.cur)mwSay(MWO.cur.say);break;
     case'sercx':{const o=document.getElementById('serc');if(o)o.remove();break}
+    case'hwtcls':HWT.cls=d.c;render();if(!HWT.busy){HWT.busy=true;hwtLoadCls(d.c).catch(()=>{}).then(()=>{HWT.busy=false;HWT.at=Date.now();render()})}break;
+    case'hwtback':HWT.cls='';render();break;
+    case'hwtrf':hwtLoad(true);render();break;
+    case'hwtstu':HWT.stu=!HWT.stu;render();break;
     case'hwasg':if(H.quiz&&H.quiz.hw)hwAsgOpen(H.quiz.hw);break;
     case'hwaclose':hwAsgClose();break;
     case'hwacls':{const v=HWA.ov;if(!v||v.busy)break;v.sel.has(d.c)?v.sel.delete(d.c):v.sel.add(d.c);v.msg='';hwAsgDraw();break}
@@ -9296,8 +9395,8 @@ function act(a,el,ev){
     case'tlogin':{const em=teacherEmail(($('#te')||{}).value),pwv=($('#tpw')||{}).value||'';if(!em||!pwv){TPN.msg='Kullanıcı adını ve şifreyi yaz.';render();break}
       TPN.msg='Giriş yapılıyor…';render();
       AUTH.login(em,pwv).then(()=>{TPN.on=false;TPN.msg='';LIB.open='';LIB.qd=null;LIB.ms=null;render();return loadRoster()}).then(()=>{if(TPN.on)render()}).catch(e=>{const m=String(e&&e.message||e);TPN.msg=/INVALID|NOT_FOUND|PASSWORD|CREDENTIAL/.test(m)?'Kullanıcı adı ya da şifre yanlış.':(/TOO_MANY/.test(m)?'Çok fazla deneme yapıldı, biraz bekle.':'Giriş yapılamadı: '+m);render()});break}
-    case'tlogout':{AUTH.logout().then(()=>{H.roster={};TPN.on=false;TPN.msg='';LIB.open='';LIB.qd=null;LIB.ms=null;render()});break}
-    case'hout':{if(Date.now()-TPN.armOut<4000){TPN.armOut=0;AUTH.logout().then(()=>{H.roster={};TPN.on=false;TPN.msg='';LIB.open='';LIB.qd=null;LIB.ms=null;render()})}else{TPN.armOut=Date.now();render();setTimeout(()=>{if(MODE==='home'&&!TPN.on)render()},4100)}break}
+    case'tlogout':{AUTH.logout().then(()=>{H.roster={};Object.assign(HWT,{cls:'',stu:false,init:false,res:{},at:0});TPN.on=false;TPN.msg='';LIB.open='';LIB.qd=null;LIB.ms=null;render()});break}
+    case'hout':{if(Date.now()-TPN.armOut<4000){TPN.armOut=0;AUTH.logout().then(()=>{H.roster={};Object.assign(HWT,{cls:'',stu:false,init:false,res:{},at:0});TPN.on=false;TPN.msg='';LIB.open='';LIB.qd=null;LIB.ms=null;render()})}else{TPN.armOut=Date.now();render();setTimeout(()=>{if(MODE==='home'&&!TPN.on)render()},4100)}break}
     case'tcls':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;TPN.cls=d.c;render();break}
     case'tsave':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;const o={};CLASSES.forEach(c=>{const arr=TPN.draft[c]!=null?parseRoster(TPN.draft[c]):(H.roster[c]||[]);if(arr.length)o[c]=arr});
       TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;hwPublish(o).catch(()=>{});TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}

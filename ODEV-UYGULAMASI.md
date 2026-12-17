@@ -30,3 +30,9 @@ parent.postMessage({hq:'hw-done', score:8, total:10, wrong:['die Jacke','der Hut
 Panelde **4 · Ev ödevi** bölümünden: öğrenci listesi ya da şifre değişince **Öğrenci girişini ve raporları güncelle**
 (öğrenci raporları her canlı oyunun sonunda kendiliğinden de güncellenir),
 sonra ödevi seçip **Sonuçları göster** (yapan/yapmayan) ya da **Excel** (tam tablo).
+
+## 4) Sınıf sınıf takip (öğretmen cihazı)
+Ana sayfadaki **📚 Ev ödevi** klasörü öğretmen girişiyle açılınca sınıf düğmeleri çıkar (yanında güncel ödev sayısı).
+Sınıfa basınca o sınıfa verilen ödevler listelenir: süresi devam edenler üstte (açık), süresi bitenler altta (kapalı, dokununca açılır).
+Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme sayısı) ve **❌ Yapmadı** listeleri vardır.
+**🔄 Yenile** verileri yeniden çeker, **👀 Öğrenci gibi dene** öğrencinin gördüğü ekranı açar.
