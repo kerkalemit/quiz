@@ -1,10 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<defs><clipPath id="r"><rect width="64" height="64" rx="13"/></clipPath></defs>
-<g clip-path="url(#r)"><rect width="64" height="22" fill="#000"/><rect y="21.3" width="64" height="21.4" fill="#DD0000"/><rect y="42.6" width="64" height="21.4" fill="#FFCE00"/></g>
-<g fill="#1a1a1a" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round">
-<rect x="8" y="11" width="7" height="42"/><rect x="23" y="11" width="7" height="42"/><rect x="8" y="28.5" width="22" height="7"/>
-<rect x="34" y="11" width="7" height="42"/><rect x="49" y="11" width="7" height="42"/><rect x="34" y="28.5" width="22" height="7"/></g>
-<g fill="#fff">
-<rect x="8" y="11" width="7" height="42"/><rect x="23" y="11" width="7" height="42"/><rect x="8" y="28.5" width="22" height="7"/>
-<rect x="34" y="11" width="7" height="42"/><rect x="49" y="11" width="7" height="42"/><rect x="34" y="28.5" width="22" height="7"/></g>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset="0.5" stop-color="#d1349f"/><stop offset="1" stop-color="#6a2fc0"/></linearGradient>
+<clipPath id="hh">
+<rect x="6" y="11" width="7.5" height="42"/><rect x="20.5" y="11" width="7.5" height="42"/><rect x="6" y="28.25" width="22" height="7.5"/>
+<rect x="36" y="11" width="7.5" height="42"/><rect x="50.5" y="11" width="7.5" height="42"/><rect x="36" y="28.25" width="22" height="7.5"/>
+</clipPath>
+</defs>
+<rect width="64" height="64" rx="13" fill="url(#bg)"/>
+<g fill="#fff" stroke="#fff" stroke-width="4.5" stroke-linejoin="round">
+<rect x="6" y="11" width="7.5" height="42"/><rect x="20.5" y="11" width="7.5" height="42"/><rect x="6" y="28.25" width="22" height="7.5"/>
+<rect x="36" y="11" width="7.5" height="42"/><rect x="50.5" y="11" width="7.5" height="42"/><rect x="36" y="28.25" width="22" height="7.5"/>
+</g>
+<g clip-path="url(#hh)">
+<rect x="0" y="11" width="64" height="14" fill="#000"/>
+<rect x="0" y="25" width="64" height="14" fill="#DD0000"/>
+<rect x="0" y="39" width="64" height="14" fill="#FFCE00"/>
+</g>
 </svg>
