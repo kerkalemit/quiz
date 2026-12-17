@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesezeit · Annas Geburtstag</title>
+<link rel="stylesheet" href="lesen.css?v=2">
+</head><body><div class="wrap" id="app"></div>
+<script>
+// Lesezeit: Annas Geburtstag (⭐ Start: çok kolay, kısa cümleler). Kelimeye dokununca Türkçesi, sesli okuma, sonra 8 soru.
+const TITLE="Annas Geburtstag";
+const TEXT=[
+ "Heute ist Samstag.",
+ "Anna hat Geburtstag.",
+ "Sie ist elf Jahre alt.",
+ "Mama backt einen Kuchen.",
+ "Der Kuchen ist rot und weiß.",
+ "Papa hat ein Geschenk für Anna.",
+ "Das Geschenk ist sehr groß.",
+ "Was ist das? Eine Gitarre!",
+ "Anna singt und spielt Gitarre.",
+ "Alle essen Kuchen. Lecker!"
+];
+// [tür, soru, doğru cevap, [yanlış cevaplar], metindeki ilgili cümlenin sırası]
+const TEST=[
+ ["a", "Wer hat Geburtstag?", "Anna.", ["Mama.", "Papa."], 1],
+ ["a", "Wie alt ist Anna?", "Sie ist elf Jahre alt.", ["Sie ist acht Jahre alt.", "Sie ist zehn Jahre alt."], 2],
+ ["a", "Was backt Mama?", "Einen Kuchen.", ["Eine Pizza.", "Brot."], 3],
+ ["a", "Welche Farbe hat der Kuchen?", "Rot und weiß.", ["Blau und grün.", "Schwarz."], 4],
+ ["a", "Was ist das Geschenk?", "Eine Gitarre.", ["Ein Ball.", "Ein Hund."], 7],
+ ["rf", "Heute ist Montag.", false, null, 0],
+ ["rf", "Das Geschenk ist klein.", false, null, 6],
+ ["rf", "Anna singt.", true, null, 8]
+];
+// Sözlük: kelime → [Türkçesi, temel biçim (isteğe bağlı), fiil mi]
+const G={
+ "der":["belirli artikel"],
+ "die":["belirli artikel"],
+ "das":["belirli artikel"],
+ "den":["belirli artikel"],
+ "dem":["belirli artikel"],
+ "ist":["-dir, -dır", "sein: olmak", 1],
+ "und":["ve"],
+ "hat":["var (onun …)", "haben: sahip olmak", 1],
+ "wie":["nasıl · ne kadar (wie alt: kaç yaşında)"],
+ "was":["ne"],
+ "wer":["kim"],
+ "wo":["nerede"],
+ "welche":["hangi"],
+ "farbe":["renk", "die Farbe: renk"],
+ "heißt":["adı …", "heißen: adı … olmak", 1],
+ "alt":["yaşlı · yaşında (zehn Jahre alt: on yaşında)"],
+ "jahre":["yıllar, yaş", "das Jahr: yıl"],
+ "groß":["büyük"],
+ "klein":["küçük"],
+ "ein":["bir"],
+ "eine":["bir"],
+ "einen":["bir"],
+ "oh":["ah! oo!"],
+ "sie":["o (kız)"],
+ "er":["o (erkek)"],
+ "es":["o"],
+ "mit":["ile"],
+ "im":["-de, içinde (im Bett: yatakta)"],
+ "heute":["bugün"],
+ "samstag":["cumartesi"],
+ "montag":["pazartesi"],
+ "anna":["Anna (bir kız ismi)"],
+ "geburtstag":["doğum günü", "der Geburtstag: doğum günü"],
+ "elf":["on bir"],
+ "mama":["anne"],
+ "papa":["baba"],
+ "backt":["pişiriyor (fırında)", "backen: fırında pişirmek", 1],
+ "kuchen":["pasta, kek", "der Kuchen: pasta"],
+ "rot":["kırmızı"],
+ "weiß":["beyaz"],
+ "geschenk":["hediye", "das Geschenk: hediye"],
+ "für":["için"],
+ "sehr":["çok"],
+ "gitarre":["gitar", "die Gitarre: gitar"],
+ "singt":["şarkı söylüyor", "singen: şarkı söylemek", 1],
+ "spielt":["çalıyor, oynuyor", "spielen: oynamak, çalmak", 1],
+ "alle":["herkes, hepsi"],
+ "essen":["yiyorlar", "essen: yemek", 1],
+ "lecker":["lezzetli!"]
+};
+</script>
+<script src="lesen.js?v=3"></script>
+</body></html>

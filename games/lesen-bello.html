@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesezeit · Bello und die Wurst</title>
+<link rel="stylesheet" href="lesen.css?v=2">
+</head><body><div class="wrap" id="app"></div>
+<script>
+// Lesezeit: Bello und die Wurst (⭐ Start: çok kolay, kısa cümleler). Kelimeye dokununca Türkçesi, sesli okuma, sonra 8 soru.
+const TITLE="Bello und die Wurst";
+const TEXT=[
+ "Hallo! Ich bin Tim.",
+ "Ich bin zehn Jahre alt.",
+ "Das ist mein Hund.",
+ "Er heißt Bello.",
+ "Bello ist klein und braun.",
+ "Bello spielt gern mit dem Ball.",
+ "Er mag auch Wurst.",
+ "Oh nein! Wo ist meine Wurst?",
+ "Bello hat die Wurst!",
+ "Ich lache. Bello ist so lustig!"
+];
+// [tür, soru, doğru cevap, [yanlış cevaplar], metindeki ilgili cümlenin sırası]
+const TEST=[
+ ["a", "Wie heißt der Junge?", "Er heißt Tim.", ["Er heißt Bello.", "Er heißt Max."], 0],
+ ["a", "Wie alt ist Tim?", "Er ist zehn Jahre alt.", ["Er ist fünf Jahre alt.", "Er ist zwölf Jahre alt."], 1],
+ ["a", "Wie heißt der Hund?", "Er heißt Bello.", ["Er heißt Tim.", "Er heißt Rex."], 3],
+ ["a", "Welche Farbe hat Bello?", "Braun.", ["Weiß.", "Schwarz."], 4],
+ ["a", "Wer hat die Wurst?", "Bello.", ["Tim.", "Mama."], 8],
+ ["rf", "Bello ist groß.", false, null, 4],
+ ["rf", "Bello spielt gern mit dem Ball.", true, null, 5],
+ ["rf", "Tim ist traurig.", false, null, 9]
+];
+// Sözlük: kelime → [Türkçesi, temel biçim (isteğe bağlı), fiil mi]
+const G={
+ "der":["belirli artikel"],
+ "die":["belirli artikel"],
+ "das":["belirli artikel"],
+ "den":["belirli artikel"],
+ "dem":["belirli artikel"],
+ "ist":["-dir, -dır", "sein: olmak", 1],
+ "und":["ve"],
+ "hat":["var (onun …)", "haben: sahip olmak", 1],
+ "wie":["nasıl · ne kadar (wie alt: kaç yaşında)"],
+ "was":["ne"],
+ "wer":["kim"],
+ "wo":["nerede"],
+ "welche":["hangi"],
+ "farbe":["renk", "die Farbe: renk"],
+ "heißt":["adı …", "heißen: adı … olmak", 1],
+ "alt":["yaşlı · yaşında (zehn Jahre alt: on yaşında)"],
+ "jahre":["yıllar, yaş", "das Jahr: yıl"],
+ "groß":["büyük"],
+ "klein":["küçük"],
+ "ein":["bir"],
+ "eine":["bir"],
+ "einen":["bir"],
+ "oh":["ah! oo!"],
+ "sie":["o (kız)"],
+ "er":["o (erkek)"],
+ "es":["o"],
+ "mit":["ile"],
+ "im":["-de, içinde (im Bett: yatakta)"],
+ "hallo":["merhaba"],
+ "ich":["ben"],
+ "bin":["-im (ich bin: ben …-im)", "sein: olmak", 1],
+ "tim":["Tim (bir erkek ismi)"],
+ "zehn":["on"],
+ "mein":["benim"],
+ "meine":["benim"],
+ "hund":["köpek", "der Hund: köpek"],
+ "bello":["Bello (köpeğin adı)"],
+ "braun":["kahverengi"],
+ "spielt":["oynuyor", "spielen: oynamak", 1],
+ "gern":["severek (spielt gern: oynamayı sever)"],
+ "ball":["top", "der Ball: top"],
+ "mag":["seviyor", "mögen: sevmek", 1],
+ "auch":["de, da (ayrıca)"],
+ "wurst":["sosis, sucuk", "die Wurst: sosis"],
+ "nein":["hayır"],
+ "lache":["gülüyorum", "lachen: gülmek", 1],
+ "so":["çok, öyle"],
+ "lustig":["komik, eğlenceli"],
+ "junge":["erkek çocuk", "der Junge: erkek çocuk"],
+ "traurig":["üzgün"]
+};
+</script>
+<script src="lesen.js?v=3"></script>
+</body></html>

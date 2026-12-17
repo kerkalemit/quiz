@@ -105,7 +105,7 @@ function qView(){
 }
 function endView(){
   A.classList.remove('wide');
-  const pc=Math.round(S.score/TEST.length*100),st=pc>=90?'⭐⭐⭐':pc>=70?'⭐⭐':pc>=50?'⭐':'';
+  const pc=Math.round(S.score/TEST.length*100),st=pc>=90?'⭐⭐⭐':pc>=70?'⭐⭐':pc>=50?'⭐':'💪';
   A.innerHTML=`<div class="card res"><h1>${pc>=70?'Super gemacht! 🎉':'Gut gemacht! Lies noch einmal. 💪'}</h1><div class="sc">${S.score} / ${TEST.length}</div><div style="font-size:1.8rem">${st}</div>
   <div class="note">Sonucun kaydedildi.</div>
   ${S.wrong.length?`<div class="wl"><b>Noch einmal ansehen:</b>${S.wrong.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`:''}

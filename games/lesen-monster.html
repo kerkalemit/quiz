@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesezeit · Ein Monster im Schrank?</title>
+<link rel="stylesheet" href="lesen.css?v=2">
+</head><body><div class="wrap" id="app"></div>
+<script>
+// Lesezeit: Ein Monster im Schrank? (⭐ Start: çok kolay, kısa cümleler). Kelimeye dokununca Türkçesi, sesli okuma, sonra 8 soru.
+const TITLE="Ein Monster im Schrank?";
+const TEXT=[
+ "Es ist Nacht.",
+ "Max ist im Bett.",
+ "Er hört etwas: „Tock, tock, tock!“",
+ "Max hat Angst.",
+ "Ist das ein Monster im Schrank?",
+ "Max macht den Schrank auf.",
+ "Oh! Das ist kein Monster.",
+ "Das ist Mia, die Katze!",
+ "Mia ist klein und schwarz.",
+ "Max lacht: „Gute Nacht, Mia!“"
+];
+// [tür, soru, doğru cevap, [yanlış cevaplar], metindeki ilgili cümlenin sırası]
+const TEST=[
+ ["a", "Wo ist Max?", "Im Bett.", ["In der Schule.", "Im Garten."], 1],
+ ["a", "Was hört Max?", "„Tock, tock, tock!“", ["„Miau, miau!“", "„Wau, wau!“"], 2],
+ ["a", "Was ist im Schrank?", "Eine Katze.", ["Ein Monster.", "Ein Hund."], 7],
+ ["a", "Wie heißt die Katze?", "Mia.", ["Max.", "Bello."], 7],
+ ["a", "Welche Farbe hat Mia?", "Schwarz.", ["Weiß.", "Braun."], 8],
+ ["rf", "Es ist Tag.", false, null, 0],
+ ["rf", "Max hat Angst.", true, null, 3],
+ ["rf", "Mia ist groß.", false, null, 8]
+];
+// Sözlük: kelime → [Türkçesi, temel biçim (isteğe bağlı), fiil mi]
+const G={
+ "der":["belirli artikel"],
+ "die":["belirli artikel"],
+ "das":["belirli artikel"],
+ "den":["belirli artikel"],
+ "dem":["belirli artikel"],
+ "ist":["-dir, -dır", "sein: olmak", 1],
+ "und":["ve"],
+ "hat":["var (onun …)", "haben: sahip olmak", 1],
+ "wie":["nasıl · ne kadar (wie alt: kaç yaşında)"],
+ "was":["ne"],
+ "wer":["kim"],
+ "wo":["nerede"],
+ "welche":["hangi"],
+ "farbe":["renk", "die Farbe: renk"],
+ "heißt":["adı …", "heißen: adı … olmak", 1],
+ "alt":["yaşlı · yaşında (zehn Jahre alt: on yaşında)"],
+ "jahre":["yıllar, yaş", "das Jahr: yıl"],
+ "groß":["büyük"],
+ "klein":["küçük"],
+ "ein":["bir"],
+ "eine":["bir"],
+ "einen":["bir"],
+ "oh":["ah! oo!"],
+ "sie":["o (kız)"],
+ "er":["o (erkek)"],
+ "es":["o"],
+ "mit":["ile"],
+ "im":["-de, içinde (im Bett: yatakta)"],
+ "nacht":["gece (Gute Nacht: iyi geceler)"],
+ "tag":["gündüz, gün"],
+ "max":["Max (bir erkek ismi)"],
+ "bett":["yatak", "das Bett: yatak"],
+ "hört":["duyuyor", "hören: duymak", 1],
+ "etwas":["bir şey"],
+ "tock":["tak (bir ses)"],
+ "angst":["korku (Angst haben: korkmak)", "die Angst: korku"],
+ "monster":["canavar", "das Monster: canavar"],
+ "schrank":["dolap", "der Schrank: dolap"],
+ "macht":["açıyor (macht … auf)", "aufmachen: açmak", 1],
+ "auf":["açık (macht … auf: açıyor)"],
+ "kein":["… değil, hiç (kein Monster: canavar değil)"],
+ "mia":["Mia (kedinin adı)"],
+ "katze":["kedi", "die Katze: kedi"],
+ "schwarz":["siyah"],
+ "lacht":["gülüyor", "lachen: gülmek", 1],
+ "gute":["iyi (Gute Nacht: iyi geceler)"]
+};
+</script>
+<script src="lesen.js?v=3"></script>
+</body></html>
