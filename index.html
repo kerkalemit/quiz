@@ -652,16 +652,25 @@ html.bgi .brand{padding:.55rem 1.8rem .55rem .8rem;border-radius:99px}
 .stu-top{width:100%;max-width:80rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem;align-items:stretch}
 .sx{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1.6rem;padding:1.1rem 1.3rem;box-shadow:0 .4rem 0 #0007,0 1rem 2.4rem #0009;color:#fff;display:flex;flex-direction:column;gap:.6rem;min-width:0}
 .sx-h{font-weight:900;font-size:1.35rem}
-.ser{flex-direction:row;align-items:center;gap:1.1rem}
-.ser-f{flex:none;width:5rem;height:6.25rem}.ser-f svg{width:100%;height:100%;overflow:visible;display:block}
-.ser-f.on .fl{transform-origin:50% 96%;animation:mwflick 1.7s ease-in-out infinite}
-@keyframes mwflick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.96,1.05) skewX(-2deg)}65%{transform:scale(1.03,.97) skewX(2deg)}}
-.ser-f.on{filter:drop-shadow(0 0 .8rem #fb923c66)}
-.ser-i{display:flex;flex-direction:column;gap:.35rem;min-width:0;flex:1}
-.ser-n{font-size:2.6rem;font-weight:900;line-height:1}.ser-n small{font-size:1.05rem;font-weight:800;opacity:.85;margin-left:.4rem}
-.ser-s{font-size:.95rem;opacity:.92}.ser-s .ok{color:#86efac;font-weight:900}
-.ser-lad{display:flex;gap:.35rem;align-items:flex-end}.ser-lad i{width:1.45rem;height:1.8rem;display:block}.ser-lad i.off{opacity:.25;filter:grayscale(1)}
-.ser-nx{font-size:.88rem;opacity:.85}
+.ser{flex-direction:row;align-items:center;gap:1.2rem;justify-content:center}
+.ser-f{flex:none;width:6rem;height:7.5rem;position:relative}.ser-f svg{width:100%;height:100%;overflow:visible;display:block}
+.ser-f.on .fl{transform-origin:50% 96%;animation:mwflick 1.4s ease-in-out infinite}
+.ser-f.on{filter:drop-shadow(0 0 1rem var(--fa,#fb923c));animation:mwglow 2.2s ease-in-out infinite}
+.ser-f.off .fl{transform-origin:50% 96%;animation:mwidle 2.8s ease-in-out infinite}
+@keyframes mwflick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.95,1.07) skewX(-3deg)}55%{transform:scale(1.04,.96) skewX(2deg)}80%{transform:scale(.98,1.04) skewX(-1deg)}}
+@keyframes mwglow{0%,100%{filter:drop-shadow(0 0 .6rem var(--fa,#fb923c))}50%{filter:drop-shadow(0 0 1.6rem var(--fb,#fde047))}}
+@keyframes mwidle{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+.ser-f .sp{position:absolute;bottom:35%;left:50%;width:.5rem;height:.5rem;border-radius:50%;background:var(--fb,#fde047);box-shadow:0 0 .5rem var(--fa,#fb923c);opacity:0;animation:mwspark 1.8s ease-out infinite}
+.ser-f .sp:nth-of-type(2){left:35%;animation-delay:.6s;width:.35rem;height:.35rem}.ser-f .sp:nth-of-type(3){left:64%;animation-delay:1.2s;width:.4rem;height:.4rem}
+@keyframes mwspark{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(.6rem,-5.5rem);opacity:0}}
+.ser-i{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.ser-n{display:flex;align-items:center;gap:.5rem;line-height:1}.ser-n b{font-size:4rem;font-weight:900}
+.ser.lit .ser-n b{color:var(--fb,#fde047);text-shadow:0 0 1.2rem var(--fa,#fb923c);animation:mwpop .5s ease-out}
+.ser-n small{font-size:1.05rem;font-weight:800;opacity:.85;line-height:1.15}
+.ser-s{font-size:1.05rem;font-weight:800;opacity:.9}.ser.lit .ser-s{color:#86efac;opacity:1}
+.ser-lad{display:flex;gap:.35rem;align-items:flex-end}.ser-lad i{width:1.45rem;height:1.8rem;display:block;transition:transform .2s}.ser-lad i.off{opacity:.25;filter:grayscale(1)}
+.ser-lad i.cur{transform:scale(1.35);animation:mwbob 1.4s ease-in-out infinite}
+@keyframes mwbob{0%,100%{transform:scale(1.35) translateY(0)}50%{transform:scale(1.35) translateY(-.2rem)}}
 .mw-st{display:flex;flex-wrap:wrap;gap:.4rem}.mw-st span{background:#ffffff1c;border-radius:99rem;padding:.25rem .75rem;font-weight:800;font-size:.95rem}
 .mw-st span.due{background:#b45309}.mw-st span.ok{background:#166534}
 .sx .mw-go{align-self:flex-start;font-size:1.25rem}
@@ -708,7 +717,7 @@ html.bgi .brand{padding:.55rem 1.8rem .55rem .8rem;border-radius:99px}
 .serc-b{background:#1e1b4b;color:#fff;border:.15rem solid #ffffff38;border-radius:1.6rem;padding:1.4rem 1.8rem;text-align:center;max-width:24rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:mwpop .35s ease-out}
 .serc-b .ser-f{width:7rem;height:8.75rem}.serc-t{font-size:1.9rem;font-weight:900}.serc-s{opacity:.9;font-size:1.05rem}
 @keyframes mwpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.ser-f.on .fl,.serc-b{animation:none}}
+@media (prefers-reduced-motion:reduce){.ser-f .fl,.ser-f.on,.ser-f .sp,.serc-b,.ser-lad i.cur,.ser.lit .ser-n b{animation:none}}
 #toast{z-index:10002}.cf{z-index:10003}
 </style></head>
 <body><div id="app"></div>
@@ -7632,13 +7641,12 @@ function serCel(x){
   if(hwVisible())render();
 }
 function serHTML(){
-  if(!SER.loaded)return `<div class="sx ser"><div class="ser-f">${serFlame(-1,false)}</div><div class="ser-i"><div class="sx-h">🔥 Deine Serie</div><div class="ser-s">Yükleniyor…</div></div></div>`;
-  const s=serNow(),nx=SER_LV[s.lv+1];
-  const st=SER.err?'Bağlanılamadı. Sayfayı yenile.':s.lit?'<span class="ok">✅ Heute geschafft!</span>':s.cur?'⏳ Heute noch nicht. Bugün bir çalışma bitir, alevin sönmesin!':'Bir çalışma bitir (Meine Wörter, ödev ya da okuma), alevin yansın!';
-  return `<div class="sx ser"><div class="ser-f${s.lit?' on':''}">${serFlame(Math.max(0,s.lv),s.lit)}</div><div class="ser-i"><div class="sx-h">🔥 Deine Serie</div>
-  <div class="ser-n">${s.cur}<small>${s.cur===1?'Tag':'Tage'} in Folge</small></div><div class="ser-s">${st}</div>
-  <div class="ser-lad">${SER_LV.map((l,i)=>`<i class="${i<=s.lv?'':'off'}" title="${l.d}+: ${l.c}">${serFlame(i,true)}</i>`).join('')}</div>
-  <div class="ser-nx">${nx?`Noch ${mwPl(nx.d-s.cur,'Tag','Tage')} → <b>${nx.c}</b> (${nx.t})`:'🏆 Gold! Höchste Stufe'}${SER.best>1?` · Rekord: ${mwPl(SER.best,'Tag','Tage')}`:''}</div></div></div>`;
+  if(!SER.loaded)return `<div class="sx ser"><div class="ser-f">${serFlame(-1,false)}</div><div class="ser-i"><div class="ser-n">…</div></div></div>`;
+  const s=serNow(),L=SER_LV[Math.max(0,s.lv)];
+  const st=SER.err?'⚠️':s.lit?'✅ Heute geschafft':s.cur?'⏳ Heute noch nicht':'🔥 Heute starten!';
+  return `<div class="sx ser${s.lit?' lit':''}" style="--fa:${L.a};--fb:${L.b}"><div class="ser-f${s.lit?' on':' off'}">${serFlame(Math.max(0,s.lv),s.lit)}${s.lit?'<i class="sp"></i><i class="sp"></i><i class="sp"></i>':''}</div>
+  <div class="ser-i"><div class="ser-n"><b>${s.cur}</b><small>${s.cur===1?'Tag':'Tage'}<br>in Folge</small></div><div class="ser-s">${st}</div>
+  <div class="ser-lad">${SER_LV.map((l,i)=>`<i class="${i<=s.lv?'':'off'}${i===s.lv&&s.lit?' cur':''}" title="${l.d}+ Tage: ${l.c}">${serFlame(i,true)}</i>`).join('')}</div></div></div>`;
 }
 function mwHTML(){
   const h='<div class="sx-h">⭐ Meine Wörter</div>';
