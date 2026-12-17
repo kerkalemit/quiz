@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesezeit · Lenas Samstag auf dem Markt</title>
+<link rel="stylesheet" href="lesen.css?v=1">
+</head><body><div class="wrap" id="app"></div>
+<script>
+// Lesezeit: Lenas Samstag auf dem Markt (A1). Kelimeye dokununca Türkçesi, sesli okuma, sonra 12 soru.
+const TITLE='Lenas Samstag auf dem Markt';
+const TEXT=[
+ 'Heute ist Samstag und die Sonne scheint.',
+ 'Lena steht um acht Uhr auf und frühstückt mit ihrer Familie.',
+ 'Es gibt frische Brötchen mit Butter und Marmelade.',
+ 'Nach dem Frühstück fährt Lena mit ihrem Opa zum Wochenmarkt.',
+ 'Sie fahren mit dem Fahrrad.',
+ 'Auf dem Markt gibt es viel Obst und Gemüse.',
+ 'Lena kauft ein Kilo Äpfel und zwei Gurken.',
+ 'Der Opa kauft frischen Käse und sechs Eier.',
+ 'Am Blumenstand kauft Lena rote Tulpen für ihre Mutter.',
+ 'Die Tulpen kosten fünf Euro.',
+ 'Danach gehen Lena und ihr Opa in die Bäckerei.',
+ 'Dort essen sie zusammen ein Stück Apfelkuchen.',
+ 'Zu Hause schenkt Lena ihrer Mutter die Blumen.',
+ 'Die Mutter freut sich sehr und sagt: „Danke, mein Schatz!“'
+];
+// [tür, soru, doğru cevap, [yanlış cevaplar], metindeki ilgili cümlenin sırası]
+const TEST=[
+ ['a','Ist heute Sonntag?','Nein, heute ist nicht Sonntag, sondern Samstag.',['Ja, heute ist Sonntag.'],0],
+ ['a','Steht Lena um acht Uhr auf?','Ja, Lena steht um acht Uhr auf.',['Nein, Lena steht um zehn Uhr auf.'],1],
+ ['a','Was gibt es zum Frühstück?','Es gibt frische Brötchen mit Butter und Marmelade.',['Es gibt Pizza und Cola.','Es gibt Suppe und Brot.'],2],
+ ['a','Wie fahren Lena und ihr Opa zum Markt?','Sie fahren mit dem Fahrrad.',['Sie fahren mit dem Bus.','Sie fahren mit dem Auto.'],4],
+ ['a','Was kauft Lena auf dem Markt?','Lena kauft ein Kilo Äpfel und zwei Gurken.',['Lena kauft Käse und Eier.'],6],
+ ['a','Kauft der Opa Brot?','Nein, der Opa kauft frischen Käse und sechs Eier.',['Ja, der Opa kauft Brot.'],7],
+ ['a','Wie viel kosten die Tulpen?','Die Tulpen kosten fünf Euro.',['Die Tulpen kosten zehn Euro.','Die Tulpen kosten zwei Euro.'],9],
+ ['a','Was essen Lena und ihr Opa in der Bäckerei?','Sie essen zusammen ein Stück Apfelkuchen.',['Sie essen eine Pizza.'],11],
+ ['rf','Die Sonne scheint.',true,null,0],
+ ['rf','Lena kauft gelbe Tulpen.',false,null,8],
+ ['rf','Die Tulpen sind für die Oma.',false,null,8],
+ ['rf','Die Mutter freut sich sehr.',true,null,13]
+];
+// Sözlük: kelime → [Türkçesi, temel biçim (isteğe bağlı), fiil mi]
+const G={
+ heute:['bugün'],ist:['-dir, -dır','sein: olmak',1],sind:['-dirler','sein: olmak',1],samstag:['cumartesi'],sonntag:['pazar (günü)'],und:['ve'],
+ die:['belirli artikel'],der:['belirli artikel'],dem:['belirli artikel'],den:['belirli artikel'],das:['belirli artikel'],
+ sonne:['güneş'],scheint:['parlıyor','scheinen: parlamak',1],lena:['Lena (bir kız ismi)'],
+ steht:['kalkıyor (steht … auf)','aufstehen: kalkmak',1],auf:['-de, üstünde (auf dem Markt: pazarda) · steht … auf: kalkıyor'],
+ um:['saat … -de (um acht Uhr: saat sekizde)'],acht:['sekiz'],zehn:['on'],uhr:['saat'],
+ frühstückt:['kahvaltı yapıyor','frühstücken: kahvaltı yapmak',1],frühstück:['kahvaltı (zum Frühstück: kahvaltıda)'],
+ mit:['ile (mit dem Fahrrad: bisikletle)'],ihrer:['onun (kız)'],ihrem:['onun (kız)'],ihre:['onun (kız)'],ihr:['onun (kız)'],familie:['aile'],
+ es:['o · es gibt: var'],gibt:['var (es gibt: var)','geben: vermek · es gibt: var',1],frische:['taze'],frischen:['taze'],
+ brötchen:['küçük ekmek, sandviç ekmeği (Almanya\'da kahvaltının vazgeçilmezi)'],butter:['tereyağı'],marmelade:['reçel'],
+ nach:['-den sonra (nach dem Frühstück: kahvaltıdan sonra)'],fährt:['gidiyor (araçla)','fahren: araçla gitmek',1],fahren:['gidiyorlar (araçla)','fahren: araçla gitmek',1],
+ opa:['dede'],oma:['büyükanne, nine'],zum:['-e (zum Markt: pazara)'],wochenmarkt:['semt pazarı (haftada bir kurulan açık pazar)'],markt:['pazar'],
+ sie:['onlar'],fahrrad:['bisiklet'],bus:['otobüs'],auto:['araba'],
+ viel:['çok (wie viel: ne kadar)'],obst:['meyve'],gemüse:['sebze'],kauft:['satın alıyor','kaufen: satın almak',1],
+ ein:['bir'],eine:['bir'],kilo:['kilo'],äpfel:['elmalar','der Apfel: elma'],zwei:['iki'],gurken:['salatalıklar','die Gurke: salatalık'],
+ käse:['peynir'],sechs:['altı'],eier:['yumurtalar','das Ei: yumurta'],brot:['ekmek'],
+ am:['-de (am Blumenstand: çiçek tezgâhında)'],blumenstand:['çiçek tezgâhı'],rote:['kırmızı'],gelbe:['sarı'],tulpen:['laleler','die Tulpe: lale'],
+ für:['için'],mutter:['anne'],kosten:['tutuyor (fiyatı)','kosten: tutmak, … lira/avro olmak',1],fünf:['beş'],euro:['avro (Almanya\'nın parası)'],
+ danach:['ondan sonra'],gehen:['gidiyorlar (yürüyerek)','gehen: gitmek, yürümek',1],in:['-e, içine (in die Bäckerei: fırına)'],
+ bäckerei:['fırın, pastane'],dort:['orada'],essen:['yiyorlar','essen: yemek',1],zusammen:['birlikte'],stück:['parça, dilim'],
+ apfelkuchen:['elmalı kek / elmalı pasta'],pizza:['pizza'],suppe:['çorba'],cola:['kola'],
+ zu:['-e · zu Hause: evde'],hause:['ev (zu Hause: evde)'],schenkt:['hediye ediyor','schenken: hediye etmek',1],blumen:['çiçekler','die Blume: çiçek'],
+ freut:['seviniyor (freut sich)','sich freuen: sevinmek',1],sich:['kendini (sich freuen: sevinmek)'],sehr:['çok'],sagt:['diyor','sagen: demek, söylemek',1],
+ danke:['teşekkürler'],mein:['benim'],schatz:['canım, hazinem (sevgi sözcüğü)'],
+ ja:['evet'],nein:['hayır'],nicht:['değil'],sondern:['… değil, … -dır (bilakis)'],
+ was:['ne'],wie:['nasıl'],wer:['kim'],
+ richtig:['doğru'],falsch:['yanlış']
+};
+</script>
+<script src="lesen.js?v=1"></script>
+</body></html>
