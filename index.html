@@ -4525,6 +4525,7 @@ function render(){
   app.style.overflowY=(MODE==='home'||(MODE==='host'&&LIB.pv&&H.phase==='lobby'))?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
+  try{routeSync()}catch(e){}
   {const pw=$('#tpw');if(pw)pw.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-a="tlogin"]');if(b)b.click()}}}
   if(MODE==='host'&&H.phase==='rev'&&H.q&&!ACTT.has(H.q.t))lbAnim();
   sideSync();
@@ -6988,7 +6989,7 @@ try{GATE.pend=AUTH.secure&&!AUTH.done&&!!localStorage.getItem('hq.auth.t')}catch
 const stuView=()=>AUTH.secure&&!AUTH.teacher;
 const hwVisible=()=>MODE==='home'&&!TPN.on&&(LIB.open==='odev'||stuView());
 // ?ogretmen ile açılırsa (öğretmen kısayolu) ve giriş yapılmamışsa doğrudan öğretmen girişi açılır
-AUTH.ready.then(()=>{const p=GATE.pend;GATE.pend=false;const t=MODE==='home'&&QS.get('ogretmen')!=null&&stuView()&&!TPN.on;if(t){TPN.on=true;TPN.msg='';TPN.draft={}}if((p||t)&&MODE==='home')render()});
+AUTH.ready.then(()=>{const p=GATE.pend;GATE.pend=false;const t=MODE==='home'&&QS.get('ogretmen')!=null&&stuView()&&!TPN.on;if(t){TPN.on=true;TPN.msg='';TPN.draft={}}if((p||t)&&MODE==='home')render();try{routeSync()}catch(e){}});
 const hwNo=s=>String(s==null?'':s).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,6);
 async function hwToken(cls,no,pw){
   const b=new TextEncoder().encode('hq1|'+cls+'|'+hwNo(no)+'|'+String(pw).trim());
@@ -7402,6 +7403,34 @@ function act(a,el,ev){
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;e.preventDefault();act(el.dataset.a,el,e)});
 document.addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
 addEventListener('resize',()=>{if(MODE==='home'||(MODE==='host'&&0))render()});
+// ===== Adres çubuğu ↔ sayfa: herrhercan.com/#5-sinif, #ayarlar … (geri tuşu ve yenileme çalışsın) =====
+const slugTR=t=>String(t||'').toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function folderSlug(id){const f=folderOf(id);if(!f)return '';const me=slugTR(f.n)||id;return f.parent?folderSlug(f.parent)+'/'+me:me}
+function routeOf(){
+  if(MODE!=='home'||GATE.pend||(AUTH.secure&&!AUTH.done))return null;
+  if(TPN.on)return (AUTH.secure&&!AUTH.teacher)?'giris':'ayarlar';
+  if(stuView())return '';
+  return LIB.open?folderSlug(LIB.open):'';
+}
+function applyRoute(h){
+  h=decodeURIComponent(String(h||'').replace(/^#\/?/,''));
+  LIB.pv=null;
+  if(h==='ayarlar'||h==='giris'){TPN.on=true;TPN.msg='';TPN.draft={};LIB.open=null;if(window.FBX)loadRoster().then(()=>{if(TPN.on)render()});return}
+  TPN.on=false;
+  LIB.open=[...FOLDERS,...SUBFOLDERS].map(f=>f.id).find(id=>folderSlug(id)===h)||null;
+}
+let ROUTE_CUR=null;
+const routeUrl=r=>location.pathname+location.search+(r?'#'+r:'');
+function routeSync(){
+  const r=routeOf();if(r===null)return;
+  if(ROUTE_CUR===null){ROUTE_CUR=r;if(location.hash.replace(/^#\/?/,'')!==r)history.replaceState(null,'',routeUrl(r));return}
+  if(r!==ROUTE_CUR){ROUTE_CUR=r;history.pushState(null,'',routeUrl(r))}
+}
+window.addEventListener('popstate',()=>{
+  if(MODE!=='home'){if(ROUTE_CUR!==null)history.pushState(null,'',routeUrl(ROUTE_CUR));return}   // oyun sırasında geri tuşu oyunu bozmasın
+  ROUTE_CUR=location.hash.replace(/^#\/?/,'');applyRoute(location.hash);render();
+});
+if(MODE==='home'&&location.hash)applyRoute(location.hash);
 if(MODE==='play'){
   P.scr='join';if(QS.get('k'))P.code=QS.get('k').replace(/\D/g,'').slice(0,5);
   let last='';try{last=localStorage.getItem('dr6q.last')||''}catch(e){}
