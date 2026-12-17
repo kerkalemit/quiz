@@ -233,6 +233,21 @@ html.host .tp{font-size:1.1rem}
 .srp{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1.1rem;overflow:hidden}
 .srp summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;padding:.9rem 1rem;list-style:none}.srp summary::-webkit-details-marker{display:none}
 .srp-n{font-weight:900;font-size:1.15rem;flex:1 1 12rem}.srp-d{opacity:.7;font-size:.95rem}.srp-s{font-weight:900;background:#b45309;border-radius:99rem;padding:.2rem .8rem}.srp-s.ok{background:#16a34a}
+/* öğrenci/veli raporu */
+.rp{width:100%;max-width:46rem;display:flex;flex-direction:column;gap:.7rem}
+.rp-c{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1.1rem;padding:.8rem 1rem}
+.rp-t{font-weight:900;font-size:1.05rem;margin-bottom:.45rem}.rp-t span{font-weight:600;opacity:.65;font-size:.85rem}
+.rp-m{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.rp-mi{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1rem;padding:.6rem .8rem}.rp-mi span{display:block;font-size:.8rem;opacity:.75}.rp-mi b{font-size:1.7rem;font-weight:900}
+.rp-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
+.rp-r{margin:.45rem 0}.rp-rl{display:flex;justify-content:space-between;gap:.6rem;font-size:.92rem;margin-bottom:.2rem}.rp-rl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rp-rl b{flex:none}
+.rp-b{display:block;height:.55rem;background:#ffffff1f;border-radius:99px;overflow:hidden}.rp-b i{display:block;height:100%;border-radius:99px}
+.rp-chs{display:flex;flex-wrap:wrap;gap:.4rem;line-height:1.3}.rp-ch{display:inline-block;padding:.25rem .7rem;border-radius:.6rem;font-weight:700;font-size:.9rem}.rp-ch small{opacity:.75}
+.rp-der{background:#1e3a8a;color:#bfdbfe}.rp-die{background:#7f1d1d;color:#fecaca}.rp-das{background:#14532d;color:#bbf7d0}.rp-x{background:#ffffff22;color:#fff}
+.rp-bd{background:#4c1d95;color:#ede9fe}.rp-pr{background:#065f46;color:#d1fae5}
+.rp-k{font-size:.8rem;opacity:.7;margin-top:.2rem}.rp-tx{fill:#ffffffaa;font-size:13px}
+.rp-h{width:100%;max-width:46rem;font-weight:800;margin-top:.3rem}.rp-h span{font-weight:600;opacity:.65;font-size:.85rem}
+@media (max-width:700px){.rp-m{grid-template-columns:1fr 1fr}.rp-2{grid-template-columns:minmax(0,1fr)}}
 .srp-w{padding:.2rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem}.srp-wt{font-weight:800;opacity:.8}
 .srp-i{background:#ffffff14;border-radius:.7rem;padding:.5rem .7rem;display:flex;flex-direction:column;gap:.15rem}.srp-i span{font-size:.95rem}.srp-i .bad{color:#fecaca}
 .tp-d{margin-top:.7rem}.tp-d summary{cursor:pointer;opacity:.8;margin-bottom:.5rem}.tp-pre{background:#0006;border-radius:.7rem;padding:.7rem;font-size:.85rem;white-space:pre-wrap;word-break:break-all}
@@ -3765,6 +3780,41 @@ TQ.code='196570';
 const tp=()=>'ogretmen-'+TQ.code;
 // Öğretmen girişi kullanıcı adıyla: "hercan" -> hercan@herrhercan.com (Türkçe harfler sadeleşir). '@' yazılırsa olduğu gibi kullanılır.
 const teacherEmail=v=>{v=String(v||'').trim();if(!v)return '';if(v.includes('@'))return v;const t={'ç':'c','ğ':'g','ı':'i','i̇':'i','ö':'o','ş':'s','ü':'u'};return v.toLocaleLowerCase('tr').replace(/i̇|[çğıöşü]/g,c=>t[c]).replace(/[^a-z0-9._-]/g,'')+'@herrhercan.com'};
+// ---- beceri etiketleri (öğrenci/veli raporu için) ----
+const SK_ORDER=['kelime','artikel','okuma','cumle','yazma','dinleme'];
+const SK_TR={kelime:'Kelime',artikel:'Artikel',okuma:'Okuduğunu anlama',cumle:'Cümle kurma',yazma:'Yazma',dinleme:'Dinleme'};
+const SK_ART=/^(der|die|das)\s/i;
+const skNoLetters=v=>!/[A-Za-zÄÖÜäöüßÇĞİÖŞÜçğıöşü0-9]/.test(String(v||''));
+const skWords=v=>String(v||'').trim().split(/\s+/).filter(Boolean).length;
+// rapor için okunur metin: resim kodları (svg:…), emojiler, tırnaklar ve '→ Bild' ayıklanır
+const rpWord=v=>String(v||'').replace(/svg:\S+/g,' ').replace(/→\s*Bild/g,' ').replace(/[„“"«»↕✔]/g,' ').split(/\s+/).filter(t=>t&&!skNoLetters(t)).join(' ').trim();
+function skillOf(q){
+  if(!q)return '';
+  if(q.sk&&SK_TR[q.sk])return q.sk;              // derste elle verilmişse o geçerli
+  switch(q.t){
+    case'tf':return'okuma';
+    case'order':return'cumle';
+    case'type':case'typec':case'scramble':return'yazma';
+    case'listen':return'dinleme';
+    case'art':return'artikel';
+    case'pin':case'pic':case'mean':case'rev':case'odd':case'slider':return'kelime';
+    case'cloze':{
+      const o=(q.opts||[]).map(x=>String(x&&typeof x==='object'?(x.t!=null?x.t:x.w!=null?x.w:''):x));
+      if(o.length&&o.every(skNoLetters))return'kelime';                       // kelime → resim
+      if(o.length>1&&o.every(x=>SK_ART.test(x))&&new Set(o.map(x=>x.replace(SK_ART,'').trim().toLowerCase())).size===1)return'artikel';
+      if(o.some(x=>/[.?!…]\s*$/.test(x.trim())||skWords(x)>=4))return'okuma';     // cümle seçme
+      return'kelime';
+    }
+  }
+  return '';
+}
+// eski kayıtlarda beceri yoksa türünden ve doğru cevaptan tahmin et
+function rowSkill(r){
+  if(r.length>=15&&SK_TR[r[13]])return r[13];
+  const t=r[4];
+  if(t==='cloze'){const f=String(r[9]||'').trim();return (/[.?!…]$/.test(f)||skWords(f)>=4)?'okuma':'kelime'}
+  return skillOf({t});
+}
 const TYPE_TR={mean:'Anlam',rev:'Türkçe→Almanca',art:'Artikel',pic:'Resim',cloze:'Boşluk doldurma',listen:'Dinleme',tf:'Doğru/Yanlış',odd:'Farklı olanı bul',order:'Cümle sıralama',scramble:'Harf karıştırma',type:'Yazma',typec:'Yazma',slider:'Kaydırıcı',pin:'Nokta işaretleme'};
 const TPN={on:false,msg:'',cls:'6A',draft:{},armClr:0,armOut:0,busy:false};
 
@@ -3810,7 +3860,8 @@ function logQ(q){
   plist().forEach(p=>{
     if(!p.online&&!p.ans)return;
     const a=p.ans,ms=(p.members&&p.members.length)?p.members:[{cls:p.cls,no:p.no||'',rn:p.rn||p.name}];
-    ms.forEach((x,i)=>H.rows.push([Date.now(),x.cls,x.no||'',x.rn,q.t,w,a&&a.ok?1:0,a?1:0,(a&&a.g)||'',f,a?Math.round(a.el*10)/10:'',ms.length>1?p.name:'',i?1:0]));
+    const sk=skillOf(q);
+    ms.forEach((x,i)=>H.rows.push([Date.now(),x.cls,x.no||'',x.rn,q.t,w,a&&a.ok?1:0,a?1:0,(a&&a.g)||'',f,a?Math.round(a.el*10)/10:'',ms.length>1?p.name:'',i?1:0,sk]));
   });
   pushLogSoon();
 }
@@ -7001,19 +7052,46 @@ async function hwToken(cls,no,pw){
 // Bu yolu sadece doğru numara + şifreyi bilen okuyabilir; rapor cihaza değil öğrenciye bağlıdır (telefon, PC fark etmez).
 const hwCut=(v,n)=>String(v==null?'':v).slice(0,n);
 function hwRepBuild(rows,names){
-  const M=new Map();
+  const M=new Map(),C=new Map();   // C: sınıf|oyun -> [doğru,toplam] (sınıf ortalaması; TEST hesapları hariç)
   (rows||[]).forEach(r=>{
     const no=hwNo(r[2]);if(!no||!r[1])return;
-    const gid=String(r[r.length-1]),k=r[1]+'|'+no;
+    const gid=String(r[r.length-1]),k=r[1]+'|'+no,sk=rowSkill(r);
     let s=M.get(k);if(!s){s=new Map();M.set(k,s)}
-    let g=s.get(gid);if(!g){g={t:r[0],n:hwCut((names||{})[gid],60),q:0,ok:0,w:[]};s.set(gid,g)}
+    let g=s.get(gid);if(!g){g={t:r[0],n:hwCut((names||{})[gid],60),q:0,ok:0,w:[],sk:{}};s.set(gid,g)}
     if(r[0]<g.t)g.t=r[0];
     g.q++;
+    if(sk){const a=g.sk[sk]||(g.sk[sk]=[0,0]);a[1]++;if(r[6])a[0]++}
     if(r[6])g.ok++;else if(g.w.length<30)g.w.push([hwCut(r[5],60),hwCut(r[9],60),r[7]?hwCut(r[8]||'(yanlış)',60):'']);
+    if(!isTestName(r[3])){const ck=r[1]+'|'+gid,c=C.get(ck)||[0,0];c[1]++;if(r[6])c[0]++;C.set(ck,c)}
   });
+  M.forEach((s,k)=>{const cls=k.split('|')[0];s.forEach((g,gid)=>{const c=C.get(cls+'|'+gid);if(c&&c[1])g.a=Math.round(c[0]/c[1]*100)})});
   return M;
 }
+// tüm dersler boyunca özet (rapor kartları için): ders sayısı, doğru/toplam, beceriler, en çok yanlış yapılan kelimeler
+function hwRepSum(games){
+  const s={g:0,q:0,ok:0,sk:{},tw:{}};
+  games.forEach(x=>{
+    s.g++;s.q+=x.q||0;s.ok+=x.ok||0;
+    for(const k in (x.sk||{})){const a=s.sk[k]||(s.sk[k]=[0,0]);a[0]+=x.sk[k][0];a[1]+=x.sk[k][1]}
+    (x.w||[]).forEach(w=>{const t=rpWord(w[1])||rpWord(w[0]);if(t&&!/^[\d\s:.,]+$/.test(t)&&!/[.?!…]$/.test(t)&&skWords(t)<=3&&t.length<=28)s.tw[t]=(s.tw[t]||0)+1});
+  });
+  s.tw=Object.entries(s.tw).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  return s;
+}
+// davranış notlarından sadece olumlular (veliye açık raporda; olumsuzlar ve time out sadece öğretmenin Excel raporunda)
+function hwPosBuild(brows){
+  const M=new Map();
+  (brows||[]).forEach(r=>{if(!(r&&r[4]>0&&r[5]&&r[6]!=='to'))return;const no=hwNo(r[2]);if(!no||!r[1])return;const k=r[1]+'|'+no,o=M.get(k)||{};o[hwCut(r[5],40)]=(o[hwCut(r[5],40)]||0)+1;M.set(k,o)});
+  return M;
+}
+function hwRepNode(name,g,b){
+  const node={n:String(name).slice(0,24),r:g?hwRepStr(g):'[]'};
+  if(g)node.s=JSON.stringify(hwRepSum(g));
+  if(b&&Object.keys(b).length)node.b=JSON.stringify(b);
+  return node;
+}
 const hwRepStr=g=>JSON.stringify([...g.values()].sort((a,b)=>b.t-a.t).slice(0,15));
+const hwJ=(v,k)=>{try{return JSON.parse(v&&typeof v==='object'&&typeof v[k]==='string'?v[k]:'null')}catch(e){return null}};
 function hwRepParse(v){
   try{const a=JSON.parse(v&&typeof v==='object'&&typeof v.r==='string'?v.r:'null');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[]}catch(e){return[]}
 }
@@ -7021,7 +7099,9 @@ async function hwRepData(){
   if(!TQ.code)return new Map();
   const rows=await fetchAllRows();
   let gn=null;try{gn=await FBX.get(tp()+'/gn')}catch(e){}
-  return hwRepBuild(rows,gn||{});
+  const R=hwRepBuild(rows,gn||{});
+  try{R.B=hwPosBuild(await fetchAllBRows())}catch(e){R.B=new Map()}
+  return R;
 }
 // öğretmen: sınıf listesinden giriş kodlarını ve raporları üretip yayınlar (sadece ilk ad + kod, soyad yok)
 async function hwPublish(roster){
@@ -7031,7 +7111,7 @@ async function hwPublish(roster){
     for(const x of (roster[c]||[])){
       const no=hwNo(x.no);if(!no||!x.pw||!x.n)continue;
       const t=await hwToken(c,no,x.pw);
-      const node={n:String(x.n).slice(0,24)},g=R.get(c+'|'+no);if(g)node.r=hwRepStr(g);
+      const node=hwRepNode(x.n,R.get(c+'|'+no),R.B&&R.B.get(c+'|'+no));
       (who[c]=who[c]||{});(who[c][no]=who[c][no]||{});who[c][no][t]=node;n++;
     }
   }
@@ -7047,12 +7127,12 @@ async function hwRepPushGame(rows){
   if(!set.size)return 0;
   let gn=null;try{gn=await FBX.get(tp()+'/gn')}catch(e){}
   gn=gn&&typeof gn==='object'?gn:{};if(TOPICN&&!gn[cur])gn[cur]=TOPICN;
-  const R=hwRepBuild(rows,gn),jobs=[];
+  const R=hwRepBuild(rows,gn),jobs=[];let B=new Map();try{B=hwPosBuild(await fetchAllBRows())}catch(e){}
   for(const k of set){
     const c=k.split('|')[0],no=k.split('|')[1];
     const x=(H.roster[c]||[]).find(y=>hwNo(y.no)===no);if(!x||!x.pw||!x.n)continue;
     const t=await hwToken(c,no,x.pw),g=R.get(k);
-    jobs.push(FBX.put('hw/who/'+c+'/'+no+'/'+t,{n:String(x.n).slice(0,24),r:g?hwRepStr(g):'[]'}).catch(()=>{}));
+    jobs.push(FBX.put('hw/who/'+c+'/'+no+'/'+t,hwRepNode(x.n,g,B.get(k))).catch(()=>{}));
   }
   await Promise.all(jobs);
   return jobs.length;
@@ -7066,11 +7146,11 @@ async function hwLogin(cls,no,pw){
   try{v=await FBX.get('hw/who/'+cls+'/'+n+'/'+tok)}catch(e){throw new Error('Bağlanılamadı. İnternetini kontrol edip tekrar dene.')}
   const name=typeof v==='string'?v:(v&&typeof v==='object'&&typeof v.n==='string'?v.n:'');
   if(!name){HW.fail++;if(HW.fail>=5){HW.fail=0;HW.lock=Date.now()+30000}throw new Error('Numara ya da şifre yanlış.')}
-  HW.fail=0;HW.cls=cls;HW.no=n;HW.tok=tok;HW.name=name;HW.msg='';HW.rep=hwRepParse(v);
+  HW.fail=0;HW.cls=cls;HW.no=n;HW.tok=tok;HW.name=name;HW.msg='';HW.rep=hwRepParse(v);HW.rs=hwJ(v,'s');HW.rb=hwJ(v,'b');
   try{sessionStorage.setItem('hq.hw',JSON.stringify({cls:cls,no:n,tok:tok,name:name}))}catch(e){}
 }
 function hwLogout(){
-  HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};HW.rep=null;
+  HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};HW.rep=null;HW.rs=null;HW.rb=null;
   try{sessionStorage.removeItem('hq.hw')}catch(e){}
 }
 const hwPath=id=>'hw/res/'+id+'/'+HW.cls+'/'+HW.no+'/'+HW.tok;
@@ -7136,7 +7216,7 @@ async function hwRefresh(){
   try{
     const v=await FBX.get('hw/who/'+HW.cls+'/'+HW.no+'/'+HW.tok);
     if(v==null){hwLogout();if(hwVisible())render();return}   // şifre değişmiş: yeniden giriş
-    HW.rep=hwRepParse(v);
+    HW.rep=hwRepParse(v);HW.rs=hwJ(v,'s');HW.rb=hwJ(v,'b');
   }catch(e){}
   await hwLoadStatus();
 }
@@ -7187,11 +7267,75 @@ function hwListHTML(){
 function hwRepHTML(){
   const a=HW.rep||[];
   if(!a.length)return `<div class="srp-0">Henüz sonuç yok. Derste quize <b>kendi adın ve şifrenle</b> katıldığında sonuçların burada görünür.</div>`;
+  return repDashHTML(a,HW.rs,HW.rb)+`<div class="rp-h">📚 Ders ders sonuçlar <span>(dokununca yanlışlar açılır)</span></div>`+hwRepListHTML(a);
+}
+// ---- öğrenci/veli raporu: özet kartları, gelişim, konular, beceriler, kelimeler, rozetler, övgüler ----
+const rpCol=pc=>pc>=80?'#22c55e':pc>=60?'#f59e0b':'#ef4444';
+const rpPc=(ok,q)=>q?Math.round(ok/q*100):0;
+const rpBar=(l,ok,q)=>{const pc=rpPc(ok,q);return `<div class="rp-r"><div class="rp-rl"><span title="${esc(l)}">${esc(l)}</span><b style="color:${rpCol(pc)}">%${pc}</b></div><span class="rp-b"><i style="width:${pc}%;background:${rpCol(pc)}"></i></span></div>`};
+function rpBadges(games,s,hw){
+  const t=games.slice().sort((a,b)=>a.t-b.t),pcs=t.map(g=>rpPc(g.ok,g.q)),B=[];
+  if(s.g>=1)B.push(['🚀','İlk quiz']);
+  if(s.g>=10)B.push(['🏅','10 ders'] );else if(s.g>=5)B.push(['🎖️','5 ders']);
+  if(t.some(g=>g.q>=5&&g.ok===g.q))B.push(['💯','Hatasız ders']);
+  let run=0,best=0;pcs.forEach(p=>{run=p>=80?run+1:0;best=Math.max(best,run)});if(best>=3)B.push(['🔥',best+' ders üst üste %80+']);
+  if(pcs.length>=6){const f=(pcs[0]+pcs[1]+pcs[2])/3,l=(pcs[pcs.length-1]+pcs[pcs.length-2]+pcs[pcs.length-3])/3;if(l-f>=15)B.push(['📈','Gelişiyor'])}
+  if(hw.total>=1&&hw.done===hw.total)B.push(['⭐','Ödev yıldızı']);
+  const ar=s.sk&&s.sk.artikel;if(ar&&ar[1]>=10&&rpPc(ar[0],ar[1])>=85)B.push(['🎯','Artikel ustası']);
+  return B;
+}
+function rpChart(games){
+  const t=games.slice().sort((a,b)=>a.t-b.t);if(t.length<2)return '';
+  const W=600,x=i=>30+i*(W-50)/(t.length-1),y=pc=>130-pc*1.1;
+  const me=t.map((g,i)=>x(i)+','+y(rpPc(g.ok,g.q))).join(' ');
+  const hasA=t.filter(g=>g.a!=null).length>=2;
+  const av=hasA?t.map((g,i)=>g.a!=null?x(i)+','+y(g.a):null).filter(Boolean).join(' '):'';
+  const dd=v=>{const d=new Date(+v||0);return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)};
+  const lab=t.length<=8?t.map((g,i)=>`<text x="${x(i)}" y="152" class="rp-tx" text-anchor="middle">${dd(g.t)}</text>`).join(''):[0,t.length-1].map(i=>`<text x="${x(i)}" y="152" class="rp-tx" text-anchor="middle">${dd(t[i].t)}</text>`).join('');
+  return `<div class="rp-c"><div class="rp-t">📈 Gelişim <span>· her ders bir nokta</span></div>
+  <svg viewBox="0 0 ${W} 160" width="100%" role="img" aria-label="Ders ders başarı yüzdesi">
+  ${[0,50,100].map(v=>`<line x1="30" x2="${W-20}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff22"/><text x="0" y="${y(v)+4}" class="rp-tx">${v}</text>`).join('')}
+  ${hasA?`<polyline fill="none" stroke="#ffffff70" stroke-width="2" stroke-dasharray="6 6" points="${av}"/>`:''}
+  <polyline fill="none" stroke="#c4b5fd" stroke-width="3.5" points="${me}"/>
+  ${t.map((g,i)=>`<circle cx="${x(i)}" cy="${y(rpPc(g.ok,g.q))}" r="5" fill="${rpCol(rpPc(g.ok,g.q))}"><title>${esc(g.n||'Quiz')} · %${rpPc(g.ok,g.q)}</title></circle>`).join('')}
+  ${lab}</svg>
+  <div class="rp-k">Mor çizgi: senin sonucun${hasA?' · kesikli çizgi: sınıf ortalaması (isimler görünmez)':''}</div></div>`;
+}
+function repDashHTML(games,s,b){
+  s=s&&typeof s==='object'&&s.g?s:hwRepSum(games);
+  const mine=typeof hwMine==='function'?hwMine():[],hw={total:mine.length,done:mine.filter(l=>HW.done[l.id]).length};
+  const pos=b&&typeof b==='object'?Object.entries(b).filter(e=>+e[1]>0).sort((x,y)=>y[1]-x[1]):[];
+  const posN=pos.reduce((n,e)=>n+(+e[1]||0),0);
+  const pc=rpPc(s.ok,s.q);
+  const top=new Map();games.slice().sort((a,c)=>a.t-c.t).forEach(g=>{const k=g.n||'Quiz',o=top.get(k)||[0,0];o[0]+=g.ok;o[1]+=g.q;top.set(k,o)});
+  const skills=SK_ORDER.filter(k=>s.sk&&s.sk[k]&&s.sk[k][1]>=3);
+  const art=w=>/^der\s/i.test(w)?'rp-der':/^die\s/i.test(w)?'rp-die':/^das\s/i.test(w)?'rp-das':'rp-x';
+  const bd=rpBadges(games,s,hw);
+  return `<div class="rp">
+  <div class="rp-m">
+   <div class="rp-mi"><span>Quiz başarısı</span><b style="color:${rpCol(pc)}">%${pc}</b></div>
+   <div class="rp-mi"><span>Katıldığı ders</span><b>${s.g}</b></div>
+   <div class="rp-mi"><span>Ev ödevi</span><b>${hw.total?hw.done+' / '+hw.total:'—'}</b></div>
+   <div class="rp-mi"><span>Övgü</span><b>${posN||'—'}</b></div>
+  </div>
+  ${rpChart(games)}
+  <div class="rp-2">
+   <div class="rp-c"><div class="rp-t">📚 Konulara göre</div>${[...top].slice(-6).map(([k,o])=>rpBar(k,o[0],o[1])).join('')}</div>
+   <div class="rp-c"><div class="rp-t">🎯 Becerilere göre</div>${skills.length?skills.map(k=>rpBar(SK_TR[k],s.sk[k][0],s.sk[k][1])).join(''):'<div class="rp-k">Birkaç ders sonra burada beceri dağılımı görünecek.</div>'}</div>
+  </div>
+  ${s.tw&&s.tw.length?`<div class="rp-c"><div class="rp-t">🔁 Tekrar etmesi gereken kelimeler</div><div class="rp-chs">${s.tw.map(([w,n])=>`<span class="rp-ch ${art(w)}">${esc(w)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')}</div><div class="rp-k">Mavi der · kırmızı die · yeşil das</div></div>`:''}
+  <div class="rp-2">
+   <div class="rp-c"><div class="rp-t">🏆 Rozetler</div>${bd.length?'<div class="rp-chs">'+bd.map(x=>`<span class="rp-ch rp-bd">${x[0]} ${esc(x[1])}</span>`).join('')+'</div>':'<div class="rp-k">Derslere katıldıkça rozet kazanırsın.</div>'}</div>
+   <div class="rp-c"><div class="rp-t">👏 Övgüler</div>${pos.length?'<div class="rp-chs">'+pos.map(([k,n])=>`<span class="rp-ch rp-pr">${esc(k)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')+'</div>':'<div class="rp-k">Öğretmenin derste verdiği övgüler burada görünür.</div>'}</div>
+  </div>
+  </div>`;
+}
+function hwRepListHTML(a){
   const dd=t=>{const d=new Date(+t||0);return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear()};
   return `<div class="srp-l">${a.map(g=>{
     const q=+g.q||0,ok=+g.ok||0,pc=q?Math.round(ok/q*100):0,w=Array.isArray(g.w)?g.w:[];
     return `<details class="srp"><summary><span class="srp-n">${esc(g.n||'Quiz')}</span><span class="srp-d">${dd(g.t)}</span><span class="srp-s${pc>=70?' ok':''}">${ok}/${q} · %${pc}</span></summary>
-    ${w.length?`<div class="srp-w"><div class="srp-wt">Yanlışların (${q-ok})</div>${w.map(x=>`<div class="srp-i"><b>${esc(x[0]||'')}</b>${x[1]?`<span>✅ ${esc(x[1])}</span>`:''}<span class="bad">${x[2]?'❌ '+esc(x[2]):'⏳ boş bıraktın'}</span></div>`).join('')}</div>`:`<div class="srp-w"><div class="srp-wt">Hepsi doğru 🎉</div></div>`}</details>`;
+    ${w.length?`<div class="srp-w"><div class="srp-wt">Yanlışların (${q-ok})</div>${w.map(x=>`<div class="srp-i"><b>${esc(rpWord(x[0])||rpWord(x[1])||'Soru')}</b>${x[1]?`<span>✅ ${esc(rpWord(x[1])||'(resim)')}</span>`:''}<span class="bad">${x[2]?'❌ '+esc(rpWord(x[2])||'(resim)'):'⏳ boş bıraktın'}</span></div>`).join('')}</div>`:`<div class="srp-w"><div class="srp-wt">Hepsi doğru 🎉</div></div>`}</details>`;
   }).join('')}</div>`;
 }
 const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}<div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
