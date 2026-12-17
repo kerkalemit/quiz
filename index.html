@@ -3789,7 +3789,7 @@ const skWords=v=>String(v||'').trim().split(/\s+/).filter(Boolean).length;
 // rapor için okunur metin: resim kodları (svg:…), emojiler, tırnaklar ve '→ Bild' ayıklanır
 const rpSeg=v=>String(v||'').replace(/svg:\S+/g,' ').replace(/→\s*Bild/g,' ').replace(/[„“"«»↕✔]/g,' ').split(/\s+/).filter(t=>t&&!skNoLetters(t)).join(' ').trim();
 // 'resim  kelime' ya da 'Almanca  Türkçe' gibi çift boşlukla ayrılmış parçalardan ilk anlamlı olanı al
-const rpWord=v=>{for(const p of String(v||'').split(/\s{2,}/)){const t=rpSeg(p);if(t)return t}return ''};
+const rpWord=v=>{for(const p of String(v||'').split(/\s{2,}|\s+=\s+/)){const t=rpSeg(p);if(t)return t}return ''};
 function skillOf(q){
   if(!q)return '';
   if(q.sk&&SK_TR[q.sk])return q.sk;              // derste elle verilmişse o geçerli
@@ -7063,7 +7063,7 @@ function hwRepBuild(rows,names){
     if(r[0]<g.t)g.t=r[0];
     g.q++;
     if(sk){const a=g.sk[sk]||(g.sk[sk]=[0,0]);a[1]++;if(r[6])a[0]++}
-    if(r[6])g.ok++;else if(g.w.length<30)g.w.push([hwCut(r[5],60),hwCut(r[9],60),r[7]?hwCut(r[8]||'(yanlış)',60):'']);
+    if(r[6])g.ok++;else if(g.w.length<30)g.w.push([hwCut(r[5],60),hwCut(r[9],60),r[7]?hwCut(r[8]||'(yanlış)',60):'',sk||'']);
     if(!isTestName(r[3])){const ck=r[1]+'|'+gid,c=C.get(ck)||[0,0];c[1]++;if(r[6])c[0]++;C.set(ck,c)}
   });
   M.forEach((s,k)=>{const cls=k.split('|')[0];s.forEach((g,gid)=>{const c=C.get(cls+'|'+gid);if(c&&c[1])g.a=Math.round(c[0]/c[1]*100)})});
@@ -7075,7 +7075,7 @@ function hwRepSum(games){
   games.forEach(x=>{
     s.g++;s.q+=x.q||0;s.ok+=x.ok||0;
     for(const k in (x.sk||{})){const a=s.sk[k]||(s.sk[k]=[0,0]);a[0]+=x.sk[k][0];a[1]+=x.sk[k][1]}
-    (x.w||[]).forEach(w=>{const t=rpWord(w[1])||rpWord(w[0]);if(t&&!/^[\d\s:.,]+$/.test(t)&&!/[.?!…]$/.test(t)&&skWords(t)<=3&&t.length<=28)s.tw[t]=(s.tw[t]||0)+1});
+    (x.w||[]).forEach(w=>{if(w[3]&&w[3]!=='kelime'&&w[3]!=='artikel')return;const t=rpWord(w[1])||rpWord(w[0]);if(t&&!t.includes(',')&&!/^[\d\s:.]+$/.test(t)&&!/[.?!…]$/.test(t)&&skWords(t)<=3&&t.length<=28)s.tw[t]=(s.tw[t]||0)+1});
   });
   s.tw=Object.entries(s.tw).sort((a,b)=>b[1]-a[1]).slice(0,12);
   return s;
