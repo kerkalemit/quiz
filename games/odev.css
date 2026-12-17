@@ -1,0 +1,108 @@
+/* Ev ödevi ortak görünümü (games/odev.js ile birlikte). Düz, tek renk arka plan; telefon öncelikli. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1026;color:#fff;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+#top{width:100%;max-width:640px;padding:10px 12px 0;display:flex;align-items:center;gap:10px;flex:none;min-height:46px}
+#top button{background:#ffffff1c;border:0;border-radius:12px;width:38px;height:36px;font-size:1.15rem;cursor:pointer;flex:none}
+#top button[hidden]{display:none}
+#bar{flex:1;height:14px;border-radius:99px;background:#ffffff22;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fde68a,#f97316);border-radius:99px;transition:width .35s}
+#cnt{font-weight:800;font-size:.95rem;opacity:.85;min-width:3em;text-align:right;white-space:nowrap}
+#app{width:100%;max-width:640px;flex:1;display:flex;flex-direction:column;padding:8px 14px 14px;gap:10px;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* ---- görev ekranı ---- */
+.task{font-weight:900;font-size:1.2rem;text-align:center;color:#fde68a;min-height:1.5em;flex:none}
+.stage{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ph{width:min(58vw,30vh,290px);height:min(58vw,30vh,290px);border-radius:22px;object-fit:cover;background:#1e1b4b;border:3px solid #ffffff33;box-shadow:0 10px 28px #0009;flex:none}
+.ph.sm{width:min(44vw,22vh,220px);height:min(44vw,22vh,220px)}
+.sw{width:min(46vw,24vh,220px);height:min(46vw,24vh,220px);border-radius:26px;border:4px solid #ffffff66;box-shadow:0 10px 28px #0009;flex:none}
+.emo{font-size:min(17vw,10vh,5rem);line-height:1.2;background:#1e1b4b;border:3px solid #ffffff33;border-radius:22px;padding:.2em .5em;box-shadow:0 10px 28px #0009;text-align:center}
+.txt{font-size:1.55rem;font-weight:900;text-align:center;background:#1e1b4b;border:3px solid #ffffff33;border-radius:18px;padding:.6em .8em;line-height:1.45;max-width:100%}
+.cap{font-size:1.3rem;font-weight:900;text-align:center;line-height:1.35}
+.emo.c{font-size:min(13vw,7.5vh,3.6rem);padding:.12em .5em}
+u.gp{display:inline-block;min-width:3.2em;border-bottom:4px solid #fde68a;text-decoration:none;color:#fde68a;text-align:center;padding:0 .2em}
+u.gp.ok{color:#4ade80;border-color:#4ade80}
+.spk{background:#ffffff1f;color:#fff;border:0;border-radius:99px;font-size:1.15rem;padding:.25em .7em;cursor:pointer;vertical-align:middle}
+.wk{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap}
+.wk span{width:min(11.5vw,3.6rem);padding:.55em 0;border-radius:12px;background:#1e1b4b;border:2px solid #ffffff33;font-weight:900;text-align:center;font-size:min(4.4vw,1.25rem)}
+.wk span.hl{background:#f59e0b;border-color:#fde68a;color:#1e1b4b;transform:translateY(-4px);box-shadow:0 6px 0 #92400e}
+
+.opts{display:grid;gap:9px;flex:none}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.pics{grid-template-columns:1fr 1fr;flex:1 0 auto;align-content:center;justify-items:center;gap:12px}
+button.o{font-weight:800;font-size:1.12rem;color:#fff;background:#4338ca;border:0;border-radius:16px;padding:.8em .7em;cursor:pointer;box-shadow:0 5px 0 #312e81;transition:transform .08s;line-height:1.25}
+button.o:active{transform:translateY(3px)}
+button.o.big{font-size:1.45rem;padding:.75em}
+button.o.ok{background:#16a34a;box-shadow:0 5px 0 #14532d}
+button.o.bad{background:#dc2626;box-shadow:0 5px 0 #7f1d1d}
+button.o:disabled{cursor:default;opacity:.5}button.o.ok:disabled,button.o.bad:disabled{opacity:1}
+button.o.sec{background:#ffffff1c;box-shadow:0 5px 0 #0005}
+button.po{padding:0;background:#1e1b4b;border:4px solid #ffffff33;border-radius:20px;overflow:hidden;cursor:pointer;width:min(42vw,25vh,230px);height:min(42vw,25vh,230px);display:block}
+button.po img{width:100%;height:100%;object-fit:cover;display:block}
+button.po i{display:block;width:100%;height:100%}button.po.sq{border-color:#ffffff73}
+button.po.ok{border-color:#22c55e;box-shadow:0 0 0 4px #22c55e88}button.po.bad{border-color:#ef4444;opacity:.55}
+button.po:disabled{cursor:default}
+.word{font-size:1.75rem;font-weight:900;text-align:center;background:#1e1b4b;border:3px solid #ffffff33;border-radius:18px;padding:.45em .8em;flex:none}
+
+/* sıralama / cümle kurma */
+.tiles,.built{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:3.3rem}
+.built{background:#ffffff14;border-radius:16px;padding:10px;width:100%;align-items:center}
+.built.ok{background:#16a34a55}.built.bad{background:#dc262655}
+button.t{font-weight:800;font-size:1.15rem;background:#fff;color:#1e1b4b;border:0;border-radius:12px;padding:.5em .8em;cursor:pointer;box-shadow:0 4px 0 #a5b4fc}
+button.t.used{visibility:hidden}
+/* yazma */
+input.w{font:inherit;font-size:1.5rem;font-weight:800;text-align:center;width:100%;padding:.55em;border-radius:16px;border:0;color:#111;background:#fff}
+.keys{display:flex;gap:8px;justify-content:center}
+.keys button{background:#ffffff26;border:0;border-radius:10px;font-weight:900;font-size:1.2rem;width:2.6em;height:2.2em;cursor:pointer}
+/* eşleştirme */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;width:100%;align-items:stretch;flex:1 0 auto;align-content:center}
+.mt button{background:#1e1b4b;border:3px solid #ffffff33;border-radius:16px;font-weight:800;font-size:1.08rem;min-height:3.6rem;padding:.3em .5em;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;overflow:hidden;transition:transform .08s}
+.mt button img{width:min(15vh,4.9rem);height:min(15vh,4.9rem);object-fit:cover;border-radius:10px;display:block}
+.mt button i{display:block;height:min(11vh,3.4rem);width:calc(min(11vh,3.4rem)*1.6);border-radius:10px;border:2px solid #ffffff66}
+.mt button.sel{border-color:#fde68a;background:#3730a3;transform:scale(1.03)}
+.mt button.ok{border-color:#22c55e;background:#14532d;opacity:.55;cursor:default}
+.mt button.bad{border-color:#ef4444;background:#7f1d1d;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* geri bildirim */
+.fb{flex:none;min-height:3.3rem;border-radius:16px;padding:.55em .8em;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:10px;visibility:hidden;line-height:1.3}
+.fb.on{visibility:visible}.fb.ok{background:#166534}.fb.bad{background:#991b1b}
+.fb small{font-weight:700;opacity:.92;font-size:.95em;margin-left:.25em}
+.fb button{font-weight:900;background:#fff;color:#111;border:0;border-radius:12px;padding:.55em 1em;cursor:pointer;flex:none}
+
+/* keşfet: küçük konuşma, yeni kelime sarı */
+.cx{display:flex;flex-direction:column;gap:9px;width:100%}
+.cxl{display:flex;align-items:flex-start;gap:8px;background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
+.cxl.r{flex-direction:row-reverse}
+.cxa{flex:none;display:flex;flex-direction:column;align-items:center;font-size:1.9rem;line-height:1;width:2.9rem}
+.cxa small{font-size:.68rem;font-weight:800;opacity:.75;margin-top:3px}
+.cxb{background:#1e1b4b;border:2px solid #ffffff2e;border-radius:6px 18px 18px 18px;padding:.5em .8em;font-size:1.2rem;font-weight:700;line-height:1.4}
+.cxl.r .cxb{border-radius:18px 6px 18px 18px;background:#312e81}
+mark{background:#fde047;color:#1e1b4b;border-radius:6px;padding:0 .22em;font-weight:900}
+.neu{align-self:center;background:#fde047;color:#1e1b4b;font-weight:900;border-radius:99px;padding:.15em .9em;font-size:.95rem;flex:none}
+.cxb i{font-style:normal;font-size:.7em;opacity:.45;margin-left:.3em}
+
+/* harita (etaplar) ve kartlar */
+.hd{text-align:center;flex:none}
+.hd h1{margin:0;font-size:1.5rem;line-height:1.25}.hd h1 span{font-size:1.25em;margin-right:.15em}.hd p{margin:.2em 0 0;opacity:.8;font-weight:700;font-size:.95rem}
+.hd .hi{color:#fde68a;opacity:1;font-size:1.1rem}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:none}
+.foot{position:sticky;bottom:-14px;margin:auto -14px -14px;padding:8px 14px 12px;background:#0b1026;display:flex;flex-direction:column;gap:6px;flex:none}
+.path li{display:flex;align-items:center;gap:12px;background:#1e1b4b;border:3px solid transparent;border-radius:16px;padding:.32em .7em;font-weight:800;font-size:1.05rem}
+.path .nd{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:#ffffff1c;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.path b{flex:1;min-width:0}.path small{font-weight:800;opacity:.85;white-space:nowrap}
+.path li.done .nd{background:#16a34a}.path li.done small{color:#86efac}
+.path li.now{border-color:#fde68a;background:#312e81;cursor:pointer}.path li.now .nd{background:#f59e0b}
+.path li.lock{opacity:.45}
+.hint{text-align:center;font-size:.82rem;opacity:.7;margin:0;flex:none;line-height:1.35}
+.card{margin:auto;text-align:center;background:#1e1b4b;border-radius:24px;padding:22px 18px;width:100%;flex:none}
+.card h1{margin:.1em 0;font-size:1.6rem}.card .score{font-size:3rem;font-weight:900;color:#fde68a;margin:.15em 0}
+.card .stars{font-size:2.5rem;letter-spacing:.1em}.card p{opacity:.9;font-size:1.05rem;margin:.6em 0 .3em;font-weight:700}
+.card .o{width:100%;margin-top:12px}
+.ico{font-size:3.2rem;line-height:1.1}
+.list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.list span{background:#ffffff1c;border-radius:99px;padding:.25em .8em;font-weight:700}
+.list.nw span{background:#fde047;color:#1e1b4b;font-weight:900}
+.load{margin:auto;opacity:.7;font-weight:800;font-size:1.2rem}
+@media (min-width:700px){.task{font-size:1.4rem}button.o{font-size:1.2rem}.cxb{font-size:1.3rem}}
+@media (max-height:560px){.ph{width:min(44vw,26vh,220px);height:min(44vw,26vh,220px)}.emo{font-size:min(13vw,8vh,3.4rem)}}

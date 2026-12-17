@@ -219,7 +219,7 @@ html.host .tp{font-size:1.1rem}
 .hwa{position:fixed;inset:0;z-index:9998;background:#000b;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
 .hwa-b{background:#1e1b4b;border:.12rem solid #ffffff38;border-radius:1.4rem;padding:1.2rem 1.4rem;width:100%;max-width:46rem;color:#fff;display:flex;flex-direction:column;gap:.6rem;max-height:96vh;overflow:auto}
 .hwa-h{display:flex;justify-content:space-between;align-items:center;font-size:1.5rem}.hwa-l{font-weight:900;margin-top:.4rem}.hwa-n{font-size:.9rem;opacity:.8}
-.hwa-r{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.hwa-f{margin-top:.5rem}
+.hwa-r{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.hwa-f{margin-top:.5rem}.hwa-t{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;opacity:1}.hwa-t .btn{font-size:1rem;padding:.45rem 1rem}
 .hwa-c,.hwa-all{font:inherit;font-weight:800;color:#fff;background:#ffffff1c;border:.15rem solid transparent;border-radius:.9rem;padding:.5rem .9rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .hwa-all{background:none;border-color:#ffffff38;font-weight:700;opacity:.85}.hwa-c small{font-size:.7rem;font-weight:700;opacity:.85}
 .hwa-c.as{background:#16653488}.hwa-c.on{border-color:#fde68a;background:#b45309}
@@ -244,7 +244,7 @@ html.host .tp{font-size:1.1rem}
 .hwt-col{background:#0b1026a0;border-radius:.9rem;padding:.6rem .8rem}.hwt-h{font-weight:900;margin-bottom:.4rem}.hwt-col.ok .hwt-h{color:#4ade80}.hwt-col.no .hwt-h{color:#fca5a5}
 .hwt-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem}.hwt-col li{display:flex;align-items:center;gap:.5rem;font-weight:700}
 .hwt-no{min-width:2.4rem;text-align:center;background:#ffffff1f;border-radius:.5rem;padding:.05rem .3rem;font-size:.9rem}.hwt-nm{flex:1}
-.hwt-sc{font-weight:900}.hwt-late{background:#b45309;border-radius:.5rem;padding:0 .4rem;font-size:.8rem}.hwt-try{opacity:.6;font-size:.85rem}
+.hwt-sc{font-weight:900}.hwt-late{background:#b45309;border-radius:.5rem;padding:0 .4rem;font-size:.8rem}.hwt-try{opacity:.6;font-size:.85rem}.hwt-pg{background:#1d4ed8;border-radius:.5rem;padding:0 .4rem;font-size:.8rem;white-space:nowrap}
 .stu-h{width:100%;max-width:46rem;font-weight:900;font-size:1.5rem;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;margin-top:.4rem}
 .stu-t{background:none;border:0;color:#fff;opacity:.55;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;margin-top:auto;padding:.6rem}
 .srp-l{width:100%;max-width:46rem;display:flex;flex-direction:column;gap:.7rem;padding-bottom:2rem}
@@ -6414,6 +6414,8 @@ const QUIZZES=[];
 const SUBFOLDERS=[{id:'6-mini',parent:'6',n:'Mini games',e:'🎮'}];
 const LINKS=[
   {id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2 · 20 soru',url:'games/odev-5-u1-d2.html'},
+  {id:'odev-6-u3-d1',folder:'odev',e:'🌦️',n:'Jahreszeiten & Wetter',d:'6. sınıf · 3. Ünite · Ders 1 · 6 etap · 36 soru',url:'games/odev-6-u3-d1.html'},
+  {id:'odev-6-u3-d2',folder:'odev',e:'🧥',n:'Kleidung & Farben',d:'6. sınıf · 3. Ünite · Ders 2 · 6 etap · 37 soru',url:'games/odev-6-u3-d2.html'},
   {id:'odev-deneme',folder:'odev',e:'🧪',n:'Ödev denemesi (test)',d:'3 soruluk deneme · sistemi denemek için',url:'games/odev-deneme.html'},
   {id:'lesen-bello',folder:'lesen',e:'🐶',n:'Bello und die Wurst',d:'⭐ Start · 8 Fragen',url:'games/lesen-bello.html'},
   {id:'lesen-anna',folder:'lesen',e:'🎂',n:'Annas Geburtstag',d:'⭐ Start · 8 Fragen',url:'games/lesen-anna.html'},
@@ -6836,8 +6838,8 @@ function lesson2(){
   return S;
 }
 QUIZZES.push(
-  {id:'jahreszeiten-wetter',folder:'6',e:'🌦️',u:3,o:1,ul:'3. Ünite · Ders 1',n:'Jahreszeiten & Wetter',d:'Türkçesiz · resim + Almanca · mevsimler, aylar, günler, hava durumu · 40 dk',lesson:1,de:1,topics:null,build:lesson1},
-  {id:'kleidung-farben',folder:'6',e:'🧥',u:3,o:2,ul:'3. Ünite · Ders 2',n:'Kleidung & Farben',d:'Türkçesiz · resim + Almanca · giysiler ve renkler · 40 dk',lesson:1,de:1,topics:null,build:lesson2});
+  {id:'jahreszeiten-wetter',folder:'6',e:'🌦️',u:3,o:1,ul:'3. Ünite · Ders 1',n:'Jahreszeiten & Wetter',d:'Türkçesiz · resim + Almanca · mevsimler, aylar, günler, hava durumu · 40 dk',lesson:1,de:1,hw:'odev-6-u3-d1',topics:null,build:lesson1},
+  {id:'kleidung-farben',folder:'6',e:'🧥',u:3,o:2,ul:'3. Ünite · Ders 2',n:'Kleidung & Farben',d:'Türkçesiz · resim + Almanca · giysiler ve renkler · 40 dk',lesson:1,de:1,hw:'odev-6-u3-d2',topics:null,build:lesson2});
 
 // ===== Rosetta tarzı dersler · Deutschreise "Erste Schritte" · 1. Ünite (Seite 1–10) =====
 // Kural: tahtada Türkçe yok. Resim + Almanca cümle; anlamı öğrenci resimden çıkarır. Sorular yalnızca gösterilen kartlardan gelir.
@@ -7759,7 +7761,7 @@ async function fetchAllBRows(){
 // Şifre listesi çocuklara hiç gönderilmez. Telefon "sınıf|no|şifre"den bir kod (token) üretir ve
 // hw/who/<sınıf>/<no>/<token> yolunu okumayı dener: yol varsa şifre doğrudur (içinde ilk ad yazar).
 // Sonuçlar hw/res/<ödev>/<sınıf>/<no>/<token> yoluna yazılır; Firebase kuralları aynı yolun var olduğunu kontrol eder.
-const HW={cls:'',no:'',tok:'',name:'',msg:'',busy:false,done:{},cur:'',fail:0,lock:0,rep:null};
+const HW={cls:'',no:'',tok:'',name:'',msg:'',busy:false,done:{},prog:{},cur:'',fail:0,lock:0,rep:null};
 try{const s=JSON.parse(sessionStorage.getItem('hq.hw')||'null');if(s&&s.tok){HW.cls=s.cls;HW.no=s.no;HW.tok=s.tok;HW.name=s.name}}catch(e){}
 // Öğrenci görünümü: öğretmen girişi yapılmamış her cihaz (ev bilgisayarı, telefon) sadece giriş + ev ödevi + kendi raporunu görür.
 // Quiz klasörleri yalnızca öğretmen girişi yapılmış cihazda (tahta) açılır. Canlı quize katılma (?k=KOD) bundan etkilenmez.
@@ -7901,7 +7903,7 @@ async function hwLogin(cls,no,pw){
 }
 function hwLogout(){
   try{if(HW.tok)localStorage.removeItem(mwCK())}catch(e){}
-  HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};HW.rep=null;HW.rs=null;HW.rb=null;
+  HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};HW.prog={};HW.rep=null;HW.rs=null;HW.rb=null;
   try{sessionStorage.removeItem('hq.hw')}catch(e){}
   mwReset();
 }
@@ -7932,7 +7934,7 @@ function hwAsgDraw(){
   const g=n=>cls.filter(c=>c[0]===n);
   const chip=c=>{const a=hwAsgOf(v.id,c);return `<button class="hwa-c${v.sel.has(c)?' on':''}${a?' as':''}" data-a="hwacls" data-c="${c}">${c}${a?`<small>✓ ${esc(hwDmy(a.due))}</small>`:''}</button>`};
   o.innerHTML=`<div class="hwa-b"><div class="hwa-h"><b>📚 Ev ödevi tanımla</b><button class="btn ghost" data-a="hwaclose">✕</button></div>
-  <div class="hwa-n">${l.e||'📝'} <b>${esc(l.n||v.id)}</b> · ${esc(l.d||'')}</div>
+  <div class="hwa-n hwa-t"><span>${l.e||'📝'} <b>${esc(l.n||v.id)}</b> · ${esc(l.d||'')}</span>${l.url?`<button class="btn ghost" data-a="hwapv">👀 Ödevi dene</button>`:''}</div>
   <div class="hwa-l">1 · Sınıfları seç</div>
   ${['5','6','7'].map(n=>g(n).length?`<div class="hwa-r"><button class="hwa-all" data-a="hwaall" data-c="${n}">${n}. sınıflar</button>${g(n).map(chip).join('')}</div>`:'').join('')}
   <div class="hwa-l">2 · Son gün</div>
@@ -7961,6 +7963,7 @@ async function hwLoadStatus(){
   const mp=mwLoad().catch(()=>{});
   await hwAsgLoad();
   await Promise.all([...hwMine(),...linksOf('lesen')].map(async l=>{try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}));
+  await Promise.all(hwMine().filter(l=>!HW.done[l.id]).map(l=>hwPGet(l.id).catch(()=>{})));   // yarıda kalan ödevler
   await mp;
   if(hwVisible())render();
 }
@@ -7994,12 +7997,71 @@ async function hwSave(m){
   HW.done[id]=rec;
   return rec;
 }
+// ---- yarıda kalan ödev: ilerleme kaydı ----
+// Ödev uygulaması (games/odev.js) her cevaptan sonra {hq:'hw-prog',id,done,total,score,st} gönderir; st = kaldığı yer.
+// Kayıt, mevcut Firebase kurallarına uyan ayrı bir yolda durur: hw/res/<ödev>-p/<sınıf>/<no>/<token>
+//   n=1, best=cevaplanan soru sayısı, last=doğru sayısı, total=toplam soru, ts, first, wrong=JSON(st)
+// Aynı kayıt bu cihazda da tutulur (internet kesilirse kaybolmasın). Ödev bitip sonucu kaydedilince silinir.
+// Uygulama açılırken {hq:'hw-state?',id} sorar; cevap {hq:'hw-state',id,st,name,sv,done}: kaldığı yerden devam eder.
+const HWP={q:{},t:0,run:Promise.resolve(),fail:0};
+const hwPid=id=>id+'-p';
+const hwPK=id=>'hq.hwp.'+id+'.'+HW.cls+'.'+HW.no+'.'+String(HW.tok).slice(0,10);
+const hwPSt=r=>{try{const s=JSON.parse(r&&typeof r.wrong==='string'?r.wrong:'null');return s&&typeof s==='object'?s:null}catch(e){return null}};
+const hwPOpen=r=>!!(r&&typeof r==='object'&&+r.total>0&&hwPSt(r));
+const hwPNew=(a,b)=>!a?b:!b?a:((+b.ts||0)>(+a.ts||0)?b:a);
+function hwPLocal(id){try{const r=JSON.parse(localStorage.getItem(hwPK(id))||'null');return hwPOpen(r)?r:null}catch(e){return null}}
+function hwProg(m){
+  const id=HW.cur;if(!HW.tok||!id||m.id!==id||!m.st)return;
+  const total=Math.min(10000,Math.max(1,Math.round(+m.total||0))),done=Math.min(total,Math.max(0,Math.round(+m.done||0))),now=Date.now(),old=HW.prog[id];
+  const rec={n:1,best:done,last:Math.min(done,Math.max(0,Math.round(+m.score||0))),total:total,ts:now,first:(old&&+old.first)||now};
+  try{const s=JSON.stringify(m.st);if(!s||s.length>3900)return;rec.wrong=s}catch(e){return}
+  HW.prog[id]=rec;
+  try{localStorage.setItem(hwPK(id),JSON.stringify(rec))}catch(e){}
+  HWP.q[id]={path:hwPath(hwPid(id)),rec:rec};
+  if(m.flush)hwPFlush();else if(!HWP.t)HWP.t=setTimeout(hwPFlush,4000);   // en çok 4 saniyede bir yazılır; etap bitince hemen
+}
+function hwPFlush(){
+  clearTimeout(HWP.t);HWP.t=0;
+  const q=HWP.q;HWP.q={};
+  Object.keys(q).forEach(id=>{HWP.run=HWP.run.then(async()=>{
+    try{const r=await FBX.put(q[id].path,q[id].rec);if(!r.ok)throw new Error('http '+r.status);HWP.fail=0}
+    catch(e){if(!HWP.q[id]&&++HWP.fail<=5){HWP.q[id]=q[id];if(!HWP.t)HWP.t=setTimeout(hwPFlush,15000)}}
+  })});
+  return HWP.run;
+}
+function hwPClear(id,path,key){   // ödev bitti ve sonucu kaydedildi: yarım kaydı sil
+  delete HW.prog[id];delete HWP.q[id];
+  try{localStorage.removeItem(key)}catch(e){}
+  HWP.run=HWP.run.then(()=>FBX.del(path)).catch(()=>{});
+}
+async function hwPGet(id){   // en güncel ilerleme: bu cihazdaki ile sunucudakinden yeni olan
+  const tok=HW.tok,key=hwPK(id);
+  let loc=hwPNew(hwPOpen(HW.prog[id])?HW.prog[id]:null,hwPLocal(id)),rem=null,ok=false;
+  try{rem=await Promise.race([FBX.get(hwPath(hwPid(id))),new Promise((y,n)=>setTimeout(()=>n(new Error('timeout')),2500))]);ok=true}catch(e){}
+  if(HW.tok!==tok)return null;
+  if(ok){
+    if(hwPOpen(rem))loc=hwPNew(loc,rem);
+    else if(loc&&HW.done[id]&&(+HW.done[id].ts||0)>(+loc.ts||0)){loc=null;try{localStorage.removeItem(key)}catch(e){}}   // başka cihazda bitirilmiş
+  }
+  if(loc)HW.prog[id]=loc;else delete HW.prog[id];
+  return loc;
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&Object.keys(HWP.q).length)hwPFlush()});
 window.addEventListener('message',e=>{
   try{
     if(e.origin!==location.origin)return;
-    const m=e.data;if(!m||m.hq!=='hw-done')return;
+    const m=e.data;if(!m||(m.hq!=='hw-done'&&m.hq!=='hw-prog'&&m.hq!=='hw-state?'))return;
     const f=document.querySelector('#gmOv iframe');if(!f||e.source!==f.contentWindow)return;
-    const isLs=String(HW.cur||'').indexOf('lesen-')===0;hwSave(m).then(r=>{if(r){toast((isLs?'✅ Kaydedildi: ':'✅ Ödevin kaydedildi: ')+r.last+'/'+r.total);serHit().then(x=>{if(x)setTimeout(()=>serCel(x),900)}).catch(()=>{})}}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
+    if(m.hq==='hw-prog'){hwProg(m);return}
+    if(m.hq==='hw-state?'){
+      const id=HW.cur,src=e.source,tok=HW.tok,on=!!(tok&&id&&id===m.id),d=on?HW.done[id]:null;
+      const send=rec=>{try{src.postMessage({hq:'hw-state',id:m.id,st:rec?hwPSt(rec):null,name:on?HW.name:'',sv:on,done:d?{best:d.best,total:d.total,n:d.n}:null},location.origin)}catch(x){}};
+      if(!on){send(null);return}
+      hwPGet(id).then(rec=>{if(HW.tok===tok&&HW.cur===id)send(rec)},()=>send(null));
+      return;
+    }
+    const id=HW.cur,pp=id&&HW.tok&&(HW.prog[id]||HWP.q[id]||hwPLocal(id))?[hwPath(hwPid(id)),hwPK(id)]:null;
+    const isLs=String(HW.cur||'').indexOf('lesen-')===0;hwSave(m).then(r=>{if(r){if(pp)hwPClear(id,pp[0],pp[1]);toast((isLs?'✅ Kaydedildi: ':'✅ Ödevin kaydedildi: ')+r.last+'/'+r.total);serHit().then(x=>{if(x)setTimeout(()=>serCel(x),900)}).catch(()=>{})}}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
   }catch(x){}
 });
 const hwDueT=d=>d?new Date(d+'T23:59:59+03:00').getTime():0;
@@ -8015,8 +8077,8 @@ const hwHelloHTML=()=>`<div class="tp-n stu-hi">Hallo <b>${esc(HW.name)}</b> �
 function hwListHTML(){
   const ls=hwMine();
   const rows=ls.map(l=>{
-    const r=HW.done[l.id],dd=(hwAsgOf(l.id,HW.cls)||{}).due||'',due=hwDueT(dd);
-    const st=r?`✅ Yapıldı · en iyi ${r.best}/${r.total}`:(due&&Date.now()>due?'⏰ Süre geçti':'📝 Yapılacak');
+    const r=HW.done[l.id],pg=!r&&hwPOpen(HW.prog[l.id])&&HW.prog[l.id].best>0?HW.prog[l.id]:null,dd=(hwAsgOf(l.id,HW.cls)||{}).due||'',due=hwDueT(dd);
+    const st=r?`✅ Yapıldı · en iyi ${r.best}/${r.total}`:pg?`⏳ Yarıda: ${pg.best}/${pg.total} soru · devam et ▶`:(due&&Date.now()>due?'⏰ Süre geçti':'📝 Yapılacak');
     return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)}${dd?' · son gün '+esc(hwDmy(dd)):''}</span></button>`;
   }).join('');
   return ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">Im Moment keine Hausaufgaben</div><div class="fo-es">Öğretmenin ödev verince burada görünecek.</div></div>`;
@@ -8104,7 +8166,7 @@ function lsListHTML(){
 const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-top">${serHTML()}${mwHTML()}</div><div class="stu-2"><div class="stu-col"><div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}</div><div class="stu-col"><div class="stu-h">📖 Lesezeit</div>${lsListHTML()}</div></div><div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
 // öğretmen cihazında "Ev ödevi" klasörü: sınıf seç → o sınıfa verilen ödevler ve kimin yaptığı.
 // "Öğrenci gibi dene" ile öğrencinin gördüğü ekran (giriş + ödevler) açılır.
-const HWT={cls:'',stu:false,busy:false,init:false,err:'',res:{},at:0};
+const HWT={cls:'',stu:false,busy:false,init:false,err:'',res:{},prg:{},at:0};
 const hwtTeacher=()=>!AUTH.secure||AUTH.teacher;
 const hwtDue=a=>hwDueT(a&&a.due);
 const hwtOpenOf=a=>{const d=hwtDue(a);return !d||Date.now()<=d};
@@ -8125,19 +8187,22 @@ async function hwtLoad(force){
   HWT.busy=false;if(MODE==='home'&&LIB.open==='odev')render();
 }
 async function hwtLoadCls(c){
-  const o={};
-  await Promise.all(hwtList(c).map(async x=>{try{const r=await FBX.get('hw/res/'+x.l.id+'/'+c);o[x.l.id]=r&&typeof r==='object'?r:{}}catch(e){o[x.l.id]=null}}));
-  HWT.res[c]=o;
+  const o={},pg={};
+  await Promise.all(hwtList(c).map(async x=>{
+    try{const r=await FBX.get('hw/res/'+x.l.id+'/'+c);o[x.l.id]=r&&typeof r==='object'?r:{}}catch(e){o[x.l.id]=null}
+    try{const r=await FBX.get('hw/res/'+hwPid(x.l.id)+'/'+c);pg[x.l.id]=r&&typeof r==='object'?r:{}}catch(e){pg[x.l.id]={}}   // yarıda kalanlar
+  }));
+  HWT.res[c]=o;HWT.prg[c]=pg;
 }
 function hwtRows(c,id,a){  // sınıf listesindeki her öğrenci + listede olmayıp ödevi yapan numaralar
-  const res=(HWT.res[c]||{})[id]||{},due=hwtDue(a);
+  const res=(HWT.res[c]||{})[id]||{},prg=(HWT.prg[c]||{})[id]||{},due=hwtDue(a);
+  const newest=m=>m&&typeof m==='object'?Object.values(m).filter(v=>v&&typeof v==='object'&&v.total).sort((p,q)=>(q.ts||0)-(p.ts||0))[0]:null;
   const list=(H.roster[c]||[]).filter(x=>!isTestName(x.n)).map(x=>({no:hwNo(x.no),n:x.n}));
   const seen=new Set(list.map(x=>x.no));
   Object.keys(res).forEach(no=>{if(!seen.has(no)){seen.add(no);list.push({no,n:''})}});
   return list.map(x=>{
-    const m=res[x.no];
-    const rec=m&&typeof m==='object'?Object.values(m).filter(v=>v&&typeof v==='object'&&v.total).sort((p,q)=>(q.ts||0)-(p.ts||0))[0]:null;
-    return Object.assign(x,{rec,late:!!(rec&&due&&rec.first>due)});
+    const rec=newest(res[x.no])||null,p0=rec?null:newest(prg[x.no]);
+    return Object.assign(x,{rec,pg:p0&&p0.best>0?p0:null,late:!!(rec&&due&&rec.first>due)});
   }).sort((p,q)=>(+p.no||0)-(+q.no||0));
 }
 function hwtLeft(a){
@@ -8156,9 +8221,10 @@ function hwtCardHTML(c,x){
   const who=r=>`<span class="hwt-no">${esc(r.no||'?')}</span><span class="hwt-nm">${esc(r.n||'(listede yok)')}</span>`;
   const dl=done.map(r=>{const p=r.rec.total?Math.round(r.rec.best/r.rec.total*100):0;
     return `<li>${who(r)}<span class="hwt-sc" style="color:${rpCol(p)}">${r.rec.best}/${r.rec.total}</span>${r.late?'<span class="hwt-late">⏰ Geç</span>':''}${r.rec.n>1?`<span class="hwt-try">${r.rec.n}×</span>`:''}</li>`}).join('');
-  const ml=miss.map(r=>`<li>${who(r)}</li>`).join('');
+  const half=miss.filter(r=>r.pg).length;
+  const ml=miss.map(r=>`<li>${who(r)}${r.pg?`<span class="hwt-pg" title="Başladı ama bitirmedi">⏳ ${r.pg.best}/${r.pg.total}</span>`:''}</li>`).join('');
   return `<details class="hwt-card"${open?' open':''}><summary>${head}
-    <div class="hwt-pr"><span class="hwt-bar"><i style="width:${pc}%"></i></span><b>${done.length} / ${N}</b> yaptı${done.some(r=>r.late)?` · ${done.filter(r=>r.late).length} geç`:''}</div></summary>
+    <div class="hwt-pr"><span class="hwt-bar"><i style="width:${pc}%"></i></span><b>${done.length} / ${N}</b> yaptı${done.some(r=>r.late)?` · ${done.filter(r=>r.late).length} geç`:''}${half?` · ${half} yarıda`:''}</div></summary>
     <div class="hwt-2">
       <div class="hwt-col ok"><div class="hwt-h">✅ Yaptı (${done.length})</div>${dl?`<ul>${dl}</ul>`:'<div class="hwt-k">Henüz kimse yapmadı.</div>'}</div>
       <div class="hwt-col no"><div class="hwt-h">❌ Yapmadı (${miss.length})</div>${ml?`<ul>${ml}</ul>`:'<div class="hwt-k">Herkes yaptı 🎉</div>'}</div>
@@ -8191,6 +8257,7 @@ function stuHTML(){
 // öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)
 async function hwFetch(id){
   const o=(await FBX.get('hw/res/'+id))||{};
+  let pr={};try{pr=(await FBX.get('hw/res/'+hwPid(id)))||{}}catch(e){}   // yarıda kalanlar
   await hwAsgLoad();
   const l=LINKS.find(x=>x.id===id)||{};
   const rows=[],lines=[];
@@ -8202,8 +8269,9 @@ async function hwFetch(id){
     list.forEach(x=>{
       const no=hwNo(x.no),m=(o[c]||{})[no];
       const rec=m?Object.values(m).filter(v=>v&&typeof v==='object').sort((a,b)=>(b.ts||0)-(a.ts||0))[0]:null;
-      let durum='Yapmadı';
-      if(rec){done++;durum=(due&&rec.first>due)?'Geç yaptı':'Yaptı'}else miss.push(no+' '+x.n);
+      const pm=!rec&&(pr[c]||{})[no],pg=pm&&typeof pm==='object'?Object.values(pm).filter(v=>v&&typeof v==='object'&&v.total&&v.best>0).sort((a,b)=>(b.ts||0)-(a.ts||0))[0]:null;
+      let durum=pg?'Yarıda ('+pg.best+'/'+pg.total+')':'Yapmadı';
+      if(rec){done++;durum=(due&&rec.first>due)?'Geç yaptı':'Yaptı'}else miss.push(no+' '+x.n+(pg?' (yarıda '+pg.best+'/'+pg.total+')':''));
       rows.push([c,x.no||'',x.n,durum,rec?rec.best:'',rec?rec.last:'',rec?rec.total:'',rec?rec.n:'',rec?hwFmt(rec.first):'',rec?hwFmt(rec.ts):'',a?hwDmy(a.due):'']);
     });
     lines.push(c+(a?' (son gün '+hwDmy(a.due)+')':' (ödev verilmemiş)')+': '+done+'/'+list.length+' yaptı'+(miss.length?'\n   Yapmayanlar: '+miss.join(', '):''));
@@ -9242,7 +9310,7 @@ function gameOpen(url,name){
   o.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b1026;display:flex;flex-direction:column';
   o.innerHTML='<div style="flex:none;height:34px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#1e1b4b;color:#fff;font:700 14px system-ui,sans-serif"><button id="gmX" style="background:#ffffff22;color:#fff;border:0;border-radius:8px;padding:4px 12px;font:inherit;cursor:pointer">← Klasöre dön</button><span style="opacity:.8">'+esc(name||'')+'</span></div><iframe src="'+esc(url+(url.indexOf('?')<0?'?':'&')+'v='+Date.now())+'" allow="fullscreen; autoplay" style="flex:1;width:100%;border:0;background:#0b1026"></iframe>';
   document.body.appendChild(o);
-  const close=()=>{o.remove();document.removeEventListener('keydown',kd);if(HW.tok&&hwVisible())render()};
+  const close=()=>{o.remove();document.removeEventListener('keydown',kd);try{hwPFlush()}catch(e){}if(HW.tok&&hwVisible())render()};
   const kd=e=>{if(e.key==='Escape')close()};
   document.addEventListener('keydown',kd);
   o.querySelector('#gmX').onclick=close;
@@ -9251,7 +9319,7 @@ function gameOpen(url,name){
 // ===== olaylar =====
 function act(a,el,ev){
   const d=el.dataset;
-  if(stuView()&&/^(ozopen|oznew|ozedit|ozcopy|ozdel|ozrl|hwasg|hwasave|hwadel|hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin|qdclose|qdhide|qdview|qdlive|qdasg|qdpv|msback|mssel|msgo)$/.test(a))return;
+  if(stuView()&&/^(ozopen|oznew|ozedit|ozcopy|ozdel|ozrl|hwasg|hwasave|hwadel|hwapv|hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin|qdclose|qdhide|qdview|qdlive|qdasg|qdpv|msback|mssel|msgo)$/.test(a))return;
   switch(a){
     case'hoststart':MODE='host';hostStart();break;
     case'lopen':LIB.open=d.f;render();break;
@@ -9278,6 +9346,7 @@ function act(a,el,ev){
     case'hwtstu':HWT.stu=!HWT.stu;render();break;
     case'hwasg':if(H.quiz&&H.quiz.hw)hwAsgOpen(H.quiz.hw);break;
     case'hwaclose':hwAsgClose();break;
+    case'hwapv':{const v=HWA.ov,l=v&&LINKS.find(x=>x.id===v.id);if(l&&l.url){HW.cur='';gameOpen(l.url,l.n+' · önizleme (kaydedilmez)')}break}
     case'hwacls':{const v=HWA.ov;if(!v||v.busy)break;v.sel.has(d.c)?v.sel.delete(d.c):v.sel.add(d.c);v.msg='';hwAsgDraw();break}
     case'hwaall':{const v=HWA.ov;if(!v||v.busy)break;const cs=[...document.querySelectorAll('#hwaOv .hwa-c')].map(x=>x.dataset.c).filter(c=>c[0]===d.c);const all=cs.every(c=>v.sel.has(c));cs.forEach(c=>all?v.sel.delete(c):v.sel.add(c));v.msg='';hwAsgDraw();break}
     case'hwasave':hwAsgSave(false);break;

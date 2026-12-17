@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jahreszeiten & Wetter · Hausaufgabe</title>
+<link rel="stylesheet" href="odev.css?v=1">
+</head><body>
+<script>
+// 6. sınıf · 3. Ünite · Ders 1 "Jahreszeiten & Wetter" ev ödevi (Türkçesiz: resim + Almanca).
+// Derste işlenenleri pekiştirir: mevsimler, aylar, günler, hava durumu, sıcaklık.
+// Yeni kelimeler (kitabın kelimeleri; Türkçesi verilmez, küçük bir konuşmadan ve resimden anlaşılır, sonra birkaç kez tekrar edilir):
+//   der Schneemann · das Wochenende · wolkig · der Regenbogen
+// Motor: odev.js (etaplar, alıştırma türleri, ilerleme kaydı). İçerik her açılışta biraz değişir (aynı ödevi tekrar yapan farklı soru görür).
+const JZ=[['spring','der Frühling','🌸'],['summer','der Sommer','☀️'],['autumn','der Herbst','🍂'],['winter_land','der Winter','❄️']];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const JZN=['Frühling','Sommer','Herbst','Winter'],JZE=['🌸','☀️','🍂','❄️'];
+const jzOf=i=>[3,3,0,0,0,1,1,1,2,2,2,3][i];                 // ay → mevsim (derstekiyle aynı)
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+// hava: [fotoğraf, isim, aynı soruda birlikte kullanılmayacak fotoğraf] (güneş fotoğrafında bulut da var; rüzgâr fotoğrafı puslu)
+const WN=[['sun','die Sonne','cloud'],['rain','der Regen',''],['snowfall','der Schnee',''],['wind','der Wind','fog'],['fog','der Nebel','wind'],['cloud','die Wolke','sun']];
+// [fotoğraf, sıfat, yanlış şıklar] (rüzgâr fotoğrafı puslu olduğu için windig ↔ neblig birlikte sorulmaz)
+const WA=[['sun','sonnig',['neblig','regnerisch','windig']],['wind','windig',['sonnig','regnerisch','heiß']],['fog','neblig',['sonnig','regnerisch','heiß']],['rain','regnerisch',['sonnig','neblig','heiß']]];
+const TMP=[['🥵','heiß','35 Grad'],['🌤️','warm','20 Grad'],['🥶','kalt','0 Grad']];
+const rest=(a,x,n)=>sh(a.filter(y=>y!==x)).slice(0,n);
+const hint=w=>{const m=w.match(/^(der|die|das) (.+)$/),n=m?m[2]:w;return(m?m[1]+' ':'')+n[0]+' _'.repeat(n.length-1)};   // "der S _ _ _ _ _"
+const es=a=>'Es ist '+a+'.';
+
+const ODEV={id:'odev-6-u3-d1',ver:1,icon:'🌦️',title:'Jahreszeiten & Wetter',
+ neu:['der Schneemann ⛄','das Wochenende 🎉','wolkig ☁️','der Regenbogen 🌈'],
+ stages:[
+ {e:'🌸',n:'Die Jahreszeiten',tasks:()=>{
+   const a=pick(JZ.slice(0,3)),b=pick(JZ.filter(x=>x!==a)),t=pick(JZ),ok=pick([true,false]),u=ok?t:pick(JZ.filter(x=>x!==t));
+   return[
+    mc('Welche Jahreszeit?',PH(a[0]),a[1],JZ.filter(x=>x!==a).map(x=>x[1])),
+    pic(b[1],b[0],JZ.filter(x=>x!==b).map(x=>x[0])),
+    ctx('Es schneit!',[['M','Es schneit! ❄️ Der Schnee ist toll!'],['E','Schau, Max! Das ist mein *Schneemann*! ⛄'],['M','Hallo, Schneemann! 😄']],PH('snowman')),
+    pic('der Schneemann','snowman',['winter_land','snowfall','cold']),
+    mc('Welche Jahreszeit?',EM('⛄','der Schneemann'),'der Winter',['der Sommer','der Frühling','der Herbst'],{key:'der Schneemann → Winter'}),
+    tf(PH(t[0]),'Das ist '+u[1]+'.',ok,'Das ist '+t[1]+'. '+t[2]),
+    match(sh(JZ).map(x=>['ph:'+x[0],x[1]]))
+   ]}},
+ {e:'📅',n:'Das Jahr · 12 Monate',tasks:()=>{
+   const st=pick([0,1,2,5,7,8]),n=pick([2,4,6,7,9,10,12]),near=[n-1,n+1,n+2,n-2,n-3].filter(x=>x>=1&&x<=12).slice(0,3);
+   const m=pick([0,3,4,6,7,9,11]),s=jzOf(m),mt=[pick([11,0,1]),pick([2,3,4]),pick([5,6,7]),pick([8,9,10])];
+   const f=pick([0,3,6,9]),ok=pick([true,false]),fs=ok?jzOf(f):(jzOf(f)+2)%4,w=pick([4,5,6,7,8].filter(x=>x!==n));
+   return[
+    ord('Ordne die Monate. 1 → 2 → 3',EM('📅'),MON.slice(st,st+4),{sep:', '}),
+    mc('Welcher Monat?',TX('Monat '+n+' = ?'),MON[n-1],near.map(x=>MON[x-1]),{fb:n+' = '+MON[n-1],key:'Monat '+n+' = '+MON[n-1]}),
+    mc('Was passt?',TX('Im '+MON[m]+' ist _____. '+JZE[s]),JZN[s],JZN.filter(x=>x!==JZN[s]),{fb:'Im '+MON[m]+' ist '+JZN[s]+'. '+JZE[s],say:'Im '+MON[m]+' ist '+JZN[s]+'.',key:'Im '+MON[m]+' ist '+JZN[s]+'.'}),
+    match(sh(mt).map(i=>[MON[i],'der '+JZN[jzOf(i)]+' '+JZE[jzOf(i)]])),
+    tf(null,'Im '+MON[f]+' ist '+JZN[fs]+'.',ok,'Im '+MON[f]+' ist '+JZN[jzOf(f)]+'. '+JZE[jzOf(f)]),
+    wr(TX('Monat '+w+' = ?'),[MON[w-1]],MON[w-1],{key:'Monat '+w+' = '+MON[w-1]})
+   ]}},
+ {e:'🗓️',n:'Die Woche',tasks:()=>{
+   const st=pick([0,1,2,3]),d=pick([0,1,2,3,4,5]),we=pick([true,false]),di=we?pick([5,6]):pick([0,1,2,3,4]),o=pick([4,5]);
+   return[
+    ord('Ordne die Tage. 1 → 2 → 3',EM('🗓️'),TAGE.slice(st,st+4),{sep:', '}),
+    mc('Was passt?',TX('Heute ist '+TAGE[d]+'.\nMorgen ist _____.'),TAGE[d+1],rest(TAGE.filter(x=>x!==TAGE[d]),TAGE[d+1],3),{fb:'Morgen ist '+TAGE[d+1]+'.',say:'Heute ist '+TAGE[d]+'. Morgen ist '+TAGE[d+1]+'.',key:'Heute ist '+TAGE[d]+'. Morgen ist '+TAGE[d+1]+'.'}),
+    ctx('Juhu!',[['M','Heute ist Freitag. Morgen ist Samstag! 🎉'],['E','Samstag und Sonntag: keine Schule!'],['M','Juhu! Das ist das *Wochenende*! 😎']],WK([5,6])),
+    mc('Was ist das?',TX('das Wochenende 🎉'),'Samstag und Sonntag',['Montag und Dienstag','Mittwoch und Donnerstag','Januar und Februar'],{fb:'das Wochenende = Samstag und Sonntag',say:'das Wochenende: Samstag und Sonntag',key:'das Wochenende'}),
+    tf(WK([di]),'Am '+TAGE[di]+' ist Wochenende.',we,we?'Am '+TAGE[di]+' ist Wochenende. 🎉':'Das Wochenende: Samstag und Sonntag.',{key:'das Wochenende'}),
+    ord('Baue den Satz.',TX('Heute ist '+TAGE[o]+'. → ?'),['Morgen','ist',TAGE[o+1]],{dot:true}),
+    mc('Was passt?',TX('Donnerstag, Freitag, _____'),'Samstag',['Sonntag','Montag','Mittwoch'],{fb:'Donnerstag, Freitag, Samstag',say:'Donnerstag, Freitag, Samstag',key:'Donnerstag, Freitag, Samstag'})
+   ]}},
+ {e:'🌧️',n:'Das Wetter',tasks:()=>{
+   const a=pick(WN),r=pick([['rain_umbrella','Es regnet.','Es schneit.'],['snowfall','Es schneit.','Es regnet.']]);
+   const base=[WN[1],WN[2],pick([WN[3],WN[4]]),pick([WN[0],WN[5]])],w=pick(WN.slice(1,5));
+   return[
+    mc('Was ist das?',PH(a[0]),a[1],rest(WN.filter(x=>x[0]!==a[2]),a,3).map(x=>x[1])),
+    mc('Wie ist das Wetter?',PH(r[0]),r[1],[r[2],'Das ist die Sonne.','Das ist der Nebel.']),
+    ctx('Schau!',[['E','Es regnet. 🌧️'],['M','Und schau: die Sonne! ☀️'],['E','Regen und Sonne … Oh! Ein *Regenbogen*! 🌈'],['M','Toll! 😍']],PH('rainbow')),
+    pic('der Regenbogen','rainbow',['rain','cloud','snowfall']),
+    mc('Was passt?',EM('🌧️ + ☀️','= der _____'),'Regenbogen',['Schneemann','Nebel','Wind'],{fb:'Regen + Sonne = der Regenbogen 🌈',say:'der Regenbogen',key:'der Regenbogen'}),
+    match(sh(base).map(x=>['ph:'+x[0],x[1]])),
+    wr(PH(w[0],hint(w[1])),[w[1].replace(/^\S+ /,'')],w[1])
+   ]}},
+ {e:'🌡️',n:'Wie ist das Wetter?',tasks:()=>{
+   const a=pick(WA),g=pick(TMP),o=pick([['hot','heiß'],['cold','kalt'],['warm_park','warm'],['fog','neblig'],['sun','sonnig']]);
+   const f=pick([['fog','sonnig',false,'neblig','🌫️'],['sun','sonnig',true,'sonnig','☀️'],['hot','kalt',false,'heiß','🥵'],['cold','kalt',true,'kalt','🥶'],['rain','sonnig',false,'regnerisch','🌧️'],['cold','heiß',false,'kalt','🥶']]);
+   return[
+    mc('Wie ist das Wetter?',PH(a[0]),es(a[1]),a[2].map(es)),
+    mc('Wie viel Grad?',EM(g[0],'„'+es(g[1])+'“'),g[2],TMP.filter(x=>x!==g).map(x=>x[2]),{fb:g[1]+' = '+g[2]+' '+g[0],say:es(g[1])+' '+g[2]+'.',key:es(g[1])+' → '+g[2]}),
+    ctx('Und die Wolken?',[['M','Die Sonne ☀️ … Es ist sonnig.'],['E','Der Wind 💨 … Es ist windig.'],['M','Und schau: die Wolken! ☁️☁️☁️'],['E','Es ist *wolkig*!']],PH('cloudy')),
+    mc('Wie ist das Wetter?',PH('cloudy'),'Es ist wolkig.',['Es ist neblig.','Es schneit.','Es regnet.']),
+    match(sh([['die Sonne ☀️','sonnig'],['der Wind 💨','windig'],['der Nebel 🌫️','neblig'],['die Wolke ☁️','wolkig'],['der Regen 🌧️','regnerisch']])),
+    ord('Baue den Satz.',PH(o[0]),['Heute','ist','es',o[1]],{dot:true}),
+    tf(PH(f[0]),es(f[1]),f[2],es(f[3])+' '+f[4])
+   ]}},
+ {e:'🏆',n:'Finale',tasks:()=>{
+   const n=pick([['snowman','der Schneemann',['der Regenbogen','der Nebel','der Sommer']],['rainbow','der Regenbogen',['der Schneemann','die Wolke','der Wind']]]);
+   const s=pick([['cold','Im Winter','kalt'],['hot','Im Sommer','heiß']]);
+   const w=pick([['snowfall','der Schnee'],['sun','die Sonne'],['winter_land','der Winter'],['summer','der Sommer'],['autumn','der Herbst'],['rain','der Regen']]);
+   return[
+    match(sh([['ph:snowman','der Schneemann'],['ph:rainbow','der Regenbogen'],['ph:cloudy','wolkig'],['Sa + So','das Wochenende']])),
+    mc('Was ist das?',PH(n[0]),n[1],n[2]),
+    mc('Was passt?',TX('Samstag + Sonntag = das _____'),'Wochenende',['Wetter','Jahr','Jahreszeit'],{fb:'Samstag + Sonntag = das Wochenende 🎉',say:'das Wochenende',key:'das Wochenende'}),
+    ord('Baue den Satz.',PH(s[0]),[s[1],'ist','es',s[2]],{dot:true}),
+    mc('Was passt?',TX('Am Wochenende ist es sonnig ☀️ und warm:\n_____ Grad.'),'20',['0','35'],{two:false,fb:'sonnig und warm: 20 Grad 🌤️',say:'Am Wochenende ist es sonnig und warm: 20 Grad.',key:'warm = 20 Grad'}),
+    wr(PH(w[0],hint(w[1])),[w[1].replace(/^\S+ /,'')],w[1])
+   ]}}
+ ]};
+</script>
+<script src="odev.js?v=1"></script>
+</body></html>

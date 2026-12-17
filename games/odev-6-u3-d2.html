@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kleidung & Farben · Hausaufgabe</title>
+<link rel="stylesheet" href="odev.css?v=1">
+</head><body>
+<script>
+// 6. sınıf · 3. Ünite · Ders 2 "Kleidung & Farben" ev ödevi (Türkçesiz: resim + Almanca).
+// Derste işlenenleri pekiştirir: kış ve yaz giysileri, diğer eşyalar, renkler, "Ich ziehe … an / Ich brauche … / Ich trage …" cümleleri.
+// Yeni kelimeler (kitabın kelimeleri; Türkçesi verilmez, küçük bir konuşmadan ve resimden anlaşılır, sonra birkaç kez tekrar edilir):
+//   die Socken · die Shorts · die Sportschuhe · das Hemd
+// Motor: odev.js (etaplar, alıştırma türleri, ilerleme kaydı). İçerik her açılışta biraz değişir.
+// [fotoğraf, kelime, aynı sette birlikte kullanılmayacak fotoğraf] (anorak da bir ceket: ikisi aynı soruda şık olmaz)
+const WIN=[['anorak','der Anorak','jacket'],['beanie_red','die Mütze',''],['scarf','der Schal',''],['gloves','die Handschuhe',''],['boots','die Stiefel',''],['jacket','die Jacke','anorak']];
+const SOM=[['tshirt_red','das T-Shirt'],['dress','das Kleid'],['skirt','der Rock'],['jeans','die Hose'],['sandals','die Sandalen'],['sunglasses','die Sonnenbrille'],['sunhat','der Hut']];
+const MEHR=[['sweater','der Pulli'],['sneaker','der Schuh'],['umbrella','der Regenschirm'],['suitcase','der Koffer']];
+const COL=[['rot','#ef4444'],['blau','#3b82f6'],['gelb','#facc15'],['grün','#22c55e'],['schwarz','#111827'],['weiß','#ffffff'],['grau','#9ca3af'],['braun','#92400e'],['violett','#7c3aed']];
+// [fotoğraf, cümle, renk]
+const CP=[['tshirt_red','Das T-Shirt ist _____.','rot'],['tshirt_yellow','Das T-Shirt ist _____.','gelb'],['tshirt_white','Das T-Shirt ist _____.','weiß'],['jeans','Die Hose ist _____.','blau'],['beanie_red','Die Mütze ist _____.','rot'],['sunglasses','Die Sonnenbrille ist _____.','schwarz'],['shirt','Das Hemd ist _____.','weiß']];
+const CPC=['rot','blau','gelb','grün','schwarz','weiß'];
+const rest=(a,x,n)=>sh(a.filter(y=>y!==x)).slice(0,n);
+const safe=(a,x)=>a.filter(y=>y!==x&&y[0]!==x[2]);                    // x ile karışabilecek fotoğrafı çıkar
+const hint=w=>{const m=w.match(/^(der|die|das) (.+)$/),n=m?m[2]:w;return(m?m[1]+' ':'')+n[0]+' _'.repeat(n.length-1)};   // "der S _ _ _"
+const bare=w=>w.replace(/^(der|die|das) /,'');
+const WS=['Winter ❄️','Sommer ☀️'];
+const ws=(x,i)=>mc('Winter ❄️ oder Sommer ☀️?',PH(x[0],x[1]),WS[i],[WS[1-i]],{two:true,opts:WS,fb:x[1]+' → '+WS[i],say:x[1],key:x[1]+' → '+WS[i]});
+
+const ODEV={id:'odev-6-u3-d2',ver:1,icon:'🧥',title:'Kleidung & Farben',
+ neu:['die Socken 🧦','die Shorts','die Sportschuhe 👟','das Hemd 👔'],
+ stages:[
+ {e:'❄️',n:'Kleidung · Winter',tasks:()=>{
+   const a=pick(WIN),b=pick(safe(WIN,a)),drop=pick(['anorak','jacket']),m=sh(WIN.filter(x=>x[0]!==drop)).slice(0,4);
+   const f=pick([['beanie_red','Das ist eine Mütze.',true,'Das ist eine Mütze.'],['jacket','Das ist ein Schal.',false,'Das ist eine Jacke.'],['child_scarf','Das ist ein Schal.',true,'Das ist ein Schal. 🧣'],['scarf','Das ist eine Mütze.',false,'Das ist ein Schal. 🧣'],['anorak','Das ist ein T-Shirt.',false,'Das ist ein Anorak.']]);
+   const w=pick([['scarf','der Schal'],['jacket','die Jacke'],['boots','die Stiefel']]);
+   return[
+    mc('Was ist das?',PH(a[0]),a[1],sh(safe(WIN,a)).slice(0,3).map(x=>x[1])),
+    pic(b[1],b[0],sh(safe(WIN,b)).slice(0,3).map(x=>x[0])),
+    match(m.map(x=>['ph:'+x[0],x[1]])),
+    ctx('Es ist kalt!',[['M','Es ist kalt! 🥶 Ich ziehe die Stiefel an. 🥾'],['A','Stopp, Max! Und die *Socken*? 🧦'],['M','Oh! Die Socken … und dann die Stiefel! 😄']],PH('socks')),
+    pic('die Socken','socks',['gloves','boots','scarf']),
+    tf(PH(f[0]),f[1],f[2],f[3]),
+    wr(PH(w[0],hint(w[1])),[bare(w[1])],w[1])
+   ]}},
+ {e:'☀️',n:'Kleidung · Sommer',tasks:()=>{
+   const a=pick(SOM),b=pick(SOM.filter(x=>x!==a));
+   const wi=pick([['boots','die Stiefel'],['gloves','die Handschuhe'],['anorak','der Anorak'],['scarf','der Schal']]),so=pick([['sandals','die Sandalen'],['sunhat','der Hut'],['tshirt_red','das T-Shirt'],['shorts','die Shorts']]);
+   const two=sh([ws(wi,0),ws(so,1)]),w=pick([['jeans','die Hose'],['skirt','der Rock'],['sunhat','der Hut'],['dress','das Kleid']]);
+   return[
+    mc('Was ist das?',PH(a[0]),a[1],rest(SOM,a,3).map(x=>x[1])),
+    pic(b[1],b[0],rest(SOM,b,3).map(x=>x[0])),
+    ctx('Es ist heiß!',[['E','Es ist heiß! 🥵 35 Grad!'],['M','Ich ziehe ein T-Shirt 👕 und *Shorts* an.'],['E','Shorts? Super! Und ich ziehe ein Kleid an. 👗']],PH('shorts')),
+    pic('die Shorts','shorts',['jeans','skirt','dress']),
+    two[0],
+    match(sh(SOM).slice(0,4).map(x=>['ph:'+x[0],x[1]])),
+    two[1],
+    wr(PH(w[0],hint(w[1])),[bare(w[1])],w[1])
+   ]}},
+ {e:'🧳',n:'Noch mehr',tasks:()=>{
+   const a=pick(MEHR),x=pick([['shirt','das Hemd'],['sportshoes','die Sportschuhe']]);
+   const w=pick([['suitcase','der Koffer',['Koffer']],['sweater','der Pulli',['Pulli','Pullover']],['shirt','das Hemd',['Hemd']]]);
+   return[
+    mc('Was ist das?',PH(a[0]),a[1],rest(MEHR,a,3).map(y=>y[1])),
+    ctx('Sport!',[['M','Heute haben wir Sport! ⚽'],['A','Und die Schuhe? 👟'],['M','Sport … Schuhe … Ich ziehe die *Sportschuhe* an! 😄']],PH('sportshoes')),
+    mc('Was passt?',EM('⚽ + 👟','Sport + Schuhe = die _____'),'Sportschuhe',['Handschuhe','Sonnenbrille','Stiefel'],{fb:'Sport + Schuhe = die Sportschuhe 👟',say:'die Sportschuhe',key:'die Sportschuhe'}),
+    ctx('Hemd oder T-Shirt?',[['P','Ich trage heute ein *Hemd*. 👔 Das Hemd ist weiß.'],['M','Und ich trage ein T-Shirt. 👕 Das T-Shirt ist rot.'],['E','Hemd und T-Shirt: super! 👍']],PH('shirt')),
+    pic('das Hemd','shirt',['tshirt_white','sweater','jacket']),
+    match(sh([['ph:sweater','der Pulli'],['ph:umbrella','der Regenschirm'],['ph:suitcase','der Koffer'],['ph:'+x[0],x[1]]])),
+    mc('Was ist das?',PH('sportshoes'),'die Sportschuhe',['die Stiefel','die Sandalen','die Socken']),
+    wr(PH(w[0],hint(w[1])),w[2],w[1])
+   ]}},
+ {e:'🎨',n:'Die Farben',tasks:()=>{
+   const c=sh(COL),a=c[0],b=c[1],p=pick(CP),q=pick(CP.filter(y=>y!==p)),ok=pick([true,false]),qc=ok?q[2]:pick(CPC.filter(y=>y!==q[2]));
+   const w=pick(COL.filter(y=>['rot','blau','gelb','grau','braun','grün'].indexOf(y[0])>=0&&y!==a&&y!==b));
+   return[
+    mc('Welche Farbe?',SW(a[1]),a[0],c.slice(2,5).map(y=>y[0])),
+    pic(b[0],'sw:'+b[1],[c[5],c[6],c[7]].map(y=>'sw:'+y[1]),{task:'Tippe auf die Farbe 👆'}),
+    match(sh(c.slice(2,6)).map(y=>['sw:'+y[1],y[0]])),
+    mc('Welche Farbe?',PH(p[0],p[1]),p[2],rest(CPC,p[2],3),{fb:p[1].replace('_____',p[2]),say:p[1].replace('_____',p[2]),key:p[1].replace('_____',p[2])}),
+    tf(PH(q[0]),q[1].replace('_____',qc),ok,q[1].replace('_____',q[2])),
+    wr(SW(w[1],hint(w[0])),[w[0]],w[0])
+   ]}},
+ {e:'💬',n:'Was ziehst du an?',tasks:()=>{
+   const s1=pick([['☀️🥵','Es ist heiß. Ich ziehe _____ an.','Sandalen',['Stiefel','einen Anorak','einen Schal']],['❄️🥶','Es schneit. Ich ziehe _____ an.','Stiefel',['Sandalen','ein T-Shirt','Shorts']]]);
+   const o=pick([['beanie_red',['Die','Mütze','ist','rot']],['child_scarf',['Ich','trage','einen','Schal']],['jeans',['Die','Hose','ist','blau']]]);
+   const f=pick([['☀️🥵','Es ist heiß. Ich ziehe einen Anorak an.',false,'Es ist heiß. Ich ziehe ein T-Shirt an. 👕'],['❄️','Es schneit. Ich ziehe Stiefel an.',true,'Es schneit. Ich ziehe Stiefel an. 🥾'],['❄️','Es schneit. Ich ziehe Sandalen an.',false,'Es schneit. Ich ziehe Stiefel an. 🥾'],['🌧️','Es regnet. Ich brauche einen Regenschirm.',true,'Es regnet. Ich brauche einen Regenschirm. ☂️']]);
+   const full=(t,a)=>t.replace('_____',a);
+   return[
+    mc('Was passt?',EM(s1[0],s1[1]),s1[2],s1[3],{fb:full(s1[1],s1[2]),say:full(s1[1],s1[2]),key:full(s1[1],s1[2])}),
+    mc('Was passt?',EM('🌧️☔','Es regnet. Ich brauche _____.'),'einen Regenschirm',['eine Sonnenbrille','Sandalen','Shorts'],{fb:'Es regnet. Ich brauche einen Regenschirm. ☂️',say:'Es regnet. Ich brauche einen Regenschirm.',key:'Ich brauche einen Regenschirm.'}),
+    ord('Baue den Satz.',PH('child_parka'),['Im Winter','ziehe','ich','einen Anorak an'],{dot:true}),
+    mc('Was passt?',EM('🥶','Es ist kalt. Ich brauche _____.'),'eine Mütze',['Sandalen','eine Sonnenbrille','Shorts'],{fb:'Es ist kalt. Ich brauche eine Mütze.',say:'Es ist kalt. Ich brauche eine Mütze.',key:'Ich brauche eine Mütze.'}),
+    ord('Baue den Satz.',PH(o[0]),o[1],{dot:true}),
+    tf(EM(f[0]),f[1],f[2],f[3])
+   ]}},
+ {e:'🏆',n:'Finale',tasks:()=>{
+   const n=pick([['socks','die Socken',['die Handschuhe','die Schuhe','die Stiefel']],['shirt','das Hemd',['das T-Shirt','der Pulli','die Jacke']],['shorts','die Shorts',['der Rock','das Kleid','die Socken']]]);
+   return[
+    match(sh([['ph:socks','die Socken'],['ph:shirt','das Hemd'],['ph:shorts','die Shorts'],['ph:sportshoes','die Sportschuhe']])),
+    mc('Was passt?',EM('⚽🏃','Heute haben wir Sport. Ich ziehe _____ an.'),'Sportschuhe',['Sandalen','Stiefel','ein Kleid'],{fb:'Ich ziehe Sportschuhe an. 👟',say:'Heute haben wir Sport. Ich ziehe Sportschuhe an.',key:'die Sportschuhe'}),
+    mc('Was ist das?',PH(n[0]),n[1],n[2]),
+    mc('Was passt?',EM('☀️','Im Sommer trage ich ein T-Shirt und _____.'),'Shorts',['Stiefel','Handschuhe','einen Anorak'],{fb:'Im Sommer trage ich ein T-Shirt und Shorts.',say:'Im Sommer trage ich ein T-Shirt und Shorts.',key:'die Shorts'}),
+    ord('Baue den Satz.',PH('shirt'),['Das','Hemd','ist','weiß'],{dot:true}),
+    wr(PH('socks',hint('die Socken')),['Socken','Socke'],'die Socken')
+   ]}}
+ ]};
+</script>
+<script src="odev.js?v=1"></script>
+</body></html>

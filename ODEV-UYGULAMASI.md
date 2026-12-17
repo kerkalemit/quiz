@@ -11,8 +11,9 @@ uygulamanın şifre ya da Firebase ile işi yoktur.
 ```js
 {id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2',url:'games/odev-5-u1-d2.html'}
 ```
-Ödevi bir konuya bağlamak için o konunun `QUIZZES` kaydına `hw:'odev-5-u1-d2'` ekle. Konunun açılış (lobi) ekranında
-**📚 Ev ödevi** düğmesi çıkar: öğretmen sınıfları ve son günü seçip ödevi verir (`hw/h/asg/<ödev>/<sınıf> = {due, at}`).
+Ödevi bir konuya bağlamak için o konunun `QUIZZES` kaydına `hw:'odev-5-u1-d2'` ekle. Konu sayfasındaki **📚 Ödev ver**
+düğmesi (ve lobi ekranındaki **📚 Ev ödevi**) o ödevi açar: öğretmen sınıfları ve son günü seçip ödevi verir
+(`hw/h/asg/<ödev>/<sınıf> = {due, at}`). Aynı pencerede **👀 Ödevi dene** ödevi önizleme olarak açar (hiçbir şey kaydedilmez).
 Öğrenci sadece kendi sınıfına verilmiş ödevleri görür. Son günden sonra yapılanlar raporda "Geç yaptı" görünür.
 
 ## 2) Uygulama bitince sonucu bildir
@@ -26,13 +27,38 @@ parent.postMessage({hq:'hw-done', score:8, total:10, wrong:['die Jacke','der Hut
 
 Örnek: `games/odev-deneme.html`.
 
-## 3) Öğretmen paneli
+## 3) Etaplı ödevler: ortak motor (`games/odev.js` + `games/odev.css`)
+Yeni ödevler ortak motorla yazılır; sayfa sadece içeriği tanımlar (örnek: `games/odev-6-u3-d1.html`, `games/odev-6-u3-d2.html`):
+
+```html
+<link rel="stylesheet" href="odev.css?v=1">
+<script>
+const ODEV={id:'odev-6-u3-d1',ver:1,icon:'🌦️',title:'Jahreszeiten & Wetter',neu:['der Schneemann ⛄'],
+ stages:[{e:'🌸',n:'Die Jahreszeiten',tasks:()=>[ mc('Welche Jahreszeit?',PH('summer'),'der Sommer',['der Winter','der Herbst']), … ]}]};
+</script>
+<script src="odev.js?v=1"></script>
+```
+- `id`, `LINKS` satırındaki `id` ile aynı olmalı. İçerik değişip eski yarım kayıtlar geçersiz kalacaksa `ver` bir artırılır.
+- Alıştırma türleri: `mc` (seçmeli; `_____` boşluk olur), `pic` (kelime → resim/renk), `tf` (richtig/falsch), `ord` (sırala / cümle kur),
+  `wr` (yaz; büyük-küçük harf ve ä/ö/ü/ß hoş görülür), `match` (eşleştir), `ctx` (puansız "keşfet" konuşması: yeni kelime `*yıldız*` arasında, sarı görünür).
+- Resimler: `PH('ad')` → `img/ph/ad.jpg`, `SW('#hex')` renk karesi, `EM('🌧️')` emoji, `TX('yazı')`, `WK([5,6])` hafta şeridi.
+- Yanlış yapılan sorular etabın sonunda yeniden sorulur; puan yalnızca ilk denemeyi sayar. `odev.js` ya da `odev.css` değişince sayfalardaki `?v=` artırılır.
+
+## 4) İlerleme kaydı (yarıda kalan ödev)
+Motor her cevaptan sonra üst sayfaya `{hq:'hw-prog', id, done, total, score, st}` gönderir (`st` = kaldığı yer). `index.html` bunu
+`hw/res/<ödev>-p/<sınıf>/<no>/<token>` yoluna yazar (mevcut Firebase kurallarına uyar: `n=1, best=cevaplanan, last=doğru, total, ts, wrong=JSON(st)`)
+ve aynı cihazda da saklar. Uygulama açılırken `{hq:'hw-state?', id}` sorar, `{hq:'hw-state', st, name, sv, done}` cevabıyla kaldığı yerden devam eder
+(başka bir cihazdan girse de). Ödev bitip `hw-done` kaydedilince yarım kayıt silinir.
+- Öğrenci listesinde: **📝 Yapılacak → ⏳ Yarıda: 9/36 soru · devam et → ✅ Yapıldı · en iyi 34/36**.
+- Öğretmende (Ev ödevi klasörü → sınıf): yarıda kalanlar "Yapmadı" sütununda **⏳ 9/36** rozetiyle görünür; Excel'de durum "Yarıda (9/36)".
+
+## 5) Öğretmen paneli
 Panelde **4 · Ev ödevi** bölümünden: öğrenci listesi ya da şifre değişince **Öğrenci girişini ve raporları güncelle**
 (öğrenci raporları her canlı oyunun sonunda kendiliğinden de güncellenir),
 sonra ödevi seçip **Sonuçları göster** (yapan/yapmayan) ya da **Excel** (tam tablo).
 
-## 4) Sınıf sınıf takip (öğretmen cihazı)
+## 6) Sınıf sınıf takip (öğretmen cihazı)
 Ana sayfadaki **📚 Ev ödevi** klasörü öğretmen girişiyle açılınca sınıf düğmeleri çıkar (yanında güncel ödev sayısı).
 Sınıfa basınca o sınıfa verilen ödevler listelenir: süresi devam edenler üstte (açık), süresi bitenler altta (kapalı, dokununca açılır).
-Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme sayısı) ve **❌ Yapmadı** listeleri vardır.
+Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme sayısı) ve **❌ Yapmadı** (yarıda kalanlarda ⏳ rozeti) listeleri vardır.
 **🔄 Yenile** verileri yeniden çeker, **👀 Öğrenci gibi dene** öğrencinin gördüğü ekranı açar.
