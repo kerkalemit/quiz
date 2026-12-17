@@ -226,6 +226,7 @@ html.host .tp{font-size:1.1rem}
 .hwa input[type=date]{font:inherit;font-size:1.15rem;font-weight:700;padding:.55rem .8rem;border-radius:.8rem;border:0;color:#111}
 .hwa-m{background:#16a34a;border-radius:.8rem;padding:.6rem;text-align:center;font-weight:800}
 .stu .tp{width:100%;padding-bottom:0}.stu-hi{font-size:1.05rem;opacity:1;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;text-align:center}
+.stu-2{width:100%;max-width:80rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem;align-items:start}.stu-col{display:flex;flex-direction:column;align-items:center;gap:1rem;min-width:0}.stu-col .fo-items{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .stu-h{width:100%;max-width:46rem;font-weight:900;font-size:1.5rem;background:#0b1026e0;border-radius:1rem;padding:.5rem 1rem;margin-top:.4rem}
 .stu-t{background:none;border:0;color:#fff;opacity:.55;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;margin-top:auto;padding:.6rem}
 .srp-l{width:100%;max-width:46rem;display:flex;flex-direction:column;gap:.7rem;padding-bottom:2rem}
@@ -5852,7 +5853,8 @@ const FOLDERS=[
   {id:'6',n:'6. sınıf',num:'6'},
   {id:'7',n:'7. sınıf',num:'7'},
   {id:'mini',n:'Mini oyunlar',e:'🎮'},
-  {id:'odev',n:'Ev ödevi',e:'📚'}
+  {id:'odev',n:'Ev ödevi',e:'📚'},
+  {id:'lesen',n:'Lesezeit',e:'📖'}
 ];
 const fIcon=f=>f.num?`<span class="fo-e fo-num">${f.num}</span>`:`<span class="fo-e">${f.e}</span>`;
 const QUIZZES=[];
@@ -5861,6 +5863,7 @@ const SUBFOLDERS=[{id:'6-mini',parent:'6',n:'Mini games',e:'🎮'}];
 const LINKS=[
   {id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2 · 20 soru',url:'games/odev-5-u1-d2.html'},
   {id:'odev-deneme',folder:'odev',e:'🧪',n:'Ödev denemesi (test)',d:'3 soruluk deneme · sistemi denemek için',url:'games/odev-deneme.html'},
+  {id:'lesen-markus',folder:'lesen',e:'👨‍🍳',n:'Markus und seine Gäste',d:'A1 · Lesetext · 12 Fragen',url:'games/lesen-markus.html'},
   {id:'zeit-wetter-kleidung',folder:'6-mini',e:'🕒',n:'Zeit, Wetter & Kleidung',d:'Sınıf meydan okuması · saat, günler, aylar, mevsimler, hava durumu, kıyafet · 40 soru',url:'games/zeit-wetter-kleidung.html'}
 ];
 const LIB={open:null};
@@ -5872,7 +5875,7 @@ const linksOf=id=>LINKS.filter(l=>l.folder===id);
 function libHTML(){
   return `<div class="fo-grid">${FOLDERS.map(f=>{
     const n=folderItems(f.id).length,sn=subsOf(f.id).length;
-    const k=f.id==='odev'?(linksOf('odev').length?linksOf('odev').length+' ödev':''):f.id==='mini'?(n?n+' oyun':''):[sn?sn+' klasör':'',n?n+' quiz':''].filter(Boolean).join(' · ');
+    const k=f.id==='odev'?(linksOf('odev').length?linksOf('odev').length+' ödev':''):f.id==='lesen'?(linksOf('lesen').length?linksOf('lesen').length+' metin':''):f.id==='mini'?(n?n+' oyun':''):[sn?sn+' klasör':'',n?n+' quiz':''].filter(Boolean).join(' · ');
     return `<button class="fo-card" data-a="lopen" data-f="${f.id}">${fIcon(f)}<span class="fo-n">${esc(f.n)}</span><span class="fo-k">${k||'Henüz boş'}</span></button>`;
   }).join('')}</div>`;
 }
@@ -7209,7 +7212,7 @@ async function hwAsgSave(del){
 async function hwLoadStatus(){
   if(!HW.tok)return;
   await hwAsgLoad();
-  for(const l of hwMine()){try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}
+  for(const l of [...hwMine(),...linksOf('lesen')]){try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}
   if(hwVisible())render();
 }
 // sayfa yenilenince (aynı sekmede oturum sürüyorsa) raporu ve ödev durumunu yeniden al
@@ -7243,7 +7246,7 @@ window.addEventListener('message',e=>{
     if(e.origin!==location.origin)return;
     const m=e.data;if(!m||m.hq!=='hw-done')return;
     const f=document.querySelector('#gmOv iframe');if(!f||e.source!==f.contentWindow)return;
-    hwSave(m).then(r=>{if(r)toast('✅ Ödevin kaydedildi: '+r.last+'/'+r.total)}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
+    const isLs=String(HW.cur||'').indexOf('lesen-')===0;hwSave(m).then(r=>{if(r)toast((isLs?'✅ Kaydedildi: ':'✅ Ödevin kaydedildi: ')+r.last+'/'+r.total)}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
   }catch(x){}
 });
 const hwDueT=d=>d?new Date(d+'T23:59:59+03:00').getTime():0;
@@ -7340,7 +7343,12 @@ function hwRepListHTML(a){
     ${w.length?`<div class="srp-w"><div class="srp-wt">Yanlışların (${q-ok})</div>${w.map(x=>`<div class="srp-i"><b>${esc(rpWord(x[0])||rpWord(x[1])||'Soru')}</b>${x[1]?`<span>✅ ${esc(rpWord(x[1])||'(resim)')}</span>`:''}<span class="bad">${x[2]?'❌ '+esc(rpWord(x[2])||'(resim)'):'⏳ boş bıraktın'}</span></div>`).join('')}</div>`:`<div class="srp-w"><div class="srp-wt">Hepsi doğru 🎉</div></div>`}</details>`;
   }).join('')}</div>`;
 }
-const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}<div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
+function lsListHTML(){
+  const ls=linksOf('lesen');
+  if(!ls.length)return `<div class="fo-empty"><div class="fo-ei">📖</div><div class="fo-et">Bald gibt es Texte</div><div class="fo-es">Öğretmenin okuma metni ekleyince burada görünecek.</div></div>`;
+  return `<div class="fo-items">${ls.map(l=>{const r=HW.done[l.id],st=r?`✅ Gelesen · ${r.best}/${r.total}`:'📖 Neu';return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📖'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)} · ${esc(l.d||'')}</span></button>`}).join('')}</div>`;
+}
+const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-2"><div class="stu-col"><div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}</div><div class="stu-col"><div class="stu-h">📖 Lesezeit</div>${lsListHTML()}</div></div><div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
 // öğretmen cihazında "Ev ödevi" klasörü (öğrencinin gördüğünün aynısı, deneme için)
 function hwHTML(){
   const f=folderOf('odev');
@@ -7373,11 +7381,11 @@ async function hwFetch(id){
   return{rows:rows,txt:(l.n||id)+'\n'+(lines.join('\n')||'Bu ödev henüz hiçbir sınıfa verilmedi. Konunun açılış ekranındaki "📚 Ev ödevi" düğmesinden ver.')};
 }
 function hwTeacherHTML(){
-  const ls=hwLinks();
+  const ls=[...hwLinks(),...linksOf('lesen')];
   return `<div class="tp-s"><div class="tp-l">4 · Ev ödevi</div>
   <div class="tp-n">Öğrenciler siteyi evden açınca sınıf, numara ve şifreyle girer; sadece ev ödevlerini ve kendi quiz sonuçlarını görür. Sonuçlar her oyunun sonunda kendiliğinden güncellenir. Öğrenci listesi ya da şifre değişince bu düğmeye bas.</div>
   <div class="tp-r"><button class="btn y" data-a="hwpub">📚 Öğrenci girişini ve raporları güncelle</button></div>
-  ${ls.length?`<div class="tp-r"><select id="hws">${ls.map(l=>`<option value="${esc(l.id)}"${l.id===TPN.hwSel?' selected':''}>${esc(l.n)}</option>`).join('')}</select><button class="btn ghost" data-a="hwrep">Sonuçları göster</button><button class="btn ghost" data-a="hwxls">📊 Excel</button></div>`:'<div class="tp-n">Henüz ödev eklenmedi.</div>'}
+  ${ls.length?`<div class="tp-r"><select id="hws">${ls.map(l=>`<option value="${esc(l.id)}"${l.id===TPN.hwSel?' selected':''}>${l.folder==='lesen'?'📖 ':''}${esc(l.n)}</option>`).join('')}</select><button class="btn ghost" data-a="hwrep">Sonuçları göster</button><button class="btn ghost" data-a="hwxls">📊 Excel</button></div>`:'<div class="tp-n">Henüz ödev eklenmedi.</div>'}
   ${TPN.hwTxt?`<pre class="tp-pre">${esc(TPN.hwTxt)}</pre>`:''}</div>`;
 }
 // ===== HW:END =====

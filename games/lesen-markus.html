@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesezeit · Markus und seine Gäste</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b1026;color:#fff;min-height:100vh;padding:14px 14px 40px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;margin:.2rem 0 .1rem}h2{font-size:1.15rem;margin:1.4rem 0 .5rem}
+.sub{opacity:.75;font-size:.95rem;margin-bottom:.8rem}
+.card{background:#1e1b4b;border:2px solid #ffffff26;border-radius:18px;padding:16px 18px;margin:.7rem 0}
+.txt{font-size:1.2rem;line-height:2.1}
+.qa p{margin:.15rem 0;font-size:1.12rem;line-height:2}.qa .n{font-weight:800;color:#fde68a;margin-top:.8rem}.qa .q{font-weight:700}
+.w{background:#dbeafe1f;border-radius:6px;padding:1px 3px;cursor:pointer;border-bottom:2px solid #93c5fd66}
+.w.v{background:#fde68a33;border-bottom-color:#fbbf24aa}
+.w:hover,.w.on{background:#93c5fd55}.w.v.on,.w.v:hover{background:#fbbf2466}
+.s.say{background:#22c55e33;border-radius:6px}
+.tip{position:absolute;z-index:20;background:#fff;color:#1e1b4b;border-radius:12px;padding:8px 12px;box-shadow:0 6px 24px #0009;max-width:260px;font-size:1rem;line-height:1.35}
+.tip b{display:block;font-size:1.05rem}.tip i{font-style:normal;opacity:.7;font-size:.85rem}
+.tip button{margin-top:6px;border:0;background:#4338ca;color:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.btn{border:0;border-radius:14px;padding:.7rem 1.2rem;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;background:#4338ca;color:#fff}
+.btn.g{background:#16a34a}.btn.gh{background:#ffffff22}
+.big{display:block;width:100%;margin-top:1.2rem;padding:1rem;font-size:1.2rem}
+.prog{height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:.4rem 0 1rem}.prog i{display:block;height:100%;background:#a78bfa}
+.qq{font-size:1.35rem;font-weight:800;margin:.6rem 0 1rem;line-height:1.8}
+.opts{display:grid;gap:.6rem}.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:2px solid #ffffff33;background:#312e81;color:#fff;border-radius:14px;padding:.9rem;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;text-align:center}
+.opt.ok{background:#16a34a;border-color:#86efac}.opt.bad{background:#dc2626;border-color:#fca5a5}.opt:disabled{cursor:default}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:14px;font-size:1.05rem}.fb.ok{background:#14532d}.fb.bad{background:#7f1d1d}
+.res{text-align:center}.res .sc{font-size:3rem;font-weight:900;margin:.3rem 0}
+.wl{text-align:left;margin-top:1rem}.wl div{background:#ffffff14;border-radius:10px;padding:.5rem .8rem;margin:.35rem 0}
+.note{font-size:.85rem;opacity:.7}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+// Lesezeit: kelimeye dokununca Türkçesi, sesli okuma, sonra basit sorular. Bitince sonuç ana sayfaya (öğrencinin hesabına) gider.
+const TITLE='Markus und seine Gäste';
+const TEXT=['Markus steht jeden Tag um sechs Uhr auf.','Er macht Frühstück und trinkt einen Kaffee.','Markus fährt mit dem Auto zur Arbeit.','Seine Arbeit beginnt um sieben Uhr dreißig.','Markus ist Koch in einem Restaurant.','Die Gäste kommen aus vielen verschiedenen Ländern.','Die Gäste sind freundlich.','Markus kann viele freundliche Menschen kennenlernen.','Markus ist glücklich, wenn er mit seinen Gästen spricht.'];
+const QA=[
+ ['Eins','Markus steht jeden Tag um sechs Uhr auf.','Steht Markus früh auf?','Ja, Markus steht jeden Morgen um sechs Uhr auf.'],
+ ['Zwei','Er macht Frühstück und trinkt einen Kaffee.','Trinkt Markus in der Früh einen Tee?','Nein, Markus trinkt keinen Tee, er trinkt in der Früh einen Kaffee.'],
+ ['Drei','Markus fährt mit dem Auto zur Arbeit.','Fährt Markus mit dem Auto zur Arbeit?','Ja, Markus fährt mit dem Auto zur Arbeit.'],
+ ['Vier','Seine Arbeit beginnt um sieben Uhr dreißig.','Beginnt seine Arbeit um sieben Uhr?','Nein, seine Arbeit beginnt nicht um sieben Uhr, sondern um sieben Uhr dreißig.'],
+ ['Fünf','Markus ist Koch in einem Restaurant.','Ist Markus Koch?','Ja, Markus ist Koch in einem Restaurant.'],
+ ['Sechs','Die Gäste kommen aus vielen verschiedenen Ländern.','Kommen die Gäste nur aus einem Land?','Nein, die Gäste kommen nicht nur aus einem Land, sie kommen aus vielen verschiedenen Ländern.'],
+ ['Sieben','Die Gäste sind freundlich.','Sind die Gäste freundlich?','Ja, die Gäste sind freundlich. Markus kann viele freundliche Menschen kennenlernen.'],
+ ['Acht','Markus ist glücklich, wenn er mit seinen Gästen spricht.','Ist Markus glücklich, wenn er mit den Gästen spricht?','Ja, Markus ist glücklich, wenn er mit den Gästen spricht.']
+];
+// Sözlük: kelime → [Türkçesi, mastar/temel biçim (isteğe bağlı), fiil mi]
+const G={
+ markus:['Markus (bir isim)'],steht:['kalkıyor (steht … auf)','aufstehen: kalkmak',1],auf:['kalkıyor (steht … auf)','aufstehen: kalkmak',1],
+ jeden:['her (jeden Tag: her gün)'],tag:['gün'],morgen:['sabah (jeden Morgen: her sabah)'],um:['saat … -de (um sechs Uhr: saat altıda)'],uhr:['saat'],
+ eins:['bir'],zwei:['iki'],drei:['üç'],vier:['dört'],fünf:['beş'],sechs:['altı'],sieben:['yedi'],acht:['sekiz'],dreißig:['otuz'],
+ er:['o (erkek)'],sie:['onlar'],macht:['yapıyor','machen: yapmak',1],frühstück:['kahvaltı'],und:['ve'],trinkt:['içiyor','trinken: içmek',1],
+ einen:['bir'],ein:['bir'],einem:['bir'],keinen:['hiç … (kein: hiç, değil)'],kaffee:['kahve'],tee:['çay'],milch:['süt'],
+ fährt:['gidiyor (araçla)','fahren: araçla gitmek',1],mit:['ile (mit dem Auto: arabayla)'],dem:['(artikel)'],der:['(artikel)'],den:['(artikel)'],die:['(artikel)'],das:['(artikel)'],
+ auto:['araba'],bus:['otobüs'],fahrrad:['bisiklet'],zur:['-e (zur Arbeit: işe)'],arbeit:['iş'],seine:['onun (erkek)'],seinen:['onun (erkek)'],
+ beginnt:['başlıyor','beginnen: başlamak',1],ist:['-dir, -dır (olmak)','sein: olmak',1],sind:['-dirler (olmak)','sein: olmak',1],
+ koch:['aşçı'],lehrer:['öğretmen'],arzt:['doktor'],in:['-de, -da, içinde'],restaurant:['restoran'],
+ gäste:['misafirler, müşteriler','der Gast: misafir'],gästen:['misafirler, müşteriler','der Gast: misafir'],
+ kommen:['geliyorlar','kommen: gelmek',1],aus:['-den, -dan (aus Deutschland: Almanya\'dan)'],vielen:['birçok'],viele:['birçok, çok'],
+ verschiedenen:['farklı, çeşitli'],ländern:['ülkeler','das Land: ülke'],land:['ülke'],
+ freundlich:['kibar, güler yüzlü'],freundliche:['kibar, güler yüzlü'],unfreundlich:['kaba, güler yüzsüz'],
+ kann:['-ebilir (können: yapabilmek)','können: yapabilmek',1],menschen:['insanlar'],kennenlernen:['tanımak, tanışmak','kennenlernen: tanışmak',1],
+ glücklich:['mutlu'],wenn:['-dığında, -dığı zaman'],spricht:['konuşuyor','sprechen: konuşmak',1],
+ früh:['erken · in der Früh: sabahleyin'],ja:['evet'],nein:['hayır'],nicht:['değil'],sondern:['tersine, … değil … -dır'],nur:['sadece'],
+ fragen:['sorular'],antworten:['cevaplar'],richtig:['doğru'],falsch:['yanlış'],wann:['ne zaman'],was:['ne'],wie:['nasıl'],wer:['kim'],wo:['nerede'],
+ von:['-den'],beruf:['meslek (von Beruf: mesleği)']
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+// metni dokunulabilir kelimelere böl
+function tw(text){
+  return String(text).split(/(\s+|[.,?!:;„“"]+)/).map(t=>{
+    if(!t||/^\s+$/.test(t)||/^[.,?!:;„“"]+$/.test(t))return esc(t);
+    const k=t.toLowerCase(),g=G[k];
+    return g?`<span class="w${g[2]?' v':''}" data-k="${esc(k)}" data-t="${esc(t)}">${esc(t)}</span>`:esc(t);
+  }).join('');
+}
+// ---- ses ----
+const SS=window.speechSynthesis;let VO=null;
+function pickVoice(){try{const v=SS.getVoices();VO=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
+if(SS){pickVoice();SS.onvoiceschanged=pickVoice}
+function say(t,rate,end){if(!SS){end&&end();return}const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VO)u.voice=VO;u.rate=rate||.85;u.onend=u.onerror=()=>end&&end();SS.speak(u)}
+let reading=false;
+function readAll(sel,btn){
+  if(!SS){alert('Bu cihazda sesli okuma yok.');return}
+  if(reading){SS.cancel();reading=false;document.querySelectorAll('.s.say').forEach(x=>x.classList.remove('say'));document.querySelectorAll('[data-read]').forEach(b=>b.textContent='🔊 Vorlesen');return}
+  const ss=[...document.querySelectorAll(sel)];let i=0;reading=true;btn.textContent='⏹ Stopp';
+  const next=()=>{document.querySelectorAll('.s.say').forEach(x=>x.classList.remove('say'));if(!reading||i>=ss.length){reading=false;btn.textContent='🔊 Vorlesen';return}const s=ss[i++];s.classList.add('say');say(s.textContent,.85,next)};
+  next();
+}
+// ---- kelime balonu ----
+let tipEl=null;
+function closeTip(){if(tipEl){tipEl.remove();tipEl=null}document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'))}
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(!w){if(!e.target.closest('.tip'))closeTip();return}
+  if(w.classList.contains('on')){closeTip();return}
+  closeTip();w.classList.add('on');
+  const g=G[w.dataset.k];if(!g)return;
+  tipEl=document.createElement('div');tipEl.className='tip';
+  tipEl.innerHTML=`<b>${esc(w.dataset.t)}</b>${g[1]?`<i>${esc(g[1])}</i><br>`:''}${esc(g[0])}<br><button type="button">🔊 Hör zu</button>`;
+  document.body.appendChild(tipEl);
+  const r=w.getBoundingClientRect(),tr=tipEl.getBoundingClientRect();
+  let x=r.left+window.scrollX,y=r.bottom+window.scrollY+6;
+  if(x+tr.width>window.scrollX+innerWidth-8)x=window.scrollX+innerWidth-tr.width-8;
+  tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=y+'px';
+  tipEl.querySelector('button').onclick=ev=>{ev.stopPropagation();say(w.dataset.t,.8)};
+  say(w.dataset.t,.8);
+});
+// ---- test ----
+const TEST=[
+ ['rf','Markus steht um sieben Uhr auf.',false,'Markus steht um sechs Uhr auf.'],
+ ['rf','Markus trinkt einen Kaffee.',true,'Er macht Frühstück und trinkt einen Kaffee.'],
+ ['rf','Markus fährt mit dem Bus zur Arbeit.',false,'Markus fährt mit dem Auto zur Arbeit.'],
+ ['rf','Die Arbeit beginnt um sieben Uhr dreißig.',true,'Seine Arbeit beginnt um sieben Uhr dreißig.'],
+ ['rf','Markus ist Lehrer.',false,'Markus ist Koch in einem Restaurant.'],
+ ['rf','Die Gäste kommen aus vielen Ländern.',true,'Die Gäste kommen aus vielen verschiedenen Ländern.'],
+ ['rf','Die Gäste sind unfreundlich.',false,'Die Gäste sind freundlich.'],
+ ['rf','Markus ist glücklich, wenn er mit den Gästen spricht.',true,'Markus ist glücklich, wenn er mit seinen Gästen spricht.'],
+ ['mc','Wann steht Markus auf?',['um sechs Uhr','um sieben Uhr','um acht Uhr'],0,'Markus steht jeden Tag um sechs Uhr auf.'],
+ ['mc','Was ist Markus von Beruf?',['Lehrer','Koch','Arzt'],1,'Markus ist Koch in einem Restaurant.'],
+ ['mc','Wie fährt Markus zur Arbeit?',['🚌 mit dem Bus','🚗 mit dem Auto','🚲 mit dem Fahrrad'],1,'Markus fährt mit dem Auto zur Arbeit.'],
+ ['mc','Was trinkt Markus?',['☕ einen Kaffee','🍵 einen Tee','🥛 eine Milch'],0,'Er macht Frühstück und trinkt einen Kaffee.']
+];
+const S={i:0,score:0,wrong:[]};
+const A=document.getElementById('app');
+function readView(){
+  closeTip();window.scrollTo(0,0);
+  A.innerHTML=`<h1>📖 ${esc(TITLE)}</h1><div class="sub">Bilmediğin kelimeye dokun, Türkçesi çıksın. · Sarı kelimeler fiil.</div>
+  <div class="card"><div class="bar"><b style="flex:1">Text</b><button class="btn gh" data-read="t">🔊 Vorlesen</button></div>
+  <div class="txt">${TEXT.map(s=>`<span class="s st">${tw(s)}</span>`).join(' ')}</div></div>
+  <div class="card qa"><div class="bar"><b style="flex:1">Fragen und Antworten</b><button class="btn gh" data-read="q">🔊 Vorlesen</button></div>
+  ${QA.map(x=>`<p class="n">${tw(x[0])}: <span class="s sq">${tw(x[1])}</span></p><p class="q"><span class="s sq">${tw(x[2])}</span></p><p><span class="s sq">${tw(x[3])}</span></p>`).join('')}</div>
+  <button class="btn g big" id="go">Weiter zum Test ▶</button>
+  ${SS?'':'<div class="note">Bu cihazda sesli okuma desteklenmiyor.</div>'}`;
+  A.querySelector('[data-read="t"]').onclick=e=>readAll('.st',e.currentTarget);
+  A.querySelector('[data-read="q"]').onclick=e=>readAll('.sq',e.currentTarget);
+  A.querySelector('#go').onclick=()=>{if(reading){SS.cancel();reading=false}S.i=0;S.score=0;S.wrong=[];qView()};
+}
+function qView(){
+  closeTip();window.scrollTo(0,0);
+  if(S.i>=TEST.length)return endView();
+  const q=TEST[S.i],rf=q[0]==='rf',opts=rf?['Richtig','Falsch']:q[2];
+  A.innerHTML=`<div class="bar"><b style="flex:1">Test · ${S.i+1} / ${TEST.length}</b><button class="btn gh" id="back">📖 Text</button></div>
+  <div class="prog"><i style="width:${S.i/TEST.length*100}%"></i></div>
+  <div class="card"><div class="sub">${rf?'Richtig oder falsch?':'Wähle die richtige Antwort.'}</div><div class="qq">${tw(q[1])}</div>
+  <div class="opts${rf?' two':''}">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${rf?(i?'❌ ':'✅ ')+o:esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  A.querySelector('#back').onclick=readView;
+  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,right=rf?(q[2]?0:1):q[3],ok=i===right;
+    A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===right)x.classList.add('ok')});
+    if(!ok)b.classList.add('bad');
+    if(ok)S.score++;else S.wrong.push(q[1]+' → '+(rf?(q[2]?'Richtig':'Falsch'):q[2][q[3]]));
+    const hint=q[rf?3:4];
+    A.querySelector('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! 🎉':'Leider falsch.'} <br><span class="note">Im Text:</span> ${tw(hint)}</div><button class="btn big" id="nx">${S.i+1<TEST.length?'Weiter ▶':'Ergebnis ▶'}</button>`;
+    A.querySelector('#nx').onclick=()=>{S.i++;qView()};
+  });
+}
+function endView(){
+  const pc=Math.round(S.score/TEST.length*100),st=pc>=90?'⭐⭐⭐':pc>=70?'⭐⭐':pc>=50?'⭐':'';
+  A.innerHTML=`<div class="card res"><h1>${pc>=70?'Super gemacht! 🎉':'Gut gemacht! Lies noch einmal. 💪'}</h1><div class="sc">${S.score} / ${TEST.length}</div><div style="font-size:1.8rem">${st}</div>
+  <div class="note">Sonucun kaydedildi.</div>
+  ${S.wrong.length?`<div class="wl"><b>Noch einmal ansehen:</b>${S.wrong.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`:''}
+  <div class="bar" style="justify-content:center;margin-top:1rem"><button class="btn gh" id="rt">📖 Text noch einmal lesen</button><button class="btn" id="ag">🔁 Test wiederholen</button></div></div>`;
+  A.querySelector('#rt').onclick=readView;
+  A.querySelector('#ag').onclick=()=>{S.i=0;S.score=0;S.wrong=[];qView()};
+  try{if(parent!==window)parent.postMessage({hq:'hw-done',score:S.score,total:TEST.length,wrong:S.wrong},location.origin)}catch(e){}
+}
+readView();
+</script></body></html>
