@@ -3809,9 +3809,16 @@ function sheetXML(head,data,widths){
   const rows=[head].concat(data).map((r,i)=>`<row r="${i+1}">${r.map((v,ci)=>cell(v,ci,i+1,i===0)).join('')}</row>`).join('');
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData><autoFilter ref="A1:${colName(head.length-1)}${data.length+1}"/></worksheet>`;
 }
+// Deneme hesabı: adında "TEST" geçen öğrenci oyunlara ve ödevlere normal katılır,
+// ama Excel raporlarında, ödev sonuçlarında ve şifre listesinde görünmez.
+const isTestName=n=>/(^|[\s_-])TEST($|[\s_-])/i.test(String(n||''));
+function rosterNoTest(r){const o={};for(const c in (r||{}))o[c]=(r[c]||[]).filter(x=>!isTestName(x&&x.n));return o}
 function repSheets(rows,roster,mrows,brows){
   // rows: [ts,cls,no,ad,tür,kelime,doğru,cevapladı,verilen,doğrusu,sn,(grup,misafir,) oyunId] · oyunId hep sondadır
   // brows (davranış notları): [ts,cls,no,ad,+1/-1,yorum]
+  {const tk=new Set();for(const c in (roster||{}))(roster[c]||[]).forEach(x=>{if(x&&isTestName(x.n))tk.add(c+'|'+hwNo(x.no))});
+   const tst=r=>isTestName(r[3])||tk.has(r[1]+'|'+hwNo(r[2]));
+   rows=(rows||[]).filter(r=>!tst(r));mrows=(mrows||[]).filter(r=>!tst(r));brows=(brows||[]).filter(r=>!tst(r));roster=rosterNoTest(roster)}
   const key=(c,no,n)=>c+'|'+(no||n);
   const gidOf=r=>r[r.length-1],grpOf=r=>r.length>=14?(r[11]||''):'',guestOf=r=>r.length>=14&&!!r[12];
   const S=new Map(),mk=(c,no,n)=>({c,no:no||'',n,g:new Set(),q:0,ok:0,bad:0,blank:0,last:0,bp:0,bn:0});
@@ -7174,7 +7181,7 @@ async function hwFetch(id){
   const l=LINKS.find(x=>x.id===id)||{};
   const rows=[],lines=[];
   CLASSES.forEach(c=>{
-    const list=(H.roster[c]||[]).slice();if(!list.length)return;
+    const list=(H.roster[c]||[]).filter(x=>!isTestName(x.n));if(!list.length)return;
     const a=hwAsgOf(id,c);if(!a&&!o[c])return;   // bu sınıfa verilmemiş, yapan da yok
     const due=hwDueT(a&&a.due);
     let done=0;const miss=[];
@@ -7332,7 +7339,7 @@ function act(a,el,ev){
       TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;hwPublish(o).catch(()=>{});TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
     case'trep':{TPN.msg='Rapor hazırlanıyor…';render();(async()=>{try{const rows=await fetchAllRows(),mrows=await fetchAllMRows(),brows=await fetchAllBRows();if(!rows.length&&!mrows.length&&!brows.length){TPN.msg='Henüz kayıtlı oyun yok.';render();return}dlXlsx(rows,H.roster,mrows,brows);TPN.msg='Rapor indirildi ('+rows.length+' kayıt'+(mrows.length?', '+mrows.length+' mini oyun satırı':'')+(brows.length?', '+brows.length+' davranış notu':'')+').';render()}catch(e){TPN.msg='Rapor alınamadı: '+(e&&e.message||e);render()}})();break}
     case'tclr':{if(Date.now()-TPN.armClr<4000){TPN.armClr=0;Promise.all([FBX.del(tp()+'/logs'),FBX.del(tp()+'/mlogs'),FBX.del(tp()+'/blogs'),FBX.del(tp()+'/gn')]).then(()=>{hwPublish(H.roster).catch(()=>{});TPN.msg='Tüm kayıtlar silindi.';render()}).catch(()=>{TPN.msg='Silinemedi.';render()})}else{TPN.armClr=Date.now();render();setTimeout(()=>{if(TPN.on)render()},4100)}break}
-    case'tpw':{if(!(CLASSES.some(c=>(H.roster[c]||[]).length))){TPN.msg='Önce Excel listesini yükle.';render();break}dlU8(pwSheet(H.roster,TPN.sur),'Sifre Listesi.xlsx');break}
+    case'tpw':{if(!(CLASSES.some(c=>(H.roster[c]||[]).length))){TPN.msg='Önce Excel listesini yükle.';render();break}dlU8(pwSheet(rosterNoTest(H.roster),TPN.sur),'Sifre Listesi.xlsx');break}
     case'tdiag':{TPN.diag='Test ediliyor…';render();connDiag().then(r=>{TPN.diag=r;render()});break}
     case'hrep':repDownload();break;
     case'pick':{if(P.scr!=='q'||P.ui.over)break;const i=+d.i,j=P.ui.jq;
