@@ -23,6 +23,22 @@ function readAll(btn){
     const u=new SpeechSynthesisUtterance(p.textContent);u.lang='de-DE';if(VO)u.voice=VO;u.rate=.85;u.onend=u.onerror=()=>{if(reading)setTimeout(next,250)};SS.speak(u)};
   next();
 }
+// ---- Meine Wörter: bilinmeyen kelimeyi "⭐ Merken" ile öğrencinin tekrar listesine ekler (sadece sitede, öğrenci girişliyken) ----
+const IN_FRAME=window.parent&&window.parent!==window;let MK=new Set(),MK_ON=false;
+function mkBase(w,g){   // sözlükte temel biçim varsa onu (der Apfel: elma / aufstehen: kalkmak), yoksa metindeki kelimeyi kaydeder
+  const m=String(g[1]||'').match(/^([^:·]+?):\s*([^·]+)/);if(m)return[m[1].trim(),m[2].trim()];
+  let t=w.dataset.t;const p=w.parentNode,first=p&&p.firstElementChild===w&&!String(p.textContent).slice(0,String(p.textContent).indexOf(t)).trim();
+  if(first)t=t.charAt(0).toLowerCase()+t.slice(1);
+  return[t,String(g[0]||'')];
+}
+if(IN_FRAME){
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin||e.source!==window.parent)return;const m=e.data||{};
+    if(m.hq==='mw-keys'){MK=new Set(Array.isArray(m.keys)?m.keys:[]);MK_ON=!!m.on}
+    else if(m.hq==='mw-ok'){if(m.ok)MK.add(m.k);const b=[...document.querySelectorAll('.tip .mk')].find(x=>x.dataset.k===m.k);if(b){b.textContent=m.ok?'✅ In Meine Wörter':(m.m||'Kaydedilemedi');b.classList.toggle('on',!!m.ok)}}
+  });
+  try{parent.postMessage({hq:'mw-keys?'},location.origin)}catch(e){}
+}
 // ---- kelime balonu ----
 let tipEl=null;
 function closeTip(){if(tipEl){tipEl.remove();tipEl=null}document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'))}
@@ -34,13 +50,16 @@ document.addEventListener('click',e=>{
   closeTip();w.classList.add('on');
   const g=G[w.dataset.k];if(!g)return;
   tipEl=document.createElement('div');tipEl.className='tip';
-  tipEl.innerHTML=`<b>${esc(w.dataset.t)}</b>${g[1]?`<i>${esc(g[1])}</i><br>`:''}${esc(g[0])}<br><button type="button">🔊 Hör zu</button>`;
+  const [bd,bt]=mkBase(w,g),bk=bd.toLowerCase();
+  tipEl.innerHTML=`<b>${esc(w.dataset.t)}</b>${g[1]?`<i>${esc(g[1])}</i><br>`:''}${esc(g[0])}<br><button type="button" class="hz">🔊 Hör zu</button>${MK_ON?`<button type="button" class="mk${MK.has(bk)?' on':''}" data-k="${esc(bk)}">${MK.has(bk)?'✅ In Meine Wörter':'⭐ Merken'}</button>`:''}`;
   document.body.appendChild(tipEl);
   const r=w.getBoundingClientRect(),tr=tipEl.getBoundingClientRect();
   let x=r.left+window.scrollX,y=r.bottom+window.scrollY+6;
   if(x+tr.width>window.scrollX+innerWidth-8)x=window.scrollX+innerWidth-tr.width-8;
   tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=y+'px';
-  tipEl.querySelector('button').onclick=ev=>{ev.stopPropagation();say(w.dataset.t,.8)};
+  tipEl.querySelector('.hz').onclick=ev=>{ev.stopPropagation();say(w.dataset.t,.8)};
+  const mk=tipEl.querySelector('.mk');
+  if(mk)mk.onclick=ev=>{ev.stopPropagation();if(MK.has(bk))return;mk.textContent='…';try{parent.postMessage({hq:'mw-add',k:bk,de:bd,tr:bt},location.origin)}catch(e){mk.textContent='Kaydedilemedi'}};
   if(!reading)say(w.dataset.t,.8);
 },true);
 // ---- ekranlar ----

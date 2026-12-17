@@ -648,6 +648,68 @@ html.bgi .brand{padding:.55rem 1.8rem .55rem .8rem;border-radius:99px}
 .home>.brand:first-child{margin-top:0}.home>.brand+*{margin-top:auto}
 .lob-l .brand2{font-size:1.7rem}.lob-l .logo.md{width:2.8rem;height:2.8rem}
 @media (max-width:700px){html .brand{gap:.6rem}html .brand .t,html.bgi .brand .t{font-size:1.45rem;white-space:normal;text-align:left}html .brand .logo.lg{width:3rem;height:3rem}html.bgi .brand{padding:.45rem 1.1rem .45rem .5rem}}
+/* ===== Meine Wörter + Serie (öğrenci sayfası) ===== */
+.stu-top{width:100%;max-width:80rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem;align-items:stretch}
+.sx{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1.6rem;padding:1.1rem 1.3rem;box-shadow:0 .4rem 0 #0007,0 1rem 2.4rem #0009;color:#fff;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.sx-h{font-weight:900;font-size:1.35rem}
+.ser{flex-direction:row;align-items:center;gap:1.1rem}
+.ser-f{flex:none;width:5rem;height:6.25rem}.ser-f svg{width:100%;height:100%;overflow:visible;display:block}
+.ser-f.on .fl{transform-origin:50% 96%;animation:mwflick 1.7s ease-in-out infinite}
+@keyframes mwflick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.96,1.05) skewX(-2deg)}65%{transform:scale(1.03,.97) skewX(2deg)}}
+.ser-f.on{filter:drop-shadow(0 0 .8rem #fb923c66)}
+.ser-i{display:flex;flex-direction:column;gap:.35rem;min-width:0;flex:1}
+.ser-n{font-size:2.6rem;font-weight:900;line-height:1}.ser-n small{font-size:1.05rem;font-weight:800;opacity:.85;margin-left:.4rem}
+.ser-s{font-size:.95rem;opacity:.92}.ser-s .ok{color:#86efac;font-weight:900}
+.ser-lad{display:flex;gap:.35rem;align-items:flex-end}.ser-lad i{width:1.45rem;height:1.8rem;display:block}.ser-lad i.off{opacity:.25;filter:grayscale(1)}
+.ser-nx{font-size:.88rem;opacity:.85}
+.mw-st{display:flex;flex-wrap:wrap;gap:.4rem}.mw-st span{background:#ffffff1c;border-radius:99rem;padding:.25rem .75rem;font-weight:800;font-size:.95rem}
+.mw-st span.due{background:#b45309}.mw-st span.ok{background:#166534}
+.sx .mw-go{align-self:flex-start;font-size:1.25rem}
+.mw-e{font-size:.95rem;opacity:.88}
+.mw-ls summary{cursor:pointer;font-weight:800;opacity:.9}
+.mw-li{display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem;max-height:17rem;overflow:auto}
+.mw-li div{display:flex;gap:.6rem;align-items:center;background:#ffffff12;border-radius:.7rem;padding:.35rem .7rem}
+.mw-li b{flex:1 1 auto;min-width:0}.mw-li span{opacity:.8;font-size:.9rem;text-align:right}.mw-li em{font-style:normal;letter-spacing:.08em;color:#fde047;font-size:.75rem;white-space:nowrap}
+.mw-li .mwo-a{color:inherit}
+.hi-f{font-weight:900;white-space:nowrap}
+/* tekrar ekranı */
+.mwo{position:fixed;inset:0;z-index:9990;background:#eef2ff;color:#1e1b4b;display:flex;flex-direction:column}
+.mwo-t{flex:none;display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;max-width:46rem;width:100%;margin:0 auto}
+.mwo-x{background:#fff;border:.12rem solid #c7d2fe;border-radius:.8rem;font:inherit;font-weight:900;font-size:1.05rem;padding:.4rem .9rem;color:#4338ca;cursor:pointer}
+.mwo-bar{flex:1;height:.9rem;background:#c7d2fe;border-radius:99rem;overflow:hidden}.mwo-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99rem;transition:width .3s}
+.mwo-p{font-weight:900;color:#b45309;white-space:nowrap}
+.mwo-b{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:.4rem 1rem 2rem;max-width:46rem;width:100%;margin:0 auto}
+.mwo-tag{font-weight:800;color:#4338ca;background:#e0e7ff;border-radius:99rem;padding:.3rem 1rem;font-size:1rem}.mwo-tag.ok{background:#dcfce7;color:#166534}
+.mwo-c{background:#fff;border-radius:1.4rem;box-shadow:0 .3rem 0 #c7d2fe,0 .8rem 2rem #6366f122;padding:1.4rem 1.2rem;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.mwo-w{font-size:2.1rem;font-weight:900;line-height:1.2;overflow-wrap:anywhere}.mwo-w.sm{font-size:1.5rem}
+.mwo-em{font-size:3.6rem;line-height:1.1}.mwo-pic{width:min(13rem,60vw)}.mwo-pic svg{width:100%;height:auto;display:block}
+.mwo-sub{opacity:.72;font-size:1rem}
+.mwo-bl{display:inline-block;width:3.5em;border-bottom:.2rem solid #4f46e5;margin:0 .2em}
+.mwo-a{font-weight:900}.mwo-a.der{color:#2563eb}.mwo-a.die{color:#dc2626}.mwo-a.das{color:#16a34a}
+.mwo-say{background:#e0e7ff;border:0;border-radius:99rem;font:inherit;font-weight:800;color:#4338ca;padding:.4rem 1rem;cursor:pointer}
+.mwo-hear{font-size:3rem;background:#4f46e5;color:#fff;border:0;border-radius:50%;width:6rem;height:6rem;cursor:pointer;box-shadow:0 .3rem 0 #3730a3}
+.mwo-o{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.mwo-o button{background:#fff;border:.15rem solid #c7d2fe;border-radius:1.1rem;padding:.9rem .7rem;font:inherit;font-weight:800;font-size:1.2rem;color:#1e1b4b;cursor:pointer;box-shadow:0 .25rem 0 #c7d2fe;min-height:4.2rem;overflow-wrap:anywhere}
+.mwo-o button .eo{font-size:2.2rem;line-height:1}.mwo-o button:disabled{cursor:default}
+.mwo-o button.ok{background:#dcfce7;border-color:#16a34a;box-shadow:0 .25rem 0 #16a34a}
+.mwo-o button.bad{background:#fee2e2;border-color:#dc2626;box-shadow:0 .25rem 0 #dc2626}
+.mwo .mwo-o button:disabled{opacity:1;color:#1e1b4b}.mwo .mwo-o button.dim{opacity:.4}.mwo .mwo-o button.ok{color:#166534}.mwo .mwo-o button.bad{color:#991b1b}
+.mwo-o.art{grid-template-columns:repeat(3,1fr)}.mwo-o.art button{font-size:1.6rem;font-weight:900}
+.mwo .mwo-o.art button.der{color:#2563eb}.mwo .mwo-o.art button.die{color:#dc2626}.mwo .mwo-o.art button.das{color:#16a34a}
+.mwo-fb{width:100%;border-radius:1.1rem;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.mwo-fb.ok{background:#dcfce7;color:#166534}.mwo-fb.bad{background:#fee2e2;color:#991b1b}
+.mwo-fb>span{flex:1 1 12rem;font-size:1.1rem}.mwo-inf{margin-top:.25rem;color:#1e1b4b;font-size:1.05rem}.mwo-ex{margin-top:.3rem;font-size:.95rem;opacity:.85}
+.mwo-nx{background:#4f46e5;color:#fff;border:0;border-radius:.9rem;font:inherit;font-weight:900;font-size:1.15rem;padding:.65rem 1.4rem;cursor:pointer;box-shadow:0 .25rem 0 #3730a3}
+.mwo-end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding-top:1rem}
+.mwo-big{font-size:4rem;line-height:1}.mwo-btns{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:.4rem}
+.mwo-ser{display:flex;align-items:center;gap:1rem;background:#1e1b4b;color:#fff;border-radius:1.2rem;padding:.8rem 1.2rem;text-align:left}.mwo-ser .ser-f{width:3.6rem;height:4.5rem}.mwo-ser b{font-size:1.3rem}
+/* alev kutlaması */
+.serc{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;background:#0b1026b8;padding:1rem}
+.serc-b{background:#1e1b4b;color:#fff;border:.15rem solid #ffffff38;border-radius:1.6rem;padding:1.4rem 1.8rem;text-align:center;max-width:24rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:mwpop .35s ease-out}
+.serc-b .ser-f{width:7rem;height:8.75rem}.serc-t{font-size:1.9rem;font-weight:900}.serc-s{opacity:.9;font-size:1.05rem}
+@keyframes mwpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ser-f.on .fl,.serc-b{animation:none}}
+#toast{z-index:10002}.cf{z-index:10003}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -7158,6 +7220,7 @@ async function hwLogin(cls,no,pw){
 function hwLogout(){
   HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};HW.rep=null;HW.rs=null;HW.rb=null;
   try{sessionStorage.removeItem('hq.hw')}catch(e){}
+  mwReset();
 }
 const hwPath=id=>'hw/res/'+id+'/'+HW.cls+'/'+HW.no+'/'+HW.tok;
 const hwLinks=()=>LINKS.filter(l=>l.folder==='odev');
@@ -7212,8 +7275,10 @@ async function hwAsgSave(del){
 }
 async function hwLoadStatus(){
   if(!HW.tok)return;
+  const mp=mwLoad().catch(()=>{});
   await hwAsgLoad();
   for(const l of [...hwMine(),...linksOf('lesen')]){try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}
+  await mp;
   if(hwVisible())render();
 }
 // sayfa yenilenince (aynı sekmede oturum sürüyorsa) raporu ve ödev durumunu yeniden al
@@ -7247,7 +7312,7 @@ window.addEventListener('message',e=>{
     if(e.origin!==location.origin)return;
     const m=e.data;if(!m||m.hq!=='hw-done')return;
     const f=document.querySelector('#gmOv iframe');if(!f||e.source!==f.contentWindow)return;
-    const isLs=String(HW.cur||'').indexOf('lesen-')===0;hwSave(m).then(r=>{if(r)toast((isLs?'✅ Kaydedildi: ':'✅ Ödevin kaydedildi: ')+r.last+'/'+r.total)}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
+    const isLs=String(HW.cur||'').indexOf('lesen-')===0;hwSave(m).then(r=>{if(r){toast((isLs?'✅ Kaydedildi: ':'✅ Ödevin kaydedildi: ')+r.last+'/'+r.total);serHit().then(x=>{if(x)setTimeout(()=>serCel(x),900)}).catch(()=>{})}}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
   }catch(x){}
 });
 const hwDueT=d=>d?new Date(d+'T23:59:59+03:00').getTime():0;
@@ -7259,7 +7324,7 @@ function hwLoginHTML(){
     <input id="hp" name="hq_pw" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Passwort (4 Ziffern)" readonly onfocus="this.removeAttribute('readonly')"><button class="btn go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?'Kontrol ediliyor…':'Giriş'}</button></div>
     <div class="tp-n">1) <b>Klasse</b> seç · 2) <b>Schulnummer</b>: okul numaranı rakamla yaz (adını değil) · 3) <b>Passwort</b>: öğretmenin verdiği 4 haneli şifre, canlı quizdeki şifrenle aynıdır.</div>${HW.msg?`<div class="tp-m">${esc(HW.msg)}</div>`:''}</div></div>`;
 }
-const hwHelloHTML=()=>`<div class="tp-n stu-hi">Hallo <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · <button class="btn ghost" data-a="hwout">Çıkış</button></div>`;
+const hwHelloHTML=()=>`<div class="tp-n stu-hi">Hallo <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · ${SER.loaded&&serNow().cur?`<span class="hi-f">🔥 ${serNow().cur}</span> · `:''}<button class="btn ghost" data-a="hwout">Çıkış</button></div>`;
 function hwListHTML(){
   const ls=hwMine();
   const rows=ls.map(l=>{
@@ -7349,7 +7414,7 @@ function lsListHTML(){
   if(!ls.length)return `<div class="fo-empty"><div class="fo-ei">📖</div><div class="fo-et">Bald gibt es Texte</div><div class="fo-es">Öğretmenin okuma metni ekleyince burada görünecek.</div></div>`;
   return `<div class="fo-items">${ls.map(l=>{const r=HW.done[l.id],st=r?`✅ Gelesen · ${r.best}/${r.total}`:'📖 Neu';return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📖'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)} · ${esc(l.d||'')}</span></button>`}).join('')}</div>`;
 }
-const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-2"><div class="stu-col"><div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}</div><div class="stu-col"><div class="stu-h">📖 Lesezeit</div>${lsListHTML()}</div></div><div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
+const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-top">${serHTML()}${mwHTML()}</div><div class="stu-2"><div class="stu-col"><div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}</div><div class="stu-col"><div class="stu-h">📖 Lesezeit</div>${lsListHTML()}</div></div><div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
 // öğretmen cihazında "Ev ödevi" klasörü (öğrencinin gördüğünün aynısı, deneme için)
 function hwHTML(){
   const f=folderOf('odev');
@@ -7391,6 +7456,302 @@ function hwTeacherHTML(){
 }
 // ===== HW:END =====
 
+// ===== MW:BEGIN Meine Wörter (derste yanlış yapılan kelimelerin tekrarı) + Serie (günlük alev) =====
+// Kayıt, mevcut Firebase kurallarına uyan iki yolda durur (sadece o öğrencinin kendi token yolu):
+//   hw/res/woerter/<sınıf>/<no>/<token>: n=tur sayısı, best=toplam öğrenilen, last=son turdaki doğru, total=kart sayısı,
+//       wrong=JSON {d:[[anahtar,seviye,tekrar günü,(Lesezeit: Almanca,Türkçe)]], L:[[öğrenilenin kısa kodu,gün]], lc:toplam öğrenilen}
+//   hw/res/serie/<sınıf>/<no>/<token>: n=şu anki seri (gün), best=en uzun seri, last=son aktif gün (2026-01-01'den beri), total=toplam aktif gün
+// Kart anahtarları: i:<kelime bankasındaki kelime>, q:<ders sorusunun kısa kodu> (soru aynen tekrar sorulur), l:<Lesezeit'ta ⭐ ile kaydedilen>
+// Seviye 0→1→2→3: her doğru cevapta kart 1, 3, 7 gün sonraya kayar; seviye 3'teyken bir doğru daha → öğrenildi. Yanlış → seviye 0, ertesi gün.
+// Alev: o gün bir Meine Wörter turu, bir ödev ya da bir okuma metni bitince yanar; üst üste günlerde seri büyür ve rengi değişir.
+const MW={d:[],L:[],lc:0,n:0,last:0,first:0,loaded:false,err:false};
+const SER={n:0,best:0,last:-9,total:0,first:0,loaded:false,err:false};
+const MW_MAX=60,MW_INT=[0,1,3,7];
+const dayIdx=t=>{const d=t?new Date(t):new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)};
+const mwHash=s=>{let h=5381;for(const ch of String(s))h=(Math.imul(h,33)^ch.codePointAt(0))>>>0;return h.toString(36)};
+const mwShort=s=>{s=String(s||'');const x=s.replace(/\s*\(.*$/,'').trim();return x||s};
+const mwNorm=s=>String(s||'').toLowerCase().replace(/^(der|die|das|ein|eine) /,'').replace(/[^\p{L}\p{N} ]/gu,'').trim();
+const mwHasL=s=>/\p{L}/u.test(String(s||''));
+const mwPl=(n,a,b)=>n+' '+(n===1?a:b);
+const mwDeH=s=>esc(s).replace(/^(der|die|das) /,(x,a)=>`<span class="mwo-a ${a}">${a}</span> `);
+let MWI=null,MWQ=null;
+const mwIIdx=()=>{if(!MWI){MWI=new Map();ITEMS.forEach(it=>MWI.set('i:'+clean(it.de),it))}return MWI};
+// ders sorularının dizini: sadece kelime/artikel becerisindeki seçmeli sorular (derste kaydedilen soru metniyle eşleşir)
+function mwQIdx(){
+  if(MWQ)return MWQ;MWQ=new Map();
+  QUIZZES.forEach(z=>{if(typeof z.build!=='function')return;let st=[];try{st=z.build(0)||[]}catch(e){return}
+    st.forEach(s=>{if(!s||s.t!=='cloze'||!Array.isArray(s.opts)||s.opts.length<2||!s.c||s.key==null)return;
+      let sk='';try{sk=skillOf(s)}catch(e){}if(sk!=='kelime'&&sk!=='artikel')return;
+      const k='q:'+mwHash(hwCut(s.key,60));if(!MWQ.has(k))MWQ.set(k,s)})});
+  return MWQ;
+}
+function mwCard(c){
+  const k=c[0],p=k.slice(0,2);
+  if(p==='i:'){const it=mwIIdx().get(k);if(!it)return null;const de=clean(it.de);
+    return{k,kind:'i',de,tr:it.tsx,em:it.em||'',art:it.noun&&it.art!=='pl'?it.art:'',noun:it.noun||'',st:it.noun?'art':'low',ex:Array.isArray(it.ex)&&mwNorm(it.ex[0])!==mwNorm(de)?it.ex:null,hint:mwShort(it.tsx)+(it.em?' '+it.em:'')}}
+  if(p==='q:'){const s=mwQIdx().get(k);if(!s)return null;const pr=PR(s.c.pr),a=String(s.ans),w0=String(pr.w||pr.t2||'');
+    const de=mwHasL(a)?(rpWord(a)||a):(rpWord(w0)||w0||'?');
+    let hint=mwHasL(a)?w0.replace(/_{3,}/g,'…'):a;if(mwNorm(hint)===mwNorm(de))hint='';
+    return{k,kind:'q',s,de,hint:hwCut(hint,32)}}
+  if(p==='l:'&&c[3]){const de=String(c[3]),m=de.match(/^(der|die|das) (.+)$/);
+    return{k,kind:'l',de,tr:String(c[4]||''),em:'',art:m?m[1]:'',noun:m?m[2]:'',st:m?'art':(/^\p{Lu}/u.test(de)?'cap':'low'),ex:null,hint:mwShort(c[4]||'')}}
+  return null;
+}
+// derste yanlış yapılanları desteye ekler (öğrenilmiş bir kelime, öğrenildikten sonraki bir derste yine yanlış yapılırsa geri gelir)
+function mwMerge(){
+  if(!Array.isArray(HW.rep))return 0;
+  const have=new Set(MW.d.map(c=>c[0])),t=dayIdx(),I=mwIIdx();let Q=null,add=0;
+  for(const g of HW.rep){const gd=dayIdx(+g.t||Date.now());
+    for(const w of (Array.isArray(g.w)?g.w:[])){
+      if(MW.d.length>=MW_MAX)return add;
+      const q=String(w&&w[0]||'');if(!q)continue;
+      let k='';
+      if(q.includes(' = ')&&I.has('i:'+q.split(' = ')[0]))k='i:'+q.split(' = ')[0];
+      else{if(w[3]&&w[3]!=='kelime'&&w[3]!=='artikel')continue;Q=Q||mwQIdx();k='q:'+mwHash(q);if(!Q.has(k))continue}
+      if(have.has(k))continue;
+      const h=mwHash(k),li=MW.L.findIndex(x=>x[0]===h);
+      if(li>=0){if(gd<=(+MW.L[li][1]||0))continue;MW.L.splice(li,1)}
+      MW.d.push([k,0,t]);have.add(k);add++;
+    }}
+  return add;
+}
+const mwJSON=()=>JSON.stringify({v:1,d:MW.d,L:MW.L,lc:MW.lc});
+function mwTrim(){
+  while(MW.L.length>150)MW.L.shift();
+  let s=mwJSON();
+  while(s.length>3800&&(MW.L.length||MW.d.length)){if(MW.L.length>20)MW.L.shift();else if(MW.d.length)MW.d.pop();else MW.L.shift();s=mwJSON()}
+  return s;
+}
+let MW_SAVE=Promise.resolve(),MW_T=0;
+function mwSave(){
+  const run=async()=>{
+    if(!HW.tok||!MW.loaded||MW.err)throw new Error('yüklenmedi');
+    const now=Date.now(),s=mwTrim();
+    const rec={n:Math.min(999,Math.max(1,MW.n)),best:Math.min(10000,MW.lc),last:Math.min(10000,Math.max(0,MW.last|0)),total:Math.min(10000,Math.max(1,MW.d.length)),ts:now,first:MW.first||now,wrong:s};
+    const r=await FBX.put(hwPath('woerter'),rec);if(!r.ok)throw new Error('http '+r.status);
+    MW.first=rec.first;return true;
+  };
+  const p=MW_SAVE.then(run,run);MW_SAVE=p.catch(()=>{});return p;
+}
+const mwSaveSoon=()=>{clearTimeout(MW_T);MW_T=setTimeout(()=>mwSave().catch(()=>{}),1200)};
+async function mwLoad(){
+  const tok=HW.tok;if(!tok)return;
+  let a=null,b=null;
+  try{[a,b]=await Promise.all([FBX.get(hwPath('woerter')),FBX.get(hwPath('serie'))])}
+  catch(e){if(HW.tok!==tok)return;if(!MW.loaded){MW.err=SER.err=true;MW.loaded=SER.loaded=true}return}
+  if(HW.tok!==tok)return;
+  Object.assign(MW,{d:[],L:[],lc:0,n:0,last:0,first:0,err:false});
+  if(a&&typeof a==='object'){MW.n=+a.n||0;MW.last=+a.last||0;MW.first=+a.first||0;
+    try{const j=JSON.parse(typeof a.wrong==='string'?a.wrong:'{}')||{};
+      if(Array.isArray(j.d))MW.d=j.d.filter(c=>Array.isArray(c)&&typeof c[0]==='string').map(c=>[c[0],Math.min(3,Math.max(0,c[1]|0)),c[2]|0].concat(c[0].slice(0,2)==='l:'?[String(c[3]||''),String(c[4]||'')]:[]));
+      if(Array.isArray(j.L))MW.L=j.L.filter(x=>Array.isArray(x)&&typeof x[0]==='string');
+      MW.lc=Math.max(+j.lc||0,MW.L.length)}catch(e){}}
+  Object.assign(SER,{n:0,best:0,last:-9,total:0,first:0,err:false});
+  if(b&&typeof b==='object'){SER.n=+b.n||0;SER.best=+b.best||0;SER.last=Number.isFinite(+b.last)?+b.last:-9;SER.total=+b.total||0;SER.first=+b.first||0}
+  MW.loaded=SER.loaded=true;
+  if(mwMerge())mwSave().catch(()=>{});
+}
+function mwReset(){
+  Object.assign(MW,{d:[],L:[],lc:0,n:0,last:0,first:0,loaded:false,err:false});
+  Object.assign(SER,{n:0,best:0,last:-9,total:0,first:0,loaded:false,err:false});
+  MWO=null;['mwOv','serc'].forEach(id=>{const o=document.getElementById(id);if(o)o.remove()});
+}
+// Lesezeit'tan gelen "⭐ Merken": kelime temel hâliyle (ör. der Apfel / aufstehen) desteye girer
+function mwAddL(m){
+  if(!HW.tok)return 'Önce giriş yap.';
+  if(!MW.loaded||MW.err)return 'Bağlantı yok, sonra tekrar dene.';
+  const de=String(m.de||'').replace(/\s+/g,' ').trim().slice(0,40);let tr=String(m.tr||'').replace(/\s+/g,' ').trim();if(tr.length>40)tr=mwShort(tr);tr=tr.slice(0,40);
+  if(!de||!tr)return 'Kaydedilemedi.';
+  const k='l:'+de.toLowerCase();
+  if(MW.d.some(c=>c[0]===k))return true;
+  if(MW.d.length>=MW_MAX)return 'Listen dolu. Önce biraz tekrar et!';
+  const h=mwHash(k),li=MW.L.findIndex(x=>x[0]===h);if(li>=0)MW.L.splice(li,1);
+  MW.d.push([k,0,dayIdx(),de,tr]);mwSaveSoon();return true;
+}
+// ---- Serie: alev ----
+const SER_LV=[{d:1,c:'Orange',t:'turuncu',a:'#ea580c',b:'#fde047'},{d:3,c:'Rot',t:'kırmızı',a:'#b91c1c',b:'#fb923c'},{d:7,c:'Pink',t:'pembe',a:'#be185d',b:'#f9a8d4'},{d:14,c:'Lila',t:'mor',a:'#6d28d9',b:'#d8b4fe'},{d:30,c:'Blau',t:'mavi',a:'#1d4ed8',b:'#67e8f9'},{d:60,c:'Gold',t:'altın',a:'#a16207',b:'#fef08a'}];
+const serLv=n=>{let i=-1;SER_LV.forEach((l,j)=>{if(n>=l.d)i=j});return i};
+function serNow(){const t=dayIdx(),lit=SER.last===t,alive=lit||SER.last===t-1,cur=alive?SER.n:0;return{t,lit,cur,lv:serLv(cur)}}
+let SER_G=0,SER_BUSY=null;
+function serFlame(lv,on){
+  const L=on&&SER_LV[lv],a=L?L.a:'#475569',b=L?L.b:'#94a3b8',id='sf'+(++SER_G);
+  return `<svg viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="${id}o" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}i" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${L?'#fffbeb':'#cbd5e1'}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><g class="fl"><path d="M32 2C36 16 52 26 52 46C52 64 42 77 32 77C22 77 12 64 12 48C12 38 18 30 23 25C22 34 26 39 30 39C27 27 29 14 32 2Z" fill="url(#${id}o)"/><path d="M32 36C36 44 42 50 42 59C42 67 38 73 32 73C26 73 22 67 22 60C22 53 28 47 32 36Z" fill="url(#${id}i)"/>${L&&lv===5?'<text x="46" y="16" font-size="13">✨</text>':''}</g></svg>`;
+}
+// bir etkinlik bitince çağrılır; o gün ilk kez ise seriyi bir artırır
+function serHit(){
+  if(SER_BUSY)return SER_BUSY;
+  SER_BUSY=(async()=>{
+    if(!HW.tok||!SER.loaded||SER.err)return null;
+    const t=dayIdx();if(SER.last===t)return null;
+    const prev=serNow().cur,n=SER.last===t-1?SER.n+1:1,now=Date.now();
+    const rec={n:Math.min(999,n),best:Math.min(10000,Math.max(SER.best,n)),last:Math.max(0,t),total:Math.min(10000,(SER.total||0)+1),ts:now,first:SER.first||now};
+    const r=await FBX.put(hwPath('serie'),rec);if(!r.ok)throw new Error('http '+r.status);
+    Object.assign(SER,rec);
+    return{n:rec.n,lv:serLv(rec.n),up:serLv(rec.n)>serLv(prev)};
+  })();
+  const p=SER_BUSY;p.then(()=>{SER_BUSY=null},()=>{SER_BUSY=null});return p;
+}
+function serCel(x){
+  if(!x)return;const L=SER_LV[Math.max(0,x.lv)];
+  let o=document.getElementById('serc');if(o)o.remove();
+  o=document.createElement('div');o.id='serc';o.className='serc';
+  o.innerHTML=`<div class="serc-b"><div class="ser-f on">${serFlame(x.lv,true)}</div><div class="serc-t">${mwPl(x.n,'Tag','Tage')} in Folge!</div><div class="serc-s">${x.n===1?'Alevin yandı! 🔥 Yarın da bir çalışma bitir, serin büyüsün.':x.up?`Neue Farbe: <b>${L.c}</b> (${L.t})! 🎉`:'Super! Serin devam ediyor.'}</div><button class="mwo-nx" data-a="sercx">Weiter ▶</button></div>`;
+  o.addEventListener('click',e=>{if(e.target===o)o.remove()});
+  document.body.appendChild(o);if(x.up&&x.n>1)confetti(30);
+  if(hwVisible())render();
+}
+function serHTML(){
+  if(!SER.loaded)return `<div class="sx ser"><div class="ser-f">${serFlame(-1,false)}</div><div class="ser-i"><div class="sx-h">🔥 Deine Serie</div><div class="ser-s">Yükleniyor…</div></div></div>`;
+  const s=serNow(),nx=SER_LV[s.lv+1];
+  const st=SER.err?'Bağlanılamadı. Sayfayı yenile.':s.lit?'<span class="ok">✅ Heute geschafft!</span>':s.cur?'⏳ Heute noch nicht. Bugün bir çalışma bitir, alevin sönmesin!':'Bir çalışma bitir (Meine Wörter, ödev ya da okuma), alevin yansın!';
+  return `<div class="sx ser"><div class="ser-f${s.lit?' on':''}">${serFlame(Math.max(0,s.lv),s.lit)}</div><div class="ser-i"><div class="sx-h">🔥 Deine Serie</div>
+  <div class="ser-n">${s.cur}<small>${s.cur===1?'Tag':'Tage'} in Folge</small></div><div class="ser-s">${st}</div>
+  <div class="ser-lad">${SER_LV.map((l,i)=>`<i class="${i<=s.lv?'':'off'}" title="${l.d}+: ${l.c}">${serFlame(i,true)}</i>`).join('')}</div>
+  <div class="ser-nx">${nx?`Noch ${mwPl(nx.d-s.cur,'Tag','Tage')} → <b>${nx.c}</b> (${nx.t})`:'🏆 Gold! Höchste Stufe'}${SER.best>1?` · Rekord: ${mwPl(SER.best,'Tag','Tage')}`:''}</div></div></div>`;
+}
+function mwHTML(){
+  const h='<div class="sx-h">⭐ Meine Wörter</div>';
+  if(!MW.loaded)return `<div class="sx">${h}<div class="mw-e">Yükleniyor…</div></div>`;
+  if(MW.err)return `<div class="sx">${h}<div class="mw-e">Bağlanılamadı. İnternetini kontrol edip sayfayı yenile.</div></div>`;
+  const cards=MW.d.map(c=>[c,mwCard(c)]).filter(x=>x[1]),t=dayIdx(),due=cards.filter(x=>x[0][2]<=t).length;
+  if(!cards.length)return `<div class="sx">${h}<div class="mw-e">${MW.lc?`✅ ${mwPl(MW.lc,'Wort','Wörter')} gelernt! Şu an tekrar edilecek kelime yok. `:'<b>Noch keine Wörter.</b> '}Derste quizde yanlış yaptığın kelimeler ve Lesezeit'ta ⭐ Merken ile kaydettiğin kelimeler burada birikir.</div></div>`;
+  return `<div class="sx">${h}<div class="mw-st"><span>📚 ${mwPl(cards.length,'Wort','Wörter')}</span>${due?`<span class="due">⏰ ${due} heute</span>`:''}${MW.lc?`<span class="ok">✅ ${MW.lc} gelernt</span>`:''}</div>
+  ${due?`<button class="btn go mw-go" data-a="mwgo">Üben ▶</button>`:`<div class="mw-e">✅ Für heute fertig! Yeni tekrarlar yarın gelecek.</div><button class="btn ghost mw-go" data-a="mwextra">Trotzdem üben</button>`}
+  <details class="mw-ls"><summary>Wortliste</summary><div class="mw-e">Her kelimeyi farklı günlerde 4 kez doğru bilince ✅ öğrenilmiş olur.</div><div class="mw-li">${cards.map(([c,C])=>`<div><b>${mwDeH(C.de)}</b><span>${esc(C.hint)}</span><em title="${c[1]}/4">${'●'.repeat(c[1])}${'○'.repeat(4-c[1])}</em></div>`).join('')}</div></details></div>`;
+}
+// ---- tekrar turu ----
+let MWO=null;
+const MW_TAG={q:'🔁 Derste yanlış yaptığın soru',de:'Türkçesi hangisi?',tr:'Almancası hangisi?',hear:'🔊 Dinle: Hangisini duydun?',art:'der, die ya da das?'};
+function mwSay(t){if(!t)return;const k=ST.set.voice;ST.set.voice=true;try{say(t)}finally{ST.set.voice=k}}
+const mwDePool=st=>ITEMS.filter(it=>st==='low'?!it.noun:(!!it.noun&&it.art!=='pl')).map(it=>st==='art'?clean(it.de):st==='cap'?it.noun:sd(it));
+const mwTrPool=isN=>ITEMS.filter(it=>!!it.noun===isN).map(it=>mwShort(it.tsx));
+function mwOpts(ans,pool){
+  const A=mwNorm(ans),out=[ans],seen=new Set([A]);
+  for(const x of shuffle(pool)){const k=mwNorm(x);if(!k||seen.has(k))continue;if(k.length>2&&A.length>2&&(k.includes(A)||A.includes(k)))continue;seen.add(k);out.push(x);if(out.length>=4)break}
+  return shuffle(out);
+}
+function mwMode(c,C){
+  if(C.kind==='q')return 'q';
+  const lv=c[1],hear=voiceAvail();
+  if(lv===0)return 'de';
+  if(lv===2){if(C.art&&(!hear||parseInt(mwHash(C.k),36)%2===0))return 'art';return hear?'hear':'de'}
+  return 'tr';
+}
+function mwMake(c,C){
+  const m=mwMode(c,C);
+  if(m==='q'){const s=C.s,a=String(s.ans);return{m,pr:PR(s.c.pr),sub:s.c.sub||'',opts:shuffle(s.opts.map(String)),ans:a,say:s.c.say||(mwHasL(a)?rpWord(a):'')}}
+  if(m==='art')return{m,opts:['der','die','das'],ans:C.art,say:C.de};
+  if(m==='de'){const a=mwShort(C.tr);return{m,opts:mwOpts(a,mwTrPool(C.st!=='low')),ans:a,say:C.de}}
+  return{m,opts:mwOpts(C.de,mwDePool(C.st)),ans:C.de,say:C.de};
+}
+function mwPromptH(Q,C){
+  switch(Q.m){
+    case'q':{const p=Q.pr;let h='';
+      if(p.svg)h+=`<div class="mwo-pic">${picSVG(p.svg)}</div>`;
+      else if(p.big)h+=`<div class="mwo-em">${esc(p.w)}</div>`;
+      else if(p.w)h+=`<div class="mwo-w${String(p.w).length>22?' sm':''}">${esc(p.w).replace(/_{3,}/g,'<span class="mwo-bl"></span>')}</div>`;
+      if(p.t2)h+=`<div class="mwo-sub">${esc(p.t2)}</div>`;if(Q.sub)h+=`<div class="mwo-sub">${esc(Q.sub)}</div>`;return h}
+    case'de':return `<div class="mwo-w${C.de.length>22?' sm':''}">${mwDeH(C.de)}</div><button class="mwo-say" data-a="mwsay">🔊 Hör zu</button>`;
+    case'tr':return `${C.em?`<div class="mwo-em">${esc(C.em)}</div>`:''}<div class="mwo-w${C.tr.length>22?' sm':''}">${esc(C.tr)}</div>`;
+    case'hear':return `<button class="mwo-hear" data-a="mwsay" aria-label="Tekrar dinle">🔊</button><div class="mwo-sub">Dokun, tekrar dinle</div>`;
+    case'art':return `${C.em?`<div class="mwo-em">${esc(C.em)}</div>`:''}<div class="mwo-w">___ ${esc(C.noun)}</div><div class="mwo-sub">${esc(mwShort(C.tr))}</div>`;
+  }
+  return '';
+}
+const mwOptH=(x,m)=>m==='de'||m==='art'?esc(x):(mwHasL(x)||/\p{N}/u.test(x))?mwDeH(x):`<span class="eo">${esc(x)}</span>`;
+function mwStart(extra){
+  if(!MW.loaded||MW.err)return;
+  const t=dayIdx();
+  let pool=MW.d.map(c=>({c,C:mwCard(c),re:false})).filter(x=>x.C);
+  if(!extra)pool=pool.filter(x=>x.c[2]<=t);
+  if(!pool.length){toast('Tekrar edilecek kelime yok');return}
+  pool=shuffle(pool);if(!extra)pool.sort((a,b)=>a.c[1]-b.c[1]||a.c[2]-b.c[2]);
+  pool=pool.slice(0,10);
+  MWO={q:pool,i:-1,ok:0,g:0,n0:pool.length,extra:!!extra,end:false,pick:null,cur:null,learned:0,ser:null,saving:false,msg:''};
+  mwNextQ();
+}
+function mwGrade(c,ok){
+  const t=dayIdx();
+  if(c[2]>t){if(!ok){c[1]=0;c[2]=t+1}return}          // vakti gelmemiş kart (Trotzdem üben): sadece yanlışta başa döner
+  if(!ok){c[1]=0;c[2]=t+1;return}
+  if(c[1]>=3){const j=MW.d.indexOf(c);if(j>=0)MW.d.splice(j,1);MW.L.push([mwHash(c[0]),t]);MW.lc++;if(MWO)MWO.learned++;return}
+  c[1]++;c[2]=t+MW_INT[c[1]];
+}
+function mwNextQ(){
+  const R=MWO;if(!R||R.end)return;
+  R.i++;R.pick=null;
+  if(R.i>=R.q.length){mwEnd();return}
+  R.cur=mwMake(R.q[R.i].c,R.q[R.i].C);mwDraw();
+  if(R.cur.m==='hear')mwSay(R.cur.say);
+}
+function mwPick(i){
+  const R=MWO;if(!R||R.end||R.pick!=null||!R.cur)return;
+  const it=R.q[R.i],Q=R.cur;if(!(i>=0&&i<Q.opts.length))return;
+  const ok=Q.opts[i]===Q.ans;R.pick=i;
+  if(!it.re){mwGrade(it.c,ok);R.g++;if(ok)R.ok++;else R.q.push({c:it.c,C:it.C,re:true})}
+  if(Q.say)mwSay(Q.say);
+  mwDraw();
+}
+async function mwEnd(){
+  const R=MWO;if(!R)return;R.end=true;R.saving=true;mwDraw();
+  MW.n++;MW.last=R.ok;
+  try{await mwSave();try{R.ser=await serHit()}catch(e){}}catch(e){R.msg='Kaydedilemedi. İnternetini kontrol et.'}
+  R.saving=false;if(MWO===R){mwDraw();if(R.ser&&R.ser.up&&R.ser.n>1)confetti(30)}
+}
+function mwClose(){
+  const R=MWO;MWO=null;const o=document.getElementById('mwOv');if(o)o.remove();
+  try{speechSynthesis.cancel()}catch(e){}
+  if(R&&!R.end&&R.g>0)mwSave().catch(()=>{});
+  if(hwVisible())render();
+}
+function mwEndH(){
+  const R=MWO,pc=R.n0?R.ok/R.n0:0,t=dayIdx(),due=MW.d.filter(c=>c[2]<=t&&mwCard(c)).length,s=serNow(),L=SER_LV[Math.max(0,s.lv)];
+  let ser='';
+  if(R.saving)ser='<div class="mwo-sub">Kaydediliyor…</div>';
+  else if(R.msg)ser=`<div class="mwo-fb bad"><span>${esc(R.msg)}</span></div>`;
+  else if(s.lit)ser=`<div class="mwo-ser"><div class="ser-f on">${serFlame(s.lv,true)}</div><div><b>${mwPl(s.cur,'Tag','Tage')} in Folge!</b>${R.ser?(s.cur===1?'<div>Alevin yandı! Yarın da gel, serin büyüsün.</div>':R.ser.up?`<div>Neue Farbe: <b>${L.c}</b> (${L.t})! 🎉</div>`:'<div>Super! Serin devam ediyor.</div>'):'<div>Heute schon geschafft ✅</div>'}</div></div>`;
+  return `<div class="mwo-end"><div class="mwo-big">${pc>=.8?'🎉':pc>=.5?'👍':'💪'}</div><div class="mwo-w">${R.ok} / ${R.n0} richtig</div>
+  ${R.learned?`<div class="mwo-tag ok">✅ ${mwPl(R.learned,'Wort','Wörter')} gelernt!</div>`:''}${ser}
+  <div class="mwo-btns">${!R.saving&&MW.d.length?`<button class="mwo-nx" data-a="${due?'mwgo':'mwextra'}">🔁 ${due?'Weiter üben ('+due+')':'Noch eine Runde'}</button>`:''}<button class="mwo-x" data-a="mwx">Fertig ✓</button></div></div>`;
+}
+function mwDraw(){
+  const R=MWO;if(!R)return;
+  let o=document.getElementById('mwOv');
+  if(!o){o=document.createElement('div');o.id='mwOv';o.className='mwo';document.body.appendChild(o)}
+  const tot=R.q.length,pos=R.end?tot:Math.max(0,R.i)+(R.pick!=null?1:0);
+  const top=`<div class="mwo-t"><button class="mwo-x" data-a="mwx" aria-label="Kapat">✕</button><div class="mwo-bar"><i style="width:${tot?Math.round(pos/tot*100):0}%"></i></div><span class="mwo-p">⭐ ${R.ok}</span></div>`;
+  if(R.end){o.innerHTML=top+`<div class="mwo-b">${mwEndH()}</div>`;return}
+  const it=R.q[R.i],C=it.C,Q=R.cur,ans=R.pick!=null;
+  const opts=Q.opts.map((x,i)=>{let cl=Q.m==='art'?x:'';if(ans)cl+=x===Q.ans?' ok':i===R.pick?' bad':' dim';return `<button data-a="mwpick" data-i="${i}" class="${cl.trim()}"${ans?' disabled':''}>${mwOptH(x,Q.m)}</button>`}).join('');
+  let fb='';
+  if(ans){
+    const ok=Q.opts[R.pick]===Q.ans,f1=C.kind==='q'?String(C.s.c.f1||''):'';
+    const info=C.kind==='q'?(!ok?`Doğrusu: <b>${mwOptH(Q.ans,'q')}</b>`:'')+(f1&&f1!==Q.ans?`<div>${esc(f1)}</div>`:''):`<b>${mwDeH(C.de)}</b> = ${esc(C.tr)} ${esc(C.em||'')}${C.ex?`<div class="mwo-ex">${esc(C.ex[0])}<br><i>${esc(C.ex[1])}</i></div>`:''}`;
+    fb=`<div class="mwo-fb ${ok?'ok':'bad'}"><span><b>${ok?'✅ Richtig!':'❌ Leider falsch.'}</b>${info?`<div class="mwo-inf">${info}</div>`:''}</span><button class="mwo-nx" data-a="mwnext">Weiter ▶</button></div>`;
+  }
+  o.innerHTML=top+`<div class="mwo-b"><div class="mwo-tag">${it.re?'🔁 Noch einmal · ':''}${MW_TAG[Q.m]}</div><div class="mwo-c">${mwPromptH(Q,C)}</div><div class="mwo-o${Q.m==='art'?' art':''}">${opts}</div>${fb}</div>`;
+  if(ans){const b=o.querySelector('.mwo-fb');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})}
+}
+document.addEventListener('keydown',e=>{
+  if(!MWO||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+  if(e.key==='Escape'){e.preventDefault();mwClose();return}
+  if(MWO.end)return;
+  if(MWO.pick==null&&/^[1-4]$/.test(e.key)){e.preventDefault();mwPick(+e.key-1)}
+  else if(MWO.pick!=null&&e.key==='Enter'){e.preventDefault();mwNextQ()}
+});
+// Lesezeit penceresiyle haberleşme: kayıtlı kelimeleri sorar, "⭐ Merken" ile kelime ekler
+window.addEventListener('message',e=>{
+  try{
+    if(e.origin!==location.origin)return;
+    const m=e.data;if(!m||typeof m!=='object'||(m.hq!=='mw-keys?'&&m.hq!=='mw-add'))return;
+    const f=document.querySelector('#gmOv iframe');if(!f||e.source!==f.contentWindow)return;
+    if(m.hq==='mw-keys?'){e.source.postMessage({hq:'mw-keys',on:!!HW.tok&&MW.loaded&&!MW.err,keys:MW.d.filter(c=>c[0].slice(0,2)==='l:').map(c=>c[0].slice(2))},location.origin);return}
+    const r=mwAddL(m);
+    e.source.postMessage({hq:'mw-ok',k:String(m.k||''),ok:r===true,m:r===true?'':r},location.origin);
+  }catch(x){}
+});
+// ===== MW:END =====
+
 // ---- Klasördeki ayrı HTML oyunlarını (LINKS) uygulamanın üstünde açar ----
 function gameOpen(url,name){
   if(!url||document.getElementById('gmOv'))return;
@@ -7421,6 +7782,13 @@ function act(a,el,ev){
       HW.busy=true;HW.msg='';render();
       hwLogin(c,n,p).then(()=>{HW.busy=false;render();hwLoadStatus()}).catch(e=>{HW.busy=false;HW.msg=String(e&&e.message||e);render()});break}
     case'hwout':hwLogout();render();break;
+    case'mwgo':mwStart(false);break;
+    case'mwextra':mwStart(true);break;
+    case'mwx':mwClose();break;
+    case'mwpick':mwPick(+d.i);break;
+    case'mwnext':mwNextQ();break;
+    case'mwsay':if(MWO&&MWO.cur)mwSay(MWO.cur.say);break;
+    case'sercx':{const o=document.getElementById('serc');if(o)o.remove();break}
     case'hwasg':if(H.quiz&&H.quiz.hw)hwAsgOpen(H.quiz.hw);break;
     case'hwaclose':hwAsgClose();break;
     case'hwacls':{const v=HWA.ov;if(!v||v.busy)break;v.sel.has(d.c)?v.sel.delete(d.c):v.sel.add(d.c);v.msg='';hwAsgDraw();break}
