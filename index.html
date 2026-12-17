@@ -611,6 +611,9 @@ html.bgi .fo-empty{background:#0b1026d9;border-radius:2rem;padding:1.6rem 2.4rem
 .bh-b.to{background:#78350f;color:#fef3c7;border:.1rem solid #f59e0b;width:100%}
 .bh-b.to:disabled{opacity:.45}
 .over.to{background:#78350f}
+/* ana sayfa sağ üst: Ayarlar + Çıkış */
+.hbar{position:fixed;top:1rem;right:1.2rem;display:flex;gap:.6rem;z-index:5}.hbar .btn{font-size:1rem;padding:.55rem 1rem;background:#1b1946eb;border:.1rem solid #ffffff38}html.bgi .home .hbar .btn.warn,.hbar .btn.warn{background:#b91c1c;border-color:#fca5a5}
+@media (max-width:700px){.hbar{top:.5rem;right:.5rem}.hbar .btn{font-size:.85rem;padding:.4rem .7rem}.home.th{padding-top:3.6rem}}
 /* kompakt başlık: logo yanında, tek satır, sayfanın üstünde ince bir bant */
 html .brand{flex-direction:row;align-items:center;justify-content:center;gap:1rem}
 html .brand .t{font-size:2.5rem;margin-top:0;white-space:nowrap}
@@ -3753,7 +3756,7 @@ const tp=()=>'ogretmen-'+TQ.code;
 // Öğretmen girişi kullanıcı adıyla: "hercan" -> hercan@herrhercan.com (Türkçe harfler sadeleşir). '@' yazılırsa olduğu gibi kullanılır.
 const teacherEmail=v=>{v=String(v||'').trim();if(!v)return '';if(v.includes('@'))return v;const t={'ç':'c','ğ':'g','ı':'i','i̇':'i','ö':'o','ş':'s','ü':'u'};return v.toLocaleLowerCase('tr').replace(/i̇|[çğıöşü]/g,c=>t[c]).replace(/[^a-z0-9._-]/g,'')+'@herrhercan.com'};
 const TYPE_TR={mean:'Anlam',rev:'Türkçe→Almanca',art:'Artikel',pic:'Resim',cloze:'Boşluk doldurma',listen:'Dinleme',tf:'Doğru/Yanlış',odd:'Farklı olanı bul',order:'Cümle sıralama',scramble:'Harf karıştırma',type:'Yazma',typec:'Yazma',slider:'Kaydırıcı',pin:'Nokta işaretleme'};
-const TPN={on:false,msg:'',cls:'6A',draft:{},armClr:0,busy:false};
+const TPN={on:false,msg:'',cls:'6A',draft:{},armClr:0,armOut:0,busy:false};
 
 // ---- liste ----
 function parseRoster(t){
@@ -3970,11 +3973,18 @@ function repDownload(){
 }
 
 // ---- öğretmen paneli ----
+function teacherLoginHTML(){
+  return `<div class="tp"><div class="tp-h"><b>🔐 Öğretmen girişi</b><button class="btn ghost" data-a="tback">← Geri</button></div>
+  <div class="tp-s"><div class="tp-r"><input id="te" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="kullanıcı adı"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div>${AUTH.err?`<div class="tp-n">(${esc(AUTH.err)})</div>`:''}</div>
+  <div class="tp-s"><div class="tp-l">🔌 Bağlantı testi</div><div class="tp-r"><button class="btn ghost" data-a="tdiag">Bu cihazda test et</button></div>${TPN.diag?`<pre class="tp-pre">${esc(TPN.diag)}</pre>`:''}</div>
+  ${TPN.msg?`<div class="tp-m">${esc(TPN.msg)}</div>`:''}</div>`;
+}
 function teacherHTML(){
+  if(AUTH.secure&&!AUTH.teacher)return teacherLoginHTML();
   const c=TPN.cls,ta=TPN.draft[c]!=null?TPN.draft[c]:rosterText(H.roster[c]);
   const cnt=(H.roster[c]||[]).length;
-  return `<div class="tp"><div class="tp-h"><b>📋 Öğretmen paneli</b><button class="btn ghost" data-a="tback">← Geri</button></div>
-  ${AUTH.secure?`<div class="tp-s"><div class="tp-l">1 · Öğretmen girişi</div>${AUTH.teacher?`<div class="tp-n">✅ Giriş yapıldı. Liste, şifreler ve raporlar sadece bu girişle açılır.</div><div class="tp-r"><button class="btn ghost" data-a="tlogout">Çıkış yap</button></div>`:`<div class="tp-r"><input id="te" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="kullanıcı adı"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div><div class="tp-n">Bu giriş olmadan sınıf listesi ve raporlar açılmaz, tahta oyun başlatamaz.${AUTH.err?' ('+esc(AUTH.err)+')':''}</div>`}</div>`:''}
+  return `<div class="tp"><div class="tp-h"><b>⚙️ Ayarlar</b><button class="btn ghost" data-a="tback">← Ana sayfa</button></div>
+  ${AUTH.secure?`<div class="tp-s"><div class="tp-l">1 · Hesap</div>${AUTH.teacher?`<div class="tp-n">✅ Öğretmen olarak giriş yapıldı. Liste, şifreler ve raporlar sadece bu girişle açılır.</div><div class="tp-r"><button class="btn ghost" data-a="tlogout">Çıkış yap</button></div>`:`<div class="tp-r"><input id="te" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="kullanıcı adı"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div><div class="tp-n">Bu giriş olmadan sınıf listesi ve raporlar açılmaz, tahta oyun başlatamaz.${AUTH.err?' ('+esc(AUTH.err)+')':''}</div>`}</div>`:''}
   ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?`<div class="tp-s"><div class="tp-l">2 · Öğrenci listesi (Excel)</div>
   <div class="tp-n">Excel'de sütunlar: <b>Sınıf, No, Ad, Soyad</b> (ya da her sınıf ayrı sayfa). Soyadlar Firebase'e gönderilmez; sadece ad ve numara kaydedilir. Her öğrenciye otomatik 4 haneli şifre verilir ve şifre listesi iner.</div>
   <div class="tp-r"><label class="btn y" for="xf" style="cursor:pointer">📂 Excel dosyasını seç</label><input type="file" id="xf" accept=".xlsx" style="display:none"><button class="btn ghost" data-a="tpw">🔑 Şifre listesini indir</button></div>
@@ -4502,6 +4512,7 @@ function render(){
   app.style.overflowY=(MODE==='home'||(MODE==='host'&&LIB.pv&&H.phase==='lobby'))?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
+  {const pw=$('#tpw');if(pw)pw.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-a="tlogin"]');if(b)b.click()}}}
   if(MODE==='host'&&H.phase==='rev'&&H.q&&!ACTT.has(H.q.t))lbAnim();
   sideSync();
   if(MODE==='host'&&H.phase==='rev'&&H.fxQ!==H.qi){H.fxQ=H.qi;const a=plist().filter(p=>p.ans),ok=a.filter(p=>p.last&&p.last.ok).length;if(a.length>=2&&ok/a.length>=.7)confetti(22)}
@@ -4512,9 +4523,9 @@ function homeHTML(){
   if(stuView())return stuHTML();
   if(LIB.pv)return pvHTML();
   if(LIB.open)return folderHTML(LIB.open);
-  return `<div class="home"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>
+  return `<div class="home${(!AUTH.secure||AUTH.teacher)?' th':''}"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>
   ${libHTML()}
-  ${(QS.get('ogretmen')!=null||QS.get('o'))?`<div class="hrow2"><button class="btn ghost" data-a="tpanel">📋 Öğretmen paneli · sınıf listesi ve rapor</button></div>`:''}</div>`;
+  ${(!AUTH.secure||AUTH.teacher)?`<div class="hbar"><button class="btn ghost" data-a="tpanel">⚙️ Ayarlar</button>${AUTH.secure?`<button class="btn ghost${Date.now()-TPN.armOut<4000?' warn':''}" data-a="hout">${Date.now()-TPN.armOut<4000?'Emin misin? Tekrar bas':'🚪 Çıkış'}</button>`:''}</div>`:''}</div>`;
 }
 function hostHTML(){
   const ofb=H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart">📝 Telefonsuz başlat</button>`:'';
@@ -7336,8 +7347,9 @@ function act(a,el,ev){
     case'tback':TPN.on=false;render();break;
     case'tlogin':{const em=teacherEmail(($('#te')||{}).value),pwv=($('#tpw')||{}).value||'';if(!em||!pwv){TPN.msg='Kullanıcı adını ve şifreyi yaz.';render();break}
       TPN.msg='Giriş yapılıyor…';render();
-      AUTH.login(em,pwv).then(()=>{TPN.msg='Giriş yapıldı.';render();return loadRoster()}).then(()=>{if(TPN.on)render()}).catch(e=>{const m=String(e&&e.message||e);TPN.msg=/INVALID|NOT_FOUND|PASSWORD|CREDENTIAL/.test(m)?'Kullanıcı adı ya da şifre yanlış.':(/TOO_MANY/.test(m)?'Çok fazla deneme yapıldı, biraz bekle.':'Giriş yapılamadı: '+m);render()});break}
-    case'tlogout':{AUTH.logout().then(()=>{H.roster={};TPN.msg='Çıkış yapıldı.';render()});break}
+      AUTH.login(em,pwv).then(()=>{TPN.on=false;TPN.msg='';LIB.open='';render();return loadRoster()}).then(()=>{if(TPN.on)render()}).catch(e=>{const m=String(e&&e.message||e);TPN.msg=/INVALID|NOT_FOUND|PASSWORD|CREDENTIAL/.test(m)?'Kullanıcı adı ya da şifre yanlış.':(/TOO_MANY/.test(m)?'Çok fazla deneme yapıldı, biraz bekle.':'Giriş yapılamadı: '+m);render()});break}
+    case'tlogout':{AUTH.logout().then(()=>{H.roster={};TPN.on=false;TPN.msg='';LIB.open='';render()});break}
+    case'hout':{if(Date.now()-TPN.armOut<4000){TPN.armOut=0;AUTH.logout().then(()=>{H.roster={};TPN.on=false;TPN.msg='';LIB.open='';render()})}else{TPN.armOut=Date.now();render();setTimeout(()=>{if(MODE==='home'&&!TPN.on)render()},4100)}break}
     case'tcls':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;TPN.cls=d.c;render();break}
     case'tsave':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;const o={};CLASSES.forEach(c=>{const arr=TPN.draft[c]!=null?parseRoster(TPN.draft[c]):(H.roster[c]||[]);if(arr.length)o[c]=arr});
       TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;hwPublish(o).catch(()=>{});TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
