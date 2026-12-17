@@ -3787,7 +3787,9 @@ const SK_ART=/^(der|die|das)\s/i;
 const skNoLetters=v=>!/[A-Za-zÄÖÜäöüßÇĞİÖŞÜçğıöşü0-9]/.test(String(v||''));
 const skWords=v=>String(v||'').trim().split(/\s+/).filter(Boolean).length;
 // rapor için okunur metin: resim kodları (svg:…), emojiler, tırnaklar ve '→ Bild' ayıklanır
-const rpWord=v=>String(v||'').replace(/svg:\S+/g,' ').replace(/→\s*Bild/g,' ').replace(/[„“"«»↕✔]/g,' ').split(/\s+/).filter(t=>t&&!skNoLetters(t)).join(' ').trim();
+const rpSeg=v=>String(v||'').replace(/svg:\S+/g,' ').replace(/→\s*Bild/g,' ').replace(/[„“"«»↕✔]/g,' ').split(/\s+/).filter(t=>t&&!skNoLetters(t)).join(' ').trim();
+// 'resim  kelime' ya da 'Almanca  Türkçe' gibi çift boşlukla ayrılmış parçalardan ilk anlamlı olanı al
+const rpWord=v=>{for(const p of String(v||'').split(/\s{2,}/)){const t=rpSeg(p);if(t)return t}return ''};
 function skillOf(q){
   if(!q)return '';
   if(q.sk&&SK_TR[q.sk])return q.sk;              // derste elle verilmişse o geçerli
