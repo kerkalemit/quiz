@@ -611,6 +611,16 @@ html.bgi .fo-empty{background:#0b1026d9;border-radius:2rem;padding:1.6rem 2.4rem
 .bh-b.to{background:#78350f;color:#fef3c7;border:.1rem solid #f59e0b;width:100%}
 .bh-b.to:disabled{opacity:.45}
 .over.to{background:#78350f}
+/* Ayarlar: iki sütun, küçük düğmeler, kaydırmadan sığsın */
+.tp.set{max-width:76rem;padding:.8rem 1rem 1rem}.tp.set .tp-h{margin-bottom:.7rem}
+.tp-cols{display:flex;gap:.7rem;align-items:flex-start}.tp-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:.7rem}.tp.set .tp-s{margin:0;padding:.75rem .9rem}.tp.set>.tp-m{margin-top:.7rem}
+.tp.set .tp-h,.tp.tlog .tp-h{font-size:1.25rem}.tp.set .tp-l{margin-bottom:.3rem}
+.tp.set .btn,.tp.tlog .btn{font-size:1.05rem;padding:.45rem .95rem;border-radius:.8rem;box-shadow:0 .2rem 0 #0006}
+.tp.set .tp-r{margin:.3rem 0;gap:.4rem}.tp.set .tp-n{font-size:.8rem}.tp.set input,.tp.set select{font-size:1rem;padding:.45rem .6rem}
+.tp.set textarea{min-height:8rem;font-size:.95rem;padding:.5rem}.tp.set .cb2{font-size:.9rem;padding:.35rem .6rem;border-radius:.6rem}
+.tp.set .tp-m{padding:.45rem}
+.tp.set .tp-d{margin-top:.3rem}.tp.set .tp-d summary{font-size:.9rem;margin-bottom:.3rem}.tp.set .tp-d .tp-r{gap:.3rem}
+@media (max-width:900px){.tp-cols{flex-direction:column}.tp-col{width:100%}}
 /* ana sayfa sağ üst: Ayarlar + Çıkış */
 .hbar{position:fixed;top:1rem;right:1.2rem;display:flex;gap:.6rem;z-index:5}.hbar .btn{font-size:1rem;padding:.55rem 1rem;background:#1b1946eb;border:.1rem solid #ffffff38}html.bgi .home .hbar .btn.warn,.hbar .btn.warn{background:#b91c1c;border-color:#fca5a5}
 @media (max-width:700px){.hbar{top:.5rem;right:.5rem}.hbar .btn{font-size:.85rem;padding:.4rem .7rem}.home.th{padding-top:3.6rem}}
@@ -3974,7 +3984,7 @@ function repDownload(){
 
 // ---- öğretmen paneli ----
 function teacherLoginHTML(){
-  return `<div class="tp"><div class="tp-h"><b>🔐 Öğretmen girişi</b><button class="btn ghost" data-a="tback">← Geri</button></div>
+  return `<div class="tp tlog"><div class="tp-h"><b>🔐 Öğretmen girişi</b><button class="btn ghost" data-a="tback">← Geri</button></div>
   <div class="tp-s"><div class="tp-r"><input id="te" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="kullanıcı adı"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div>${AUTH.err?`<div class="tp-n">(${esc(AUTH.err)})</div>`:''}</div>
   <div class="tp-s"><div class="tp-l">🔌 Bağlantı testi</div><div class="tp-r"><button class="btn ghost" data-a="tdiag">Bu cihazda test et</button></div>${TPN.diag?`<pre class="tp-pre">${esc(TPN.diag)}</pre>`:''}</div>
   ${TPN.msg?`<div class="tp-m">${esc(TPN.msg)}</div>`:''}</div>`;
@@ -3983,19 +3993,22 @@ function teacherHTML(){
   if(AUTH.secure&&!AUTH.teacher)return teacherLoginHTML();
   const c=TPN.cls,ta=TPN.draft[c]!=null?TPN.draft[c]:rosterText(H.roster[c]);
   const cnt=(H.roster[c]||[]).length;
-  return `<div class="tp"><div class="tp-h"><b>⚙️ Ayarlar</b><button class="btn ghost" data-a="tback">← Ana sayfa</button></div>
+  return `<div class="tp set"><div class="tp-h"><b>⚙️ Ayarlar</b><button class="btn ghost" data-a="tback">← Ana sayfa</button></div>
+  <div class="tp-cols"><div class="tp-col">
   ${AUTH.secure?`<div class="tp-s"><div class="tp-l">1 · Hesap</div>${AUTH.teacher?`<div class="tp-n">✅ Öğretmen olarak giriş yapıldı. Liste, şifreler ve raporlar sadece bu girişle açılır.</div><div class="tp-r"><button class="btn ghost" data-a="tlogout">Çıkış yap</button></div>`:`<div class="tp-r"><input id="te" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="kullanıcı adı"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div><div class="tp-n">Bu giriş olmadan sınıf listesi ve raporlar açılmaz, tahta oyun başlatamaz.${AUTH.err?' ('+esc(AUTH.err)+')':''}</div>`}</div>`:''}
+  ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?`<div class="tp-s"><div class="tp-l">3 · Rapor</div><div class="tp-r"><button class="btn y" data-a="trep">📊 Excel raporunu indir</button><button class="btn ghost" data-a="tclr">${Date.now()-TPN.armClr<4000?'Emin misin? Tekrar dokun':'🗑️ Tüm kayıtları sil'}</button></div></div>`:''}
+  <div class="tp-s"><div class="tp-l">🔌 Bağlantı testi</div><div class="tp-r"><button class="btn ghost" data-a="tdiag">Bu cihazda test et</button></div>${TPN.diag?`<pre class="tp-pre">${esc(TPN.diag)}</pre>`:''}</div>
+  </div><div class="tp-col">
   ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?`<div class="tp-s"><div class="tp-l">2 · Öğrenci listesi (Excel)</div>
   <div class="tp-n">Excel'de sütunlar: <b>Sınıf, No, Ad, Soyad</b> (ya da her sınıf ayrı sayfa). Soyadlar Firebase'e gönderilmez; sadece ad ve numara kaydedilir. Her öğrenciye otomatik 4 haneli şifre verilir ve şifre listesi iner.</div>
   <div class="tp-r"><label class="btn y" for="xf" style="cursor:pointer">📂 Excel dosyasını seç</label><input type="file" id="xf" accept=".xlsx" style="display:none"><button class="btn ghost" data-a="tpw">🔑 Şifre listesini indir</button></div>
   <div class="tp-n">Kayıtlı: ${CLASSES.filter(x=>(H.roster[x]||[]).length).map(x=>x+' '+H.roster[x].length).join(' · ')||'yok'}</div>
-  <details class="tp-d"><summary>Elle düzenle (isteğe bağlı)</summary>
+  <details class="tp-d"${TPN.dOpen?' open':''} ontoggle="TPN.dOpen=this.open"><summary>Elle düzenle (isteğe bağlı)</summary>
   <div class="tp-r">${CLASSES.map(x=>`<button class="cb2${x===c?' on':''}" data-a="tcls" data-c="${x}">${x}${(H.roster[x]||[]).length?' ·'+H.roster[x].length:''}</button>`).join('')}</div>
   <textarea id="tt" rows="8" placeholder="Her satır: no;ad;şifre">${esc(ta)}</textarea>
-  <div class="tp-r"><button class="btn go" data-a="tsave">${c} listesini kaydet</button><span class="tp-n">${c}: ${cnt} öğrenci</span></div></details></div>
-  <div class="tp-s"><div class="tp-l">3 · Rapor</div><div class="tp-r"><button class="btn y" data-a="trep">📊 Excel raporunu indir</button><button class="btn ghost" data-a="tclr">${Date.now()-TPN.armClr<4000?'Emin misin? Tekrar dokun':'🗑️ Tüm kayıtları sil'}</button></div></div>`:''}
+  <div class="tp-r"><button class="btn go" data-a="tsave">${c} listesini kaydet</button><span class="tp-n">${c}: ${cnt} öğrenci</span></div></details></div>`:''}
   ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?hwTeacherHTML():''}
-  <div class="tp-s"><div class="tp-l">🔌 Bağlantı testi</div><div class="tp-r"><button class="btn ghost" data-a="tdiag">Bu cihazda test et</button></div>${TPN.diag?`<pre class="tp-pre">${esc(TPN.diag)}</pre>`:''}</div>
+  </div></div>
   ${TPN.msg?`<div class="tp-m">${esc(TPN.msg)}</div>`:''}</div>`;
 }
 
