@@ -7143,7 +7143,7 @@ function hwLoginHTML(){
     <input id="hp" name="hq_pw" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Passwort (4 Ziffern)" readonly onfocus="this.removeAttribute('readonly')"><button class="btn go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?'Kontrol ediliyor…':'Giriş'}</button></div>
     <div class="tp-n">1) <b>Klasse</b> seç · 2) <b>Schulnummer</b>: okul numaranı rakamla yaz (adını değil) · 3) <b>Passwort</b>: öğretmenin verdiği 4 haneli şifre, canlı quizdeki şifrenle aynıdır.</div>${HW.msg?`<div class="tp-m">${esc(HW.msg)}</div>`:''}</div></div>`;
 }
-const hwHelloHTML=()=>`<div class="tp-n stu-hi">Merhaba <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · <button class="btn ghost" data-a="hwout">Çıkış</button></div>`;
+const hwHelloHTML=()=>`<div class="tp-n stu-hi">Hallo <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · <button class="btn ghost" data-a="hwout">Çıkış</button></div>`;
 function hwListHTML(){
   const ls=hwMine();
   const rows=ls.map(l=>{
@@ -7151,7 +7151,7 @@ function hwListHTML(){
     const st=r?`✅ Yapıldı · en iyi ${r.best}/${r.total}`:(due&&Date.now()>due?'⏰ Süre geçti':'📝 Yapılacak');
     return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)}${dd?' · son gün '+esc(hwDmy(dd)):''}</span></button>`;
   }).join('');
-  return ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">Şimdilik ödev yok</div><div class="fo-es">Öğretmenin ödev verince burada görünecek.</div></div>`;
+  return ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">Im Moment keine Hausaufgaben</div><div class="fo-es">Öğretmenin ödev verince burada görünecek.</div></div>`;
 }
 // öğrencinin kendi quiz sonuçları: her ders bir satır, dokununca yanlışları açılır
 function hwRepHTML(){
@@ -7164,7 +7164,7 @@ function hwRepHTML(){
     ${w.length?`<div class="srp-w"><div class="srp-wt">Yanlışların (${q-ok})</div>${w.map(x=>`<div class="srp-i"><b>${esc(x[0]||'')}</b>${x[1]?`<span>✅ ${esc(x[1])}</span>`:''}<span class="bad">${x[2]?'❌ '+esc(x[2]):'⏳ boş bıraktın'}</span></div>`).join('')}</div>`:`<div class="srp-w"><div class="srp-wt">Hepsi doğru 🎉</div></div>`}</details>`;
   }).join('')}</div>`;
 }
-const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-h">📚 Ev ödevi</div>${hwListHTML()}<div class="stu-h">📊 Derslerdeki quiz sonuçların</div>${hwRepHTML()}`;
+const hwBodyHTML=()=>!HW.tok?hwLoginHTML():`${hwHelloHTML()}<div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}<div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
 // öğretmen cihazında "Ev ödevi" klasörü (öğrencinin gördüğünün aynısı, deneme için)
 function hwHTML(){
   const f=folderOf('odev');
