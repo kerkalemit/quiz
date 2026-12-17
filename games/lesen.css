@@ -42,3 +42,8 @@ h1{font-size:1.45rem;margin:.2rem 0;flex:1}
 .tpanel p.hl{background:#fef9c3;outline:2px solid #facc15;border-radius:8px;border-bottom-color:transparent}
 @media (max-width:799px){.qwrap{grid-template-columns:minmax(0,1fr)}.tpanel{position:static;max-height:33vh}.tpanel p{font-size:.95rem;padding:.25rem .2rem}.qq{font-size:1.25rem;margin:.3rem 0 .8rem}}
 .tip .mk{background:#f59e0b;color:#1e1b4b;margin-left:6px;font-weight:700}.tip .mk.on{background:#16a34a;color:#fff}
+
+.lock{margin-top:1rem;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.25rem;text-align:left}
+.lock b{font-size:1.2rem;color:#92400e}.lock span{color:#78350f}
+.okb{margin-top:1rem;background:#dcfce7;border:2px solid #16a34a;border-radius:14px;padding:.7rem 1rem;color:#14532d;font-weight:700}
+.goal{margin-top:.6rem;text-align:center;color:#3730a3;font-weight:700}.goal small{color:#64748b;font-weight:600}

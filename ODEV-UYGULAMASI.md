@@ -62,3 +62,26 @@ Ana sayfadaki **📚 Ev ödevi** klasörü öğretmen girişiyle açılınca sı
 Sınıfa basınca o sınıfa verilen ödevler listelenir: süresi devam edenler üstte (açık), süresi bitenler altta (kapalı, dokununca açılır).
 Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme sayısı) ve **❌ Yapmadı** (yarıda kalanlarda ⏳ rozeti) listeleri vardır.
 **🔄 Yenile** verileri yeniden çeker, **👀 Öğrenci gibi dene** öğrencinin gördüğü ekranı açar.
+
+## 7) Lesezeit kuralı (%90) ve günde 1 deneme
+- Bir metin, soruların yaklaşık %90'ı doğru yapılınca **okundu** sayılır: `Math.round(0.9 × soru sayısı)` (8 soruda 7, 12 soruda 11).
+- Geçemeyen öğrenci aynı gün sorulara yeniden başlayamaz; metni okuyabilir, sorular ertesi gün açılır (`lsLock`: son deneme bugün ve geçmedi).
+- Yarıda bırakılan deneme kaldığı yerden sürer (`games/lesen.js` her cevaptan sonra `hw-prog` gönderir; kayıt `hw/res/<metin>-p/...`).
+  Son soru cevaplanınca sonuç hemen kaydedilir. `lesen.js` değişince hikâye sayfalarındaki `?v=` artırılır.
+
+## 8) Rozetler (Abzeichen) ve karakter ödülleri
+- Rozetler kayıtlardan hesaplanır, ayrıca saklanmaz (`abzCalc`): canlı quiz sayısı (`hw/who` raporundaki `s.g`) ve okunan kitaplar.
+  Her 3 quiz → 1 rozet (Bronze, Silber, Gold, Platin, Diamant, Legende…), her kitap → küçük rozet, her 5 kitap → büyük "Leseratte" rozeti.
+- Büyük rozetler karakter için ödül eşyası açar (`AV_REW`, `ABZ_QR`, `ABZ_BR`, `ABZ_B1`): aksesuar 10–15, zemin 10–13. Rastgele karakter sadece herkese açık parçaları kullanır (`AV_BASE`).
+- Karakter öğrenciye bağlıdır: `hw/res/avatar/<sınıf>/<no>/<token>` (`wrong` = karakter kodu). Öğrenci sayfasında **🎨 Avatar**, canlı quizde şifreyle giren telefonda **🎨 Karakterini düzenle**.
+- Telefon, oyun bitince (bu oyunda cevap verdiyse) quiz sayısını bir artırır; 3'ün katıysa bitiş ekranında "Neues Abzeichen" görünür.
+
+## 9) Mini oyunlar: Erklär's! ve Dialog-Duell
+- **Erklär's!** (`ERKG`): öğretmen tahtada ifadeleri yazar ya da "Bu konudan al" ile dersin Almanca ifadelerini alır (`ifade | ipucu`).
+  Her turda bir öğrenci seçilir, ifade sadece onun telefonunda görünür; diğerleri 🔔'ya basar, öğretmen ✅/❌ ile karar verir (doğru bilen +2, anlatan +1).
+- **Dialog-Duell** (`DLGG`): elemeli turnuva. Biri kelimeleri dizerek soruyu kurar, öteki cevabı seçer; hata yapan ya da süresi biten elenir.
+  Sorular: açık dersin soru–cevap çiftleri (resmiyle), hazır temalar (`DLG_POOL`) ya da öğretmenin yazdığı `Frage? = Antwort.` satırları.
+
+## 10) Öğretmen girişi (okul tahtası)
+- Varsayılan: giriş sadece o sekmede kalır (sessionStorage), sekme kapanınca biter; 15 dk dokunulmazsa (canlı ders sürerken 60 dk) çıkış yapılır, son 60 sn uyarı çıkar.
+- "Bu cihazda açık kalsın" işaretlenirse (ev bilgisayarı) giriş kalıcıdır. Şifre kutusu gerçek bir şifre alanı olmadığı için tarayıcı şifreyi kaydetmeyi önermez.
