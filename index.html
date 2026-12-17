@@ -3748,8 +3748,11 @@ function avEditHTML(){
 // ===== Sınıf listesi, kayıt ve Excel raporu =====
 const TQ={code:''};
 const cleanCode=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
-try{TQ.code=cleanCode(localStorage.getItem('dr6q.tcode')||'');const q=cleanCode(QS.get('o'));if(q.length>=4){TQ.code=q;localStorage.setItem('dr6q.tcode',q)}}catch(e){}
+// Öğretmen kodu artık sabit (liste ve raporların veritabanındaki adı). Güvenliği öğretmen girişi sağlar.
+TQ.code='196570';
 const tp=()=>'ogretmen-'+TQ.code;
+// Öğretmen girişi kullanıcı adıyla: "hercan" -> hercan@herrhercan.com (Türkçe harfler sadeleşir). '@' yazılırsa olduğu gibi kullanılır.
+const teacherEmail=v=>{v=String(v||'').trim();if(!v)return '';if(v.includes('@'))return v;const t={'ç':'c','ğ':'g','ı':'i','i̇':'i','ö':'o','ş':'s','ü':'u'};return v.toLocaleLowerCase('tr').replace(/i̇|[çğıöşü]/g,c=>t[c]).replace(/[^a-z0-9._-]/g,'')+'@herrhercan.com'};
 const TYPE_TR={mean:'Anlam',rev:'Türkçe→Almanca',art:'Artikel',pic:'Resim',cloze:'Boşluk doldurma',listen:'Dinleme',tf:'Doğru/Yanlış',odd:'Farklı olanı bul',order:'Cümle sıralama',scramble:'Harf karıştırma',type:'Yazma',typec:'Yazma',slider:'Kaydırıcı',pin:'Nokta işaretleme'};
 const TPN={on:false,msg:'',cls:'6A',draft:{},armClr:0,busy:false};
 
@@ -3972,10 +3975,7 @@ function teacherHTML(){
   const c=TPN.cls,ta=TPN.draft[c]!=null?TPN.draft[c]:rosterText(H.roster[c]);
   const cnt=(H.roster[c]||[]).length;
   return `<div class="tp"><div class="tp-h"><b>📋 Öğretmen paneli</b><button class="btn ghost" data-a="tback">← Geri</button></div>
-  ${AUTH.secure?`<div class="tp-s"><div class="tp-l">0 · Öğretmen girişi</div>${AUTH.teacher?`<div class="tp-n">✅ Giriş yapıldı. Liste, şifreler ve raporlar sadece bu girişle açılır.</div><div class="tp-r"><button class="btn ghost" data-a="tlogout">Çıkış yap</button></div>`:`<div class="tp-r"><input id="te" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e-posta"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div><div class="tp-n">Bu giriş olmadan sınıf listesi ve raporlar açılmaz, tahta oyun başlatamaz.${AUTH.err?' ('+esc(AUTH.err)+')':''}</div>`}</div>`:''}
-  <div class="tp-s"><div class="tp-l">1 · Öğretmen kodu</div>
-  <div class="tp-r"><input id="tc" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(TQ.code)}" placeholder="kendi gizli kodun"><button class="btn go" data-a="tcode">Kaydet</button></div>
-  <div class="tp-n">4–20 harf/rakam. Liste ve raporlar bu adla saklanır (güvenlik girişle sağlanır). Tahtada da aynı kodu bir kez gir (ya da tahta sayfasını <b>?o=KODUN</b> ile aç).</div></div>
+  ${AUTH.secure?`<div class="tp-s"><div class="tp-l">1 · Öğretmen girişi</div>${AUTH.teacher?`<div class="tp-n">✅ Giriş yapıldı. Liste, şifreler ve raporlar sadece bu girişle açılır.</div><div class="tp-r"><button class="btn ghost" data-a="tlogout">Çıkış yap</button></div>`:`<div class="tp-r"><input id="te" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="kullanıcı adı"><input id="tpw" type="password" autocomplete="current-password" placeholder="şifre"><button class="btn go" data-a="tlogin">Giriş</button></div><div class="tp-n">Bu giriş olmadan sınıf listesi ve raporlar açılmaz, tahta oyun başlatamaz.${AUTH.err?' ('+esc(AUTH.err)+')':''}</div>`}</div>`:''}
   ${(TQ.code&&(!AUTH.secure||AUTH.teacher))?`<div class="tp-s"><div class="tp-l">2 · Öğrenci listesi (Excel)</div>
   <div class="tp-n">Excel'de sütunlar: <b>Sınıf, No, Ad, Soyad</b> (ya da her sınıf ayrı sayfa). Soyadlar Firebase'e gönderilmez; sadece ad ve numara kaydedilir. Her öğrenciye otomatik 4 haneli şifre verilir ve şifre listesi iner.</div>
   <div class="tp-r"><label class="btn y" for="xf" style="cursor:pointer">📂 Excel dosyasını seç</label><input type="file" id="xf" accept=".xlsx" style="display:none"><button class="btn ghost" data-a="tpw">🔑 Şifre listesini indir</button></div>
@@ -7335,11 +7335,10 @@ function act(a,el,ev){
     // öğretmen paneli / rapor
     case'tpanel':TPN.on=true;TPN.msg='';TPN.draft={};render();loadRoster().then(()=>{if(TPN.on)render()});break;
     case'tback':TPN.on=false;render();break;
-    case'tlogin':{const em=(($('#te')||{}).value||'').trim(),pwv=($('#tpw')||{}).value||'';if(!em||!pwv){TPN.msg='E-posta ve şifreyi yaz.';render();break}
+    case'tlogin':{const em=teacherEmail(($('#te')||{}).value),pwv=($('#tpw')||{}).value||'';if(!em||!pwv){TPN.msg='Kullanıcı adını ve şifreyi yaz.';render();break}
       TPN.msg='Giriş yapılıyor…';render();
-      AUTH.login(em,pwv).then(()=>{TPN.msg='Giriş yapıldı.';render();return loadRoster()}).then(()=>{if(TPN.on)render()}).catch(e=>{const m=String(e&&e.message||e);TPN.msg=/INVALID|NOT_FOUND|PASSWORD|CREDENTIAL/.test(m)?'E-posta ya da şifre yanlış.':(/TOO_MANY/.test(m)?'Çok fazla deneme yapıldı, biraz bekle.':'Giriş yapılamadı: '+m);render()});break}
+      AUTH.login(em,pwv).then(()=>{TPN.msg='Giriş yapıldı.';render();return loadRoster()}).then(()=>{if(TPN.on)render()}).catch(e=>{const m=String(e&&e.message||e);TPN.msg=/INVALID|NOT_FOUND|PASSWORD|CREDENTIAL/.test(m)?'Kullanıcı adı ya da şifre yanlış.':(/TOO_MANY/.test(m)?'Çok fazla deneme yapıldı, biraz bekle.':'Giriş yapılamadı: '+m);render()});break}
     case'tlogout':{AUTH.logout().then(()=>{H.roster={};TPN.msg='Çıkış yapıldı.';render()});break}
-    case'tcode':{const v=cleanCode(($('#tc')||{}).value);if(v.length<4){TPN.msg='Kod en az 4 harf/rakam olmalı.';render();break}TQ.code=v;try{localStorage.setItem('dr6q.tcode',v)}catch(e){}TPN.msg='Kod kaydedildi.';TPN.draft={};render();loadRoster().then(()=>{if(TPN.on)render()});break}
     case'tcls':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;TPN.cls=d.c;render();break}
     case'tsave':{const t=$('#tt');if(t)TPN.draft[TPN.cls]=t.value;const o={};CLASSES.forEach(c=>{const arr=TPN.draft[c]!=null?parseRoster(TPN.draft[c]):(H.roster[c]||[]);if(arr.length)o[c]=arr});
       TPN.msg='Kaydediliyor…';render();FBX.put(tp()+'/roster',JSON.stringify(o)).then(r=>{if(!r.ok)throw 0;H.roster=o;hwPublish(o).catch(()=>{});TPN.draft={};TPN.msg='Kaydedildi: '+(Object.keys(o).map(c=>c+' '+o[c].length).join(' · ')||'liste boş');render()}).catch(()=>{TPN.msg='Kaydedilemedi. İnterneti ve kuralları kontrol et.';render()});break}
