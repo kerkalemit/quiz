@@ -4061,6 +4061,12 @@ function repSave(){
   const r=H.rep;if(!r||r.st!=='ready')return false;
   dlU8(r.u8,r.name);toast(r.local?'Rapor indirildi (sadece bu ders)':'Rapor indirildi');return true;
 }
+// oyun sonu: kayıtları kaydet + katılan öğrencilerin raporunu güncelle (az veri). Excel sadece öğretmen isteyince hazırlanır.
+function repAuto(force){
+  if(!TQ.code||!H.gid)return;
+  const key=H.gid+':'+H.rows.length;if(!force&&H.repAutoKey===key)return;H.repAutoKey=key;
+  (async()=>{try{await pushLog();await pushMLog();await pushBLog();await hwRepPushGame()}catch(e){console.warn(e)}})();
+}
 function repPrep(want,delay){
   if(H.rep&&H.rep.st==='busy'){if(want){H.rep.want=true;if(H.rep.go)H.rep.go()}return H.rep.p}
   if(H.rep&&(H.rep.st==='ready'||H.rep.st==='none'))return Promise.resolve(H.rep);
@@ -4071,7 +4077,7 @@ function repPrep(want,delay){
       let rows,mrows,brows;
       // 1) ağ: kayıtları çek (işlemciyi yormaz)
       if(TQ.code){
-        try{await pushLog();await pushMLog();await pushBLog();[rows,mrows,brows]=await Promise.all([fetchAllRows(),fetchAllMRows(),fetchAllBRows()]);hwRepPushGame(rows).catch(e=>console.warn(e))}
+        try{await pushLog();await pushMLog();await pushBLog();[rows,mrows,brows]=await Promise.all([fetchAllRows(),fetchAllMRows(),fetchAllBRows()]);repAuto()}
         catch(e){[rows,mrows,brows]=loc();rep.local=true}
       }else{[rows,mrows,brows]=loc();rep.local=true}
       if(H.rep!==rep)return rep;
@@ -4548,7 +4554,7 @@ function endGame(){
   clearInterval(H.timer);advStop();H.phase='end';ranked();
   if(H.off){H.rep=null;render();beep(SND.win);confetti();return}
   pushLog();
-  H.rep=null;repPrep(false,4500);
+  H.rep=null;repAuto();
   plist().forEach(p=>p.online&&sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
   render();beep(SND.win);confetti();
 }
@@ -5268,7 +5274,7 @@ function mgFinish(){
     ms.forEach(m=>H.mrows.push([ts,m.cls,m.no||'',m.rn,M.game.id,x.w,x.d,x.l,x.pts,mid]));
     const t=H.mgAll.get(x.uid)||{w:0,d:0,l:0,pts:0};t.w+=x.w;t.d+=x.d;t.l+=x.l;t.pts+=x.pts;H.mgAll.set(x.uid,t);
   });
-  pushMLog();H.rep=null;if(H.solo)repPrep(false,2500);
+  pushMLog();H.rep=null;if(H.solo)repAuto();
   plist().forEach(p=>{if(p.online)mgEndMsg(M,p)});
   render();beep(SND.win);confetti(26);
 }
@@ -5289,7 +5295,7 @@ function mgBack(full){
   clearInterval(H.mgTimer);H.mgTimer=null;
   if(M.ph!=='menu'||full)H.mgT0=Date.now();
   else if(M.due)H.mgT0=Date.now()-Math.max(0,H.set.mg-5)*60000;
-  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();if(back==='end')repPrep(false,2500);if(back==='rev')advArm();
+  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();if(back==='end')repAuto();if(back==='rev')advArm();
   plist().forEach(p=>{if(!p.online)return;if(back==='rev'){ranked();sendSafe(p.conn,Object.assign(resMsg(p),{re:1}))}else sendState(p)});
   render();
 }
@@ -7076,10 +7082,10 @@ const repScreen=()=>MODE==='host'&&(H.phase==='end'||(H.phase==='mg'&&!!H.solo&&
 function behChanged(){
   sideRender();dockUpd();pushBLogSoon();
   {const e=document.querySelector('#side .bh-s.open');if(e)e.scrollIntoView({block:'nearest'})}
-  // hazır rapor eskidi: bitiş ekranındaysak arka planda yeniden hazırla
-  if(H.rep){H.rep=null;repUpd()}
+  // hazır Excel eskidi (bir dahaki indirmede yeniden hazırlanır); bitiş ekranındaysak öğrenci raporlarındaki övgüleri güncelle
+  if(H.rep&&H.rep.st!=='busy'){H.rep=null;repUpd()}
   clearTimeout(H.repT);
-  if(repScreen())H.repT=setTimeout(()=>{if(!H.rep&&repScreen())repPrep(false,0)},3000);
+  if(repScreen())H.repT=setTimeout(()=>{if(repScreen())repAuto(true)},3000);
 }
 function pushBLog(){
   clearTimeout(H.bt);
@@ -7125,7 +7131,7 @@ function hwRepBuild(rows,names){
     const no=hwNo(r[2]);if(!no||!r[1])return;
     const gid=String(r[r.length-1]),k=r[1]+'|'+no,sk=rowSkill(r);
     let s=M.get(k);if(!s){s=new Map();M.set(k,s)}
-    let g=s.get(gid);if(!g){g={t:r[0],n:hwCut((names||{})[gid],60),q:0,ok:0,w:[],sk:{}};s.set(gid,g)}
+    let g=s.get(gid);if(!g){g={id:gid,t:r[0],n:hwCut((names||{})[gid],60),q:0,ok:0,w:[],sk:{}};s.set(gid,g)}
     if(r[0]<g.t)g.t=r[0];
     g.q++;
     if(sk){const a=g.sk[sk]||(g.sk[sk]=[0,0]);a[1]++;if(r[6])a[0]++}
@@ -7136,14 +7142,14 @@ function hwRepBuild(rows,names){
   return M;
 }
 // tüm dersler boyunca özet (rapor kartları için): ders sayısı, doğru/toplam, beceriler, en çok yanlış yapılan kelimeler
-function hwRepSum(games){
+function hwRepSum(games,lim){   // lim: saklanacak kelime sayısı (ekranda ilk 12'si görünür)
   const s={g:0,q:0,ok:0,sk:{},tw:{}};
   games.forEach(x=>{
     s.g++;s.q+=x.q||0;s.ok+=x.ok||0;
     for(const k in (x.sk||{})){const a=s.sk[k]||(s.sk[k]=[0,0]);a[0]+=x.sk[k][0];a[1]+=x.sk[k][1]}
     (x.w||[]).forEach(w=>{if(w[3]&&w[3]!=='kelime'&&w[3]!=='artikel')return;const t=rpWord(w[1])||rpWord(w[0]);if(t&&!t.includes(',')&&!/^[\d\s:.]+$/.test(t)&&!/[.?!…]$/.test(t)&&skWords(t)<=3&&t.length<=28)s.tw[t]=(s.tw[t]||0)+1});
   });
-  s.tw=Object.entries(s.tw).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  s.tw=Object.entries(s.tw).sort((a,b)=>b[1]-a[1]).slice(0,lim||12);
   return s;
 }
 // davranış notlarından sadece olumlular (veliye açık raporda; olumsuzlar ve time out sadece öğretmenin Excel raporunda)
@@ -7154,7 +7160,7 @@ function hwPosBuild(brows){
 }
 function hwRepNode(name,g,b){
   const node={n:String(name).slice(0,24),r:g?hwRepStr(g):'[]'};
-  if(g)node.s=JSON.stringify(hwRepSum(g));
+  if(g)node.s=JSON.stringify(hwRepSum(g,40));
   if(b&&Object.keys(b).length)node.b=JSON.stringify(b);
   return node;
 }
@@ -7187,20 +7193,42 @@ async function hwPublish(roster){
   if(!r.ok)throw new Error('http '+r.status);
   return n;
 }
-// oyun bitince: sadece bu oyuna katılan öğrencilerin raporu güncellenir (öğrenci başına küçük bir yazma)
-async function hwRepPushGame(rows){
+// oyun bitince: sadece bu oyuna katılan öğrencilerin raporu güncellenir. Eski kayıtların hepsi indirilmez (kota):
+// her öğrencinin mevcut rapor düğümü okunur, bu dersin sonucu eklenir; aynı ders ikinci kez gelirse eskisinin yerine geçer.
+// Tam yeniden hesap Ayarlar'daki "Öğrenci girişini ve raporları güncelle" düğmesiyle yapılır (hwPublish).
+function hwRepMerge(old,name,g,b){
+  const games=hwRepParse(old);let s=hwJ(old,'s');
+  if(!s||typeof s!=='object')s={g:0,q:0,ok:0,sk:{},tw:[]};
+  s.g=+s.g||0;s.q=+s.q||0;s.ok=+s.ok||0;if(!s.sk||typeof s.sk!=='object')s.sk={};
+  const tw=new Map(Array.isArray(s.tw)?s.tw.filter(x=>Array.isArray(x)):[]);
+  const add=(x,sg)=>{const o=hwRepSum([x],999);s.g+=sg*o.g;s.q+=sg*o.q;s.ok+=sg*o.ok;
+    for(const k in o.sk){const a=Array.isArray(s.sk[k])?s.sk[k]:(s.sk[k]=[0,0]);a[0]=Math.max(0,a[0]+sg*o.sk[k][0]);a[1]=Math.max(0,a[1]+sg*o.sk[k][1]);if(!a[1])delete s.sk[k]}
+    o.tw.forEach(([w,n])=>{const v=(tw.get(w)||0)+sg*n;if(v>0)tw.set(w,v);else tw.delete(w)})};
+  const i=g&&g.id?games.findIndex(x=>x.id===g.id):-1;
+  if(i>=0){add(games[i],-1);games.splice(i,1)}
+  if(g){add(g,1);games.push(g)}
+  s.g=Math.max(0,s.g);s.q=Math.max(0,s.q);s.ok=Math.max(0,Math.min(s.ok,s.q));
+  s.tw=[...tw.entries()].sort((a,b)=>b[1]-a[1]).slice(0,40);
+  const node={n:String(name).slice(0,24),r:JSON.stringify(games.sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,15)),s:JSON.stringify(s)};
+  const bb=b!==undefined?b:hwJ(old,'b');
+  if(bb&&typeof bb==='object'&&Object.keys(bb).length)node.b=JSON.stringify(bb);
+  return node;
+}
+async function hwRepPushGame(){
   if(!TQ.code||!H.gid||!window.FBX)return 0;
-  const cur='g'+H.gid,set=new Set();
-  rows.forEach(r=>{if(String(r[r.length-1])===cur){const no=hwNo(r[2]);if(no&&r[1])set.add(r[1]+'|'+no)}});
-  if(!set.size)return 0;
-  let gn=null;try{gn=await FBX.get(tp()+'/gn')}catch(e){}
-  gn=gn&&typeof gn==='object'?gn:{};if(TOPICN&&!gn[cur])gn[cur]=TOPICN;
-  const R=hwRepBuild(rows,gn),jobs=[];let B=new Map();try{B=hwPosBuild(await fetchAllBRows())}catch(e){}
-  for(const k of set){
-    const c=k.split('|')[0],no=k.split('|')[1];
-    const x=(H.roster[c]||[]).find(y=>hwNo(y.no)===no);if(!x||!x.pw||!x.n)continue;
-    const t=await hwToken(c,no,x.pw),g=R.get(k);
-    jobs.push(FBX.put('hw/who/'+c+'/'+no+'/'+t,hwRepNode(x.n,g,B.get(k))).catch(()=>{}));
+  const cur='g'+H.gid,R=hwRepBuild(H.rows.map(r=>r.concat(cur)),{[cur]:TOPICN||''});
+  if(!R.size)return 0;
+  let B=null;try{B=hwPosBuild(await fetchAllBRows())}catch(e){}   // övgüler küçük bir liste; okunamazsa eskisi kalır
+  const jobs=[];
+  for(const [k,games] of R){
+    const c=k.split('|')[0],no=k.split('|')[1],g=games.get(cur);
+    const x=(H.roster[c]||[]).find(y=>hwNo(y.no)===no);if(!g||!x||!x.pw||!x.n)continue;
+    jobs.push((async()=>{
+      const p='hw/who/'+c+'/'+no+'/'+(await hwToken(c,no,x.pw));
+      let old;try{old=await FBX.get(p)}catch(e){return}            // okunamazsa dokunma: eski rapor bozulmasın
+      const r=await FBX.put(p,hwRepMerge(old,x.n,g,B?(B.get(k)||{}):undefined));
+      if(!r.ok)throw new Error('http '+r.status);
+    })().catch(e=>console.warn(e)));
   }
   await Promise.all(jobs);
   return jobs.length;
@@ -7394,7 +7422,7 @@ function repDashHTML(games,s,b){
    <div class="rp-c"><div class="rp-t">📚 Konulara göre</div>${[...top].slice(-6).map(([k,o])=>rpBar(k,o[0],o[1])).join('')}</div>
    <div class="rp-c"><div class="rp-t">🎯 Becerilere göre</div>${skills.length?skills.map(k=>rpBar(SK_TR[k],s.sk[k][0],s.sk[k][1])).join(''):'<div class="rp-k">Birkaç ders sonra burada beceri dağılımı görünecek.</div>'}</div>
   </div>
-  ${s.tw&&s.tw.length?`<div class="rp-c"><div class="rp-t">🔁 Tekrar etmesi gereken kelimeler</div><div class="rp-chs">${s.tw.map(([w,n])=>`<span class="rp-ch ${art(w)}">${esc(w)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')}</div><div class="rp-k">Mavi der · kırmızı die · yeşil das</div></div>`:''}
+  ${s.tw&&s.tw.length?`<div class="rp-c"><div class="rp-t">🔁 Tekrar etmesi gereken kelimeler</div><div class="rp-chs">${s.tw.slice(0,12).map(([w,n])=>`<span class="rp-ch ${art(w)}">${esc(w)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')}</div><div class="rp-k">Mavi der · kırmızı die · yeşil das</div></div>`:''}
   <div class="rp-2">
    <div class="rp-c"><div class="rp-t">🏆 Rozetler</div>${bd.length?'<div class="rp-chs">'+bd.map(x=>`<span class="rp-ch rp-bd">${x[0]} ${esc(x[1])}</span>`).join('')+'</div>':'<div class="rp-k">Derslere katıldıkça rozet kazanırsın.</div>'}</div>
    <div class="rp-c"><div class="rp-t">👏 Övgüler</div>${pos.length?'<div class="rp-chs">'+pos.map(([k,n])=>`<span class="rp-ch rp-pr">${esc(k)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')+'</div>':'<div class="rp-k">Öğretmenin derste verdiği övgüler burada görünür.</div>'}</div>
