@@ -535,11 +535,10 @@ html.play .x2s{position:fixed;inset:0}html.play .x2n{font-size:9rem}html.play .x
 @media (max-width:700px){.fo-card{padding:1.4rem .4rem}.fo-card .fo-n{font-size:1.35rem;white-space:nowrap}.fo-card .fo-k{font-size:.9rem}.fo-card .fo-num{width:4.4rem;height:4.4rem;font-size:2.8rem}.fo-card .fo-e:not(.fo-num){font-size:3.2rem}.fo-grid{gap:1rem}}
 
 /* ===== giriş arka planı (yalnızca klasörlü ana sayfa; oyun başlayınca yok) ===== */
-html.bgi #app{background:linear-gradient(180deg,#0b1026a6 0%,#1e1b4b73 42%,#0b1026c7 100%),url(bg.jpg) center/cover no-repeat,#0b1026}
-@media (max-width:700px){html.bgi #app{background:linear-gradient(180deg,#0b1026b3 0%,#1e1b4b8c 42%,#0b1026d4 100%),url(bg-m.jpg) center/cover no-repeat,#0b1026}}
+html.bgi #app{background:#13122f}   /* düz, sakin arka plan (resimli desen dikkat dağıtıyordu) */
 html.bgi .brand{padding:1.3rem 3.2rem 1.5rem;border-radius:2.6rem;background:#0b1026e0;border:.12rem solid #ffffff2e;box-shadow:0 1rem 2.6rem #000a}
-html.bgi .fo-card,html.bgi .fo-item{background:#1b1946eb;border:.12rem solid #ffffff38;box-shadow:0 .4rem 0 #0007,0 1rem 2.4rem #0009}
-html.bgi .fo-card:hover,html.bgi .fo-item:hover{background:#27246af2}
+html.bgi .fo-card,html.bgi .fo-item{background:#221f57;border:.12rem solid #ffffff26;box-shadow:0 .4rem 0 #0006}
+html.bgi .fo-card:hover,html.bgi .fo-item:hover{background:#2c2870}
 html.bgi .fo-card[data-f=mini]{background:linear-gradient(160deg,#5b21b6f5,#9d174df5)}
 html.bgi .home .btn.ghost,html.bgi .fo-head .btn.ghost{background:#1b1946eb;border:.1rem solid #ffffff38}
 html.bgi .fo-title{flex:none;margin:0 auto;background:#0b1026e0;border:.12rem solid #ffffff2e;border-radius:1.6rem;padding:.3rem 1.6rem}
@@ -650,7 +649,7 @@ html.bgi .brand{padding:.55rem 1.8rem .55rem .8rem;border-radius:99px}
 @media (max-width:700px){html .brand{gap:.6rem}html .brand .t,html.bgi .brand .t{font-size:1.45rem;white-space:normal;text-align:left}html .brand .logo.lg{width:3rem;height:3rem}html.bgi .brand{padding:.45rem 1.1rem .45rem .5rem}}
 /* ===== Meine Wörter + Serie (öğrenci sayfası) ===== */
 .stu-top{width:100%;max-width:80rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem;align-items:stretch}
-.sx{background:#1b1946eb;border:.12rem solid #ffffff38;border-radius:1.6rem;padding:1.1rem 1.3rem;box-shadow:0 .4rem 0 #0007,0 1rem 2.4rem #0009;color:#fff;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.sx{background:#221f57;border:.12rem solid #ffffff26;border-radius:1.6rem;padding:1.1rem 1.3rem;box-shadow:0 .4rem 0 #0006;color:#fff;display:flex;flex-direction:column;gap:.6rem;min-width:0}
 .sx-h{font-weight:900;font-size:1.35rem}
 .ser{flex-direction:row;align-items:center;gap:1.2rem;justify-content:center}
 .ser-f{flex:none;width:6rem;height:7.5rem;position:relative}.ser-f svg{width:100%;height:100%;overflow:visible;display:block}
