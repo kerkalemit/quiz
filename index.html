@@ -1170,6 +1170,7 @@ html.ozon,html.ozon body{overflow:hidden}
 /* ===== Abzeichen kartı (öğrenci sayfası) ===== */
 .sx.abz{width:100%;max-width:80rem;box-sizing:border-box;flex-direction:row;align-items:flex-start;gap:1.3rem;flex-wrap:wrap}
 .sx.sst{width:100%;max-width:80rem;box-sizing:border-box}
+.oz-dta{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;line-height:1.5;border-radius:.8rem;padding:.6rem .8rem;resize:vertical}.oz-dtn{font-size:.9rem;font-weight:700;opacity:.8;margin-top:.3rem}
 /* öğrenci sayfası: sabit menü (telefonda altta, geniş ekranda solda) */
 .fo-page.stu:has(.stu-nav){padding-bottom:6.5rem}
 .stu-body{width:100%;max-width:80rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
@@ -7283,8 +7284,10 @@ function dlgTopic(){   // açık dersin soru–cevap çiftleri (ör. "Wie heißt
 }
 const dlgPic=pr=>pr&&(pr.e||pr.s)?{e:pr.e||'',s:pr.s||''}:null;
 const dlgParse=t=>String(t||'').split(/\n/).map(x=>{const i=x.indexOf('=');if(i<0)return null;const q=dlgClean(x.slice(0,i)),a=dlgClean(x.slice(i+1));return dlgOkQ(q)&&a?{q,a,w:[]}:null}).filter(Boolean).slice(0,80);
+const dlgStepL=()=>{const q=H.q;return q&&q.t==='duel'&&Array.isArray(q.L)&&q.L.length>=3?q:null};
 function dlgSrcs(){
-  const a=[],tp=dlgTopic();
+  const a=[],tp=dlgTopic(),st=dlgStepL();
+  if(st)a.push({k:'step',e:'✏️',n:st.title||'Bu adımın soruları',L:st.L.map(x=>({q:x.q,a:x.a,w:[]}))});
   if(tp.length>=3)a.push({k:'topic',e:'📚',n:'Bu konu',L:tp});
   Object.keys(DLG_POOL).forEach(k=>{const x=DLG_POOL[k];a.push({k,e:x.e,n:x.n,L:x.L.map(([q,an])=>({q,a:an,w:[]}))})});
   a.push({k:'mix',e:'🎲',n:'Karışık',L:[].concat(...Object.keys(DLG_POOL).map(k=>DLG_POOL[k].L.map(([q,an])=>({q,a:an,w:[]}))))});
@@ -7410,7 +7413,7 @@ const DLGG={id:'dlg',n:'Dialog-Duell',e:'💬',dur:40*60,
   t:'Elemeli turnuva · soru kur (kelime sırala) · cevap seç · hata yapan elenir · tahtada eşleşmeler ve turlar',
   start(M){
     let own='';try{own=localStorage.getItem(DLG.KEY)||''}catch(e){}
-    M.d={ph:'setup',src:dlgTopic().length>=3?'topic':'mix',own,pool:[],rd:0,order:[],alive:new Set(),out:new Map(),bye:new Set(),byes:new Set(),mt:new Map(),cur:[],seq:Math.floor(Math.random()*9e5)+1000,next:0,champ:null,endAt:0,dirty:true};
+    M.d={ph:'setup',src:dlgStepL()?'step':(dlgTopic().length>=3?'topic':'mix'),own,pool:[],rd:0,order:[],alive:new Set(),out:new Map(),bye:new Set(),byes:new Set(),mt:new Map(),cur:[],seq:Math.floor(Math.random()*9e5)+1000,next:0,champ:null,endAt:0,dirty:true};
     plist().forEach(p=>{if(p.online)sendSafe(p.conn,dlgIdle(M,p))});
   },
   sync(M,p){
@@ -7669,7 +7672,7 @@ function libStart(id){
 //   teach = tahtada kelime kartları · banner = bölüm başlığı · mola = 3 dk mola (+ mini oyun) · miss = hata analizi
 //   diğerleri soru/etkinliktir. Özel sorular "c" alanı taşır ve kelime listesine (ITEMS) bağlı değildir.
 // Öğretme içeriği yalnızca tahtada gösterilir; telefona sadece "Tahtaya bak" ekranı gider.
-const STEPT=new Set(['teach','ctx','banner','mola','miss','slide','story']);
+const STEPT=new Set(['teach','ctx','banner','mola','miss','slide','story','duel']);
 const isQ=x=>!STEPT.has(x.t);
 const isDe=()=>!!(H.quiz&&H.quiz.de);
 const CTAG_DE={cloze:'Was ist richtig?',tf:'Richtig oder falsch?',order:'Ordne.',type:'✍️ Schreib.',pin:'🎯 Tippe auf das Bild.',slider:'🎚️ Schiebe.',poll:'📊 Umfrage',cloud:'☁️ Wortwolke',scale:'📏',nps:'📈'};
@@ -7807,6 +7810,9 @@ function stepFoot(s){
 function stepBodyHTML(s){
   let body='';
   if(s.t==='story'){body=storyBody(s)}
+  else if(s.t==='duel'){body=`<div class="tc-b"><div class="tb-e">💬</div><div class="tb-t">Dialog-Duell</div><div class="tb-s">${esc(s.title||'')}${s.title?' · ':''}${(s.L||[]).length} soru · ikili eşleşme turnuvası</div>
+    <div class="tc-p">${MODE==='host'&&!LIB.pv?`<button class="tpp" data-a="duelgo"><b>▶ Turnuvayı başlat</b></button>`:''}</div>
+    <div class="tc-n">👩‍🏫 Öğrenciler ikişer eşleşir: biri karışık kelimeleri dizerek soruyu kurar, öteki cevabı seçer. Hata yapan elenir, son kalan 🏆 şampiyon. Bitince ders kaldığı yerden devam eder.</div></div>`}
   else if(s.t==='ctx'){body=ctxBody(s)}
   else if(s.t==='teach'&&s.year){body=yearBody(s)}
   else if(s.t==='teach'){
@@ -8734,7 +8740,7 @@ QUIZZES.push(
 
 
 // ---- Önizleme: konuya basınca içerik telefonsuz, adım adım gezilir (bağlantı kurulmaz) ----
-const PV_IC={story:'📖',slide:'🖼️',multi:'☑️',pair:'🔗',art:'🎨',listen:'🔊',open:'💬',brain:'💡',drop:'📍',ctx:'💬',teach:'🃏',banner:'🚩',mola:'☕',miss:'🔎',cloze:'🔤',tf:'✔',order:'🔢',type:'✍️',slider:'🎚️',pin:'🎯',poll:'📊',cloud:'☁️',scale:'📏',nps:'📈'};
+const PV_IC={duel:'💬',story:'📖',slide:'🖼️',multi:'☑️',pair:'🔗',art:'🎨',listen:'🔊',open:'💬',brain:'💡',drop:'📍',ctx:'💬',teach:'🃏',banner:'🚩',mola:'☕',miss:'🔎',cloze:'🔤',tf:'✔',order:'🔢',type:'✍️',slider:'🎚️',pin:'🎯',poll:'📊',cloud:'☁️',scale:'📏',nps:'📈'};
 function pvOpen(id){const q=QUIZZES.find(x=>x.id===id);if(!q||typeof q.build!=='function')return libStart(id);LIB.pv={id,q,steps:q.build(0),i:0};render()}
 function pvGo(i){const v=LIB.pv;if(!v)return;v.i=Math.max(0,Math.min(v.steps.length-1,i));render();const c=document.querySelector('.pv-o .on');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'})}
 function pvQ(s,v){
@@ -10264,9 +10270,11 @@ const OZT={
   slide:{g:'s',e:'🖼️',n:'Slayt',d:'Başlık, metin, madde, alıntı, büyük resim · 5 düzen'},
   cards:{g:'s',e:'🃏',n:'Kelime kartları',d:'Resim + Almanca kelime · dokununca okunur'},
   dialog:{g:'s',e:'🗨️',n:'Diyalog',d:'Konuşma balonları · *kelime* sarı vurgulanır'},
-  mola:{g:'s',e:'☕',n:'Mola',d:'3 dk mola · mini oyun oylaması · ders kaldığı yerden sürer'}
+  mola:{g:'s',e:'☕',n:'Mola',d:'3 dk mola · mini oyun oylaması · ders kaldığı yerden sürer'},
+  duell:{g:'g',e:'💬',n:'Dialog-Duell',d:'İkili eşleşme turnuvası · biri soruyu kurar, öteki cevabı seçer · eşleşmeler tahtada'}
 };
-const OZG=[['k','Bilgiyi sına','puanlı sorular'],['o','Görüş topla','puansız etkinlikler'],['s','Sunum','anlatım ekranları']];
+const OZG=[['k','Bilgiyi sına','puanlı sorular'],['o','Görüş topla','puansız etkinlikler'],['s','Sunum','anlatım ekranları'],['g','Oyun','ikili eşleşme · turnuva']];
+const ozStepG=g=>g==='s'||g==='g';   // soru değil: süre / puan / numara yok
 // tür seçicide görünenler (bazıları hazır şablon: aynı motor, hazır soru cümlesi)
 const OZPICK=[
   {k:'quiz'},{k:'tf'},{k:'multi'},{k:'type'},{k:'gap'},
@@ -10276,7 +10284,7 @@ const OZPICK=[
   {k:'odd',base:'quiz',e:'🧐',n:'Farklı olanı bul',d:'Dört kelimeden biri gruba uymuyor',q:'Was passt nicht?'},
   {k:'slider'},{k:'pin'},
   {k:'poll'},{k:'cloud'},{k:'open'},{k:'brain'},{k:'scale'},{k:'nps'},{k:'drop'},
-  {k:'slide'},{k:'cards'},{k:'dialog'},{k:'mola'}
+  {k:'slide'},{k:'cards'},{k:'dialog'},{k:'mola'},{k:'duell'}
 ];
 const OZTAG={quiz:['Hangisi doğru?','Was ist richtig?'],tf:['Doğru mu, yanlış mı?','Richtig oder falsch?'],multi:['☑️ Hepsini seç','☑️ Wähle alle richtigen'],type:['⌨️ Cevabı yaz','⌨️ Schreib die Antwort'],gap:['✍️ Boşluğu yaz','✍️ Ergänze'],order:['🧩 Sıraya diz','🧩 Ordne'],scramble:['🔠 Harfleri diz','🔠 Ordne die Buchstaben'],pair:['🔗 Eşleştir','🔗 Verbinde'],art:['der · die · das?','der · die · das?'],listen:['🔊 Dinle ve seç','🔊 Hör zu und wähle'],slider:['🎚️ Kaydır','🎚️ Schiebe'],pin:['🎯 Resimde bul','🎯 Tippe auf das Bild'],poll:['📊 Anket','📊 Umfrage'],cloud:['☁️ Kelime bulutu','☁️ Wortwolke'],open:['💬 Açık uçlu','💬 Schreib deine Meinung'],brain:['💡 Beyin fırtınası','💡 Ideen sammeln'],scale:['📏 Ölçek','📏 Skala'],nps:['📈 0–10','📈 0–10'],drop:['📍 İşaretle','📍 Markiere']};
 const OZSH=['▲','◆','●','■','⬟','★'];
@@ -10288,7 +10296,7 @@ const OZEMO='😀 😂 😍 🤔 😮 😢 😡 😴 🥳 👍 👋 👏 🙏 �
 function ozNew(pk,de){
   const P=OZPICK.find(x=>x.k===pk)||{k:pk},k=P.base||pk,T=OZT[k];
   const it={id:ozUid(),k,q:'',m:{}};
-  if(T.g!=='s'){it.T=T.T||20}
+  if(!ozStepG(T.g)){it.T=T.T||20}
   if(T.g==='k')it.p=1;
   switch(k){
     case'quiz':it.opts=[{w:'',ok:1},{w:''},{w:''},{w:''}];break;
@@ -10309,6 +10317,7 @@ function ozNew(pk,de){
     case'slide':Object.assign(it,{lay:'classic',title:'',text:'',items:['','','']});break;
     case'cards':Object.assign(it,{title:'',cards:[{p:'',w:'',x:''},{p:'',w:'',x:''},{p:'',w:'',x:''}]});break;
     case'dialog':Object.assign(it,{title:'',spk:[['🧒','Max'],['👧','Elif']],lines:[[0,''],[1,''],[0,'']],note:''});break;
+    case'duell':Object.assign(it,{title:'',lines:''});break;
   }
   if(P.q)it.q=P.q;
   if(P.ph)it.ph=P.ph;
@@ -10319,11 +10328,11 @@ function ozNew(pk,de){
 function ozConvert(it,k){
   const n=ozNew(k,OZ.ed&&OZ.ed.doc.de);
   ['id','q','m','sg','ex'].forEach(f=>{if(it[f]!=null)n[f]=it[f]});
-  if(OZT[k].g!=='s'&&OZT[it.k].g!=='s'&&it.T)n.T=it.T;
+  if(!ozStepG(OZT[k].g)&&!ozStepG(OZT[it.k].g)&&it.T)n.T=it.T;
   if(it.opts&&n.opts){n.opts=it.opts.map(o=>{const x={w:o.w||''};if(o.img&&k!=='poll')x.img=o.img;if(o.ok&&k!=='poll')x.ok=1;return x});if(k==='poll')n.opts.forEach(o=>{delete o.ok})}
   if(it.sc&&(k==='pin'||k==='drop'))n.sc=it.sc;
-  if(OZT[k].g==='s'&&!n.title&&k!=='mola'){n.title=it.q||'';n.q=''}
-  if(OZT[it.k].g==='s'&&OZT[k].g!=='s'&&it.title&&!n.q)n.q=it.title;
+  if(ozStepG(OZT[k].g)&&!n.title&&k!=='mola'){n.title=it.q||'';n.q=''}
+  if(ozStepG(OZT[it.k].g)&&!ozStepG(OZT[k].g)&&it.title&&!n.q)n.q=it.title;
   return n;
 }
 
@@ -10354,6 +10363,7 @@ function ozErr(it){
       return ozTx(it.title)||ozTx(it.text)||(it.items||[]).some(x=>ozTx(x))||(it.m&&(it.m.img||it.m.e))?'':'Başlık ya da metin yaz';
     case'cards':return (it.cards||[]).some(c=>ozTx(c.w))?'':'En az bir kartın kelimesini yaz';
     case'dialog':return (it.lines||[]).some(l=>ozTx(l[1]))?'':'En az bir satır yaz';
+    case'duell':{const n=dlgParse(it.lines).length;return n>=3?'':(n?'En az 3 satır gerekli (şu an '+n+')':'En az 3 satır yaz: Frage? = Antwort.')}
   }
   return '';
 }
@@ -10369,6 +10379,7 @@ function ozLabel(it){
     case'pair':return ozTx(it.q)||(it.pairs||[]).filter(p=>ozTx(p[0])).map(p=>ozTx(p[0])+'–'+ozTx(p[1])).join(', ');
     case'art':return ozTx(it.q)?it.ans+' '+ozTx(it.q):'';
     case'mola':return 'Mini oyun molası';
+    case'duell':{const L=dlgParse(it.lines);return ozTx(it.title)||(L[0]?L[0].q:'')}
   }
   return ozTx(it.q);
 }
@@ -10425,6 +10436,7 @@ function ozStep(it,de,doc){
     case'dialog':{const K=(it.spk||[]).map(s=>ozSpk(s[0],s[1]));const L=(it.lines||[]).filter(l=>ozTx(l[1])).map(l=>[K[l[0]]||K[0],ozTx(l[1])]);
       return ctx('',ozTx(it.title),L,ozTx(it.note)||(de?'Hört zu und lest mit. 🔊':'Önce dinleyin, sonra sınıfa sorun: sarı kelimeler ne demek olabilir?'))}
     case'mola':return{t:'mola'};
+    case'duell':return{t:'duel',title:ozTx(it.title),L:dlgParse(it.lines)};
   }
   return null;
 }
@@ -10437,7 +10449,7 @@ function ozSteps(doc){
     if(!s)return;
     s._oz=it.id;
     if(ozTx(it.sg))s.sg=ozTx(it.sg);
-    if(OZT[it.k].g!=='s'){const tg=OZTAG[it.k];if(tg)s.tg=tg[de?1:0];s.T=+it.T||s.T}
+    if(!ozStepG(OZT[it.k].g)){const tg=OZTAG[it.k];if(tg)s.tg=tg[de?1:0];s.T=+it.T||s.T}
     if(OZT[it.k].g==='k'){if(+it.p===0)s.np=1;if(+it.p===2)s.x2u=1}
     out.push(s);
   });
@@ -10493,7 +10505,7 @@ const prImgH=o=>o&&o.img?`<div class="qimg"><img src="${esc(o.img)}" alt=""></di
 function phoneQ(m){if(!m||!m.pr||!m.pr.img)return m;return Object.assign({},m,{pr:Object.assign({},m.pr,{img:'',im:1})})}
 
 // ---- kayıt / yükleme ----
-function ozMeta(doc){return{n:ozTx(doc.n)||'Adsız quiz',e:doc.e||'📝',d:ozTx(doc.d),c:doc.items.length,q:doc.items.filter(it=>OZT[it.k]&&OZT[it.k].g!=='s'&&!ozErr(it)).length,up:doc.up||0,de:doc.de?1:0}}
+function ozMeta(doc){return{n:ozTx(doc.n)||'Adsız quiz',e:doc.e||'📝',d:ozTx(doc.d),c:doc.items.length,q:doc.items.filter(it=>OZT[it.k]&&!ozStepG(OZT[it.k].g)&&!ozErr(it)).length,up:doc.up||0,de:doc.de?1:0}}
 function ozReg(id,meta){
   const qid='oz-'+id;let q=QUIZZES.find(x=>x.id===qid);
   if(!q){q={id:qid,folder:'olustur',oz:id,lesson:1,off:1,topics:null,build:()=>ozSteps(OZ.docs[id])};QUIZZES.push(q)}
@@ -10619,7 +10631,7 @@ function ozTopHTML(){
 function ozSideHTML(){
   const E=OZ.ed,its=E.doc.items;let qn=0;
   return `<div class="oz-side"><div class="oz-sl" data-keep="side">${its.map((it,i)=>{
-    const T=OZT[it.k],err=ozErr(it),on=i===E.cur,isq=T.g!=='s';if(isq)qn++;
+    const T=OZT[it.k],err=ozErr(it),on=i===E.cur,isq=!ozStepG(T.g);if(isq)qn++;
     return `<div class="oz-it${on?' on':''}${err?' bad':''}" data-z="sel" data-i="${i}" draggable="true" data-di="${i}">
       <div class="oz-itn">${i+1}</div><div class="oz-itc"><div class="oz-itt">${T.e} ${esc(T.n)}${isq?'':' <small>· ekran</small>'}</div><div class="oz-itx" id="ozx${i}">${esc(ozLabel(it))||'<i>boş</i>'}</div></div>
       <div class="oz-ith">${ozThumb(it)}</div>${err?`<span class="oz-w" title="${esc(err)}">⚠</span>`:''}
@@ -10674,6 +10686,9 @@ function ozMainHTML(){
     case'slide':b=ozSlideEd(it);break;
     case'cards':b=`<div class="oz-sec"><label>Başlık (isteğe bağlı)</label><input class="oz-big" data-f="title" maxlength="60" value="${esc(it.title||'')}" placeholder="ör. Tiere"></div><div class="oz-cards">${it.cards.map((c,i)=>`<div class="oz-card"><div class="oz-cp" data-drop="card:${i}">${/^(data:|https?:)/.test(c.p||'')?`<img src="${esc(c.p)}" alt=""><button class="oz-x" data-z="mrm" data-t="card:${i}">✕</button>`:`<input class="oz-ce" data-f="cards.${i}.p" maxlength="12" value="${esc(c.p||'')}" placeholder="😀"><button class="oz-ib" data-z="mup" data-t="card:${i}" title="Resim yükle">🖼️</button>`}</div><input class="oz-cw" data-f="cards.${i}.w" maxlength="40" value="${esc(c.w||'')}" placeholder="ör. der Hund"><input class="oz-cx" data-f="cards.${i}.x" maxlength="40" value="${esc(c.x||'')}" placeholder="küçük not (isteğe bağlı)">${it.cards.length>1?`<button class="oz-x" data-z="card-" data-i="${i}" title="Kartı sil">✕</button>`:''}</div>`).join('')}${it.cards.length<8?`<button class="oz-card add" data-z="card+">＋<small>Kart ekle</small></button>`:''}</div>`+ozHint('Kart resmine emoji yaz ya da 🖼️ ile resim yükle. der/die/das renkli görünür; tahtada karta dokununca kelime Almanca okunur.');break;
     case'dialog':b=`<div class="oz-sec"><label>Başlık (isteğe bağlı)</label><input class="oz-big" data-f="title" maxlength="60" value="${esc(it.title||'')}" placeholder="ör. Im Café"></div><div class="oz-dl">${it.lines.map((l,i)=>{const s=it.spk[l[0]]||it.spk[0];return `<div class="oz-dln${l[0]%2?' r':''}"><button class="oz-dsp" data-z="lspk" data-i="${i}" title="Konuşanı değiştir">${esc(s[0])}<small>${esc(s[1])}</small></button><input data-f="lines.${i}.1" maxlength="140" value="${esc(l[1]||'')}" placeholder="ör. Hallo! Wie *heißt* du?">${it.lines.length>1?`<button class="oz-x2" data-z="line-" data-i="${i}">✕</button>`:''}</div>`}).join('')}</div>${it.lines.length<12?`<button class="oz-more" data-z="line+">＋ Satır ekle</button>`:''}`+ozHint('Konuşanı değiştirmek için soldaki kişiye tıkla. Yeni kelimeyi *yıldızlar* arasına yazarsan tahtada sarı vurgulanır.');break;
+    case'duell':{const L=dlgParse(it.lines);b=`<div class="oz-sec"><label>Başlık (isteğe bağlı)</label><input class="oz-big" data-f="title" maxlength="60" value="${esc(it.title||'')}" placeholder="ör. Kennenlernen"></div>
+      <div class="oz-sec"><label>Sorular ve cevaplar · her satıra bir tane: <b>Frage? = Antwort.</b></label><textarea class="oz-dta" data-f="lines" rows="9" spellcheck="false" placeholder="Wie heißt du? = Ich heiße Anna.&#10;Wo wohnst du? = Ich wohne in Izmir.&#10;Wie alt bist du? = Ich bin elf Jahre alt.">${esc(it.lines||'')}</textarea><div class="oz-dtn">${L.length?`✓ ${L.length} soru okunuyor`:'Soru 2–9 kelime olmalı ve ? ile bitmeli. Yanlış şıklar diğer cevaplardan seçilir.'}</div></div>
+      ${ozHint('Derste bu adıma gelince tahtada 💬 Dialog-Duell açılır. Öğrenciler ikişer eşleşir: biri karışık kelimeleri dizerek soruyu kurar, öteki cevabı seçer. Hata yapan elenir, son kalan şampiyon olur. Kimin kimle eşleştiği ve turlar tahtada görünür; bitince ders kaldığı yerden devam eder. En az 2 öğrenci gerekir.')}`;break}
     case'mola':b=`<div class="oz-mola"><div>☕</div><b>Mola</b><p>Tahtada 3 dakikalık mola sayacı açılır, sınıf mini oyunu oylar ve oynar; sonra ders kaldığı yerden devam eder. Telefonsuz modda sadece mola ekranı görünür.</p></div>`;break;
   }
   return `<div class="oz-cv k-${it.k}"><div class="oz-cvh"><span>${T.e} ${esc(T.n)}</span>${err?`<span class="oz-wn" id="oz-wn">⚠ ${esc(err)}</span>`:`<span class="oz-wn ok" id="oz-wn">✓ Hazır</span>`}</div>${b}</div>`;
@@ -10704,7 +10719,7 @@ function ozPanelHTML(){
   return `<div class="oz-pn">
     <label class="oz-pl">Tür</label><select class="oz-sel" data-zc="k">${types}</select>
     <div class="oz-pd">${esc(T.d)}</div>
-    ${T.g!=='s'?`<label class="oz-pl">⏱ Süre</label><select class="oz-sel" data-f="T" data-n="1">${[...new Set(OZTIMES.concat(+it.T||[]))].sort((x,y)=>x-y).map(t=>opt(t,t<60?t+' saniye':(t%60?Math.floor(t/60)+' dk '+(t%60)+' sn':(t/60)+' dakika'),it.T)).join('')}</select>`:''}
+    ${!ozStepG(T.g)?`<label class="oz-pl">⏱ Süre</label><select class="oz-sel" data-f="T" data-n="1">${[...new Set(OZTIMES.concat(+it.T||[]))].sort((x,y)=>x-y).map(t=>opt(t,t<60?t+' saniye':(t%60?Math.floor(t/60)+' dk '+(t%60)+' sn':(t/60)+' dakika'),it.T)).join('')}</select>`:''}
     ${T.g==='k'?`<label class="oz-pl">⭐ Puan</label><select class="oz-sel" data-f="p" data-n="1">${opt(1,'Standart',it.p)}${opt(2,'Çift puan ×2',it.p)}${opt(0,'Puansız',it.p)}</select>`:''}
     ${x}
     ${it.k!=='mola'?`<label class="oz-pl">🏷️ Bölüm etiketi <small>(isteğe bağlı)</small></label><input class="oz-in" data-f="sg" maxlength="24" value="${esc(it.sg||'')}" placeholder="ör. Isınma · Wiederholung">`:''}
@@ -10746,6 +10761,7 @@ function ozBind(o){
     const it=ozCur();if(!it)return;
     ozSetPath(it,t.dataset.f,t.type==='range'?+t.value:t.value);ozDirty();
     if(t.dataset.rr){const g=o.querySelector('.oz-tg');if(g)g.style.width=(+t.value*2)+'%';return}
+    if(t.dataset.f==='lines'&&it.k==='duell'){const n=o.querySelector('.oz-dtn'),L=dlgParse(it.lines);if(n)n.textContent=L.length?'✓ '+L.length+' soru okunuyor':'Soru 2–9 kelime olmalı ve ? ile bitmeli. Yanlış şıklar diğer cevaplardan seçilir.'}
     if(t.dataset.f==='word'&&it.k==='scramble'){const pv=o.querySelector('.oz-prev'),w=ozTx(it.word).replace(/\s+/g,'');if(pv)pv.innerHTML=w?shuffle([...w]).map(c=>`<span>${esc(c)}</span>`).join(''):'<i>Harfler burada karışık görünecek</i>'}
     ozLite();
   });
@@ -11506,6 +11522,7 @@ function act(a,el,ev){
     case'ptr':{if(P.scr!=='teach'||!P.tch||P.tch.mola)break;const k=d.k==='ok'||d.k==='q'?d.k:null;if(sendSafe(P.conn,{t:'tr',k,n:P.tch.n})){P.tr=k;try{navigator.vibrate&&navigator.vibrate(k==='q'?[30,40,30]:20)}catch(e){}render()}else toast('Bağlantı yok, tekrar dene');break}
     case'trclr':trClear(d.u);break;
     case'stab':stuTab(d.t);break;
+    case'duelgo':if(MODE==='host'&&H.phase==='teach'&&H.q&&H.q.t==='duel'){if(onl().length<2){toast('Turnuva için en az 2 oyuncu gerekli');break}mgOpen('teach','dlg')}break;
     case'stnx':case'stpv':case'stgo':case'stall':case'sthear':stAct(a,d);break;
     case'trtog':BTR=!BTR;render();break;
     case'skip':reveal();break;

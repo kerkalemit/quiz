@@ -107,3 +107,6 @@ Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme say
 - **Ders yıldızları:** her ders 3 yıldızla başlar; olumsuz not / time out bir yıldızı söndürür, olumlu not geri yakar (en fazla 3). Raporda her dersin `st` alanı, özette `st3` (⭐⭐⭐ ders sayısı). Notlar zamanla derse bağlanır (`hwStars`: ilk cevaptan 45 dk önce – son cevaptan 20 dk sonra). `STAR_FROM` öncesi derslere yıldız verilmez.
 - ⭐⭐⭐ dersler karakter ödülü açar (`STAR_R`): 3 → 🌠 Sternschnuppe, 6 → ✨ Sternenreif, 10 → 💫 Sternenregen, 15 → 🏅 Goldmedaille, 20 → 🤩 Superstar-Brille. Öğrenme rozetlerine dokunmaz, kazanılan eşya geri alınmaz.
 - Öğrenci/veli sayfasında "🌟 Meine Sterne" kartı: ⭐⭐⭐ ders sayısı, seri (🔥), son dersler, sıradaki ödül. Telefonda oyun sonunda o günün yıldızı görünür.
+
+## 14) Oluştur: 💬 Dialog-Duell adımı
+- Oluştur'da "Oyun" grubunda **Dialog-Duell** türü: başlık + her satıra `Frage? = Antwort.` (en az 3). Derste adım `{t:'duel',title,L}` olur; tahtada **▶ Turnuvayı başlat** mini oyunu açar (`mgOpen('teach','dlg')`), kurulumda bu adımın soruları (✏️) seçili gelir. Turnuva bitince ders kaldığı yerden sürer.
