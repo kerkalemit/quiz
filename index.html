@@ -1191,7 +1191,11 @@ html.ozon,html.ozon body{overflow:hidden}
 @keyframes vsX{from{transform:scale(0) rotate(-200deg);opacity:0}}
 .vs-c.bye .vs-p.l{flex:none}.vs-fl{font-size:1.4rem;font-weight:900;color:#fde68a;animation:vsX .5s both;animation-delay:calc(var(--d) + .45s)}
 .vs-cd{background:#ef4444!important;color:#fff!important;font-size:1.6rem!important;font-weight:900;min-width:3rem;text-align:center;animation:trpul 1s infinite}
-.vsp .vs-t{font-size:2.3rem;margin-top:.6rem}.vsp .vs-c{--av:6.4rem;width:100%;max-width:24rem;margin:1rem 0 .6rem;background:#1e1b4b}.vsp .vs-p b{font-size:1.15rem}
+.vsp .vs-t{font-size:2.3rem;margin-top:.6rem}
+.vs-bar{width:100%;max-width:24rem;height:.6rem;border-radius:99px;background:#ffffff1f;overflow:hidden;margin:.2rem 0 .4rem}.vs-bar i{display:block;height:100%;background:linear-gradient(90deg,#fde047,#f97316);animation:vsBar linear both}
+@keyframes vsBar{from{width:100%}to{width:0}}
+.vs-mini{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;color:#fff;background:linear-gradient(135deg,#ef4444,#f97316);border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.05rem;box-shadow:0 0 1rem #f97316;animation:vsX .5s cubic-bezier(.2,1.8,.4,1) both,trpul 1s .5s infinite}
+.dc.ppvs .dcs{animation:vsL .5s cubic-bezier(.2,1.3,.4,1) both}.dc.ppvs .dcs:last-child{animation-name:vsR}.vsp .vs-c{--av:6.4rem;width:100%;max-width:24rem;margin:1rem 0 .6rem;background:#1e1b4b}.vsp .vs-p b{font-size:1.15rem}
 .oz-dta{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;line-height:1.5;border-radius:.8rem;padding:.6rem .8rem;resize:vertical}.oz-dtn{font-size:.9rem;font-weight:700;opacity:.8;margin-top:.3rem}
 /* öğrenci sayfası: sabit menü (telefonda altta, geniş ekranda solda) */
 .fo-page.stu:has(.stu-nav){padding-bottom:6.5rem}
@@ -6727,11 +6731,16 @@ function ppServe(M,m,first,w){
   const vx=(Math.random()*.4+.12)*(rnd(2)?1:-1);
   [0,1].forEach(i=>ppTo(M,m,i,{k:first?'pong':'ps',opp:duOpp(m.u[1-i]),bot:m.bot?1:0,to:m.to===i?1:0,vx,w:w<0?-1:(w===i?1:0)}));
 }
+const PP_VS1=5000,PP_VS2=3000;
 function ppNew(M,a,b){
-  const d=M.d,m={id:++d.seq,u:[a,b],sc:[0,0],s:0,to:rnd(2),st:'play',until:0,bot:b==='bot',act:Date.now(),w:-1};
+  const d=M.d,now=Date.now(),m={id:++d.seq,u:[a,b],sc:[0,0],s:0,to:rnd(2),st:'vs',vsUntil:now+(d.intro?PP_VS1:PP_VS2),until:0,bot:b==='bot',act:now,w:-1};
   d.mt.set(m.id,m);
   [a,b].forEach(u=>{if(u!=='bot'){const e=duEnt(M,u);e.mid=m.id;e.last=(u===a?b:a)}});
-  ppServe(M,m,true,-1);M.d.dirty=true;
+  ppVsSend(M,m);M.d.dirty=true;
+}
+function ppVsSend(M,m){
+  const pl=Math.max(0,(m.vsUntil-Date.now())/1000);
+  [0,1].forEach(i=>ppTo(M,m,i,{k:'vs',opp:duOpp(m.u[1-i]),me:duOpp(m.u[i]),pl,T:pl}));
 }
 function ppFin(M,m,w){
   const d=M.d;m.st='fin';m.w=w;m.until=Date.now()+PPG.FIN;
@@ -6751,13 +6760,14 @@ const PONG={id:'pong',n:'Ping Pong',e:'🏓',dur:180,
   d:'Rastgele bir rakiple ping pong! ◀ ▶ tuşlarıyla raketini oynat, 3 sayı yapan kazanır.',
   t:'Telefonda ◀ ▶ tuşlarıyla ikili ping pong · 3 olan kazanır · puan yok, sadece kazananlar',
   start(M){
-    M.d={mt:new Map(),pl:new Map(),seq:Math.floor(Math.random()*900000)+1000,up:0,dirty:true,res:[],wn:new Map()};
+    M.d={mt:new Map(),pl:new Map(),seq:Math.floor(Math.random()*900000)+1000,up:0,dirty:true,res:[],wn:new Map(),intro:true,vsAll:0};
     plist().forEach(p=>{if(p.online)ppEnq(M,p.uid)});
   },
   sync(M,p){
     const d=M.d,e=duEnt(M,p.uid),m=e.mid&&d.mt.get(e.mid);
     if(m&&m.u.includes(p.uid)){
-      if(m.st==='play')ppServe(M,m,true,-1);
+      if(m.st==='vs')ppVsSend(M,m);
+      else if(m.st==='play')ppServe(M,m,true,-1);
       else{const i=m.u.indexOf(p.uid);ppTo(M,m,i,{k:'fin',res:m.w<0?'d':(m.w===i?'w':'l'),opp:duOpp(m.u[1-i])})}
       return;
     }
@@ -6780,18 +6790,20 @@ const PONG={id:'pong',n:'Ping Pong',e:'🏓',dur:180,
       ppPoint(M,mt,(m.bot&&mt.bot)?i:1-i);
     }
   },
-  stop(M){const d=M.d;if(!d)return;d.mt.forEach(m=>{if(m.st==='play')ppFin(M,m,ppLead(m))})},
+  stop(M){const d=M.d;if(!d)return;d.mt.forEach(m=>{if(m.st==='play'||m.st==='vs')ppFin(M,m,ppLead(m))})},
   tick(M,now){
     const d=M.d;
+    if(d.vsAll){const c=$('#vscd');if(c)c.textContent=Math.max(1,Math.ceil((d.vsAll-now)/1000));if(now>=d.vsAll){d.vsAll=0;render()}}
     d.mt.forEach(m=>{
-      if(m.st==='play'){
+      if(m.st==='vs'&&now>=m.vsUntil){m.st='play';ppServe(M,m,true,-1);d.dirty=true}
+      if(m.st==='play'||m.st==='vs'){
         const gone=[0,1].filter(i=>{const u=m.u[i];if(u==='bot')return false;const p=H.players.get(u);return !p||(!p.online&&now-(p.offAt||0)>PPG.FF)});
         if(gone.length){
           d.mt.delete(m.id);
           [0,1].forEach(i=>{const u=m.u[i];if(u==='bot')return;const e=d.pl.get(u);if(e)e.mid=0;if(!gone.includes(i)){if(now<M.end)ppEnq(M,u,'left');else{const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,ppBase(M,u,'up'))}}});
           d.dirty=true;return;
         }
-        if(now-m.act>PPG.STALL)ppServe(M,m,true,-1);
+        if(m.st==='play'&&now-m.act>PPG.STALL)ppServe(M,m,true,-1);
       }else if(m.st==='fin'&&now>=m.until){
         d.mt.delete(m.id);
         m.u.forEach(u=>{
@@ -6813,12 +6825,14 @@ const PONG={id:'pong',n:'Ping Pong',e:'🏓',dur:180,
         if(o){used.add(u);used.add(o[0]);if(rnd(2))ppNew(M,u,o[0]);else ppNew(M,o[0],u)}
         else if(now-e.wait>PPG.BOTWAIT&&W.filter(x=>!used.has(x[0])).length===1){used.add(u);ppNew(M,u,'bot')}
       }
+      // oyunun başındaki ilk eşleşmeler: tahtada 5 sn büyük gösteri
+      if(d.intro&&d.mt.size){d.intro=false;d.vsAll=now+PP_VS1;render();try{beep([[98,.16,'sawtooth',.14],[98,.16,'sawtooth',.14],[131,.16,'sawtooth',.14],[196,.55,'square',.12]])}catch(e){}}
     }else{
       if(!d.up){
         d.up=now;
         d.pl.forEach((e,u)=>{if(!e.mid){const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,ppBase(M,u,'up'))}});
       }
-      if(now-d.up>PPG.GRACE)d.mt.forEach(m=>{if(m.st==='play')ppFin(M,m,ppLead(m))});
+      if(now-d.up>PPG.GRACE)d.mt.forEach(m=>{if(m.st==='play'||m.st==='vs')ppFin(M,m,ppLead(m))});
       if(!d.mt.size)return true;
     }
     if(d.dirty){d.dirty=false;PONG.boardUpd(M)}
@@ -6831,6 +6845,7 @@ const PONG={id:'pong',n:'Ping Pong',e:'🏓',dur:180,
   },
   boardHTML(M){
     const left=Math.max(0,M.end-Date.now());
+    if(M.d.vsAll&&Date.now()<M.d.vsAll)return ppVsHTML(M);
     return `<div class="bq mgb"><div class="bq-top"><span class="pill">🏓 Ping Pong</span><div class="tm"><i id="mgt" style="width:${left/M.dur*100}%"></i></div><span class="tn mgtn" id="mgtn">${mgFmt(left/1000)}</span><span class="pill" id="mgq">${ppQTxt(M)}</span></div>
     <div class="mgbody"><div class="mga s${duScale(M.d.mt.size)}" id="mga">${ppArenaHTML(M)}</div><div class="mgch"><div class="lb-h">🏆 Kazananlar</div><div id="mgl">${ppWinHTML(M)}</div></div></div>
     <div class="bq-foot"><button class="btn ghost" data-a="mgstop">${Date.now()-M.endArm<4000?'Emin misin? Tekrar dokun':(M.back==='lobby'?'⏹ Oyunu bitir':'⏹ Molayı bitir')}</button>${dockHTML()}<span class="sp"></span><span class="mghint" id="mgh">Telefonlarda ◀ ▶ tuşlarıyla oynanıyor 📱</span></div></div>`;
@@ -6847,6 +6862,15 @@ const PONG={id:'pong',n:'Ping Pong',e:'🏓',dur:180,
     return{t:'mg',g:'pong',k:'end',solo:M.back==='lobby'?1:0,ws:(M.d.res||[]).filter(r=>r.w===p.uid).map(r=>({n:r.ln,sc:r.sc}))};
   }};
 MG_GAMES.push(PONG);
+// oyun başı: tahtada bütün eşleşmeler, avatarlar iki yandan gelip çarpışır
+function ppVsHTML(M){
+  const ms=[...M.d.mt.values()].filter(m=>m.st==='vs'),n=ms.length,z=n<=2?1:n<=4?2:n<=8?3:4,st=Math.min(.16,1.4/Math.max(1,n));
+  const side=(u,c)=>{const o=duOpp(u);return `<div class="vs-p ${c}">${avImg(o.av)}<b>${esc(o.n)}</b></div>`};
+  return `<div class="bq mgb vsb"><div class="bq-top"><span class="pill">🏓 Ping Pong</span><span class="sp"></span><span class="pill vs-cd" id="vscd">${Math.max(1,Math.ceil((M.d.vsAll-Date.now())/1000))}</span></div>
+  <div class="vs-h"><div class="vs-t">🏓 Bereit? Los geht's! 🏓</div><div class="vs-s">Kim kiminle oynuyor?</div></div>
+  <div class="vs-g z${z}">${ms.map((m,k)=>`<div class="vs-c" style="--d:${(k*st).toFixed(2)}s">${side(m.u[0],'l')}<div class="vs-x">VS</div>${side(m.u[1],'r')}</div>`).join('')}</div>
+  <div class="bq-foot">${dockHTML()}<span class="sp"></span><span class="mghint">📱 Rakibin telefonunda da görünüyor</span></div></div>`;
+}
 function ppQTxt(M){
   const d=M.d;if(!d)return '';
   const w=[...d.pl.entries()].filter(([u,e])=>!e.mid&&duOn(u)).length;
@@ -6859,7 +6883,7 @@ function ppSide(m,i){
 function ppArenaHTML(M){
   const all=[...M.d.mt.values()],ms=all.slice(0,18);
   if(!ms.length)return `<div class="empty">Maçlar kuruluyor…</div>`;
-  return ms.map(m=>`<div class="dc ${m.st==='fin'?'fin':'pick'}">${ppSide(m,0)}<div class="dcm">${m.st==='fin'?(m.w>=0?'🏆':'🤝'):'🏓'}</div>${ppSide(m,1)}</div>`).join('')+(all.length>18?`<div class="dcx">+${all.length-18} maç daha</div>`:'');
+  return ms.map(m=>`<div class="dc ${m.st==='fin'?'fin':(m.st==='vs'?'pick ppvs':'pick')}">${ppSide(m,0)}<div class="dcm">${m.st==='fin'?(m.w>=0?'🏆':'🤝'):(m.st==='vs'?'<span class="vs-mini">VS</span>':'🏓')}</div>${ppSide(m,1)}</div>`).join('')+(all.length>18?`<div class="dcx">+${all.length-18} maç daha</div>`:'');
 }
 function ppWinHTML(M){
   const a=(M.d.res||[]).slice(-8).reverse();
@@ -7096,6 +7120,9 @@ const ppWinsTxt=n=>n?`<div class="mgstat"><b>🏆 ${n} galibiyet</b></div>`:'';
 function ppPlayHTML(g){
   const m=g.m,top=mgTop(g,'🏓 Ping Pong');
   switch(g.ph){
+    case'vs':return `<div class="center mgw vsp">${top}<div class="vs-t">Bereit? Los geht's!</div><div class="vs-s">Rakibin belli oldu 🏓</div>
+      <div class="vs-c" style="--d:0s"><div class="vs-p l">${avImg(m.me?m.me.av:avCode(P.av))}<b>Du</b></div><div class="vs-x">VS</div><div class="vs-p r">${avImg(m.opp.av)}<b>${esc(m.opp.n)}</b></div></div>
+      <div class="vs-bar"><i style="animation-duration:${Math.max(.5,+m.pl||3)}s"></i></div><div class="msg2">◀ ▶ tuşlarına hazır ol!</div></div>`;
     case'wait':return `<div class="center mgw">${top}<div class="em2">🏓</div><div class="big2">Rakip aranıyor…</div>${m.why==='left'?'<div class="msg2">Rakibin bağlantısı koptu</div>':''}<div class="dots"><i></i><i></i><i></i></div><div class="mgr"><div><b>◀ ▶</b> tuşlarına basılı tutarak raketini oynat</div><div>Topu kaçıran sayı verir · <b>3 sayı yapan kazanır</b> 🏆</div><div>Senin raketin <b>aşağıdaki sarı</b> raket</div></div>${ppWinsTxt(m.wins)}${emoRow()}${mgExit()}</div>`;
     case'pong':{
       const pp=P.pp||{sc:m.sc};
