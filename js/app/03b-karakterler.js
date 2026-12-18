@@ -12,7 +12,7 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   mia:{n:'Mia',e:'🎸',r:'Müzisyen',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   sterni:{n:'Sterni',e:'🤖',r:'Robot',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   flora:{n:'Flora',e:'🌿',r:'Doğa'},
-  opahans:{n:'Opa Hans',e:'📚',r:'Dede'},
+  opahans:{n:'Opa Hans',e:'📚',r:'Dede',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   lina:{n:'Lina',e:'☔',r:'Yağmur'},
   benno:{n:'Benno',e:'🛹',r:'Kaykay'}
 };
