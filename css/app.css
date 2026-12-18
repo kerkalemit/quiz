@@ -1871,3 +1871,15 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .chr-fx{position:absolute;left:calc(50% + var(--x));top:calc(-6% + var(--y,0%));font-style:normal;font-size:calc(var(--s)*.13);line-height:1;pointer-events:none;opacity:0;animation:chFx 1.6s ease-out forwards;z-index:2}
 @keyframes chFx{0%{opacity:0;transform:translate(-50%,40%) scale(.3) rotate(0)}20%{opacity:1;transform:translate(-50%,-10%) scale(1.15) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-120%) scale(.9) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.chr-fx{display:none}}
+
+/* hikâye sahnesi (karakterlerle): düz lacivert sahne, karakterler yan yana, balonlar altta */
+.stf.stc{background:#1b2040;line-height:1.15;--chs:min(36vh,30rem)}
+.stg{display:flex;justify-content:center;align-items:flex-end;gap:clamp(1rem,4vw,5rem);height:calc(var(--chs) + 4.5rem);padding:3rem 2.5rem .4rem;min-width:min(70vw,60rem);line-height:0}
+.stg .chr{--s:var(--chs)!important}
+.stg.n3{gap:clamp(.5rem,2.5vw,3rem)}
+.stc .stb{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.5rem;padding:.6rem .6rem .8rem}
+.stc .stl{max-width:none;animation:bpop .45s cubic-bezier(.3,1.5,.6,1) both,bfloat 3.2s ease-in-out .6s infinite}
+.stc .stl:nth-child(2){animation-delay:.55s,1.2s}.stc .stl:nth-child(3){animation-delay:1.1s,1.8s}
+.pv .stf.stc{--chs:min(30vh,26rem)}
+.st-a .stf.stc{--chs:9rem}.st-a .stf.stc:has(.n3){--chs:7rem}.st-a .stg{min-width:0;padding:1.6rem .6rem .2rem;height:calc(var(--chs) + 2rem);gap:.4rem}
+@media (prefers-reduced-motion:reduce){.stc .stl{animation:none}}

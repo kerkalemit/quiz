@@ -30,7 +30,7 @@ const chHasPose=(id,a)=>{const c=CHARS[id];return !!(c&&c.poses&&c.poses.include
 const CH_CLIP={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',talk:'konus',point:'goster',cheer:'kutla'};
 const chClip=(id,a)=>{const c=CHARS[id],k=CH_CLIP[a]||a;return c&&c.clips&&c.clips.includes(k)?'vid/karakter/'+id+'-'+k:''};
 const chVid=(src,loop)=>`<video class="chv" autoplay muted playsinline${loop?' loop':''} preload="auto" disablepictureinpicture><source src="${src}.webm" type="video/webm"><source src="${src}.mp4" type="video/mp4"></video>`;
-const chImg=(id,a)=>chHasPose(id,a||'idle')?'img/karakter/'+id+'/'+CH_POSE[a||'idle']+'.png':'img/karakter/'+id+'.png';
+const chImg=(id,a)=>chHasPose(id,a||'idle')&&CHARS[id].poses?'img/karakter/'+id+'/'+CH_POSE[a||'idle']+'.png':'img/karakter/'+id+'.png';
 const chPre={};function chPreload(id){const c=CHARS[id];if(!c||!c.poses||chPre[id])return;chPre[id]=c.poses.map(p=>{const i=new Image();i.src='img/karakter/'+id+'/'+p+'.png';return i})}
 function chHTML(id,o){
   o=o||{};const c=CHARS[id];if(!c)return '';
@@ -38,7 +38,10 @@ function chHTML(id,o){
   const v=(o.v||!c.poses)&&chClip(id,'idle');   // poz resmi olan karakter videoyu sadece özel anlarda (o.v) kullanır
   if(v)return `<span class="chr chr-v" data-ch="${id}" data-a="${a}"${o.back?' data-back="1"':''} style="--s:${o.s||'10rem'}">${chVid(v,1)}</span>`;
   chPreload(id);
-  return `<span class="chr chr-${a}${c.poses?' chr-pz':''}" data-ch="${id}" style="--s:${o.s||'10rem'};--d:-${d.toFixed(2)}s"><i class="chr-sh"></i><img src="${chImg(id,a)}" alt="${esc(c.n)}" draggable="false"></span>`;
+  // poz resmi olan karakter: istenen pozda çizilir ve pozun hareketi bir kez oynar (o.still: hareketsiz, sadece nefes)
+  const ps=c.poses&&a!=='idle'&&chHasPose(id,a)&&CH_POSE[a],cls=o.still?'idle':(ps?(CH_PK[ps]||'pose')+' chr-sw':(CH_KF.includes(a)?a:(CH_FALL[a]||'idle')));
+  const fx=!o.still&&ps&&CH_FX[ps]?[0,1,2].map(i=>`<i class="chr-fx" style="--x:${[-30,0,30][i]}%;--y:${[0,-16,0][i]}%;--r:${(i-1)*18}deg;animation-delay:${.4+i*.22}s">${CH_FX[ps]}</i>`).join(''):'';
+  return `<span class="chr chr-${cls}${c.poses?' chr-pz':''}" data-ch="${id}" style="--s:${o.s||'10rem'};--d:-${d.toFixed(2)}s">${fx}<i class="chr-sh"></i><img src="${chImg(id,a)}" alt="${esc(c.n)}" draggable="false"></span>`;
 }
 function chPlay(el,a,hold){   // tek seferlik tepki, sonra beklemeye döner
   if(!el)return;

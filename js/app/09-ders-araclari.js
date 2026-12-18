@@ -185,12 +185,16 @@ const teachPlayHTML=()=>P.tch&&P.tch.mola
 // 🇹🇷 düğmesi balonların altında kısa Türkçe onayı gösterir (yalnız tahtada). Resimler img/ch/ (tools/ch/gen.js).
 let BTR=false;
 const trBtn=()=>`<button class="tpp trb${BTR?' on':''}" data-a="trtog"><span>🇹🇷 ${BTR?'Türkçeyi gizle':'Türkçe onay'}</span></button>`;
-const STC={emre:'#dc2626',lena:'#16a34a',tim:'#ca8a04',elif:'#db2777',anna:'#2563eb',zeynep:'#9333ea',murat:'#0d9488',meyer:'#ea580c',schmidt:'#57534e'};
-const STN={emre:'Emre',lena:'Lena',tim:'Tim',elif:'Elif',anna:'Frau Becker',zeynep:'Mama',murat:'Papa',meyer:'Frau Meyer',schmidt:'Herr Schmidt'};
-const STP={emre:1.1,lena:1.2,tim:1.35,elif:1.5,anna:.95,zeynep:.95,murat:.75,meyer:1,schmidt:.7};
+const STC={timo:'#dc2626',mia:'#9333ea',max:'#ea580c',clara:'#db2777',sterni:'#2563eb',opahans:'#0d9488',emre:'#dc2626',lena:'#16a34a',tim:'#ca8a04',elif:'#db2777',anna:'#2563eb',zeynep:'#9333ea',murat:'#0d9488',meyer:'#ea580c',schmidt:'#57534e'};
+const STN={timo:'Timo',mia:'Mia',max:'Max',clara:'Clara',sterni:'Sterni',opahans:'Opa Hans',emre:'Emre',lena:'Lena',tim:'Tim',elif:'Elif',anna:'Frau Becker',zeynep:'Mama',murat:'Papa',meyer:'Frau Meyer',schmidt:'Herr Schmidt'};
+const STP={timo:1.15,mia:1.3,max:1.4,clara:1.5,sterni:1.8,opahans:.7,emre:1.1,lena:1.2,tim:1.35,elif:1.5,anna:.95,zeynep:.95,murat:.75,meyer:1,schmidt:.7};
 const stLines=s=>(s.frames||[]).reduce((a,f)=>a.concat(f.l),[]);
 function stSay(s,k){const f=s.frames[k==null?(s._k||0):k];if(f)sayList(f.l.map(l=>[cxSay(l[1]),STP[l[0]]||1]))}
+// sahne karesi: {cast:[[karakter,hareket],…] (soldan sağa), l:[…]} → canlı karakterler (03b) + altta balonlar.
+// Hareket kare ilk açıldığında bir kez oynar; tahta yeniden çizilince (telefondan gelen dokunuşlar) karakterler sadece nefes alır.
+function stStage(f){const still=!!f._seen;f._seen=1;return `<div class="stg n${f.cast.length}">${f.cast.map(([id,a])=>chHTML(id,{a,s:'var(--chs)',still})).join('')}</div>`}
 function stFrame(f){
+  if(f.cast)return `<div class="stf stc">${stStage(f)}<div class="stb">${f.l.map(l=>`<button class="stl ${l[3]==='r'?'r':'l'}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('')}</div></div>`;
   return `<div class="stf"><img src="${esc(f.img)}" alt=""><div class="stb">${f.l.map(l=>`<button class="stl ${l[3]==='r'?'r':'l'}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('')}</div></div>`;
 }
 function storyBody(s){
@@ -203,10 +207,11 @@ function storyBody(s){
 function stAct(a,d){
   const s=LIB.pv?LIB.pv.steps[LIB.pv.i]:H.q;if(!s||s.t!=='story')return;
   const N=s.frames.length;
-  if(a==='stnx'){s._all=0;s._k=Math.min(N-1,(s._k||0)+1);render();stSay(s)}
-  else if(a==='stpv'){s._all=0;s._k=Math.max(0,(s._k||0)-1);render()}
-  else if(a==='stgo'){s._all=0;s._k=Math.max(0,Math.min(N-1,+d.i||0));render();stSay(s)}
-  else if(a==='stall'){s._all=s._all?0:1;render()}
+  const fresh=i=>{const f=s.frames[i];if(f)f._seen=0};   // açılan kare hareketini yeniden oynatsın
+  if(a==='stnx'){s._all=0;s._k=Math.min(N-1,(s._k||0)+1);fresh(s._k);render();stSay(s)}
+  else if(a==='stpv'){s._all=0;s._k=Math.max(0,(s._k||0)-1);fresh(s._k);render()}
+  else if(a==='stgo'){s._all=0;s._k=Math.max(0,Math.min(N-1,+d.i||0));fresh(s._k);render();stSay(s)}
+  else if(a==='stall'){s._all=s._all?0:1;if(s._all)s.frames.forEach(f=>f._seen=0);render()}
   else if(a==='sthear'){if(s._all)sayList(stLines(s).map(l=>[cxSay(l[1]),STP[l[0]]||1]));else stSay(s)}
 }
 
