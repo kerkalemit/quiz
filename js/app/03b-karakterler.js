@@ -8,7 +8,7 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   poldi:{n:'Poldi',e:'🐿️',r:'Sincap',poses:['bekle','selam','sevin','uzul','dusun','goster','gul','kafa','gurur','dinle','sus','alkis']},
   timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle','selam','sevin']},
   max:{n:'Max',e:'🔧',r:'Mucit',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
-  clara:{n:'Clara',e:'🥨',r:'Fırıncı'},
+  clara:{n:'Clara',e:'🥨',r:'Fırıncı',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   mia:{n:'Mia',e:'🎸',r:'Müzisyen'},
   sterni:{n:'Sterni',e:'🤖',r:'Robot'},
   flora:{n:'Flora',e:'🌿',r:'Doğa'},

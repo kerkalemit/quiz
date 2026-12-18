@@ -13,6 +13,7 @@ def mask(im):
     fg=~np.isin(lab,list(edge))
     hl,hn=ndimage.label((d<16)&fg)   # kapalı boşluklar (askı-gövde arası): arka plan renginde ve yeterince büyükse sil
     if hn and os.environ.get('BOSLUK'):hs=ndimage.sum(np.ones_like(d),hl,range(1,hn+1));fg&=~np.isin(hl,1+np.where(hs>120)[0])
+    cl=ndimage.binary_closing(fg,iterations=6);fg|=cl&(d>=18)   # koyu gölge kıvrımlarındaki çentikleri kapat (gerçek arka planı geri ekleme)
     fg=ndimage.binary_opening(fg,iterations=2)
     l2,nl=ndimage.label(fg);sz=ndimage.sum(fg,l2,range(1,nl+1));fg=np.isin(l2,1+np.where(sz>300)[0])
     return ndimage.binary_erosion(fg,iterations=1)
