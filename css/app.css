@@ -947,7 +947,7 @@ html.bgi .brand{padding:.55rem 1.8rem .55rem .8rem;border-radius:99px}
 .bp{border-radius:1rem;padding:.8rem 1.4rem;font-size:2.1rem;font-weight:800;display:flex;align-items:center;gap:.8rem;color:#fff;box-shadow:0 .3rem 0 #0005}
 .bp i{font-style:normal;background:#fde68a;color:#1e1b4b;border-radius:50%;width:2.4rem;height:2.4rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;flex:none}
 .bp.l{background:#4338ca}.bp.r{background:#0e7490}
-.bpair.rv{flex-direction:column;align-items:center;gap:.6rem}.bpr{display:flex;align-items:center;gap:1.2rem}.bpr b{font-size:2rem;color:#86efac}.bpair.rv .bp{font-size:1.8rem;padding:.5rem 1.1rem}
+.bpair.rv{flex-direction:column;align-items:center;gap:.6rem}.bpw{display:flex;align-items:center;gap:1.2rem}.bpw b{font-size:2rem;color:#86efac}.bpair.rv .bp{font-size:1.8rem;padding:.5rem 1.1rem}
 .pr-w{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-bottom:.6rem}.pr-c{display:flex;flex-direction:column;gap:.45rem}
 .pr-b{background:#fff;color:var(--ink);border-radius:.9rem;padding:.65rem .6rem;font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:.45rem;min-height:3.1rem;text-align:left;border:.18rem solid transparent;box-shadow:0 .2rem 0 #a5b4fc}
 .pr-b.r{background:#e0f2fe}

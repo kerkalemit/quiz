@@ -262,7 +262,7 @@ function ozPairR(j){
 // tahta: eşleştirme
 function bPairHTML(m,rev){
   const q=H.q;
-  if(rev&&q&&q.L&&q.rk)return `<div class="bpair rv">${q.L.map((l,i)=>`<div class="bpr"><span class="bp l">${esc(l)}</span><b>↔</b><span class="bp r">${esc(q.R[q.rk.indexOf(i)])}</span></div>`).join('')}</div>`;
+  if(rev&&q&&q.L&&q.rk)return `<div class="bpair rv">${q.L.map((l,i)=>`<div class="bpw"><span class="bp l">${esc(l)}</span><b>↔</b><span class="bp r">${esc(q.R[q.rk.indexOf(i)])}</span></div>`).join('')}</div>`;
   return `<div class="bpair"><div class="bpc">${m.L.map((l,i)=>`<span class="bp l"><i>${i+1}</i>${esc(l)}</span>`).join('')}</div><div class="bpc">${m.R.map(r=>`<span class="bp r">${esc(r)}</span>`).join('')}</div></div>`;
 }
 // soru resmi: tahtada görünür; telefona gönderilmez (yerine "tahtaya bak" işareti)

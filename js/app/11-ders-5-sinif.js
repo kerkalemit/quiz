@@ -282,6 +282,11 @@ const N1=(()=>{
     const q=mc(sg,pr,keys[0],keys.slice(1),(o&&o.T)||20,{f1:(o&&o.f1)||STN[right],say:(o&&o.say)||'',key:(o&&o.key)||(typeof pr==='string'?pr:pr.w||pr.t2||'')});
     q.oi=q.opts.map(k=>IMG(ids[keys.indexOf(k)]));return q};
   const ordW=(sg,pic,parts)=>{const full=parts.join(' ');const q=ordq(sg,parts,30,{f1:full,say:full,sub:'Tippe die Wörter der Reihe nach 👆'});q.c.pr=CH(pic,'Baue den Satz.');q.key='Satz: '+full;return q};
+  // eşleştir: soldaki söze sağdaki cevap
+  const pairQ=(sg,P,T)=>{let idx=P.map((p,i)=>i),g=0;do{idx=shuffle(idx)}while(idx.every((v,i)=>v===i)&&++g<20);
+    return{t:'pair',sg,key:'🔗 '+P.map(p=>p[0]).join(' · '),L:P.map(p=>p[0]),R:idx.map(i=>P[i][1]),rk:idx,c:{pr:{w:'Was passt zusammen? 🔗'},sub:'Tippe links, dann rechts 👆',f1:P.map(p=>p[0]+' → '+p[1]).join(' · '),say:''},T:T||40}};
+  // diyalog tamamla: ortadaki satır boş
+  const dlg=(sg,a,b,c,right,wrong)=>mc(sg,`${a[0]}: „${a[1]}“ · ${b}: „_____“ · ${c[0]}: „${c[1]}“`,right,wrong,25,{f1:`${a[1]} — ${right} — ${c[1]}`,say:`${a[1]} ${right} ${c[1]}`,key:'Dialog: '+a[1]+' … '+c[1]});
   const act=(e,title,sub,note,pat)=>Object.assign(banner(e,title,sub),{note,pat});
 
   // ---- Hikâye 1 · Ein neues Haus (Timo yeni taşındı; Mia karşılar; sadece ikisi) ----
@@ -301,7 +306,7 @@ const N1=(()=>{
     [[['timo','surprise'],['max','shrug']],[L('max','Bist du Tom?','Sen Tom musun?','r'),L('timo','*Nein*! *Mein Name ist* Timo.','Hayır! Benim adım Timo.','l')]],
     [[['timo','laugh'],['max','laugh'],['mia','laugh']],[L('max','Ah, *ja*! Timo!','Ha, evet! Timo!','l'),L('mia','Max! 😄','','r')]],
     [[['max','point'],['clara','wave']],[L('max','Und du? Wer bist du?','Ya sen? Sen kimsin?','l'),L('clara','Ich bin Clara!','Ben Clara!','r')]],
-    [[['clara','surprise'],['sterni','wave']],[L('sterni','Und ich bin Sterni! 🤖','Ben de Sterni!','r')]]
+    [[['sterni','wave']],[L('sterni','Und ich bin Sterni! 🤖','Ben de Sterni!','r')]]
   ];
   const NOTE1='Kareleri tek tek açın, ses kendiliğinden çalar. Sonra sınıfa sorun: Mia ne soruyor? Sarı kelimeler ne demek olabilir? Doğru tahminden sonra 🇹🇷 ile kısa onay gösterin.';
   const KORO1='Koro tekrarı: önce yavaş, sonra hızlı, fısıltıyla, bağırarak 🔊 · Her kalıbın jesti var: el sallama 👋, göğse el 🙋, karşıyı gösterme 👉.';
@@ -315,7 +320,7 @@ const N1=(()=>{
       st1,
       story('📖 Geschichte','Tschüss!',S1b(),'Vedalaşma: el sallayarak „Tschüss!“ deyin, sınıf da el sallayıp tekrar etsin.'),
       teach('🃏 Wörter','Hallo! Ich heiße …',W([['svg:ch_mia-selam','Hallo!','Merhaba!'],['svg:ch_timo-gurur','Ich heiße …','Benim adım …'],['svg:ch_mia-goster','Wie heißt du?','Senin adın ne?'],['svg:ch_clara-gul','Freut mich!','Memnun oldum!'],['svg:ch_opahans-selam','Willkommen!','Hoş geldin!'],['svg:ch_timo-selam','Tschüss!','Hoşça kal!']]),{trh:1,note:KORO1}),
-      banner('🏆','1. Runde','8 Fragen · Hallo! Ich heiße …'),
+      banner('🏆','1. Runde','10 Fragen · Hallo! Ich heiße …'),
       lsq(R,'Wie heißt du?',['Wie heißt du?','Ich heiße Mia.','Tschüss!','Hallo!']),
       withPi(mc(R,'Was sagt Mia? 👋','Hallo!',['Tschüss!','Ich heiße Timo.'],20,{say:'Hallo!',key:'Bild 1: Was sagt Mia?'}),'mia/selam'),
       mc(R,'„Wie heißt du?“','Ich heiße Timo.',['Tschüss!','Willkommen!','Freut mich!'],20,{say:'Wie heißt du? Ich heiße Timo.'}),
@@ -323,6 +328,8 @@ const N1=(()=>{
       withPi(tf(R,'Mia geht nach Hause. Mia sagt: „Hallo!“',false,'✘ → Mia sagt: „Tschüss!“',15,{say:'Tschüss, Timo!'}),'mia/selam'),
       lsq(R,'Tschüss!',['Tschüss!','Hallo!','Willkommen!','Freut mich!']),
       ordW(R,'timo',['Ich','heiße','Timo.']),
+      pairQ(R,[['Hallo! Wie heißt du?','Ich heiße Timo.'],['Ich heiße Mia.','Freut mich, Mia!'],['Tschüss, Mia!','Tschüss, Timo!']]),
+      dlg(R,['Mia','Hallo! Wie heißt du?'],'Timo',['Mia','Freut mich, Timo!'],'Ich heiße Timo.',['Tschüss!','Wie heißt du?']),
       mc(R,EM('🤝😊','Timo: „Ich heiße Timo.“ Mia: „_____, Timo!“'),'Freut mich',['Wie heißt du','Ich heiße'],20,{f1:'Freut mich, Timo!',say:'Freut mich, Timo!',key:'Mia: „_____, Timo!“'}),
       act('⚽','Namenskette','Ich heiße … Wie heißt du?','Topu bir öğrenciye atın: „Ich heiße Herr Hercan. Wie heißt du?“ Topu alan cevaplar, aynı soruyu sorup topu sıradakine atar.',[['Ich heiße …'],['Wie heißt du?']]),
       SCALE('Hallo! Ich heiße … Kann ich das? 🙂'),
@@ -339,14 +346,16 @@ const N1=(()=>{
       st1,st2,
       teach('🃏 Wörter','Wer bist du?',W([['svg:ch_max-kafa','Wer bist du?','Sen kimsin?'],['svg:ch_clara-gurur','Ich bin …','Ben …'],['svg:ch_sterni-gurur','Mein Name ist …','Benim adım …'],['svg:ch_max-goster','Und du?','Ya sen?'],['svg:ch_sterni-sevin','ja','evet'],['svg:ch_timo-kafa','nein','hayır']]),{trh:1,note:'Ja derken başınızı aşağı yukarı, nein derken iki yana sallayın; sınıf jestle tekrar etsin. 🔊'}),
       act('🙆','Ja oder nein?','Bist du Ayşe?','Bir öğrenciyi gösterip başka bir isim sorun: „Bist du Ayşe?“ Sınıf hep birlikte „Ja!“ ya da „Nein!“ desin. Sonra öğrenci kendisi söylesin: „Nein! Ich bin …“',[['Ja!'],['Nein!'],['Bist du …?'],['Ich bin …']]),
-      banner('🏆','2. Runde','10 Fragen · Ders 1 + Ders 2'),
+      banner('🏆','2. Runde','12 Fragen · Ders 1 + Ders 2'),
       ordq(R,['Hallo!','Wer bist du?','Ich bin Timo.','Und du?'],35,{pr:'Ordne den Dialog. 1 → 2 → 3 → 4',sub:'Tippe der Reihe nach 👆',f1:'Hallo! Wer bist du? Ich bin Timo. Und du?'}),
       mc(R,'„Wie heißt du?“ – „Ich _____ Mia.“','heiße',['heißt','bist'],20,{f1:'Ich heiße Mia.',say:'Wie heißt du? Ich heiße Mia.'}),
       mc(R,'„Wer bist du?“ – „Ich _____ Max.“','bin',['bist','heißt'],20,{f1:'Ich bin Max.',say:'Wer bist du? Ich bin Max.'}),
       withPi(mc(R,'Max: „Bist du Tom?“','Nein! Mein Name ist Timo.',['Ja! Ich bin Tom.','Tschüss, Max!'],20,{say:'Nein! Mein Name ist Timo.',key:'Bild 3: Max: „Bist du Tom?“'}),'timo/sasir'),
       tf(R,CH('clara','„Ich bin Max.“'),false,'✘ → Ich bin Clara.',15,{say:'Ich bin Clara.'}),
       lsq(R,'Wer bist du?',['Wer bist du?','Wie heißt du?','Und du?','Ich bin Max.']),
-      who(R,'„Und ich bin Sterni!“ 👆','sterni',['clara','max','timo'],{say:'Und ich bin Sterni!'}),
+      who(R,'„Bist du Tom?“ Wer fragt? 🤔','max',['timo','clara','sterni'],{say:'Bist du Tom?'}),
+      pairQ(R,[['Wie heißt du?','Ich heiße Mia.'],['Wer bist du?','Ich bin Max.'],['Bist du Tom?','Nein! Ich bin Timo.']]),
+      dlg(R,['Max','Hallo! Wer bist du?'],'Clara',['Max','Ich bin Max.'],'Ich bin Clara. Und du?',['Bist du Max?','Tschüss, Max!']),
       Object.assign(sa(R,CH('timo','Timo: „Ich _____ Timo.“'),['heiße','bin'],25,{sub:'Schreib das Wort ✍️'}),{c:{pr:CH('timo','Timo: „Ich _____ Timo.“'),sub:'Schreib das Wort ✍️',f1:'Ich heiße Timo. / Ich bin Timo.',say:'Ich heiße Timo.'}}),
       mc(R,'„Mein Name ist Mia.“ = ?','„Ich heiße Mia.“',['„Wie heißt du?“','„Und du?“'],20,{say:'Mein Name ist Mia.'}),
       ordW(R,'clara',['Mein','Name','ist','Clara.']),
@@ -367,7 +376,7 @@ function n1k1Both(n){
   return a.concat(b).map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
 }
 QUIZZES.push(
-  {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · Timo, Mia, Max, Clara ve Sterni ile · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 19 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:n1k1Both},
+  {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · Timo, Mia, Max, Clara ve Sterni ile · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 22 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:n1k1Both},
   {id:'n1-k1-d1',folder:'',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d1},
   {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d2}
 );
