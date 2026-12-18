@@ -2,9 +2,20 @@
 // Akışı yine tahta yönetir (her öğrencinin kendi sırası: p.si); telefon sadece kendine gelen adımı gösterir.
 // Tahtada: herkesin avatarı, ilerleme çubuğu, doğru sayısı; yarış yok (sıralama, hız puanı yok).
 // Sınıf etkinlikleri (anket, kelime bulutu…), mola, hata analizi ve düello bu türde atlanır.
-// Bitiren: en az %70 doğru yaptıysa telefonunda tek başına oynadığı mini oyun açılır (kelime hafıza oyunu);
-// yapamadıysa kaç doğru yaptığını ve yanlış yaptığı soruların doğrularını görür.
+// Bitirenlere mini oyun (öğretmen tür seçerken seçer, SPMG): 🧠 Memory (telefonda tek başına, bitirince hemen) ·
+// tahtadaki mini oyunlardan biri (herkes bitince ya da öğretmen bitirince, sadece hak kazananlarla) · yok.
+// Hak: en az %70 doğru. Acele edip yanlış yapan hak kazanamaz; kaç doğru yaptığını ve yanlışlarının doğrularını görür.
+// Mini oyunun puanı hiçbir şeyi etkilemez (rapordaki doğru sayısı, rozet vb. aynı kalır).
 const SP_PASS=.7;
+let SPMG=(()=>{try{return localStorage.getItem('dr6q.spmg')||'mem'}catch(e){return 'mem'}})();
+const spMgList=()=>[{k:'mem',e:'🧠',n:'Memory',s:'Telefonda tek başına · bitirince hemen'}]
+  .concat(MG_GAMES.map(g=>({k:g.id,e:g.e,n:g.n,s:'Tahtada birlikte · herkes bitince'})),[{k:'none',e:'🚫',n:'Mini oyun yok',s:'Sadece sonuç'}]);
+const spMgOf=k=>spMgList().find(x=>x.k===(k||SPMG))||spMgList()[0];
+function spMgSet(k){SPMG=spMgOf(k).k;try{localStorage.setItem('dr6q.spmg',SPMG)}catch(e){}render()}
+const spMgPickHTML=()=>`<div class="spm"><div class="spm-h">🎮 Bitirenlere mini oyun <small>en az %${Math.round(SP_PASS*100)} doğru yapanlar oynar · puanı hiçbir şeyi etkilemez</small></div>
+  <div class="spm-l">${spMgList().map(x=>`<button class="spm-c${x.k===spMgOf().k?' on':''}" data-a="spmg" data-k="${x.k}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></button>`).join('')}</div></div>`;
+const spBoardMg=()=>H.spMg&&H.spMg!=='mem'&&H.spMg!=='none'?mgGet(H.spMg):null;
+const spWin=p=>p.si!=null&&p.si>=H.qs.length&&(p.right||0)>=spNeed();
 const spNeed=()=>Math.max(1,Math.ceil(SP_PASS*(H.spN||0)));
 const spSkip=s=>ACTT.has(s.t)||s.t==='mola'||s.t==='miss'||s.t==='duel';
 function spReset(p){p.si=0;p.score=0;p.streak=0;p.right=0;p.ans=null;p.last=null;p.jq=null;p.toNow=false;p.sdl=0;p.sqi=-1;p.sqm=null;p.sbusy=0;p.sdone=0;p.swr=[]}
@@ -13,6 +24,7 @@ function spStart(){
   if(!onl().length)return;
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
   const base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
+  H.spMg=spMgOf().k;H.spMgDone=0;H.spOut=null;clearTimeout(H.spAuto);
   H.qs=base.filter(s=>!spSkip(s));H.spN=H.qs.filter(isQ).length;H.qi=-1;H.q=null;H.qm=null;
   plist().forEach(spReset);
   rdStop();advStop();clearInterval(H.timer);clearTimeout(H.allT);H.allT=null;
@@ -82,19 +94,46 @@ function spPairs(){   // hafıza oyunu: derste geçen kelimeler (emojili), yetme
 }
 function spDoneMsg(p,end){
   const need=spNeed(),pass=p.right>=need;
-  return {t:'sp',k:'done',ok:p.right,n:H.spN,need,pass:pass?1:0,end:end?1:0,wr:(p.swr||[]).slice(0,15),pairs:pass?spPairs():null};
+  const g=spMgOf(H.spMg);
+  return {t:'sp',k:'done',ok:p.right,n:H.spN,need,pass:pass?1:0,end:end?1:0,wr:(p.swr||[]).slice(0,15),mg:g.k,mgn:g.e+' '+g.n,pairs:pass&&g.k==='mem'?spPairs():null};
 }
 function spFinish(p){
   if(!p.sdone)p.sdone=Date.now();
   sendSafe(p.conn,spDoneMsg(p,0));spBoard();
+  // tahtada mini oyun seçildiyse: herkes bitirince birkaç saniye sonra hak kazananlarla başlar
+  const L=onl();
+  if(spBoardMg()&&!H.spMgDone&&L.length&&L.every(x=>x.si!=null&&x.si>=H.qs.length)){clearTimeout(H.spAuto);H.spAuto=setTimeout(()=>{if(H.phase==='sp')spMgGo()},4000);toast('🏁 Herkes bitirdi · mini oyun başlıyor…')}
+}
+function spEnd(){   // "Oyunu bitir": tahtada mini oyun varsa önce hak kazananlar oynar, sonra sonuçlar
+  if(H.phase!=='sp')return;
+  if(spBoardMg()&&!H.spMgDone&&onl().some(spWin))return spMgGo();
+  endGame();
+}
+function spMgGo(){
+  if(H.phase!=='sp')return;clearTimeout(H.spAuto);
+  const g=spBoardMg(),ok=onl().filter(spWin);
+  if(!g||!ok.length){endGame();return}
+  H.spMgDone=1;clearInterval(H.timer);pushLog();
+  // hak kazanamayanlar (ve bitiremeyenler) mini oyun boyunca oyundan geçici çıkarılır: telefonlarında kendi sonuçları kalır
+  H.spOut=new Map();
+  plist().forEach(p=>{if(!ok.includes(p)){sendSafe(p.conn,spDoneMsg(p,1));H.spOut.set(p.uid,p);H.players.delete(p.uid)}});
+  H.phase='sp';mgOpen('sp',g.id);
+}
+function spAfterMg(){   // mini oyun bitti: herkes geri, sonuç ekranı
+  if(H.spOut){H.spOut.forEach((p,u)=>{if(!H.players.has(u))H.players.set(u,p)});H.spOut=null}
+  H.phase='sp';endGame();
+}
+function spOutJoin(c,uid){   // mini oyun sırasında hak kazanamayan biri yeniden bağlanırsa: sadece kendi sonucunu görür
+  const p=H.spOut&&H.spOut.get(uid);if(!p)return false;
+  p.conn=c;p.online=true;sendSafe(c,{t:'ok',name:p.name,cls:p.cls,rid:p.rid});sendSafe(c,spDoneMsg(p,1));return true;
 }
 let spBT=0;
 function spBoard(){if(MODE!=='host'||H.phase!=='sp')return;clearTimeout(spBT);spBT=setTimeout(()=>{if(H.phase==='sp')render()},250)}
 function spTile(p){
   const N=H.qs.length,done=p.si!=null&&p.si>=N,k=Math.min(p.si||0,N),pc=Math.round(k/Math.max(1,N)*100),pass=(p.right||0)>=spNeed();
-  const s=!done&&H.qs[p.si||0],st=!p.online?'📡':done?(pass?'🎮':'🏁'):(s&&!isQ(s)?'📖':(p.sbusy?(p.last&&p.last.ok?'✅':'❌'):'✏️'));
+  const s=!done&&H.qs[p.si||0],st=!p.online?'📡':done?(pass&&H.spMg!=='none'?'🎮':(pass?'⭐':'🏁')):(s&&!isQ(s)?'📖':(p.sbusy?(p.last&&p.last.ok?'✅':'❌'):'✏️'));
   return `<div class="spt-c${done?(pass?' ok':' no'):''}${p.online?'':' off'}"><span class="spt-av">${avImg(p.av)}</span><span class="spt-tx"><b>${esc(p.name)}</b>
-  <span class="spt-pb"><i style="width:${pc}%"></i></span><small>${done?(pass?'Bitti · mini oyun':'Bitti'):`Adım ${Math.min(k+1,N)}/${N}`} · ✓ ${p.right||0}</small></span><span class="spt-st">${st}</span></div>`;
+  <span class="spt-pb"><i style="width:${pc}%"></i></span><small>${done?(pass?(H.spMg==='none'?'Bitti':'Bitti · mini oyun hakkı'):'Bitti'):`Adım ${Math.min(k+1,N)}/${N}`} · ✓ ${p.right||0}</small></span><span class="spt-st">${st}</span></div>`;
 }
 function spHTML(){
   const ps=plist().sort((a,b)=>a.name.localeCompare(b.name,'tr')),N=H.qs.length,fin=ps.filter(p=>p.si!=null&&p.si>=N).length;
@@ -102,8 +141,8 @@ function spHTML(){
   return `<div class="bq spb"><div class="bq-top"><span class="pill">🏃 Kendi hızında</span><span class="pill">${esc(TOPICN||'')}</span><span class="sp"></span>
   <span class="pill g">🏁 ${fin}/${ps.length} bitirdi</span><span class="pill">⏱ ${min} dk</span></div>
   <div class="spt-g${ps.length>24?' sm':''}">${ps.map(spTile).join('')||'<div class="empty">Henüz kimse yok</div>'}</div>
-  <div class="spt-l">📖 kart okuyor · ✏️ soruda · ✅/❌ cevap verdi · 🎮 bitirdi, mini oyunda · 🏁 bitirdi (en az ${spNeed()}/${H.spN} doğru gerekiyordu)</div>
-  <div class="bq-foot">${endBtn()}${dockHTML()}</div></div>`;
+  <div class="spt-l">📖 kart okuyor · ✏️ soruda · ✅/❌ cevap verdi · 🎮 bitirdi, mini oyun hakkı var · 🏁 bitirdi, hak yok (en az ${spNeed()}/${H.spN} doğru gerekir)</div>
+  <div class="bq-foot"><button class="btn ghost" data-a="spend">${Date.now()-H.endArm<4000?'Emin misin? Tekrar dokun':'⏹ Oyunu bitir'}</button>${dockHTML()}<span class="sp"></span>${spBoardMg()?`<button class="btn go" data-a="spmggo"${onl().some(spWin)?'':' disabled'}>${spBoardMg().e} ${esc(spBoardMg().n)} başlat · ${onl().filter(spWin).length} kişi</button>`:''}</div></div>`;
 }
 function spEndHTML(){
   const ps=plist().sort((a,b)=>(b.right||0)-(a.right||0)||a.name.localeCompare(b.name,'tr')),need=spNeed();
@@ -128,10 +167,11 @@ function spDonePlayHTML(){
   if(P.mm)return mmHTML();
   const wr=(m.wr||[]).map(x=>`<div class="sp-wr"><span>❌ ${esc(x.q)}</span><b>✔ ${esc(x.a)}</b></div>`).join('');
   const head=m.end?'<div class="msg2">⏹ Öğretmen oyunu bitirdi.</div>':'';
+  const mgTxt=m.end||m.mg==='none'?'':(m.mg==='mem'?`<div class="msg2">🎮 Mini oyun hakkı kazandın!</div><button class="btn go" data-a="mmgo">🧠 Memory oyna</button>`:`<div class="msg2">🎮 Mini oyun hakkı kazandın: <b>${esc(m.mgn)}</b><br>Herkes bitince tahtada başlıyor, bekle!</div><div class="dots"><i></i><i></i><i></i></div>`);
   if(m.pass)return `<div class="center sp-dn">${head}<div class="em2">🎉</div><div class="big2">Super! Bitti!</div><div class="sp-sc">✓ ${m.ok} / ${m.n} doğru</div>
-    ${m.end?'':`<div class="msg2">🎮 Mini oyun hakkı kazandın!</div><button class="btn go" data-a="mmgo">🎮 Memory oyna</button>`}${wr?`<details class="sp-wd"><summary>Yanlışlarım (${(m.wr||[]).length})</summary>${wr}</details>`:''}${emoRow()}</div>`;
+    ${mgTxt}${wr?`<details class="sp-wd"><summary>Yanlışlarım (${(m.wr||[]).length})</summary>${wr}</details>`:''}${emoRow()}</div>`;
   return `<div class="center sp-dn">${head}<div class="em2">💪</div><div class="big2">Bitti!</div><div class="sp-sc">✓ ${m.ok} / ${m.n} doğru</div>
-  <div class="msg2">Mini oyun için en az <b>${m.need}</b> doğru gerekiyordu. Şunlara bir daha bak:</div><div class="sp-wl">${wr}</div>${emoRow()}</div>`;
+  <div class="msg2">${m.mg==='none'?'':`Mini oyuna katılamıyorsun: en az <b>${m.need}</b> doğru gerekiyordu. `}Şunlara bir daha bak:</div><div class="sp-wl">${wr}</div>${emoRow()}</div>`;
 }
 // kelime hafıza oyunu (telefonda tek başına): Almanca kelime ↔ resmi eşleştir
 function mmStart(){

@@ -115,6 +115,7 @@ function vfy(c,m){
 }
 function joinGrp(c,m){
   const uid=String(m.uid||'').slice(0,32);if(!uid)return;
+  if(spOutJoin(c,uid))return;
   const seen=new Set(),ms=[];
   for(const x of m.grp.slice(0,6)){
     const r=chkMem(uid,x&&x.cls,x&&x.rid,x&&x.no);
@@ -138,6 +139,7 @@ function joinGrp(c,m){
 }
 function join(c,m){
   const uid=String(m.uid||'').slice(0,32),cls=m.cls;
+  if(spOutJoin(c,uid))return;
   if(!uid||!CLASSES.includes(cls)){sendSafe(c,{t:'err',m:'Sınıfını seç.'});return}
   const R=H.roster[cls];let name,rid=null,no='',rn='';
   if(R&&R.length){

@@ -11,7 +11,7 @@ function mgKill(){clearInterval(H.mgTimer);H.mgTimer=null;H.mg=null}
 
 // ---------- ortak kabuk (tahta tarafı) ----------
 function mgOpen(back,only){
-  if(MODE!=='host'||(H.phase!=='rev'&&H.phase!=='end'&&H.phase!=='lobby'&&H.phase!=='teach')||!MG_GAMES.length)return;
+  if(MODE!=='host'||(H.phase!=='rev'&&H.phase!=='end'&&H.phase!=='lobby'&&H.phase!=='teach'&&H.phase!=='sp')||!MG_GAMES.length)return;
   const gs=only?MG_GAMES.filter(g=>g.id===only):MG_GAMES.slice();if(!gs.length)return;
   clearInterval(H.mgTimer);
   H.mg={id:Date.now(),n:(H.mgN=(H.mgN||0)+1),ph:'menu',back:back||H.phase,due:only?false:mgDue(),gs,votes:new Map(),t0:Date.now(),dur:(gs.length>1?14:8)*1000,game:null,st:new Map(),endArm:0,rk:null};
@@ -98,7 +98,8 @@ function mgBack(full){
   clearInterval(H.mgTimer);H.mgTimer=null;
   if(M.ph!=='menu'||full)H.mgT0=Date.now();
   else if(M.due)H.mgT0=Date.now()-Math.max(0,H.set.mg-5)*60000;
-  const back=M.back;H.mg=null;H.phase=back;H.revAt=Date.now();if(back==='end')repAuto();if(back==='rev')advArm();
+  const back=M.back;H.mg=null;H.phase=back;
+  if(back==='sp'){spAfterMg();return}   // kendi hızında: mini oyundan sonra sonuçlarH.revAt=Date.now();if(back==='end')repAuto();if(back==='rev')advArm();
   plist().forEach(p=>{if(!p.online)return;if(back==='rev'){ranked();sendSafe(p.conn,Object.assign(resMsg(p),{re:1}))}else sendState(p)});
   render();
 }

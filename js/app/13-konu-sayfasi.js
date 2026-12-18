@@ -188,7 +188,7 @@ function msHTML(){
   return `<div class="gms"><div class="ms-in">
   <div class="qd-nav"><button class="btn ghost" data-a="msback">← ${esc(q.n)}</button></div>
   <div class="ms-hero"><div class="ms-pv">${msMock(m.k)}</div>
-    <div class="ms-info"><h1>${m.e} ${esc(m.n)}</h1><div class="ms-tags">${m.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(m.d)}</p>
+    <div class="ms-info"><h1>${m.e} ${esc(m.n)}</h1><div class="ms-tags">${m.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(m.d)}</p>${m.k==='solo'?spMgPickHTML():''}
       <div class="ms-go"><span class="ms-gq">${esc(q.e||'')} ${esc(q.n)}</span><button class="btn go" data-a="msgo"${ok?'':' disabled'}>${ok?'Başlat ▶':esc(why)}</button></div></div></div>
   <div class="ms-sel">Oyun türünü seç</div>
   <div class="ms-cards">${GMODES.map(x=>{const dis=x.k==='off'&&!q.off;return `<button class="ms-card${x.k===m.k?' on':''}${x.soon||dis?' soon':''}" data-a="mssel" data-k="${x.k}"><span class="ms-ce">${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.s)}</small>${x.soon?'<em>Yakında</em>':(dis?'<em>Bu konuda yok</em>':'')}</button>`}).join('')}</div>
