@@ -11,10 +11,7 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   clara:{n:'Clara',e:'🥨',r:'Fırıncı',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   mia:{n:'Mia',e:'🎸',r:'Müzisyen',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   sterni:{n:'Sterni',e:'🤖',r:'Robot',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
-  flora:{n:'Flora',e:'🌿',r:'Doğa'},
   opahans:{n:'Opa Hans',e:'📚',r:'Dede',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
-  lina:{n:'Lina',e:'☔',r:'Yağmur'},
-  benno:{n:'Benno',e:'🛹',r:'Kaykay'}
 };
 const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş'],
   ['point','👉 Göster'],['laugh','😂 Gül'],['shrug','🤷 Emin değil'],['proud','👍 Aferin'],['listen','👂 Dinle'],['shh','🤫 Sus'],['clap','👏 Alkış'],['surprise','😲 Şaşır']];
