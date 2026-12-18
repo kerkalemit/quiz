@@ -1,9 +1,11 @@
 // ---- Klasördeki ayrı HTML oyunlarını (LINKS) uygulamanın üstünde açar ----
 function gameOpen(url,name){
   if(!url||document.getElementById('gmOv'))return;
+  if(stuView()&&HW.tok&&/^games\/(odev|lesen)-/.test(url))url+=(url.includes('?')?'&':'?')+'ui='+SLG.lang;
   const o=document.createElement('div');o.id='gmOv';
   o.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b1026;display:flex;flex-direction:column';
   o.innerHTML='<div style="flex:none;height:34px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#1e1b4b;color:#fff;font:700 14px system-ui,sans-serif"><button id="gmX" style="background:#ffffff22;color:#fff;border:0;border-radius:8px;padding:4px 12px;font:inherit;cursor:pointer">← Klasöre dön</button><span style="opacity:.8">'+esc(name||'')+'</span></div><iframe src="'+esc(url+(url.indexOf('?')<0?'?':'&')+'v='+Date.now())+'" allow="fullscreen; autoplay" style="flex:1;width:100%;border:0;background:#0b1026"></iframe>';
+  if(stuView()&&HW.tok)o.querySelector('#gmX').textContent=uiText('← Geri','← Zurück');
   document.body.appendChild(o);
   const close=()=>{o.remove();document.removeEventListener('keydown',kd);try{hwPFlush()}catch(e){}if(HW.tok&&hwVisible())render()};
   const kd=e=>{if(e.key==='Escape')close()};

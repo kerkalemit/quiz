@@ -1,3 +1,9 @@
+const gameLanguage=(()=>{
+ const language=new URLSearchParams(location.search).get('ui');
+ if(language==='de'||language==='tr')return language;
+ try{return localStorage.getItem('hq.slg.lang')==='de'?'de':'tr'}catch(e){return 'tr'}})();
+const uiText=(tr,de)=>gameLanguage==='de'?de:tr;
+document.documentElement.lang=gameLanguage;
 // Lesezeit ortak motoru: her hikâye dosyası TITLE, TEXT, TEST ve G (sözlük) tanımlar, sonra bu dosyayı yükler.
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function tw(text){
@@ -13,12 +19,12 @@ function pickVoice(){try{const v=SS.getVoices();VO=v.find(x=>/^de(-|_)DE/i.test(
 if(SS){pickVoice();SS.onvoiceschanged=pickVoice}
 function say(t,rate){if(!SS)return;try{SS.cancel()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VO)u.voice=VO;u.rate=rate||.85;SS.speak(u)}
 let reading=false;
-function stopRead(){reading=false;try{SS&&SS.cancel()}catch(e){}document.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));const b=document.getElementById('rd');if(b)b.textContent='🔊 Vorlesen'}
+function stopRead(){reading=false;try{SS&&SS.cancel()}catch(e){}document.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));const b=document.getElementById('rd');if(b)b.textContent=`${uiText('🔊 Sesli oku','🔊 Vorlesen')}`}
 function readAll(btn){
-  if(!SS){alert('Bu cihazda sesli okuma yok.');return}
+  if(!SS){alert(uiText('Bu cihazda sesli okuma yok.','Vorlesen ist auf diesem Gerät nicht verfügbar.'));return}
   if(reading){stopRead();return}
   try{SS.cancel()}catch(e){}
-  const ps=[...document.querySelectorAll('.lines p')];let i=0;reading=true;btn.textContent='⏹ Stopp';
+  const ps=[...document.querySelectorAll('.lines p')];let i=0;reading=true;btn.textContent=uiText('⏹ Durdur','⏹ Stopp');
   const next=()=>{document.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));if(!reading||i>=ps.length){stopRead();return}const p=ps[i++];p.classList.add('say');p.scrollIntoView({block:'nearest',behavior:'smooth'});
     const u=new SpeechSynthesisUtterance(p.textContent);u.lang='de-DE';if(VO)u.voice=VO;u.rate=.85;u.onend=u.onerror=()=>{if(reading)setTimeout(next,250)};SS.speak(u)};
   next();
@@ -50,7 +56,7 @@ if(IN_FRAME){
       updActs();return;
     }
     if(m.hq==='mw-keys'){MK=new Set(Array.isArray(m.keys)?m.keys:[]);MK_ON=!!m.on}
-    else if(m.hq==='mw-ok'){if(m.ok)MK.add(m.k);const b=[...document.querySelectorAll('.tip .mk')].find(x=>x.dataset.k===m.k);if(b){b.textContent=m.ok?'✅ In Meine Wörter':(m.m||'Kaydedilemedi');b.classList.toggle('on',!!m.ok)}}
+    else if(m.hq==='mw-ok'){if(m.ok)MK.add(m.k);const b=[...document.querySelectorAll('.tip .mk')].find(x=>x.dataset.k===m.k);if(b){b.textContent=m.ok?uiText('✅ Kelimelerimde','✅ In meinen Wörtern'):(m.m||uiText('Kaydedilemedi','Speichern fehlgeschlagen'));b.classList.toggle('on',!!m.ok)}}
   });
   try{parent.postMessage({hq:'mw-keys?'},location.origin)}catch(e){}
   try{parent.postMessage({hq:'hw-state?',id:LS_ID},location.origin)}catch(e){}
@@ -68,7 +74,7 @@ document.addEventListener('click',e=>{
   const g=G[w.dataset.k];if(!g)return;
   tipEl=document.createElement('div');tipEl.className='tip';
   const [bd,bt]=mkBase(w,g),bk=bd.toLowerCase();
-  tipEl.innerHTML=`<b>${esc(w.dataset.t)}</b>${g[1]?`<i>${esc(g[1])}</i><br>`:''}${esc(g[0])}<br><button type="button" class="hz">🔊 Hör zu</button>${MK_ON?`<button type="button" class="mk${MK.has(bk)?' on':''}" data-k="${esc(bk)}">${MK.has(bk)?'✅ In Meine Wörter':'⭐ Merken'}</button>`:''}`;
+  tipEl.innerHTML=`<b>${esc(w.dataset.t)}</b>${g[1]?`<i>${esc(g[1])}</i><br>`:''}${esc(g[0])}<br><button type="button" class="hz">${uiText('🔊 Dinle','🔊 Hör zu')}</button>${MK_ON?`<button type="button" class="mk${MK.has(bk)?' on':''}" data-k="${esc(bk)}">${MK.has(bk)?uiText('✅ Kelimelerimde','✅ In meinen Wörtern'):uiText('⭐ Kaydet','⭐ Merken')}</button>`:''}`;
   document.body.appendChild(tipEl);
   const r=w.getBoundingClientRect(),tr=tipEl.getBoundingClientRect();
   let x=r.left+window.scrollX,y=r.bottom+window.scrollY+6;
@@ -76,7 +82,7 @@ document.addEventListener('click',e=>{
   tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=y+'px';
   tipEl.querySelector('.hz').onclick=ev=>{ev.stopPropagation();say(w.dataset.t,.8)};
   const mk=tipEl.querySelector('.mk');
-  if(mk)mk.onclick=ev=>{ev.stopPropagation();if(MK.has(bk))return;mk.textContent='…';try{parent.postMessage({hq:'mw-add',k:bk,de:bd,tr:bt},location.origin)}catch(e){mk.textContent='Kaydedilemedi'}};
+  if(mk)mk.onclick=ev=>{ev.stopPropagation();if(MK.has(bk))return;mk.textContent='…';try{parent.postMessage({hq:'mw-add',k:bk,de:bd,tr:bt},location.origin)}catch(e){mk.textContent=uiText('Kaydedilemedi','Speichern fehlgeschlagen')}};
   if(!reading)say(w.dataset.t,.8);
 },true);
 // ---- ekranlar ----
@@ -85,19 +91,19 @@ const S={i:0,score:0,wrong:[],res:[],order:[]};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function readView(){
   stopRead();closeTip();window.scrollTo(0,0);A.classList.remove('wide');
-  A.innerHTML=`<div class="top"><h1>📖 ${esc(TITLE)}</h1><button class="btn l" id="rd">🔊 Vorlesen</button></div>
-  <div class="sub">Bilmediğin kelimeye dokun, Türkçesi çıksın. Sarı kelimeler fiil.</div>
+  A.innerHTML=`<div class="top"><h1>📖 ${esc(TITLE)}</h1><button class="btn l" id="rd">${uiText('🔊 Sesli oku','🔊 Vorlesen')}</button></div>
+  <div class="sub">${uiText('Bilmediğin kelimeye dokun, Türkçesi çıksın. Sarı kelimeler fiil.','Tippe auf ein Wort für die türkische Bedeutung. Gelbe Wörter sind Verben.')}</div>
   <div class="card lines">${TEXT.map(s=>`<p>${tw(s)}</p>`).join('')}</div>
   <div id="acts">${actsHTML()}</div>
-  ${SS?'':'<div class="note">Bu cihazda sesli okuma desteklenmiyor.</div>'}`;
+  ${SS?'':uiText('<div class="note">Bu cihazda sesli okuma desteklenmiyor.</div>','<div class="note">Dieses Gerät unterstützt das Vorlesen nicht.</div>')}`;
   A.querySelector('#rd').onclick=e=>readAll(e.currentTarget);
   bindActs();
 }
 function actsHTML(){
   if(!LST.ready)return `<button class="btn g big" disabled>…</button>`;
-  if(LST.sv&&LST.res)return `<button class="btn g big" id="go">Weiter mit Frage ${LST.res.i+1} ▶</button><div class="note">Yarım kalan denemen kaldığı yerden devam ediyor.</div>`;
-  if(LST.sv&&LST.lk&&!LST.ps)return `<div class="lock"><b>🔒 Morgen wieder!</b><span>Bugün bu metnin sorularını denedin. Sorular yarın tekrar açılacak. Bugün metni yeniden okuyup çalışabilirsin 📖</span></div>`;
-  return `${LST.sv&&LST.ps?'<div class="okb">✅ Gelesen! Bu metni zaten geçtin. İstersen sorulara yine bakabilirsin.</div>':''}<button class="btn g big" id="go">Sorulara başla ▶</button>${LST.sv&&!LST.ps?`<div class="goal">🎯 Ziel: mindestens <b>${NEED} von ${TEST.length}</b> richtig.<br><small>Geçemezsen sorular yarın tekrar açılır. Önce metni iyice oku!</small></div>`:''}`;
+  if(LST.sv&&LST.res)return `<button class="btn g big" id="go">${uiText('Devam et · Soru ','Weiter mit Frage ')}${LST.res.i+1} ▶</button><div class="note">${uiText('Yarım kalan denemen kaldığı yerden devam ediyor.','Du machst dort weiter, wo du aufgehört hast.')}</div>`;
+  if(LST.sv&&LST.lk&&!LST.ps)return `<div class="lock"><b>${uiText('🔒 Yarın tekrar dene!','🔒 Morgen wieder!')}</b><span>${uiText('Bugün bu metnin sorularını denedin. Sorular yarın tekrar açılacak. Bugün metni yeniden okuyup çalışabilirsin','Du hast die Fragen heute schon beantwortet. Morgen kannst du es erneut versuchen. Bis dahin kannst du den Text noch einmal lesen.')} 📖</span></div>`;
+  return `${LST.sv&&LST.ps?uiText('<div class="okb">✅ Okundu! İstersen soruları yeniden inceleyebilirsin.</div>','<div class="okb">✅ Gelesen! Du kannst die Fragen noch einmal durchgehen.</div>'):''}<button class="btn g big" id="go">${uiText('Sorulara başla ▶','Fragen starten ▶')}</button>${LST.sv&&!LST.ps?`<div class="goal">${uiText('🎯 Hedef: en az ','🎯 Ziel: mindestens ')}<b>${NEED}${uiText('/',' von ')}${TEST.length}</b> ${uiText('doğru','richtig')}.<br><small>${uiText('Geçemezsen sorular yarın tekrar açılır. Önce metni iyice oku!','Wenn du das Ziel verfehlst, kannst du es morgen noch einmal versuchen. Lies zuerst den Text genau!')}</small></div>`:''}`;
 }
 function bindActs(){
   const g=A.querySelector('#go');if(!g)return;
@@ -118,20 +124,20 @@ function qView(){
   A.innerHTML=`<div class="hud"><div class="num">${S.i+1}</div><span class="of">/ ${TEST.length}</span><span class="pts">⭐ ${S.score}</span></div>
   <div class="dots">${TEST.map((_,i)=>`<i class="${i<S.i?(S.res[i]?'ok':'bad'):i===S.i?'cur':''}"></i>`).join('')}</div>
   <div class="qwrap"><div class="tpanel"><div class="tt">📖 ${esc(TITLE)}</div>${TEXT.map((x,i)=>`<p data-i="${i}">${esc(x)}</p>`).join('')}</div>
-  <div class="card"><div class="kind">${rf?'Richtig oder falsch?':'Wähle die richtige Antwort.'}</div><div class="qq">${esc(q[1])}</div>
-  <div class="opts${rf?' two':''}">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${rf?(o[0]==='Richtig'?'✅ ':'❌ ')+o[0]:esc(o[0])}</button>`).join('')}</div><div id="fb"></div></div></div>`;
+  <div class="card"><div class="kind">${rf?uiText('Doğru mu, yanlış mı?','Richtig oder falsch?'):uiText('Doğru cevabı seç.','Wähle die richtige Antwort.')}</div><div class="qq">${esc(q[1])}</div>
+  <div class="opts${rf?' two':''}">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${rf?(o[0]==='Richtig'?'✅ ':'❌ ')+uiText(o[0]==='Richtig'?'Doğru':'Yanlış',o[0]):esc(o[0])}</button>`).join('')}</div><div id="fb"></div></div></div>`;
   A.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
     if(b.disabled)return;
     const i=+b.dataset.i,ok=!!S.order[i][1];
     A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(S.order[+x.dataset.i][1])x.classList.add('ok')});
     if(!ok)b.classList.add('bad');
     S.res[S.i]=ok;
-    if(ok)S.score++;else S.wrong.push(q[1]+' → '+(rf?(q[2]?'Richtig':'Falsch'):q[2]));
+    if(ok)S.score++;else S.wrong.push(q[1]+' → '+(rf?(q[2]?uiText('Doğru','Richtig'):uiText('Yanlış','Falsch')):q[2]));
     A.querySelector('.pts').textContent='⭐ '+S.score;
     if(S.i+1<TEST.length)lsProg(S.i+1);else lsDone();   // son cevapta sonuç hemen kaydedilir
     const hl=A.querySelector('.tpanel p[data-i="'+q[4]+'"]'),tp=A.querySelector('.tpanel');
     if(hl){hl.classList.add('hl');tp.scrollTop=Math.max(0,hl.offsetTop-tp.offsetTop-30)}
-    A.querySelector('#fb').innerHTML=`${ok?'<div class="pop">🎉</div>':''}<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Leider falsch.'}</b> <span class="note">Sarı cümleye bak.</span></div><button class="btn big" id="nx">${S.i+1<TEST.length?'Weiter ▶':'Ergebnis ▶'}</button>`;
+    A.querySelector('#fb').innerHTML=`${ok?'<div class="pop">🎉</div>':''}<div class="fb ${ok?'ok':'bad'}"><b>${ok?uiText('Doğru!','Richtig!'):uiText('Yanlış.','Leider falsch.')}</b> <span class="note">${uiText('Sarı cümleye bak.','Sieh dir den gelben Satz an.')}</span></div><button class="btn big" id="nx">${S.i+1<TEST.length?uiText('Devam et ▶','Weiter ▶'):uiText('Sonuç ▶','Ergebnis ▶')}</button>`;
     A.querySelector('#nx').onclick=()=>{S.i++;qView()};
     A.querySelector('#nx').scrollIntoView({block:'nearest',behavior:'smooth'});
   }));
@@ -141,11 +147,11 @@ function endView(){
   const pc=Math.round(S.score/TEST.length*100),pass=S.score>=NEED,st=pc>=90?'⭐⭐⭐':pc>=70?'⭐⭐':pc>=50?'⭐':'💪';
   const sv=IN_FRAME&&LST.sv;
   if(sv){if(pass)LST.ps=true;else LST.lk=true;LST.res=null}
-  const head=sv?(pass?'Super! Text gelesen! 🏅':'Fast geschafft! 💪'):(pc>=70?'Super gemacht! 🎉':'Gut gemacht! Lies noch einmal. 💪');
-  const info=!sv?'':pass?`<div class="okb">✅ Bu metin <b>okundu</b> olarak işaretlendi. Rozetin hazır! 🏅</div>`:`<div class="lock"><b>🔒 Morgen noch einmal!</b><span>Okundu sayılması için en az <b>${NEED}/${TEST.length}</b> doğru gerekiyor. Sorular yarın tekrar açılacak; bugün metni yeniden oku ve aşağıdaki yanlışlarına bak.</span></div>`;
+  const head=sv?(pass?uiText('Harika! Metni bitirdin! 🏅','Super! Text gelesen! 🏅'):uiText('Az kaldı! 💪','Fast geschafft! 💪')):(pc>=70?uiText('Harika iş çıkardın! 🎉','Super gemacht! 🎉'):uiText('Aferin! Bir kez daha oku. 💪','Gut gemacht! Lies noch einmal. 💪'));
+  const info=!sv?'':pass?`<div class="okb">${uiText('✅ Bu metin <b>okundu</b> olarak işaretlendi. Rozetin hazır!','✅ Der Text wurde als gelesen markiert. Dein Abzeichen ist bereit!')} 🏅</div>`:`<div class="lock"><b>${uiText('🔒 Yarın tekrar dene!','🔒 Morgen noch einmal!')}</b><span>${uiText('Okundu sayılması için en az ','Zum Bestehen brauchst du mindestens ')}<b>${NEED}/${TEST.length}</b>${uiText(' doğru gerekiyor. Sorular yarın tekrar açılacak; bugün metni yeniden oku ve aşağıdaki yanlışlarına bak.',' richtige Antworten. Morgen kannst du es erneut versuchen. Lies den Text noch einmal und schau dir deine Fehler an.')}</span></div>`;
   A.innerHTML=`<div class="card res"><h1>${head}</h1><div class="sc">${S.score} / ${TEST.length}</div><div style="font-size:1.8rem">${st}</div>${info}
-  ${S.wrong.length?`<div class="wl"><b>Noch einmal ansehen:</b>${S.wrong.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`:''}
-  <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem"><button class="btn l" id="rt">📖 Text noch einmal lesen</button>${!sv||pass?'<button class="btn" id="ag">🔁 Noch einmal spielen</button>':''}</div></div>`;
+  ${S.wrong.length?`<div class="wl"><b>${uiText('Tekrar gözden geçir:','Noch einmal ansehen:')}</b>${S.wrong.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`:''}
+  <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem"><button class="btn l" id="rt">${uiText('📖 Metni tekrar oku','📖 Text noch einmal lesen')}</button>${!sv||pass?uiText('<button class="btn" id="ag">🔁 Tekrar oyna</button>','<button class="btn" id="ag">🔁 Noch einmal spielen</button>'):''}</div></div>`;
   A.querySelector('#rt').onclick=readView;
   const ag=A.querySelector('#ag');if(ag)ag.onclick=()=>{S.i=0;S.score=0;S.wrong=[];S.res=[];S.sent=false;lsProg(0,true);qView()};
   lsDone();

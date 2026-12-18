@@ -10,9 +10,9 @@ function act(a,el,ev){
     case'lgame':gameOpen(d.u,d.n);break;
     case'hwgame':HW.cur=d.id;gameOpen(d.u,d.n);break;
     case'hwlogin':{const c=($('#hc')||{}).value||'',n=(($('#hn')||{}).value||''),p=(($('#hp')||{}).value||'').trim();HW.cls=c;HW.no=hwNo(n);
-      if(!c){HW.msg='Önce Klasse (sınıf) seç.';render();break}
-      if(!hwNo(n)){HW.msg='Schulnummer: okul numaranı rakamla yaz (adını değil).';render();break}
-      if(!p){HW.msg='Passwort: 4 haneli şifreni yaz.';render();break}
+      if(!c){HW.msg='Önce sınıfını seç.';render();break}
+      if(!hwNo(n)){HW.msg='Okul numaranı rakamla yaz (adını değil).';render();break}
+      if(!p){HW.msg='4 haneli şifreni yaz.';render();break}
       HW.busy=true;HW.msg='';render();
       hwLogin(c,n,p).then(()=>{HW.busy=false;render();hwLoadStatus()}).catch(e=>{HW.busy=false;HW.msg=String(e&&e.message||e);render()});break}
     case'slglang':{const c=$('#hc'),n=$('#hn'),p=$('#hp'),pv=p?p.value:'';if(c&&c.value)HW.cls=c.value;if(n)HW.no=hwNo(n.value);SLG.lang=d.l==='de'?'de':'tr';try{localStorage.setItem('hq.slg.lang',SLG.lang)}catch(e){}render();const p2=$('#hp');if(p2&&pv){p2.removeAttribute('readonly');p2.value=pv}break}
@@ -83,7 +83,7 @@ function act(a,el,ev){
     case'avset':{const k=+d.k,v=+d.v;if(k>=0&&k<AV_N.length&&v>=0&&v<AV_N[k]&&!avLocked(k,v)){P.avE[k]=v;const sc=document.querySelector('.avtabs'),x=sc?sc.scrollLeft:0;render();const s2=document.querySelector('.avtabs');if(s2)s2.scrollLeft=x}break}
     case'avrnd':{P.avE=avRandom();render();break}
     case'avsave':{
-      if(AVH.on){const a=avFix(P.avE,HW.unl);AVH.on=false;HW.av=a;P.av=a.slice();try{localStorage.setItem('dr6q.av',avCode(a))}catch(e){}render();abzAvSave(a).then(()=>toast('✅ Avatar gespeichert')).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));break}
+      if(AVH.on){const a=avFix(P.avE,HW.unl);AVH.on=false;HW.av=a;P.av=a.slice();try{localStorage.setItem('dr6q.av',avCode(a))}catch(e){}render();abzAvSave(a).then(()=>toast(uiText('✅ Avatar kaydedildi','✅ Avatar gespeichert'))).catch(()=>toast(uiText('Kaydedilemedi, internetini kontrol et','Speichern fehlgeschlagen. Prüfe deine Verbindung.')));break}
       P.av=avFix(P.avE,P.unl);try{localStorage.setItem('dr6q.av',avCode(P.av))}catch(e){}sendSafe(P.conn,{t:'av',a:avCode(P.av)});pAbzSaveAv();P.scr=P.avBack||'lobby';P.avBack='';render();break}
     case'avback':{if(AVH.on){AVH.on=false;render();break}P.scr=P.avBack||'lobby';P.avBack='';render();break}
     case'savopen':{if(!HW.tok)break;P.avE=avFix(HW.av||P.av,HW.unl);P.avTab=0;AVH.on=true;render();try{window.scrollTo(0,0)}catch(e){}break}

@@ -328,20 +328,26 @@ window.addEventListener('message',e=>{
     }
     const id=HW.cur,pp=id&&HW.tok&&(HW.prog[id]||HWP.q[id]||hwPLocal(id))?[hwPath(hwPid(id)),hwPK(id)]:null;
     const isLs=String(HW.cur||'').indexOf('lesen-')===0,wasOk=isLs&&lsPass(HW.done[id]),nb0=isLs?lsBooks(HW.done).length:0;
-    hwSave(m).then(r=>{if(r){if(pp)hwPClear(id,pp[0],pp[1]);toast((isLs?(lsPass(r)?'✅ Gelesen! ':'💾 Kaydedildi: '):'✅ Ödevin kaydedildi: ')+r.last+'/'+r.total);
+    hwSave(m).then(r=>{if(r){if(pp)hwPClear(id,pp[0],pp[1]);toast((isLs?(lsPass(r)?uiText('✅ Okundu! ','✅ Gelesen! '):uiText('💾 Kaydedildi: ','💾 Gespeichert: ')):uiText('✅ Ödevin kaydedildi: ','✅ Aufgabe gespeichert: '))+r.last+'/'+r.total);
       const nb=isLs&&!wasOk&&lsPass(r)?nb0+1:0;
-      serHit().then(x=>{if(x)setTimeout(()=>serCel(x),900);if(nb)setTimeout(()=>abzBookCel(id,nb),x?2600:700)}).catch(()=>{if(nb)abzBookCel(id,nb)})}}).catch(()=>toast('Kaydedilemedi, internetini kontrol et'));
+      serHit().then(x=>{if(x)setTimeout(()=>serCel(x),900);if(nb)setTimeout(()=>abzBookCel(id,nb),x?2600:700)}).catch(()=>{if(nb)abzBookCel(id,nb)})}}).catch(()=>toast(uiText('Kaydedilemedi, internetini kontrol et','Speichern fehlgeschlagen. Prüfe deine Verbindung.')));
   }catch(x){}
 });
 const hwDueT=d=>d?new Date(d+'T23:59:59+03:00').getTime():0;
 const hwFmt=t=>{if(!t)return '';const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
 // ---- öğrenci giriş ekranı (yeni tasarım) ----
 const SLG={lang:(()=>{try{return localStorage.getItem('hq.slg.lang')==='de'?'de':'tr'}catch(e){return 'tr'}})()};
+// Öğrenci arayüzünün tek dil tercihi. Ders ve kişi adları çevrilmez.
+const uiText=(tr,de)=>SLG.lang==='de'?de:tr;
+const uiDays=n=>uiText(n+' gün',mwPl(n,'Tag','Tage'));
+function uiLanguages(){
+ return `<span class="ui-langs" role="group" aria-label="${uiText('Dil','Sprache')}">${['tr','de'].map(l=>`<button type="button" data-a="slglang" data-l="${l}" lang="${l}" aria-label="${l==='tr'?'Türkçe':'Deutsch'}" aria-pressed="${SLG.lang===l}">${slgFlag(l)} ${l.toUpperCase()}</button>`).join('')}</span>`;
+}
 const SLGT={
-  tr:{sub:'Almanca Öğrenme Portalı • Öğrenci Girişi',h:'Giriş Yap',w:'Almanca dünyasına hoş geldin! Bilgilerini girerek hemen başla.',lc:'Sınıf / Klasse',pc:'Klasse seçin (5. Sınıf, 6. Sınıf…)',ln:'Okul Numarası / Schulnummer',pn:'Okul numaranı gir (örnek: 428)',hn:'Adını değil, sadece numaranı rakamla yaz',lp:'Şifre / Passwort (4 Ziffern)',pp:'4 haneli şifreniz (••••)',hp:'Öğretmeninin verdiği 4 haneli şifre',go:'Giriş Yap',busy:'Kontrol ediliyor…',eye:'Şifreyi göster / gizle',tt:'Küçük Bir Hatırlatma:',t:[['Klasse:','Önce kendi sınıfını seç.'],['Schulnummer:','Okul numaranı rakamla yaz (ismini yazma).'],['Passwort:','Öğretmeninin verdiği 4 haneli şifre (canlı quiz şifrenle aynıdır).']],tb:'Öğretmen Girişi'},
+  tr:{sub:'Almanca Öğrenme Portalı • Öğrenci Girişi',h:'Giriş Yap',w:'Almanca dünyasına hoş geldin! Bilgilerini girerek hemen başla.',lc:'Sınıf',pc:'Sınıf seçin (5. Sınıf, 6. Sınıf…)',ln:'Okul Numarası',pn:'Okul numaranı gir (örnek: 428)',hn:'Adını değil, sadece numaranı rakamla yaz',lp:'Şifre (4 haneli)',pp:'4 haneli şifreniz (••••)',hp:'Öğretmeninin verdiği 4 haneli şifre',go:'Giriş Yap',busy:'Kontrol ediliyor…',eye:'Şifreyi göster / gizle',tt:'Küçük Bir Hatırlatma:',t:[['Sınıf:','Önce kendi sınıfını seç.'],['Okul numarası:','Okul numaranı rakamla yaz (ismini yazma).'],['Şifre:','Öğretmeninin verdiği 4 haneli şifre (canlı quiz şifrenle aynıdır).']],tb:'Öğretmen Girişi'},
   de:{sub:'Deutsch-Lernportal • Schüler-Login',h:'Anmelden',w:'Willkommen in der Welt der deutschen Sprache! Gib deine Daten ein und los geht’s.',lc:'Klasse',pc:'Wähle deine Klasse (5., 6. Klasse …)',ln:'Schulnummer',pn:'Deine Schulnummer (z. B. 428)',hn:'Nicht deinen Namen – nur deine Nummer in Ziffern',lp:'Passwort (4 Ziffern)',pp:'Dein Passwort (••••)',hp:'Das 4-stellige Passwort von deinem Lehrer',go:'Anmelden',busy:'Wird geprüft …',eye:'Passwort zeigen / verbergen',tt:'Kleine Erinnerung:',t:[['Klasse:','Wähle zuerst deine Klasse.'],['Schulnummer:','Schreib deine Schulnummer in Ziffern (nicht deinen Namen).'],['Passwort:','Das 4-stellige Passwort von deinem Lehrer (wie im Live-Quiz).']],tb:'Lehrer-Login'}
 };
-const SLGM={'Önce Klasse (sınıf) seç.':'Wähle zuerst deine Klasse.','Schulnummer: okul numaranı rakamla yaz (adını değil).':'Schulnummer: Schreib deine Nummer in Ziffern (nicht deinen Namen).','Passwort: 4 haneli şifreni yaz.':'Passwort: Schreib dein 4-stelliges Passwort.','Sınıfı ve numarayı kontrol et.':'Prüfe Klasse und Schulnummer.','Bağlanılamadı. İnternetini kontrol edip tekrar dene.':'Keine Verbindung. Prüfe dein Internet und versuch es noch einmal.','Numara ya da şifre yanlış.':'Schulnummer oder Passwort ist falsch.'};
+const SLGM={'Önce sınıfını seç.':'Wähle zuerst deine Klasse.','Okul numaranı rakamla yaz (adını değil).':'Schulnummer: Schreib deine Nummer in Ziffern (nicht deinen Namen).','4 haneli şifreni yaz.':'Passwort: Schreib dein 4-stelliges Passwort.','Sınıfı ve numarayı kontrol et.':'Prüfe Klasse und Schulnummer.','Bağlanılamadı. İnternetini kontrol edip tekrar dene.':'Keine Verbindung. Prüfe dein Internet und versuch es noch einmal.','Numara ya da şifre yanlış.':'Schulnummer oder Passwort ist falsch.'};
 const slgT=()=>SLGT[SLG.lang]||SLGT.tr;
 const slgI=(p,c)=>`<svg class="${c||'slg-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const SLGIC={
@@ -376,7 +382,8 @@ const SLGDECO=`<div class="slg-deco" aria-hidden="true">
 <svg class="d-gate" viewBox="0 0 110 90"><g fill="#c8963f"><path d="M50 2h10l3 6h5l-2 6H44l-2-6h5z"/><rect x="34" y="14" width="42" height="9" rx="1"/><rect x="6" y="23" width="98" height="11" rx="1"/><rect x="11" y="36" width="6" height="40"/><rect x="25" y="36" width="6" height="40"/><rect x="39" y="36" width="6" height="40"/><rect x="65" y="36" width="6" height="40"/><rect x="79" y="36" width="6" height="40"/><rect x="93" y="36" width="6" height="40"/><rect x="2" y="76" width="106" height="8" rx="1"/></g><path d="M6 34h98" stroke="#a5782c" stroke-width="2.5"/></svg>
 </div>`;
 function hwLoginHTML(){
-  const T=slgT(),msg=HW.msg?(SLG.lang==='de'&&SLGM[HW.msg]||HW.msg):'';
+  const T=slgT(),wait=HW.msg.match(/^Çok fazla yanlış deneme\. (\d+) saniye bekle\.$/);
+  const msg=SLG.lang==='tr'||!HW.msg?HW.msg:wait?'Zu viele Versuche. Warte '+wait[1]+' Sekunden.':SLGM[HW.msg]||'Anmeldung fehlgeschlagen. Versuche es erneut.';
   return `<div class="slg-card"><div class="slg-h">${T.h} <span class="slg-wave">👋</span></div><div class="slg-w">${T.w}</div>
     <label class="slg-l" for="hc">${T.lc}</label>
     <div class="slg-f slg-sel">${slgI(SLGIC.cls)}<select id="hc" required>${['','5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'].map(c=>`<option value="${c}"${c===HW.cls?' selected':''}${c?'':' disabled hidden'}>${c||esc(T.pc)}</option>`).join('')}</select>${slgI(SLGIC.chev,'slg-ch')}</div>
@@ -390,21 +397,22 @@ function hwLoginHTML(){
     <button class="slg-go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?T.busy:`${T.go} ${slgI(SLGIC.arr,'slg-ar')}`}</button></div>
   <div class="slg-tip"><div class="slg-tt">💡 ${T.tt}</div><ol>${T.t.map((x,i)=>`<li><span class="slg-n">${i+1}</span><b>${x[0]}</b> ${x[1]}</li>`).join('')}</ol></div>`;
 }
-const hwHelloHTML=()=>`<div class="tp-n stu-hi">Hallo <b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · No ${esc(HW.no)} · ${SER.loaded&&serNow().cur?`<span class="hi-f">🔥 ${serNow().cur}</span> · `:''}<button class="btn ghost" data-a="hwout">Çıkış</button></div>`;
+const hwHelloHTML=()=>`<div class="tp-n stu-hi">${uiText('Merhaba ','Hallo ')}<b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · ${uiText("No","Nr.")} ${esc(HW.no)} · ${SER.loaded&&serNow().cur?`<span class="hi-f">🔥 ${serNow().cur}</span> · `:''}<button class="btn ghost" data-a="hwout">${uiText("Çıkış","Abmelden")}</button></div>`;
 function hwListHTML(){
   const ls=hwMine();
   const rows=ls.map(l=>{
     const r=HW.done[l.id],pg=!r&&hwPOpen(HW.prog[l.id])&&HW.prog[l.id].best>0?HW.prog[l.id]:null,dd=(hwAsgOf(l.id,HW.cls)||{}).due||'',due=hwDueT(dd);
-    const st=r?`✅ Yapıldı · en iyi ${r.best}/${r.total}`:pg?`⏳ Yarıda: ${pg.best}/${pg.total} soru · devam et ▶`:(due&&Date.now()>due?'⏰ Süre geçti':'📝 Yapılacak');
-    return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)}${dd?' · son gün '+esc(hwDmy(dd)):''}</span></button>`;
+    const title=l.id==='odev-deneme'?uiText('Deneme ödevi','Probeaufgabe'):l.n;
+    const st=r?`✅ ${uiText('Yapıldı · en iyi','Erledigt · Bestwert')} ${r.best}/${r.total}`:pg?`⏳ ${uiText('Yarıda','Angefangen')}: ${pg.best}/${pg.total} ${uiText("soru · devam et","Fragen · weiter")} ▶`:(due&&Date.now()>due?uiText('⏰ Süre geçti','⏰ Frist abgelaufen'):uiText('📝 Yapılacak','📝 Offen'));
+    return `<button class="fo-item" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(title)}"><span class="fo-e">${l.e||'📝'}</span><span class="fo-n">${esc(title)}</span><span class="fo-k">${esc(st)}${dd?uiText(' · son gün ',' · Abgabe bis ')+esc(hwDmy(dd)):''}</span></button>`;
   }).join('');
-  return ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">Im Moment keine Hausaufgaben</div><div class="fo-es">Öğretmenin ödev verince burada görünecek.</div></div>`;
+  return ls.length?`<div class="fo-items">${rows}</div>`:`<div class="fo-empty"><div class="fo-ei">📚</div><div class="fo-et">${uiText('Şu anda ödev yok','Im Moment keine Hausaufgaben')}</div><div class="fo-es">${uiText('Öğretmenin ödev verince burada görünecek.','Neue Aufgaben deiner Lehrkraft erscheinen hier.')}</div></div>`;
 }
 // öğrencinin kendi quiz sonuçları: her ders bir satır, dokununca yanlışları açılır
 function hwRepHTML(){
   const a=HW.rep||[];
-  if(!a.length)return `<div class="srp-0">Henüz sonuç yok. Derste quize <b>kendi adın ve şifrenle</b> katıldığında sonuçların burada görünür.</div>`;
-  return repDashHTML(a,HW.rs,HW.rb)+`<div class="rp-h">📚 Ders ders sonuçlar <span>(dokununca yanlışlar açılır)</span></div>`+hwRepListHTML(a);
+  if(!a.length)return `<div class="srp-0">${uiText('Henüz sonuç yok. Derste quize <b>kendi adın ve şifrenle</b> katıldığında sonuçların burada görünür.','Noch keine Ergebnisse. Melde dich beim Quiz mit deinem Namen und Passwort an, um deine Ergebnisse hier zu sehen.')}</div>`;
+  return repDashHTML(a,HW.rs,HW.rb)+`<div class="rp-h">📚 ${uiText('Ders ders sonuçlar','Ergebnisse pro Unterrichtsstunde')} <span>${uiText('(dokununca yanlışlar açılır)','(Tippe für die Fehlerübersicht)')}</span></div>`+hwRepListHTML(a);
 }
 // ---- öğrenci/veli raporu: özet kartları, gelişim, konular, beceriler, kelimeler, rozetler, övgüler ----
 const rpCol=pc=>pc>=80?'#22c55e':pc>=60?'#f59e0b':'#ef4444';
@@ -412,12 +420,12 @@ const rpPc=(ok,q)=>q?Math.round(ok/q*100):0;
 const rpBar=(l,ok,q)=>{const pc=rpPc(ok,q);return `<div class="rp-r"><div class="rp-rl"><span title="${esc(l)}">${esc(l)}</span><b style="color:${rpCol(pc)}">%${pc}</b></div><span class="rp-b"><i style="width:${pc}%;background:${rpCol(pc)}"></i></span></div>`};
 function rpBadges(games,s,hw){
   const t=games.slice().sort((a,b)=>a.t-b.t),pcs=t.map(g=>rpPc(g.ok,g.q)),B=[];
-  if(s.g>=1)B.push(['🚀','İlk quiz']);
-  if(t.some(g=>g.q>=5&&g.ok===g.q))B.push(['💯','Hatasız ders']);
-  let run=0,best=0;pcs.forEach(p=>{run=p>=80?run+1:0;best=Math.max(best,run)});if(best>=3)B.push(['🔥',best+' ders üst üste %80+']);
-  if(pcs.length>=6){const f=(pcs[0]+pcs[1]+pcs[2])/3,l=(pcs[pcs.length-1]+pcs[pcs.length-2]+pcs[pcs.length-3])/3;if(l-f>=15)B.push(['📈','Gelişiyor'])}
-  if(hw.total>=1&&hw.done===hw.total)B.push(['⭐','Ödev yıldızı']);
-  const ar=s.sk&&s.sk.artikel;if(ar&&ar[1]>=10&&rpPc(ar[0],ar[1])>=85)B.push(['🎯','Artikel ustası']);
+  if(s.g>=1)B.push(['🚀',uiText('İlk quiz','Erstes Quiz')]);
+  if(t.some(g=>g.q>=5&&g.ok===g.q))B.push(['💯',uiText('Hatasız ders','Fehlerfreie Stunde')]);
+  let run=0,best=0;pcs.forEach(p=>{run=p>=80?run+1:0;best=Math.max(best,run)});if(best>=3)B.push(['🔥',best+uiText(' ders üst üste %80+',' Stunden in Folge über 80 %')]);
+  if(pcs.length>=6){const f=(pcs[0]+pcs[1]+pcs[2])/3,l=(pcs[pcs.length-1]+pcs[pcs.length-2]+pcs[pcs.length-3])/3;if(l-f>=15)B.push(['📈',uiText('Gelişiyor','Fortschritt')])}
+  if(hw.total>=1&&hw.done===hw.total)B.push(['⭐',uiText('Ödev yıldızı','Hausaufgabenstar')]);
+  const ar=s.sk&&s.sk.artikel;if(ar&&ar[1]>=10&&rpPc(ar[0],ar[1])>=85)B.push(['🎯',uiText('Artikel ustası','Artikelprofi')]);
   return B;
 }
 function rpChart(games){
@@ -428,14 +436,14 @@ function rpChart(games){
   const av=hasA?t.map((g,i)=>g.a!=null?x(i)+','+y(g.a):null).filter(Boolean).join(' '):'';
   const dd=v=>{const d=new Date(+v||0);return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)};
   const lab=t.length<=8?t.map((g,i)=>`<text x="${x(i)}" y="152" class="rp-tx" text-anchor="middle">${dd(g.t)}</text>`).join(''):[0,t.length-1].map(i=>`<text x="${x(i)}" y="152" class="rp-tx" text-anchor="middle">${dd(t[i].t)}</text>`).join('');
-  return `<div class="rp-c"><div class="rp-t">📈 Gelişim <span>· her ders bir nokta</span></div>
-  <svg viewBox="0 0 ${W} 160" width="100%" role="img" aria-label="Ders ders başarı yüzdesi">
+  return `<div class="rp-c"><div class="rp-t">${uiText('📈 Gelişim','📈 Fortschritt')} <span>${uiText('· her ders bir nokta','· ein Punkt pro Stunde')}</span></div>
+  <svg viewBox="0 0 ${W} 160" width="100%" role="img" aria-label="${uiText('Ders ders başarı yüzdesi','Erfolgsquote pro Stunde')}">
   ${[0,50,100].map(v=>`<line x1="30" x2="${W-20}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff22"/><text x="0" y="${y(v)+4}" class="rp-tx">${v}</text>`).join('')}
   ${hasA?`<polyline fill="none" stroke="#ffffff70" stroke-width="2" stroke-dasharray="6 6" points="${av}"/>`:''}
   <polyline fill="none" stroke="#c4b5fd" stroke-width="3.5" points="${me}"/>
   ${t.map((g,i)=>`<circle cx="${x(i)}" cy="${y(rpPc(g.ok,g.q))}" r="5" fill="${rpCol(rpPc(g.ok,g.q))}"><title>${esc(g.n||'Quiz')} · %${rpPc(g.ok,g.q)}</title></circle>`).join('')}
   ${lab}</svg>
-  <div class="rp-k">Mor çizgi: senin sonucun${hasA?' · kesikli çizgi: sınıf ortalaması (isimler görünmez)':''}</div></div>`;
+  <div class="rp-k">${uiText('Mor çizgi: senin sonucun','Violett: dein Ergebnis')}${hasA?uiText(' · kesikli çizgi: sınıf ortalaması (isimler görünmez)',' · gestrichelt: Klassendurchschnitt ohne Namen'):''}</div></div>`;
 }
 function repDashHTML(games,s,b){
   s=s&&typeof s==='object'&&s.g?s:hwRepSum(games);
@@ -449,20 +457,20 @@ function repDashHTML(games,s,b){
   const bd=rpBadges(games,s,hw);
   return `<div class="rp">
   <div class="rp-m">
-   <div class="rp-mi"><span>Quiz başarısı</span><b style="color:${rpCol(pc)}">%${pc}</b></div>
-   <div class="rp-mi"><span>Katıldığı ders</span><b>${s.g}</b></div>
-   <div class="rp-mi"><span>Ev ödevi</span><b>${hw.total?hw.done+' / '+hw.total:'—'}</b></div>
-   <div class="rp-mi"><span>Övgü</span><b>${posN||'—'}</b></div>
+   <div class="rp-mi"><span>${uiText('Quiz başarısı','Quiz-Erfolg')}</span><b style="color:${rpCol(pc)}">%${pc}</b></div>
+   <div class="rp-mi"><span>${uiText('Katıldığı ders','Unterrichtsstunden')}</span><b>${s.g}</b></div>
+   <div class="rp-mi"><span>${uiText('Ödevler','Hausaufgaben')}</span><b>${hw.total?hw.done+' / '+hw.total:'—'}</b></div>
+   <div class="rp-mi"><span>${uiText('Övgü','Lob')}</span><b>${posN||'—'}</b></div>
   </div>
   ${rpChart(games)}
   <div class="rp-2">
-   <div class="rp-c"><div class="rp-t">📚 Konulara göre</div>${[...top].slice(-6).map(([k,o])=>rpBar(k,o[0],o[1])).join('')}</div>
-   <div class="rp-c"><div class="rp-t">🎯 Becerilere göre</div>${skills.length?skills.map(k=>rpBar(SK_TR[k],s.sk[k][0],s.sk[k][1])).join(''):'<div class="rp-k">Birkaç ders sonra burada beceri dağılımı görünecek.</div>'}</div>
+   <div class="rp-c"><div class="rp-t">${uiText('📚 Konulara göre','📚 Nach Themen')}</div>${[...top].slice(-6).map(([k,o])=>rpBar(k,o[0],o[1])).join('')}</div>
+   <div class="rp-c"><div class="rp-t">${uiText('🎯 Becerilere göre','🎯 Nach Fähigkeiten')}</div>${skills.length?skills.map(k=>rpBar(uiText(SK_TR[k],({kelime:'Wortschatz',artikel:'Artikel',okuma:'Leseverstehen',cumle:'Satzbau',yazma:'Schreiben',dinleme:'Hörverstehen'})[k]||SK_TR[k]),s.sk[k][0],s.sk[k][1])).join(''):uiText('<div class="rp-k">Birkaç ders sonra burada beceri dağılımı görünecek.</div>','<div class="rp-k">Nach einigen Stunden siehst du hier deine Fähigkeiten.</div>')}</div>
   </div>
-  ${s.tw&&s.tw.length?`<div class="rp-c"><div class="rp-t">🔁 Tekrar etmesi gereken kelimeler</div><div class="rp-chs">${s.tw.slice(0,12).map(([w,n])=>`<span class="rp-ch ${art(w)}">${esc(w)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')}</div><div class="rp-k">Mavi der · kırmızı die · yeşil das</div></div>`:''}
+  ${s.tw&&s.tw.length?`<div class="rp-c"><div class="rp-t">${uiText('🔁 Tekrar etmesi gereken kelimeler','🔁 Wörter zum Wiederholen')}</div><div class="rp-chs">${s.tw.slice(0,12).map(([w,n])=>`<span class="rp-ch ${art(w)}">${esc(w)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')}</div><div class="rp-k">${uiText('Mavi der · kırmızı die · yeşil das','Blau der · Rot die · Grün das')}</div></div>`:''}
   <div class="rp-2">
-   <div class="rp-c"><div class="rp-t">🏆 Başarılar</div>${bd.length?'<div class="rp-chs">'+bd.map(x=>`<span class="rp-ch rp-bd">${x[0]} ${esc(x[1])}</span>`).join('')+'</div>':'<div class="rp-k">Derslere katıldıkça başarı kazanırsın.</div>'}<div class="rp-k">🏅 Rozetler: ${Math.floor((+s.g||0)/3)} quiz rozeti${typeof lsBooks==='function'?' · '+lsBooks(HW.done).length+' kitap':''}</div></div>
-   <div class="rp-c"><div class="rp-t">👏 Övgüler</div>${pos.length?'<div class="rp-chs">'+pos.map(([k,n])=>`<span class="rp-ch rp-pr">${esc(k)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')+'</div>':'<div class="rp-k">Öğretmenin derste verdiği övgüler burada görünür.</div>'}</div>
+   <div class="rp-c"><div class="rp-t">${uiText('🏆 Başarılar','🏆 Erfolge')}</div>${bd.length?'<div class="rp-chs">'+bd.map(x=>`<span class="rp-ch rp-bd">${x[0]} ${esc(x[1])}</span>`).join('')+'</div>':uiText('<div class="rp-k">Derslere katıldıkça başarı kazanırsın.</div>','<div class="rp-k">Mach im Unterricht mit und sammle Erfolge.</div>')}<div class="rp-k">${uiText('🏅 Rozetler:','🏅 Abzeichen:')} ${Math.floor((+s.g||0)/3)}${uiText(' quiz rozeti',' Quiz-Abzeichen')}${typeof lsBooks==='function'?' · '+lsBooks(HW.done).length+uiText(' kitap',' Bücher'):''}</div></div>
+   <div class="rp-c"><div class="rp-t">${uiText('👏 Övgüler','👏 Lob')}</div>${pos.length?'<div class="rp-chs">'+pos.map(([k,n])=>`<span class="rp-ch rp-pr">${esc(k)}${n>1?' <small>×'+n+'</small>':''}</span>`).join('')+'</div>':uiText('<div class="rp-k">Öğretmenin derste verdiği övgüler burada görünür.</div>','<div class="rp-k">Hier siehst du das Lob deiner Lehrkraft.</div>')}</div>
   </div>
   </div>`;
 }
@@ -471,7 +479,7 @@ function hwRepListHTML(a){
   return `<div class="srp-l">${a.map(g=>{
     const q=+g.q||0,ok=+g.ok||0,pc=q?Math.round(ok/q*100):0,w=Array.isArray(g.w)?g.w:[];
     return `<details class="srp"><summary><span class="srp-n">${esc(g.n||'Quiz')}</span><span class="srp-d">${dd(g.t)}</span><span class="srp-s${pc>=70?' ok':''}">${ok}/${q} · %${pc}</span></summary>
-    ${w.length?`<div class="srp-w"><div class="srp-wt">Yanlışların (${q-ok})</div>${w.map(x=>`<div class="srp-i"><b>${esc(rpWord(x[0])||rpWord(x[1])||'Soru')}</b>${x[1]?`<span>✅ ${esc(rpWord(x[1])||'(resim)')}</span>`:''}<span class="bad">${x[2]?'❌ '+esc(rpWord(x[2])||'(resim)'):'⏳ boş bıraktın'}</span></div>`).join('')}</div>`:`<div class="srp-w"><div class="srp-wt">Hepsi doğru 🎉</div></div>`}</details>`;
+    ${w.length?`<div class="srp-w"><div class="srp-wt">${uiText('Yanlışların (','Deine Fehler (')}${q-ok})</div>${w.map(x=>`<div class="srp-i"><b>${esc(rpWord(x[0])||rpWord(x[1])||uiText('Soru','Frage'))}</b>${x[1]?`<span>✅ ${esc(rpWord(x[1])||uiText('(resim)','(Bild)'))}</span>`:''}<span class="bad">${x[2]?'❌ '+esc(rpWord(x[2])||uiText('(resim)','(Bild)')):uiText('⏳ boş bıraktın','⏳ Nicht beantwortet')}</span></div>`).join('')}</div>`:`<div class="srp-w"><div class="srp-wt">${uiText('Hepsi doğru 🎉','Alles richtig 🎉')}</div></div>`}</details>`;
   }).join('')}</div>`;
 }
 // ---- Lesezeit kuralı: kitap ancak soruların ~%90'ı doğru yapılınca "okundu" sayılır (8 soruda 7, 12 soruda 11) ----
@@ -485,25 +493,25 @@ const lsBooks=done=>linksOf('lesen').filter(l=>lsPass((done||{})[l.id]));
 // Lesezeit kitaplığı: kapaklı kartlar, seviyeye göre sekmeler (Tüm Hikayeler · Başlangıç · A1), en sonda "Yakında" kartı.
 // Kitap bilgisi LINKS'te (08-kutuphane.js): lv ('start'|'a1'), q (soru sayısı), img (kapak, img/lesen/*.svg).
 const LS_LV={start:['⭐','Start'],a1:['⭐⭐','A1']};
-const LS_TABS=[['all','Tüm Hikayeler'],['start','Başlangıç (Start)'],['a1','Seviye A1']];
+const LS_TABS=[['all','Tüm hikâyeler','Alle Geschichten'],['start','Başlangıç','Einstieg'],['a1','A1 seviyesi','Niveau A1']];
 const lsLvOf=l=>l.lv||(/A1/.test(l.d||'')?'a1':'start');
 function lsCardHTML(l){
   const r=HW.done[l.id],pg=!lsPass(r)&&hwPOpen(HW.prog[l.id])?HW.prog[l.id]:null,ok=lsPass(r),lock=lsLock(r);
   const q=l.q||(r&&r.total)||(String(l.d||'').match(/(\d+)\s*Fragen/)||[])[1]||'',lv=LS_LV[lsLvOf(l)]||LS_LV.start;
-  const tag=ok?`<i class="lsb ok">✅ Gelesen ${r.best}/${r.total}</i>`:pg?`<i class="lsb go">⏳ Angefangen</i>`:r?`<i class="lsb rt">🔁 Beste ${r.best}/${r.total}</i>`:`<i class="lsb neu">✨ Neu</i>`;
-  const btn=ok?'📖 Noch einmal lesen':pg?`▶ Weiterlesen · Frage ${Math.min(pg.total,(+pg.best||0)+1)}/${pg.total}`:lock?`🔒 Fragen morgen wieder (heute ${r.last}/${r.total})`:r?`🔁 Noch einmal (Ziel ${lsNeed(r.total)}/${r.total})`:'📖 Oku / Start';
+  const tag=ok?`<i class="lsb ok">${uiText('✅ Okundu','✅ Gelesen')} ${r.best}/${r.total}</i>`:pg?`<i class="lsb go">${uiText('⏳ Başlandı','⏳ Angefangen')}</i>`:r?`<i class="lsb rt">${uiText('🔁 En iyi','🔁 Bestwert')} ${r.best}/${r.total}</i>`:`<i class="lsb neu">${uiText('✨ Yeni','✨ Neu')}</i>`;
+  const btn=ok?uiText('📖 Tekrar oku','📖 Noch einmal lesen'):pg?`${uiText('▶ Devam et · Soru','▶ Weiterlesen · Frage')} ${Math.min(pg.total,(+pg.best||0)+1)}/${pg.total}`:lock?`${uiText('🔒 Sorular yarın açılacak (bugün','🔒 Fragen morgen wieder (heute')} ${r.last}/${r.total})`:r?`${uiText('🔁 Tekrar dene (hedef','🔁 Noch einmal (Ziel')} ${lsNeed(r.total)}/${r.total})`:uiText('📖 Oku','📖 Lesen');
   return `<button class="lsc${ok?' ok':''}${lock?' lk':''}" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}">
   <span class="lsc-cv">${l.img?`<img src="${esc(l.img)}" alt="" loading="lazy">`:`<b>${l.e||'📖'}</b>`}</span>
-  <span class="lsc-bd"><span class="lsc-t">${esc(l.n)}</span><span class="lsc-bs">${tag}<i class="lsb lv">${lv[0]} ${lv[1]}</i>${q?`<i class="lsb fq">📘 ${q} Fragen</i>`:''}</span>
+  <span class="lsc-bd"><span class="lsc-t">${esc(l.n)}</span><span class="lsc-bs">${tag}<i class="lsb lv">${lv[0]} ${lv[1]==='Start'?uiText('Başlangıç','Einstieg'):lv[1]}</i>${q?`<i class="lsb fq">📘 ${q} ${uiText('soru','Fragen')}</i>`:''}</span>
   <span class="lsc-go">${esc(btn)}<em>›</em></span></span></button>`;
 }
 function lsListHTML(){
   const all=linksOf('lesen');
-  if(!all.length)return `<div class="fo-empty"><div class="fo-ei">📖</div><div class="fo-et">Bald gibt es Texte</div><div class="fo-es">Öğretmenin okuma metni ekleyince burada görünecek.</div></div>`;
+  if(!all.length)return `<div class="fo-empty"><div class="fo-ei">📖</div><div class="fo-et">${uiText('Metinler yakında burada','Bald gibt es Texte')}</div><div class="fo-es">${uiText('Öğretmenin okuma metni ekleyince burada görünecek.','Neue Lesetexte deiner Lehrkraft erscheinen hier.')}</div></div>`;
   const f=LS_TABS.some(t=>t[0]===STU.lsf)?STU.lsf:'all',ls=f==='all'?all:all.filter(l=>lsLvOf(l)===f);
-  return `<div class="lst">${LS_TABS.map(t=>`<button class="${f===t[0]?'on':''}" data-a="lsf" data-f="${t[0]}">${t[1]}</button>`).join('')}</div>
-  <div class="lsg">${ls.map(lsCardHTML).join('')}<div class="lsc soon"><span class="lsc-sb">📚<i>🔒</i></span><b>Yakında Yeni Hikayeler!</b><small>Çok yakında yeni metinler eklenecek</small></div></div>
-  <div class="ls-rule">📏 Bir metin, soruların yaklaşık %90'ını doğru yapınca <b>okundu</b> sayılır. Geçemezsen sorular ertesi gün tekrar açılır.</div>`;
+  return `<div class="lst">${LS_TABS.map(t=>`<button class="${f===t[0]?'on':''}" data-a="lsf" data-f="${t[0]}">${uiText(t[1],t[2])}</button>`).join('')}</div>
+  <div class="lsg">${ls.map(lsCardHTML).join('')}<div class="lsc soon"><span class="lsc-sb">📚<i>🔒</i></span><b>${uiText('Yakında Yeni Hikayeler!','Bald neue Geschichten!')}</b><small>${uiText('Çok yakında yeni metinler eklenecek','Neue Texte folgen in Kürze.')}</small></div></div>
+  <div class="ls-rule">📏 ${uiText('Bir metin, soruların yaklaşık %90\'ını doğru yapınca <b>okundu</b> sayılır. Geçemezsen sorular ertesi gün tekrar açılır.','Ein Text gilt als gelesen, wenn du etwa 90 % der Fragen richtig beantwortest. Sonst kannst du es morgen erneut versuchen.')}</div>`;
 }
 // Öğrenci sayfası sekmeli: ilk açılışta ödevler; menü hep aynı yerde (telefonda altta, geniş ekranda solda).
 const STU={tab:(()=>{try{return sessionStorage.getItem('stu.tab')||'home'}catch(e){return 'home'}})()};
@@ -512,34 +520,36 @@ function stuTab(t){if(t!=='learn'&&!STU_T.some(x=>x[0]===t))t='home';STU.tab=t;t
 const stuOpenN=()=>{try{return hwMine().filter(l=>!HW.done[l.id]).length}catch(e){return 0}};
 function stuNavHTML(){
   const n=stuOpenN();
-  return `<nav class="stu-nav">${STU_T.map(t=>`<button class="${STU.tab===t[0]?'on':''}" data-a="stab" data-t="${t[0]}"><i>${t[1]}</i><span>${t[2]}</span>${t[0]==='hw'&&n?`<b>${n}</b>`:''}</button>`).join('')}</nav>`;
+  return `<nav class="stu-nav">${STU_T.map(t=>`<button class="${STU.tab===t[0]?'on':''}" data-a="stab" data-t="${t[0]}"><i>${t[1]}</i><span>${uiText(({home:'Ana sayfa',hw:'Ödevler',ls:'Okuma',rep:'Sonuçlar',me:'Profil'})[t[0]],t[2])}</span>${t[0]==='hw'&&n?`<b>${n}</b>`:''}</button>`).join('')}</nav>`;
 }
 // üstte küçük şerit: karakter + rozet/yıldız/seri sayıları (motivasyon) · ayrıntı "Mehr" ile
 function stuMiniHTML(){
   let A=null;try{const games=HW.rep||[],s=HW.rs&&typeof HW.rs==='object'&&HW.rs.g!=null?HW.rs:hwRepSum(games);A=abzCalc({q:s.g,books:lsBooks(HW.done),games,s});HW.unl=A.unl}catch(e){}
   const av=avFix(HW.av||P.av,(A&&A.unl)||new Set()),sv=SER.loaded?serNow().cur:0;
-  return `<button class="stu-mini" data-a="stab" data-t="me"><span class="stu-mav">${avSVG(av)}</span><span class="stu-mt"><b>Hallo ${esc(HW.name)}! 👋</b><span class="stu-mc"><i>🏅 ${A?A.n:0}</i><i>🌟 ${A?A.st3:0}</i>${sv?`<i>🔥 ${sv}</i>`:''}</span></span><span class="stu-mm">Mehr ›</span></button>`;
+  return `<button class="stu-mini" data-a="stab" data-t="me"><span class="stu-mav">${avSVG(av)}</span><span class="stu-mt"><b>${uiText('Merhaba ','Hallo ')}${esc(HW.name)}! 👋</b><span class="stu-mc"><i>🏅 ${A?A.n:0}</i><i>🌟 ${A?A.st3:0}</i>${sv?`<i>🔥 ${sv}</i>`:''}</span></span><span class="stu-mm">${uiText("Daha fazla","Mehr")} ›</span></button>`;
 }
 function stuLsTeaser(){
   let L=[];try{L=linksOf('lesen')}catch(e){}
   const read=(()=>{try{return lsBooks(HW.done).length}catch(e){return 0}})();
-  return `<button class="stu-tz" data-a="stab" data-t="ls"><span>📖</span><b>Lesezeit</b><small>${read}/${L.length} gelesen · Weiterlesen ›</small></button>`;
+  return `<button class="stu-tz" data-a="stab" data-t="ls"><span>📖</span><b>${uiText("Okuma","Lesezeit")}</b><small>${read}/${L.length} ${uiText("okundu · Devam et","gelesen · Weiterlesen")} ›</small></button>`;
 }
 function stuTabHTML(){
   switch(STU.tab){
-    case'hw':return `<div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}`;
-    case'ls':return `<div class="stu-h">📖 Lesezeit</div>${lsListHTML()}`;
-    case'rep':return `<div class="stu-top">${serHTML()}${mwHTML()}</div><div class="stu-h">📊 Deine Quiz‑Ergebnisse</div>${hwRepHTML()}`;
+    case'hw':return `<div class="stu-h">${uiText('📚 Ödevler','📚 Aufgaben')}</div>${hwListHTML()}`;
+    case'ls':return `<div class="stu-h">${uiText('📖 Okuma','📖 Lesezeit')}</div>${lsListHTML()}`;
+    case'rep':return `<div class="stu-top">${serHTML()}${mwHTML()}</div><div class="stu-h">${uiText('📊 Quiz sonuçların','📊 Deine Quiz-Ergebnisse')}</div>${hwRepHTML()}`;
     case'me':return `${hwHelloHTML()}${abzHTML()}${starHTML()}`;
   }
-  return `${stuMiniHTML()}<div class="stu-h">📚 Hausaufgaben</div>${hwListHTML()}${stuLsTeaser()}`;
+  return `${stuMiniHTML()}<div class="stu-h">${uiText('📚 Ödevler','📚 Aufgaben')}</div>${hwListHTML()}${stuLsTeaser()}`;
 }
-const hwBodyHTML=()=>!HW.tok?hwLoginHTML():AVH.on?`<div class="stu-h">🎨 Mein Avatar</div>${avEditHTML()}`:`<div class="stu-body">${stuTabHTML()}</div>${stuNavHTML()}`;
+const hwBodyHTML=()=>!HW.tok?hwLoginHTML():AVH.on?`<div class="stu-h">${uiText('🎨 Avatarım','🎨 Mein Avatar')}</div>${avEditHTML()}`:`<div class="stu-body">${stuTabHTML()}</div>${stuNavHTML()}`;
 // ===== Abzeichen (rozetler), başarımlar ve karakter ödülleri =====
 // Rozetler kayıtlardan hesaplanır, ayrıca saklanmaz: derste katılınan canlı quiz sayısı (öğretmenin yayınladığı rapor: who.s.g)
 // ve okunan kitaplar (Lesezeit, %90 kuralı). Her 3 quiz → 1 rozet (Bronze, Silber, Gold, Platin, Diamant, Legende…),
 // her kitap → küçük rozet, her 5 kitap → büyük "Leseratte" rozeti. Büyük rozetler karakter için yeni eşya açar (AV_REW).
 // Karakter cihaza değil öğrenciye bağlıdır: hw/res/avatar/<sınıf>/<no>/<token> (wrong = karakter kodu; mevcut kurallara uyar).
+const uiRewardTR={'Erstes Buch':'İlk kitap',Bronze:'Bronz',Silber:'Gümüş',Gold:'Altın',Platin:'Platin',Diamant:'Elmas',Legende:'Efsane',Sternenhimmel:'Yıldızlı gökyüzü',Heldenmaske:'Kahraman maskesi',Doktorhut:'Mezuniyet kepi',Wikingerhelm:'Viking miğferi',Zauberhut:'Sihirbaz şapkası',Astronautenhelm:'Astronot kaskı',Regenbogen:'Gökkuşağı',Galaxie:'Galaksi',Lorbeerkranz:'Defne tacı',Sternschnuppe:'Kayan yıldız',Sternenreif:'Yıldızlı taç',Sternenregen:'Yıldız yağmuru',Goldmedaille:'Altın madalya','Superstar-Brille':'Yıldız gözlüğü'};
+function uiReward(v){return uiText(uiRewardTR[v]||v.replace('Bücher','kitap').replace('Buch','kitap').replace('⭐⭐⭐-Stunden','üç yıldızlı ders'),v)}
 const ABZ_T=[{n:'Bronze',c:'#d08a4a'},{n:'Silber',c:'#cbd5e1'},{n:'Gold',c:'#fbbf24'},{n:'Platin',c:'#67e8f9'},{n:'Diamant',c:'#c084fc'},{n:'Legende',c:'#f472b6'}];
 const abzT=i=>ABZ_T[Math.min(Math.max(0,i),ABZ_T.length-1)];
 const AV_REW={
@@ -571,21 +581,21 @@ const ABZ_B1='bg:10';                                      // ilk kitap
 function abzCalc(x){
   const q=Math.max(0,Math.floor(+x.q||0)),bk=x.books||[],nb=bk.length,L=[],unl=new Set();
   for(let i=0;(i+1)*3<=q;i++){const t=abzT(i),r=ABZ_QR[i];L.push({g:'q',e:'⭐',n:((i+1)*3)+' Quiz',t:t.n,c:t.c,r});if(r)unl.add(r)}
-  for(let i=0;(i+1)*5<=nb;i++){const t=abzT(i),r=ABZ_BR[i];L.push({g:'l',e:'📚',n:((i+1)*5)+' Bücher',t:'Leseratte '+t.n,c:t.c,r});if(r)unl.add(r)}
-  bk.forEach(l=>L.push({g:'b',e:l.e||'📗',n:l.n,t:'Buch gelesen',c:'#4ade80',sm:1}));
+  for(let i=0;(i+1)*5<=nb;i++){const t=abzT(i),r=ABZ_BR[i];L.push({g:'l',e:'📚',n:((i+1)*5)+uiText(' kitap',' Bücher'),t:uiText('Kitap kurdu ','Leseratte ')+uiReward(t.n),c:t.c,r});if(r)unl.add(r)}
+  bk.forEach(l=>L.push({g:'b',e:l.e||'📗',n:l.n,t:uiText('Kitap okundu','Buch gelesen'),c:'#4ade80',sm:1}));
   if(nb>=1)unl.add(ABZ_B1);
   const st3=Math.max(0,Math.floor(+((x.s&&x.s.st3)||0)));STAR_R.forEach(([n,r])=>{if(st3>=n)unl.add(r)});
   const iq=Math.floor(q/3),ib=Math.floor(nb/5);
   const next=[{e:'⭐',u:'Quiz',have:q,need:(iq+1)*3,base:iq*3,t:abzT(iq),r:ABZ_QR[iq]||''},
-    nb<1?{e:'📗',u:'Buch',have:0,need:1,base:0,t:{n:'Erstes Buch',c:'#4ade80'},r:ABZ_B1}:{e:'📚',u:'Bücher',have:nb,need:(ib+1)*5,base:ib*5,t:{n:'Leseratte '+abzT(ib).n,c:abzT(ib).c},r:ABZ_BR[ib]||''}];
+    nb<1?{e:'📗',u:'Buch',have:0,need:1,base:0,t:{n:'Erstes Buch',c:'#4ade80'},r:ABZ_B1}:{e:'📚',u:'Bücher',have:nb,need:(ib+1)*5,base:ib*5,t:{n:uiText('Kitap kurdu ','Leseratte ')+uiReward(abzT(ib).n),c:abzT(ib).c},r:ABZ_BR[ib]||''}];
   const ach=x.games?rpBadges(x.games,x.s||hwRepSum(x.games),x.hw||{total:0,done:0}):[];
   return{L,unl,next,ach,q,nb,st3,n:L.length+ach.length};
 }
-const abzMd=b=>`<span class="abz-md${b.sm?' sm':''}" style="--c:${b.c}" title="${esc(b.t+' · '+b.n)}"><i>${b.e}</i><b>${esc(b.n)}</b><small>${esc(b.t)}</small></span>`;
+const abzMd=b=>`<span class="abz-md${b.sm?' sm':''}" style="--c:${b.c}" title="${esc(uiReward(b.t)+' · '+b.n)}"><i>${b.e}</i><b>${esc(b.n)}</b><small>${esc(uiReward(b.t))}</small></span>`;
 function abzNextHTML(A){
   return A.next.map(x=>{
     const f=Math.max(0,Math.min(1,(x.have-x.base)/Math.max(1,x.need-x.base))),rw=AV_REW[x.r];
-    return `<div class="abz-nx"><div class="abz-nl"><span>${x.e} Noch <b>${x.need-x.have}</b> ${esc(x.need-x.have===1&&x.u==='Bücher'?'Buch':x.u)} → <b style="color:${x.t.c}">${esc(x.t.n)}</b></span>${rw?`<em>🎁 ${rw.e} ${esc(rw.n)}</em>`:''}</div><span class="abz-bar"><i style="width:${Math.round(f*100)}%;background:${x.t.c}"></i></span></div>`;
+    return `<div class="abz-nx"><div class="abz-nl"><span>${x.e} ${uiText('Kalan','Noch')} <b>${x.need-x.have}</b> ${uiText(x.u!=='Quiz'?'kitap':'quiz',x.need-x.have===1&&x.u==='Bücher'?'Buch':x.u)} → <b style="color:${x.t.c}">${esc(uiReward(x.t.n))}</b></span>${rw?`<em>🎁 ${rw.e} ${esc(uiReward(rw.n))}</em>`:''}</div><span class="abz-bar"><i style="width:${Math.round(f*100)}%;background:${x.t.c}"></i></span></div>`;
   }).join('');
 }
 // öğrencinin ana sayfasındaki kart: karakter + rozet rafı + sıradaki hedefler
@@ -595,10 +605,10 @@ function abzHTML(){
   const A=abzCalc({q:s.g,books:lsBooks(HW.done),games,s,hw});HW.unl=A.unl;
   const av=avFix(HW.av||P.av,A.unl),big=A.L.filter(b=>!b.sm),sm=A.L.filter(b=>b.sm);
   return `<div class="sx abz"><div class="abz-l"><div class="avbig">${avSVG(av)}</div><button class="btn y abz-ed" data-a="savopen">🎨 Avatar</button></div>
-  <div class="abz-r"><div class="sx-h">🏅 Meine Abzeichen <span class="abz-n">${A.n}</span></div>
-  ${A.n?`<div class="abz-sh">${big.map(abzMd).join('')}${sm.map(abzMd).join('')}${A.ach.map(a=>`<span class="abz-md sm ach" style="--c:#a78bfa" title="${esc(a[1])}"><i>${a[0]}</i><b>${esc(a[1])}</b></span>`).join('')}</div>`:`<div class="mw-e"><b>Noch keine Abzeichen.</b> Derste quizlere katıl, Lesezeit'ta metin oku: rozetlerin burada birikecek! 🏅</div>`}
+  <div class="abz-r"><div class="sx-h">${uiText('🏅 Rozetlerim','🏅 Meine Abzeichen')} <span class="abz-n">${A.n}</span></div>
+  ${A.n?`<div class="abz-sh">${big.map(abzMd).join('')}${sm.map(abzMd).join('')}${A.ach.map(a=>`<span class="abz-md sm ach" style="--c:#a78bfa" title="${esc(a[1])}"><i>${a[0]}</i><b>${esc(a[1])}</b></span>`).join('')}</div>`:`<div class="mw-e"><b>${uiText('Henüz rozetin yok.','Noch keine Abzeichen.')}</b> ${uiText('Quizlere katıl, okuma bölümündeki metinleri oku ve rozet kazan!','Mach bei Quizzen mit und lies Texte, um Abzeichen zu sammeln!')} 🏅</div>`}
   <div class="abz-nxs">${abzNextHTML(A)}</div>
-  <div class="abz-k">Her 3 quiz = 1 rozet · her okunan kitap = küçük rozet · her 5 kitap = büyük rozet · büyük rozetler karakterine 🎁 yeni eşya açar.</div></div></div>`;
+  <div class="abz-k">${uiText('Her 3 quiz = 1 rozet · her okunan kitap = küçük rozet · her 5 kitap = büyük rozet · büyük rozetler karakterine 🎁 yeni eşya açar.','Für je 3 Quizrunden erhältst du ein Abzeichen. Jedes Buch bringt ein kleines, je 5 Bücher ein großes Abzeichen und neue Gegenstände für deinen Avatar.')}</div></div></div>`;
 }
 // ders yıldızları kartı (öğrenme rozetlerinden ayrı)
 function starHTML(){
@@ -607,11 +617,11 @@ function starHTML(){
   let ser=0;for(const g of games){if(g.st===3)ser++;else break}
   const nx=STAR_R.find(x=>x[0]>st3),base=(STAR_R.filter(x=>x[0]<=st3).pop()||[0])[0],rw=nx&&AV_REW[nx[1]];
   const dt=t=>{try{return new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}catch(e){return ''}};
-  return `<div class="sx sst"><div class="sx-h">🌟 Meine Sterne <small style="font-weight:700;opacity:.75;font-size:.9rem">· Ders yıldızları</small></div>
-  <div class="sst-k"><div><b>${st3}</b><small>⭐⭐⭐-Stunden</small></div><div><b>🔥 ${ser}</b><small>Serie</small></div></div>
-  ${games.length?`<div class="sst-l">${games.slice(0,10).map(g=>`<span title="${esc(g.n||'')}">${starsH(g.st)}<small>${dt(g.t)}</small></span>`).join('')}</div>`:`<div class="mw-e">Ab jetzt zählt jede Stunde! ✨ Her ders 3 yıldızla başlar.</div>`}
-  ${nx?`<div class="abz-nx"><div class="abz-nl"><span>🌟 Noch <b>${nx[0]-st3}</b> ⭐⭐⭐-Stunden</span>${rw?`<em>🎁 ${rw.e} ${esc(rw.n)}</em>`:''}</div><span class="abz-bar"><i style="width:${Math.round((st3-base)/Math.max(1,nx[0]-base)*100)}%;background:#fde047"></i></span></div>`:''}
-  <div class="abz-k">Her ders 3 yıldızla başlar. ⚠️ not alırsan bir yıldız söner, 👍 alırsan geri yanar. Her ⭐⭐⭐ ders sayılır ve karakterine 🎁 yeni eşyalar açar.</div></div>`;
+  return `<div class="sx sst"><div class="sx-h">${uiText('🌟 Ders yıldızlarım','🌟 Meine Sterne')}</div>
+  <div class="sst-k"><div><b>${st3}</b><small>${uiText('Üç yıldızlı dersler','Drei-Sterne-Stunden')}</small></div><div><b>🔥 ${ser}</b><small${uiText('>Seri</small>','>Serie</small>')}</div></div>
+  ${games.length?`<div class="sst-l">${games.slice(0,10).map(g=>`<span title="${esc(g.n||'')}">${starsH(g.st)}<small>${dt(g.t)}</small></span>`).join('')}</div>`:`<div class="mw-e">${uiText('Her ders 3 yıldızla başlar. ✨','Du startest jede Stunde mit 3 Sternen. ✨')}</div>`}
+  ${nx?`<div class="abz-nx"><div class="abz-nl"><span>🌟 ${uiText('Kalan','Noch')} <b>${nx[0]-st3}</b> ${uiText('üç yıldızlı ders','Drei-Sterne-Stunden')}</span>${rw?`<em>🎁 ${rw.e} ${esc(uiReward(rw.n))}</em>`:''}</div><span class="abz-bar"><i style="width:${Math.round((st3-base)/Math.max(1,nx[0]-base)*100)}%;background:#fde047"></i></span></div>`:''}
+  <div class="abz-k">${uiText('Her ders 3 yıldızla başlar. ⚠️ not alırsan bir yıldız söner, 👍 alırsan geri yanar. Her ⭐⭐⭐ ders sayılır ve karakterine 🎁 yeni eşyalar açar.','Du startest mit 3 Sternen. Bei ⚠️ verlierst du einen Stern, bei 👍 bekommst du ihn zurück. Stunden mit ⭐⭐⭐ schalten neue Gegenstände frei.')}</div></div>`;
 }
 // kayıtlı karakteri yükle (giriş yapınca)
 async function abzAvLoad(){
@@ -632,7 +642,7 @@ function abzCel(em,title,sub,rews){
     let o=document.getElementById('abzc');if(o)o.remove();
     o=document.createElement('div');o.id='abzc';o.className='serc abzc';
     const rw=(rews||[]).map(k=>AV_REW[k]).filter(Boolean);
-    o.innerHTML=`<div class="serc-b"><div class="abzc-m">${em}</div><div class="serc-t">${title}</div><div class="serc-s">${sub}</div>${rw.length?`<div class="abzc-r">🎁 Neu für deinen Avatar: ${rw.map(w=>`<b>${w.e} ${esc(w.n)}</b>`).join(' ')}</div>`:''}<button class="mwo-nx" data-a="abzcx">Weiter ▶</button></div>`;
+    o.innerHTML=`<div class="serc-b"><div class="abzc-m">${em}</div><div class="serc-t">${title}</div><div class="serc-s">${sub}</div>${rw.length?`<div class="abzc-r">${uiText('🎁 Avatarın için yeni eşya:','🎁 Neu für deinen Avatar:')} ${rw.map(w=>`<b>${w.e} ${esc(uiReward(w.n))}</b>`).join(' ')}</div>`:''}<button class="mwo-nx" data-a="abzcx">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
     o.addEventListener('click',e=>{if(e.target===o)o.remove()});
     document.body.appendChild(o);confetti(30);try{beep(SND.win)}catch(e){}
     if(hwVisible())render();
@@ -642,8 +652,8 @@ function abzCel(em,title,sub,rews){
 function abzBookCel(id,nb){
   const l=LINKS.find(x=>x.id===id)||{},r=[];
   if(nb===1)r.push(ABZ_B1);
-  if(nb%5===0){const i=nb/5-1,T=abzT(i);if(ABZ_BR[i])r.push(ABZ_BR[i]);abzCel('📚',`Leseratte ${T.n}!`,`${nb} Bücher gelesen! Neues großes Abzeichen 🏅<br><small>${esc(l.n||'')}</small>`,r);return}
-  abzCel(l.e||'📗','Buch gelesen! 🏅',`<b>${esc(l.n||'')}</b> · neues Abzeichen`+(nb===1?'<br><small>İlk kitabın! Tebrikler 🎉</small>':''),r);
+  if(nb%5===0){const i=nb/5-1,T=abzT(i);if(ABZ_BR[i])r.push(ABZ_BR[i]);abzCel('📚',`${uiText('Kitap kurdu','Leseratte')} ${uiReward(T.n)}!`,`${nb} ${uiText('kitap okudun! Yeni büyük rozet','Bücher gelesen! Neues großes Abzeichen')} 🏅<br><small>${esc(l.n||'')}</small>`,r);return}
+  abzCel(l.e||'📗',uiText('Kitap okudun! 🏅','Buch gelesen! 🏅'),`<b>${esc(l.n||'')}</b> ${uiText('· yeni rozet','· neues Abzeichen')}`+(nb===1?uiText('<br><small>İlk kitabın! Tebrikler 🎉</small>','<br><small>Dein erstes Buch! Glückwunsch 🎉</small>'):''),r);
 }
 // ---- canlı quizde telefon: şifreyle giren öğrencinin rozetleri ve kayıtlı karakteri ----
 async function pAbzLoad(){
@@ -683,7 +693,7 @@ function pAbzHTML(){
   const z=P.abz;if(!z)return '';
   const n=z.new,rw=n&&AV_REW[n.r];
   const sn=z.snew&&AV_REW[z.snew];
-  return `${sn?`<div class="pabz-n" style="--c:#fde047"><b>🌟 ${STAR_R.find(x=>x[1]===z.snew)[0]} ⭐⭐⭐-Stunden!</b><small>🎁 Neu: ${sn.e} ${esc(sn.n)} · 🎨 Karakterinde dene!</small></div>`:''}${n?`<div class="pabz-n" style="--c:${n.c}"><b>🏅 Neues Abzeichen!</b><span>${esc(n.t)}</span>${rw?`<small>🎁 Neu: ${rw.e} ${esc(rw.n)} · 🎨 Karakterinde dene!</small>`:''}</div>`:''}<div class="pabz"><span>🏅 ${z.n||0} Abzeichen</span><span>⭐ Noch ${3-(z.q%3)} Quiz bis zum nächsten</span></div>`;
+  return `${sn?`<div class="pabz-n" style="--c:#fde047"><b>🌟 ${STAR_R.find(x=>x[1]===z.snew)[0]} ⭐⭐⭐-Stunden!</b><small>🎁 Neu: ${sn.e} ${esc(sn.n)} · 🎨 Karakterinde dene!</small></div>`:''}${n?`<div class="pabz-n" style="--c:${n.c}"><b>🏅 Neues Abzeichen!</b><span>${esc(n.t)}</span>${rw?`<small>🎁 Neu: ${rw.e} ${esc(uiReward(rw.n))} · 🎨 Karakterinde dene!</small>`:''}</div>`:''}<div class="pabz"><span>🏅 ${z.n||0} Abzeichen</span><span>⭐ Noch ${3-(z.q%3)} Quiz bis zum nächsten</span></div>`;
 }
 // öğretmen cihazında "Ev ödevi" klasörü: sınıf seç → o sınıfa verilen ödevler ve kimin yaptığı.
 // "Öğrenci gibi dene" ile öğrencinin gördüğü ekran (giriş + ödevler) açılır.
@@ -776,20 +786,20 @@ function hwHTML(){
 let lernClassic=false;
 try{lernClassic=localStorage.getItem('hq.lern.classic')==='1'}catch(e){}
 const lernCards=[
- ['learn','📚','Öğren','Lernen','Her gün yeni kelimeler öğren ve tekrar et.','Neue Wörter lernen und wiederholen.','Öğrenmeye Başla','Jetzt lernen'],
- ['hw','📋','Aufgaben','Aufgaben','Öğretmeninin verdiği ödevleri tamamla.','Die Aufgaben deiner Lehrkraft erledigen.','Ödevlere Git','Zu den Aufgaben'],
- ['ls','📖','Lesezeit','Lesezeit','Almanca metinler oku, anlama becerini geliştir.','Deutsch lesen und Texte verstehen.','Okumaya Başla','Jetzt lesen'],
- ['rep','📊','Ergebnisse','Ergebnisse','İlerlemeni takip et, başarılarını gör.','Deine Fortschritte und Erfolge sehen.','Sonuçları Gör','Zum Fortschritt']
+ ['learn','📚','Öğren','Lernen','Yeni kelimeler öğren ve tekrar et.','Neue Wörter lernen und wiederholen.','Öğrenmeye Başla','Jetzt lernen'],
+ ['hw','📋','Ödevler','Aufgaben','Verilen ödevleri tamamla.','Erledige deine Aufgaben.','Ödevlere Git','Zu den Aufgaben'],
+ ['ls','📖','Okuma','Lesezeit','Metinleri oku ve anlamını keşfet.','Deutsch lesen und Texte verstehen.','Okumaya Başla','Jetzt lesen'],
+ ['rep','📊','Sonuçlar','Ergebnisse','İlerlemeni ve başarılarını gör.','Deine Fortschritte und Erfolge sehen.','Sonuçları Gör','Zum Fortschritt']
 ];
-const lernPair=(a,b)=>`<span class="ln-wide">${a}</span><span class="ln-small">${b}</span>`;
+
 function lernMenu(){
- const menu=[['home','🏠','Start','Start'],...lernCards,['me','👤','Ich','Ich']],open=stuOpenN();
- return `<nav class="ln-nav" aria-label="Öğrenci menüsü"><div class="ln-brand">${logoImg('lg')}Deutsch mit<br>Herr Hercan</div>${menu.map(([tab,icon,tr,de])=>`<button data-a="stab" data-t="${tab}" ${STU.tab===tab?'aria-current="page"':''}><i aria-hidden="true"><span class="ln-wide">${icon}</span><span class="ln-small">${dshIc(({home:'house',learn:'layers',hw:'file',ls:'cap',rep:'chart',me:'person'})[tab])}</span></i>${lernPair(tr,de)}${tab==='hw'&&open?`<b>${open}</b>`:''}</button>`).join('')}</nav>`;
+ const menu=[['home','🏠','Ana sayfa','Start'],...lernCards,['me','👤','Profil','Ich']],open=stuOpenN();
+ return `<nav class="ln-nav" aria-label="${uiText('Öğrenci menüsü','Schülermenü')}"><div class="ln-brand">${logoImg('lg')}Deutsch mit<br>Herr Hercan</div>${menu.map(([tab,icon,tr,de])=>`<button data-a="stab" data-t="${tab}" ${STU.tab===tab?'aria-current="page"':''}><i aria-hidden="true"><span class="ln-wide">${icon}</span><span class="ln-small">${dshIc(({home:'house',learn:'layers',hw:'file',ls:'cap',rep:'chart',me:'person'})[tab])}</span></i>${uiText(tr,de)}${tab==='hw'&&open?`<b>${open}</b>`:''}</button>`).join('')}</nav>`;
 }
 function lernWords(){
  const words=ITEMS.filter(i=>i.de&&i.tr&&Array.isArray(i.ex)&&i.ex.length>1);
  const list=Array.from({length:Math.min(5,words.length)},(_,i)=>words[(dayIdx()*5+i)%words.length]);
- return `<section class="ln-words"><h2>📚 Wörter des Tages</h2><p>Önce anlamını tahmin et. Sonra kelimeye dokun.</p>${list.map(w=>`<details><summary>${esc(w.em||'')} ${esc(w.de)}</summary><strong>${esc(w.tr)}</strong><div>${esc(w.ex[0])}</div><small>${esc(w.ex[1])}</small></details>`).join('')}</section>${mwHTML()}`;
+ return `<section class="ln-words"><h2>📚 ${uiText('Günün kelimeleri','Wörter des Tages')}</h2><p>${uiText('Önce anlamını tahmin et. Sonra kelimeye dokun.','Rate zuerst die Bedeutung. Tippe dann auf das Wort.')}</p>${list.map(w=>`<details><summary>${esc(w.em||'')} ${esc(w.de)}</summary><strong>${esc(w.tr)}</strong><div>${esc(w.ex[0])}</div><small>${esc(w.ex[1])}</small></details>`).join('')}</section>${mwHTML()}`;
 }
 function lernStart(){
  const games=HW.rep||[],s=HW.rs&&HW.rs.g!=null?HW.rs:hwRepSum(games),mine=hwMine();
@@ -797,35 +807,36 @@ function lernStart(){
  HW.unl=badges.unl;
  const avatar=avFix(HW.av||P.av,badges.unl),ready=SER.loaded&&!SER.err;
  const days=ready?SER.total:0,streak=ready?serNow().cur:'–';
- const stage=days>=60?'Der Baum':days>=14?'Der Setzling':days>=3?'Der Keimling':'Der Samen';
+ const stage=days>=60?uiText('Ağaç','Der Baum'):days>=14?uiText('Fidan','Der Setzling'):days>=3?uiText('Filiz','Der Keimling'):uiText('Tohum','Der Samen');
  const today=dayIdx(),done=[...mine,...linksOf('lesen')].filter(l=>{
    const r=HW.done[l.id];return r&&r.ts&&dayIdx(r.ts)===today&&(l.folder!=='lesen'||lsPass(r));
  }).length;
  const goal=Math.min(3,done);
  return `<section class="ln-scene">
    <button class="ln-user" data-a="stab" data-t="me"><span class="ln-av">${avSVG(avatar)}</span>
-   <span class="ln-name"><strong>Hallo ${esc(HW.name)}! 👋</strong><span>🏆 ${badges.n}　⭐ ${badges.st3}　🔥 ${streak}</span></span>
-   <b>${lernPair('Profilim','Profil')} ›</b></button>
-   <span class="ln-sr">${lernPair('Was möchtest du heute machen?','Bereit, Deutsch zu lernen?')}</span></section>
-   <section class="ln-cards">${lernCards.map(([tab,icon,tr,de,desc,info,action,cta])=>`<button class="ln-card ln-${tab}" data-a="stab" data-t="${tab}"><i aria-hidden="true"></i><strong>${lernPair(tr,de)}</strong><span>${lernPair(desc,info)}</span><b>${lernPair(action,cta)} ›</b></button>`).join('')}</section>
+   <span class="ln-name"><strong>${uiText('Merhaba ','Hallo ')}${esc(HW.name)}! 👋</strong><span>🏆 ${badges.n}　⭐ ${badges.st3}　🔥 ${streak}</span></span>
+   <b>${uiText('Profilim','Profil')} ›</b></button>
+   <span class="ln-speech">${uiText('Bugün ne yapmak istersin?','Was möchtest du heute machen?')}</span></section>
+   <section class="ln-cards">${lernCards.map(([tab,icon,tr,de,desc,info,action,cta])=>`<button class="ln-card ln-${tab}" data-a="stab" data-t="${tab}"><i aria-hidden="true"></i><strong>${uiText(tr,de)}</strong><span>${uiText(desc,info)}</span><b>${uiText(action,cta)} ›</b></button>`).join('')}</section>
    <section class="ln-progress">
-   <div class="ln-tree" style="--growth:${days>=60?1:days>=14 ? 0.92 : days>=3 ? 0.8 : 0.66}"><strong>🌱 Mein Lernbaum</strong><span>Lerne jeden Tag und lass dein Wissen wachsen!</span><div><b>Aktuelle Stufe</b><strong>${ready?stage:'…'}</strong><b>📅 ${ready?mwPl(days,'Tag','Tage'):'–'}</b><span>Dein Baum wächst mit jedem Lerntag.</span></div></div>
-   <button class="ln-goal" data-a="stab" data-t="${stuOpenN()?'hw':'ls'}"><i>🎯</i><span><strong>${lernPair('Günlük Hedefin','Tagesziel')}</strong>${lernPair(goal===3?'Hedefine ulaştın!':'Bugün 3 ödev veya okuma tamamla.',goal===3?'Ziel erreicht!':'Heute 3 Aufgaben oder Texte abschließen.')}<span class="ln-track"><span><i style="width:${goal*100/3}%"></i></span>${goal} / 3</span></span></button>
-   <button class="ln-streak" data-a="stab" data-t="rep">🔥 <span>Seri<b>${streak} gün</b></span></button></section>`;
+   <div class="ln-tree" style="--growth:${days>=60?1:days>=14 ? 0.92 : days>=3 ? 0.8 : 0.66}"><strong>🌱 ${uiText('Öğrenme ağacım','Mein Lernbaum')}</strong><span>${uiText('Her gün öğren, bilgini büyüt!','Lerne jeden Tag und lass dein Wissen wachsen!')}</span><div><b>${uiText('Şu anki seviyen','Aktuelle Stufe')}</b><strong>${ready?stage:'…'}</strong><b>📅 ${ready?uiDays(days):'–'}</b><span>${uiText('Çalıştığın her gün ağacın büyür.','Dein Baum wächst mit jedem Lerntag.')}</span></div></div>
+   <button class="ln-goal" data-a="stab" data-t="${stuOpenN()?'hw':'ls'}"><i>🎯</i><span><strong>${uiText('Günlük Hedefin','Tagesziel')}</strong>${uiText(goal===3?'Hedefine ulaştın!':'Bugün 3 ödev veya okuma tamamla.',goal===3?'Ziel erreicht!':'Heute 3 Aufgaben oder Texte abschließen.')}<span class="ln-track"><span><i style="width:${goal*100/3}%"></i></span>${goal} / 3</span></span></button>
+   <button class="ln-streak" data-a="stab" data-t="rep">🔥 <span>${uiText('Seri','Serie')}<b>${uiDays(streak)}</b></span></button></section>`;
 }
 function lernPage(){
  const count=stuOpenN(),stars=(HW.rep||[]).reduce((v,g)=>v+Math.max(0,Math.min(3,Number(g.st)||0)),0);
  return `<div class="lern">${lernMenu()}<div class="ln-wrap">
- <header class="ln-head"><div>${logoImg('lg')}<b>Deutsch mit <span>Herr Hercan</span></b><small>🇩🇪 DE</small></div>
- <button data-a="stab" data-t="hw" aria-label="${count} açık ödev">${dshIc('bell')}${count?`<i>${count}</i>`:''}</button>
- <button data-a="stab" data-t="me" title="Kayıtlı derslerdeki yıldızlar">⭐ ${stars}</button></header>
+ <header class="ln-head"><div>${logoImg('lg')}<b>Deutsch mit <span>Herr Hercan</span></b></div>${uiLanguages()}
+ <button data-a="stab" data-t="hw" aria-label="${count} ${uiText('açık ödev',count===1?'offene Aufgabe':'offene Aufgaben')}">${dshIc('bell')}${count?`<i>${count}</i>`:''}</button>
+ <button data-a="stab" data-t="me" title="${uiText('Kayıtlı derslerdeki yıldızlar','Sterne aus deinen Unterrichtsstunden')}">⭐ ${stars}</button></header>
  ${STU.tab==='home'?lernStart():`<div class="stu-body ln-sub">${STU.tab==='learn'?lernWords():stuTabHTML()}</div>`}
- <button class="ln-switch" data-a="lernStyle">↶ Eski görünüme dön</button></div></div>`;
+ <button class="ln-switch" data-a="lernStyle">↶ ${uiText('Eski görünüme dön','Zur alten Ansicht')}</button></div></div>`;
 }
 function stuHTML(){
+  document.documentElement.lang=SLG.lang;
   if(HW.tok&&!AVH.on&&!lernClassic)return lernPage();
-  if(!HW.tok){const T=slgT();return `<div class="fo-page stu slg-page">${SLGDECO}<div class="slg-top"><img class="slg-av" src="${LOGO}" alt=""><div class="slg-ht"><div class="slg-t1"><span><span class="a">Deutsch mit</span> <span class="b">Herr&nbsp;Hercan</span></span><span class="slg-de">${slgFlag('de')}DE</span></div><div class="slg-sub">${T.sub}</div></div></div>${hwLoginHTML()}<button class="slg-tb" data-a="tpanel">${slgI(SLGIC.key)} ${T.tb}</button><div class="slg-lang">${['tr','de'].map(l=>`<button class="${SLG.lang===l?'on':''}" data-a="slglang" data-l="${l}" aria-pressed="${SLG.lang===l}">${l.toUpperCase()} ${slgFlag(l)}</button>`).join('<i></i>')}</div></div>`}
-  return `<div class="fo-page stu">${lernClassic&&!AVH.on?'<button class="ln-switch" data-a="lernStyle">Yeni görünümü aç</button>':''}<div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">Öğretmen girişi</button>`}</div>`;
+  if(!HW.tok){const T=slgT();return `<div class="fo-page stu slg-page">${SLGDECO}<div class="slg-top"><img class="slg-av" src="${LOGO}" alt=""><div class="slg-ht"><div class="slg-t1"><span><span class="a">Deutsch mit</span> <span class="b">Herr&nbsp;Hercan</span></span>${uiLanguages()}</div><div class="slg-sub">${T.sub}</div></div></div>${hwLoginHTML()}<button class="slg-tb" data-a="tpanel">${slgI(SLGIC.key)} ${T.tb}</button></div>`}
+  return `<div class="fo-page stu">${uiLanguages()}${lernClassic&&!AVH.on?`<button class="ln-switch" data-a="lernStyle">${uiText('Yeni görünümü aç','Neue Ansicht öffnen')}</button>`:''}<div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">${uiText('Öğretmen girişi','Lehrer-Login')}</button>`}</div>`;
 }
 // öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)
 async function hwFetch(id){

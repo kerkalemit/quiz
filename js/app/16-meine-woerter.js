@@ -18,7 +18,7 @@ const mwHash=s=>{let h=5381;for(const ch of String(s))h=(Math.imul(h,33)^ch.code
 const mwShort=s=>{s=String(s||'');const x=s.replace(/\s*\(.*$/,'').trim();return x||s};
 const mwNorm=s=>String(s||'').toLowerCase().replace(/^(der|die|das|ein|eine) /,'').replace(/[^\p{L}\p{N} ]/gu,'').trim();
 const mwHasL=s=>/\p{L}/u.test(String(s||''));
-const mwPl=(n,a,b)=>n+' '+(n===1?a:b);
+const mwPl=(n,a,b)=>n+' '+uiText(a==='Wort'?'kelime':a==='Tag'?'gün':a,n===1?a:b);
 const mwDeH=s=>esc(s).replace(/^(der|die|das) /,(x,a)=>`<span class="mwo-a ${a}">${a}</span> `);
 let MWI=null,MWQ=null;
 const mwIIdx=()=>{if(!MWI){MWI=new Map();ITEMS.forEach(it=>MWI.set('i:'+clean(it.de),it))}return MWI};
@@ -133,13 +133,13 @@ function mwReset(){
 }
 // Lesezeit'tan gelen "⭐ Merken": kelime temel hâliyle (ör. der Apfel / aufstehen) desteye girer
 function mwAddL(m){
-  if(!HW.tok)return 'Önce giriş yap.';
-  if(!MW.loaded||MW.err||MW.stale)return 'Bir saniye, tekrar dene.';
+  if(!HW.tok)return uiText('Önce giriş yap.','Melde dich zuerst an.');
+  if(!MW.loaded||MW.err||MW.stale)return uiText('Bir saniye, tekrar dene.','Versuche es gleich noch einmal.');
   const de=String(m.de||'').replace(/\s+/g,' ').trim().slice(0,40);let tr=String(m.tr||'').replace(/\s+/g,' ').trim();if(tr.length>40)tr=mwShort(tr);tr=tr.slice(0,40);
-  if(!de||!tr)return 'Kaydedilemedi.';
+  if(!de||!tr)return uiText('Kaydedilemedi.','Speichern fehlgeschlagen.');
   const k='l:'+de.toLowerCase();
   if(MW.d.some(c=>c[0]===k))return true;
-  if(mwAct()>=MW_MAX)return 'Listen dolu. Önce biraz tekrar et!';
+  if(mwAct()>=MW_MAX)return uiText('Listen dolu. Önce biraz tekrar et!','Deine Liste ist voll. Übe zuerst ein paar Wörter!');
   const h=mwHash(k),li=MW.L.findIndex(x=>x[0]===h);if(li>=0)MW.L.splice(li,1);
   MW.d.push([k,0,dayIdx(),de,tr]);mwSaveSoon();return true;
 }
@@ -170,7 +170,7 @@ function serCel(x){
   if(!x)return;const L=SER_LV[Math.max(0,x.lv)];
   let o=document.getElementById('serc');if(o)o.remove();
   o=document.createElement('div');o.id='serc';o.className='serc';
-  o.innerHTML=`<div class="serc-b"><div class="ser-f on" style="--fa:${L.a};--fb:${L.b}">${serFlame(x.lv,true)}<i class="sp"></i><i class="sp"></i><i class="sp"></i></div><div class="serc-t">${mwPl(x.n,'Tag','Tage')} in Folge!</div><div class="serc-s">${x.n===1?'Alevin yandı! 🔥 Yarın da gir, serin büyüsün.':x.up?`Neue Farbe: <b>${L.c}</b> (${L.t})! 🎉`:'Super! Serin devam ediyor.'}</div><button class="mwo-nx" data-a="sercx">Weiter ▶</button></div>`;
+  o.innerHTML=`<div class="serc-b"><div class="ser-f on" style="--fa:${L.a};--fb:${L.b}">${serFlame(x.lv,true)}<i class="sp"></i><i class="sp"></i><i class="sp"></i></div><div class="serc-t">${mwPl(x.n,'Tag','Tage')} ${uiText(' üst üste!',' in Folge!')}</div><div class="serc-s">${x.n===1?uiText('Alevin yandı! 🔥 Yarın da gir, serin büyüsün.','Deine Flamme brennt! 🔥 Komm morgen wieder und verlängere deine Serie.'):x.up?`${uiText('Yeni renk','Neue Farbe')}: <b>${uiText(L.t,L.c)}</b>! 🎉`:uiText('Harika! Serin devam ediyor.','Super! Deine Serie geht weiter.')}</div><button class="mwo-nx" data-a="sercx">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
   o.addEventListener('click',e=>{if(e.target===o)o.remove()});
   document.body.appendChild(o);if(x.up&&x.n>1)confetti(30);
   if(hwVisible())render();
@@ -178,23 +178,24 @@ function serCel(x){
 function serHTML(){
   if(!SER.loaded)return `<div class="sx ser"><div class="ser-f">${serFlame(-1,false)}</div><div class="ser-i"><div class="ser-n">…</div></div></div>`;
   const s=serNow(),L=SER_LV[Math.max(0,s.lv)];
-  const st=SER.err?'⚠️':s.lit?'✅ Heute geschafft':s.cur?'⏳ Heute noch nicht':'🔥 Heute starten!';
+  const st=SER.err?'⚠️':s.lit?uiText('✅ Bugün tamamlandı','✅ Heute geschafft'):s.cur?uiText('⏳ Bugün henüz tamamlanmadı','⏳ Heute noch nicht'):uiText('🔥 Bugün başla!','🔥 Heute starten!');
   return `<div class="sx ser${s.lit?' lit':''}" style="--fa:${L.a};--fb:${L.b}"><div class="ser-f${s.lit?' on':' off'}">${serFlame(Math.max(0,s.lv),s.lit)}${s.lit?'<i class="sp"></i><i class="sp"></i><i class="sp"></i>':''}</div>
-  <div class="ser-i"><div class="ser-n"><b>${s.cur}</b><small>${s.cur===1?'Tag':'Tage'}<br>in Folge</small></div><div class="ser-s">${st}</div>
-  <div class="ser-lad">${SER_LV.map((l,i)=>`<i class="${i<=s.lv?'':'off'}${i===s.lv&&s.lit?' cur':''}" title="${l.d}+ Tage: ${l.c}">${serFlame(i,true)}</i>`).join('')}</div></div></div>`;
+  <div class="ser-i"><div class="ser-n"><b>${s.cur}</b><small>${uiText('gün',s.cur===1?'Tag':'Tage')}<br>${uiText('üst üste','in Folge')}</small></div><div class="ser-s">${st}</div>
+  <div class="ser-lad">${SER_LV.map((l,i)=>`<i class="${i<=s.lv?'':'off'}${i===s.lv&&s.lit?' cur':''}" title="${l.d}+ ${uiText('gün','Tage')}: ${uiText(l.t,l.c)}">${serFlame(i,true)}</i>`).join('')}</div></div></div>`;
 }
 function mwHTML(){
-  const h='<div class="sx-h">⭐ Meine Wörter</div>';
-  if(!MW.loaded)return `<div class="sx">${h}<div class="mw-e">Yükleniyor…</div></div>`;
-  if(MW.err)return `<div class="sx">${h}<div class="mw-e">Bağlanılamadı. İnternetini kontrol edip sayfayı yenile.</div></div>`;
+  const h=`<div class="sx-h">⭐ ${uiText('Kelimelerim','Meine Wörter')}</div>`;
+  if(!MW.loaded)return `<div class="sx">${h}<div class="mw-e">${uiText('Yükleniyor…','Wird geladen …')}</div></div>`;
+  if(MW.err)return `<div class="sx">${h}<div class="mw-e">${uiText('Bağlanılamadı. İnternetini kontrol edip sayfayı yenile.','Keine Verbindung. Prüfe dein Internet und lade die Seite neu.')}</div></div>`;
   const cards=MW.d.map(c=>[c,mwCard(c)]).filter(x=>x[1]),t=dayIdx(),due=cards.filter(x=>x[0][2]<=t).length,fr=cards.filter(x=>x[0][1]>=MW_LEARN).length;
-  if(!cards.length)return `<div class="sx">${h}<div class="mw-e">${MW.lc?`✅ ${mwPl(MW.lc,'Wort','Wörter')} gelernt! Şu an tekrar edilecek kelime yok. `:'<b>Noch keine Wörter.</b> '}Derste quizde yanlış yaptığın kelimeler ve Lesezeit'ta ⭐ Merken ile kaydettiğin kelimeler burada birikir.</div></div>`;
-  return `<div class="sx">${h}<div class="mw-st"><span>📚 ${mwPl(cards.length-fr,'Wort','Wörter')}</span>${fr?`<span>🔁 ${fr} zum Auffrischen</span>`:''}${due?`<span class="due">⏰ ${due} heute</span>`:''}${MW.lc?`<span class="ok">✅ ${MW.lc} gelernt</span>`:''}</div>
-  ${due?`<button class="btn go mw-go" data-a="mwgo">Üben ▶</button>`:`<div class="mw-e">✅ Für heute fertig! Yeni tekrarlar yarın gelecek.</div><button class="btn ghost mw-go" data-a="mwextra">Trotzdem üben</button>`}
-  <details class="mw-ls"><summary>Wortliste</summary><div class="mw-e">Her kelimeyi farklı günlerde 4 kez doğru bilince ✅ öğrenilmiş olur. Sonra 3 hafta ve 2 ay sonra birer kez daha sorulur (🔁); ikisini de bilirsen listeden çıkar.</div><div class="mw-li">${cards.map(([c,C])=>`<div><b>${mwDeH(C.de)}</b><span>${esc(C.hint)}</span>${c[1]>=MW_LEARN?`<em title="Gelernt · Auffrischen ${c[1]-MW_LEARN+1}/2">✅🔁</em>`:`<em title="${c[1]}/4">${'●'.repeat(c[1])}${'○'.repeat(4-c[1])}</em>`}</div>`).join('')}</div></details></div>`;
+  if(!cards.length)return `<div class="sx">${h}<div class="mw-e">${MW.lc?`✅ ${mwPl(MW.lc,'Wort','Wörter')}${uiText(' öğrenildi',' gelernt')}! ${uiText('Şu an tekrar edilecek kelime yok.','Zurzeit gibt es keine Wörter zum Wiederholen.')} `:uiText('<b>Henüz kelime yok.</b> ','<b>Noch keine Wörter.</b> ')}${uiText('Quizlerde yanlış yaptığın ve okuma sırasında ⭐ Kaydet ile seçtiğin kelimeler burada birikir.','Hier findest du Wörter aus Quizfehlern und Wörter, die du beim Lesen mit ⭐ Merken gespeichert hast.')}</div></div>`;
+  return `<div class="sx">${h}<div class="mw-st"><span>📚 ${mwPl(cards.length-fr,'Wort','Wörter')}</span>${fr?`<span>🔁 ${fr} ${uiText('tazeleme','zum Auffrischen')}</span>`:''}${due?`<span class="due">⏰ ${due}${uiText(' bugün',' heute')}</span>`:''}${MW.lc?`<span class="ok">✅ ${MW.lc}${uiText(' öğrenildi',' gelernt')}</span>`:''}</div>
+  ${due?`<button class="btn go mw-go" data-a="mwgo">${uiText('Çalış ▶','Üben ▶')}</button>`:`<div class="mw-e">✅ ${uiText('Bugünlük bitti! Yarın yeni tekrarlar var.','Für heute fertig! Morgen gibt es neue Wiederholungen.')}</div><button class="btn ghost mw-go" data-a="mwextra">${uiText('Yine de çalış','Trotzdem üben')}</button>`}
+  <details class="mw-ls"><summary>${uiText('Kelime listesi','Wortliste')}</summary><div class="mw-e">${uiText('Her kelimeyi farklı günlerde 4 kez doğru bilince ✅ öğrenilmiş olur.','Ein Wort gilt als gelernt, wenn du es an vier verschiedenen Tagen richtig beantwortest.')} ${uiText('3 hafta ve 2 ay sonra birer kez daha sorulur (🔁). İkisini de bilirsen listeden çıkar.','Nach 3 Wochen und nach 2 Monaten wiederholst du es noch einmal (🔁). Sind beide Antworten richtig, verschwindet es aus der Liste.')}</div><div class="mw-li">${cards.map(([c,C])=>`<div><b>${mwDeH(C.de)}</b><span>${esc(C.hint)}</span>${c[1]>=MW_LEARN?`<em title="${uiText('Öğrenildi · Tazeleme','Gelernt · Auffrischen')} ${c[1]-MW_LEARN+1}/2">✅🔁</em>`:`<em title="${c[1]}/4">${'●'.repeat(c[1])}${'○'.repeat(4-c[1])}</em>`}</div>`).join('')}</div></details></div>`;
 }
 // ---- tekrar turu ----
 let MWO=null;
+const mwTag=k=>uiText(MW_TAG[k],({q:'🔁 Eine Frage aus dem Unterricht',de:'Wie heißt das auf Türkisch?',tr:'Wie heißt das auf Deutsch?',hear:'🔊 Hör zu. Was hörst du?',art:'der, die oder das?'})[k]);
 const MW_TAG={q:'🔁 Derste yanlış yaptığın soru',de:'Türkçesi hangisi?',tr:'Almancası hangisi?',hear:'🔊 Dinle: Hangisini duydun?',art:'der, die ya da das?'};
 function mwSay(t){if(!t)return;const k=ST.set.voice;ST.set.voice=true;try{say(t)}finally{ST.set.voice=k}}
 const mwDePool=st=>ITEMS.filter(it=>st==='low'?!it.noun:(!!it.noun&&it.art!=='pl')).map(it=>st==='art'?clean(it.de):st==='cap'?it.noun:sd(it));
@@ -226,21 +227,21 @@ function mwPromptH(Q,C){
       else if(p.big)h+=`<div class="mwo-em">${esc(p.w)}</div>`;
       else if(p.w)h+=`<div class="mwo-w${String(p.w).length>22?' sm':''}">${esc(p.w).replace(/_{3,}/g,'<span class="mwo-bl"></span>')}</div>`;
       if(p.t2)h+=`<div class="mwo-sub">${esc(p.t2)}</div>`;if(Q.sub)h+=`<div class="mwo-sub">${esc(Q.sub)}</div>`;return h}
-    case'de':return `<div class="mwo-w${C.de.length>22?' sm':''}">${mwDeH(C.de)}</div><button class="mwo-say" data-a="mwsay">🔊 Hör zu</button>`;
+    case'de':return `<div class="mwo-w${C.de.length>22?' sm':''}">${mwDeH(C.de)}</div><button class="mwo-say" data-a="mwsay">${uiText('🔊 Dinle','🔊 Hör zu')}</button>`;
     case'tr':return `${C.em?`<div class="mwo-em">${esc(C.em)}</div>`:''}<div class="mwo-w${C.tr.length>22?' sm':''}">${esc(C.tr)}</div>`;
-    case'hear':return `<button class="mwo-hear" data-a="mwsay" aria-label="Tekrar dinle">🔊</button><div class="mwo-sub">Dokun, tekrar dinle</div>`;
+    case'hear':return `<button class="mwo-hear" data-a="mwsay" aria-label="${uiText('Tekrar dinle','Noch einmal hören')}">🔊</button><div class="mwo-sub">${uiText('Dokun, tekrar dinle','Tippe zum erneuten Anhören')}</div>`;
     case'art':return `${C.em?`<div class="mwo-em">${esc(C.em)}</div>`:''}<div class="mwo-w">___ ${esc(C.noun)}</div><div class="mwo-sub">${esc(mwShort(C.tr))}</div>`;
   }
   return '';
 }
 const mwOptH=(x,m)=>m==='de'||m==='art'?esc(x):(mwHasL(x)||/\p{N}/u.test(x))?mwDeH(x):`<span class="eo">${esc(x)}</span>`;
 function mwStart(extra){
-  if(MW.stale){toast('Bir saniye…');return}
+  if(MW.stale){toast(uiText('Bir saniye…','Einen Moment …'));return}
   if(!MW.loaded||MW.err)return;
   const t=dayIdx();
   let pool=MW.d.map(c=>({c,C:mwCard(c),re:false})).filter(x=>x.C);
   if(!extra)pool=pool.filter(x=>x.c[2]<=t);
-  if(!pool.length){toast('Tekrar edilecek kelime yok');return}
+  if(!pool.length){toast(uiText('Tekrar edilecek kelime yok','Keine Wörter zum Wiederholen'));return}
   pool=shuffle(pool);if(!extra)pool.sort((a,b)=>a.c[1]-b.c[1]||a.c[2]-b.c[2]);
   pool=pool.slice(0,10);
   MWO={q:pool,i:-1,ok:0,g:0,n0:pool.length,extra:!!extra,end:false,pick:null,cur:null,learned:0,ser:null,saving:false,msg:''};
@@ -272,7 +273,7 @@ function mwPick(i){
 async function mwEnd(){
   const R=MWO;if(!R)return;R.end=true;R.saving=true;mwDraw();
   MW.n++;MW.last=R.ok;
-  try{await mwSave();try{R.ser=await serHit()}catch(e){}}catch(e){R.msg='Kaydedilemedi. İnternetini kontrol et.'}
+  try{await mwSave();try{R.ser=await serHit()}catch(e){}}catch(e){R.msg=uiText('Kaydedilemedi. İnternetini kontrol et.','Speichern fehlgeschlagen. Prüfe deine Verbindung.')}
   R.saving=false;if(MWO===R){mwDraw();if(R.ser&&R.ser.up&&R.ser.n>1)confetti(30)}
 }
 function mwClose(){
@@ -284,12 +285,12 @@ function mwClose(){
 function mwEndH(){
   const R=MWO,pc=R.n0?R.ok/R.n0:0,t=dayIdx(),due=MW.d.filter(c=>c[2]<=t&&mwCard(c)).length,s=serNow(),L=SER_LV[Math.max(0,s.lv)];
   let ser='';
-  if(R.saving)ser='<div class="mwo-sub">Kaydediliyor…</div>';
+  if(R.saving)ser=uiText('<div class="mwo-sub">Kaydediliyor…</div>','<div class="mwo-sub">Wird gespeichert …</div>');
   else if(R.msg)ser=`<div class="mwo-fb bad"><span>${esc(R.msg)}</span></div>`;
-  else if(s.lit)ser=`<div class="mwo-ser"><div class="ser-f on">${serFlame(s.lv,true)}</div><div><b>${mwPl(s.cur,'Tag','Tage')} in Folge!</b>${R.ser?(s.cur===1?'<div>Alevin yandı! Yarın da gel, serin büyüsün.</div>':R.ser.up?`<div>Neue Farbe: <b>${L.c}</b> (${L.t})! 🎉</div>`:'<div>Super! Serin devam ediyor.</div>'):'<div>Heute schon geschafft ✅</div>'}</div></div>`;
-  return `<div class="mwo-end"><div class="mwo-big">${pc>=.8?'🎉':pc>=.5?'👍':'💪'}</div><div class="mwo-w">${R.ok} / ${R.n0} richtig</div>
-  ${R.learned?`<div class="mwo-tag ok">✅ ${mwPl(R.learned,'Wort','Wörter')} gelernt!</div>`:''}${ser}
-  <div class="mwo-btns">${!R.saving&&MW.d.length?`<button class="mwo-nx" data-a="${due?'mwgo':'mwextra'}">🔁 ${due?'Weiter üben ('+due+')':'Noch eine Runde'}</button>`:''}<button class="mwo-x" data-a="mwx">Fertig ✓</button></div></div>`;
+  else if(s.lit)ser=`<div class="mwo-ser"><div class="ser-f on">${serFlame(s.lv,true)}</div><div><b>${mwPl(s.cur,'Tag','Tage')} ${uiText(' üst üste!',' in Folge!')}</b>${R.ser?(s.cur===1?uiText('<div>Alevin yandı! Yarın da gel, serin büyüsün.</div>','<div>Deine Flamme brennt! Komm morgen wieder.</div>'):R.ser.up?`<div>${uiText('Yeni renk','Neue Farbe')}: <b>${uiText(L.t,L.c)}</b>! 🎉</div>`:uiText('<div>Harika! Serin devam ediyor.</div>','<div>Super! Deine Serie geht weiter.</div>')):uiText('<div>Bugün tamamlandı ✅</div>','<div>Heute schon geschafft ✅</div>')}</div></div>`;
+  return `<div class="mwo-end"><div class="mwo-big">${pc>=.8?'🎉':pc>=.5?'👍':'💪'}</div><div class="mwo-w">${R.ok} / ${R.n0}${uiText(' doğru',' richtig')}</div>
+  ${R.learned?`<div class="mwo-tag ok">✅ ${mwPl(R.learned,'Wort','Wörter')}${uiText(' öğrenildi',' gelernt')}!</div>`:''}${ser}
+  <div class="mwo-btns">${!R.saving&&MW.d.length?`<button class="mwo-nx" data-a="${due?'mwgo':'mwextra'}">🔁 ${due?uiText('Çalışmaya devam et (','Weiter üben (')+due+')':uiText('Bir tur daha','Noch eine Runde')}</button>`:''}<button class="mwo-x" data-a="mwx">${uiText('Bitir ✓','Fertig ✓')}</button></div></div>`;
 }
 function mwDraw(){
   const R=MWO;if(!R)return;
@@ -303,10 +304,10 @@ function mwDraw(){
   let fb='';
   if(ans){
     const ok=Q.opts[R.pick]===Q.ans,f1=C.kind==='q'?String(C.s.c.f1||''):'';
-    const info=C.kind==='q'?(!ok?`Doğrusu: <b>${mwOptH(Q.ans,'q')}</b>`:'')+(f1&&f1!==Q.ans?`<div>${esc(f1)}</div>`:''):`<b>${mwDeH(C.de)}</b> = ${esc(C.tr)} ${esc(C.em||'')}${C.ex?`<div class="mwo-ex">${esc(C.ex[0])}<br><i>${esc(C.ex[1])}</i></div>`:''}`;
-    fb=`<div class="mwo-fb ${ok?'ok':'bad'}"><span><b>${ok?'✅ Richtig!':'❌ Leider falsch.'}</b>${info?`<div class="mwo-inf">${info}</div>`:''}</span><button class="mwo-nx" data-a="mwnext">Weiter ▶</button></div>`;
+    const info=C.kind==='q'?(!ok?`${uiText('Doğrusu: ','Richtige Antwort: ')}<b>${mwOptH(Q.ans,'q')}</b>`:'')+(f1&&f1!==Q.ans?`<div>${esc(f1)}</div>`:''):`<b>${mwDeH(C.de)}</b> = ${esc(C.tr)} ${esc(C.em||'')}${C.ex?`<div class="mwo-ex">${esc(C.ex[0])}<br><i>${esc(C.ex[1])}</i></div>`:''}`;
+    fb=`<div class="mwo-fb ${ok?'ok':'bad'}"><span><b>${ok?uiText('✅ Doğru!','✅ Richtig!'):uiText('❌ Yanlış.','❌ Leider falsch.')}</b>${info?`<div class="mwo-inf">${info}</div>`:''}</span><button class="mwo-nx" data-a="mwnext">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
   }
-  o.innerHTML=top+`<div class="mwo-b"><div class="mwo-tag">${it.re?'🔁 Noch einmal · ':Q.fr?'✨ Auffrischen · ':''}${MW_TAG[Q.m]}</div><div class="mwo-c">${mwPromptH(Q,C)}</div><div class="mwo-o${Q.m==='art'?' art':''}">${opts}</div>${fb}</div>`;
+  o.innerHTML=top+`<div class="mwo-b"><div class="mwo-tag">${it.re?uiText('🔁 Tekrar · ','🔁 Noch einmal ·'):Q.fr?uiText('✨ Tazeleme · ','✨ Auffrischen · '):''}${mwTag(Q.m)}</div><div class="mwo-c">${mwPromptH(Q,C)}</div><div class="mwo-o${Q.m==='art'?' art':''}">${opts}</div>${fb}</div>`;
   if(ans){const b=o.querySelector('.mwo-fb');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})}
 }
 document.addEventListener('keydown',e=>{

@@ -2255,3 +2255,35 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
  .ln-tree>div{gap:1.15vw}
  .ln-head button:last-child{max-width:26vw}
 }
+
+/* Öğrenci dil seçimi */
+.ui-langs{display:inline-flex;flex:none;align-items:center;gap:3px;padding:3px;background:#0d122b;border:1px solid #ffffff36;border-radius:14px;white-space:nowrap}
+.ui-langs button[data-a=slglang]{position:static;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:34px;padding:5px 9px;border-radius:10px;font:750 clamp(12px,.95vw,18px) system-ui;background:transparent;border:1px solid transparent;color:#d6dcff}
+.ui-langs button[data-a=slglang][aria-pressed=true]{background:#483597;border-color:#a295f3;color:white}
+.ui-langs button[data-a=slglang]:hover{border-color:#d2ccff}
+.ui-langs button[data-a=slglang] .slg-fl{width:1.32em}
+.ln-head .ui-langs{margin-right:auto;margin-left:1.5vw}
+.ln-head>div:before,.ln-head>div:after{display:none}
+.ln-head>div b{font-size:2.24vw}
+.ln-speech{position:absolute;top:7.35vw;left:18.85vw;display:flex;justify-content:center;align-items:center;padding:0 .7vw .3vw;width:35.9vw;height:5.7vw;transform:rotate(-1.7deg);background:#fffeff;border-radius:2.2vw;box-shadow:0 .25vw .6vw #19122b40;color:#121328;font-size:1.96vw;line-height:1.1;font-weight:900;letter-spacing:-.055em;text-align:center}
+.ln-speech:after{content:"";position:absolute;bottom:.6vw;right:4vw;width:55%;height:.34vw;background:#efb800;border-radius:50%}
+.ln-nav button{font-size:1.13vw}
+.ln-card>span{max-width:16vw}
+@media(max-width:950px),(max-aspect-ratio:1/1){
+ .ln-head{padding:2vw;gap:1vw;justify-content:space-between}
+ .ln-head>div{margin:0;gap:1vw}
+ .ln-head>div b{font-size:3.25vw}
+ .ln-head .ui-langs{margin:0;padding:2px;gap:1px;border-radius:10px}
+ .ln-head .ui-langs button[data-a=slglang]{font-size:clamp(10px,2.75vw,16px);gap:.7vw;padding:.7vw;min-height:34px;min-width:10vw;border-radius:8px}
+ .ln-head .ui-langs button[data-a=slglang] svg{height:auto;width:3.7vw}
+ .ln-head>button:last-child{font-size:3vw;padding:1vw}
+ .ln-head>button{min-width:8vw;padding:1vw}
+ .ln-nav button{font-size:clamp(9px,2.48vw,15px)}
+ .ln-card>span{max-width:none;overflow-wrap:anywhere}
+ .ln-card b{width:90%;white-space:normal}
+ .ln-speech{left:30vw;top:auto;bottom:12.5vw;width:33.5vw;height:14.4vw;transform:rotate(-5deg);border-radius:6vw;padding:1vw 2vw 2vw;font-size:3.45vw}
+ .ln-speech:after{height:.6vw;bottom:1.6vw}
+ .ln-tree>span{display:block}
+ .slg-t1 .ui-langs{margin:0 auto}
+ .slg-t1{justify-content:center}
+}

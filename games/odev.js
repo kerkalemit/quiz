@@ -1,3 +1,9 @@
+const gameLanguage=(()=>{
+ const language=new URLSearchParams(location.search).get('ui');
+ if(language==='de'||language==='tr')return language;
+ try{return localStorage.getItem('hq.slg.lang')==='de'?'de':'tr'}catch(e){return 'tr'}})();
+const uiText=(tr,de)=>gameLanguage==='de'?de:tr;
+document.documentElement.lang=gameLanguage;
 // Ev ödevi ortak motoru. Her ödev sayfası önce ODEV'i tanımlar, sonra bu dosyayı yükler:
 //   const ODEV={id:'odev-6-u3-d1',ver:1,icon:'🌦️',title:'…',neu:['der Schneemann',…],
 //               stages:[{e:'🌸',n:'Die Jahreszeiten',tasks:()=>[ mc(…), pic(…), ctx(…), … ]}, …]};
@@ -39,7 +45,7 @@ function match(pairs,o){const ix=pairs.map((p,i)=>i);return Object.assign({k:'ma
 'use strict';
 const O=window.ODEV||(typeof ODEV!=='undefined'?ODEV:null);if(!O)return;
 const $=s=>document.querySelector(s);
-document.body.insertAdjacentHTML('afterbegin','<div id="top"><button id="home" hidden aria-label="Etappen">‹</button><div id="bar"><i></i></div><div id="cnt"></div><button id="snd" aria-label="Ton"></button></div><div id="app"><div class="load">…</div></div>');
+document.body.insertAdjacentHTML('afterbegin',`<div id="top"><button id="home" hidden aria-label="${uiText('Etaplar','Etappen')}">‹</button><div id="bar"><i></i></div><div id="cnt"></div><button id="snd" aria-label="${uiText('Ses','Ton')}"></button></div><div id="app"><div class="load">…</div></div>`);
 const app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=n=>'../img/ph/'+n+'.jpg';
@@ -128,11 +134,11 @@ function map(){
     const part=now&&S.cur&&S.cur.s===k?STG[k].slice(0,S.cur.i).filter(scored).length:0;
     return `<li class="${d?'done':now?'now':'lock'}"${now?' id="node"':''}><span class="nd">${d?'✔':now?esc(st.e):'🔒'}</span><b>${esc(st.n)}</b><small>${d?d.sc+' / '+d.n:now?(part?part+' / '+n+' ▶':'▶'):''}</small></li>`;
   }).join('');
-  const dn=INFO.done&&INFO.done.total?`<p>✅ Fertig · Rekord: ${esc(INFO.done.best)} / ${esc(INFO.done.total)}</p>`:'';
-  app.innerHTML=`<div class="hd"><h1><span>${esc(O.icon||'📝')}</span>${esc(O.title)}</h1>${INFO.name?`<p class="hi">Hallo, ${esc(INFO.name)}! 👋</p>`:''}<p>Hausaufgabe · ${NST} Etappen</p>${dn}</div>
+  const dn=INFO.done&&INFO.done.total?`<p>${uiText('✅ Bitti · En iyi:','✅ Fertig · Rekord:')} ${esc(INFO.done.best)} / ${esc(INFO.done.total)}</p>`:'';
+  app.innerHTML=`<div class="hd"><h1><span>${esc(O.icon||'📝')}</span>${esc(O.title)}</h1>${INFO.name?`<p class="hi">${uiText('Merhaba, ','Hallo, ')}${esc(INFO.name)}! 👋</p>`:''}<p>${uiText('Ödev · ','Hausaufgabe · ')}${NST}${uiText(' etap',' Etappen')}</p>${dn}</div>
   <ol class="path">${rows}</ol>
-  <div class="foot"><button class="o big" id="go">${started?'Weiter ▶':'Los! ▶'}</button>
-  <p class="hint">${!IN?'💾 İlerlemen bu cihazda saklanır.':INFO.sv?'💾 İlerlemen kendiliğinden kaydedilir. Çıkıp sonra kaldığın yerden devam edebilirsin.':'👀 Önizleme: ilerleme ve sonuç kaydedilmez.'}</p></div>`;
+  <div class="foot"><button class="o big" id="go">${started?`${uiText('Devam et ▶','Weiter ▶')}`:uiText('Başla ▶','Los! ▶')}</button>
+  <p class="hint">${!IN?uiText('💾 İlerlemen bu cihazda saklanır.','💾 Dein Fortschritt wird auf diesem Gerät gespeichert.'):INFO.sv?uiText('💾 İlerlemen kendiliğinden kaydedilir. Çıkıp sonra kaldığın yerden devam edebilirsin.','💾 Dein Fortschritt wird automatisch gespeichert. Du kannst später weitermachen.'):uiText('👀 Önizleme: ilerleme ve sonuç kaydedilmez.','👀 Vorschau: Fortschritt und Ergebnis werden nicht gespeichert.')}</p></div>`;
   preload(STG[nx>=0?nx:0][S.cur&&S.cur.s===nx?S.cur.i:0]);
 }
 function openStage(){
@@ -151,6 +157,14 @@ function show(){
   }else{phase=1;cur=T[c.i]}
   draw(cur);
 }
+const taskTR={
+ 'Tippe auf das Bild 👆':'Resme dokun 👆','Tippe auf die Farbe 👆':'Renge dokun 👆','Verbinde 🔗':'Eşleştir 🔗',
+ 'Richtig ✔ oder falsch ✘?':'Doğru ✔ mu yanlış ✘ mı?', 'Schreib das Wort ✍️':'Kelimeyi yaz ✍️',
+ 'Baue den Satz.':'Cümleyi kur.', 'Baue den Satz. 👆':'Cümleyi kur. 👆','Ordne den Dialog. 👆':'Diyaloğu sırala. 👆',
+ 'Ordne die Monate. 1 → 2 → 3':'Ayları sırala. 1 → 2 → 3','Ordne die Tage. 1 → 2 → 3':'Günleri sırala. 1 → 2 → 3',
+ 'Hör zu! 👂 Was hörst du?':'Dinle! 👂 Ne duyuyorsun?', 'Hör zu! 👂 Wer sagt das?':'Dinle! 👂 Bunu kim söylüyor?',
+ 'Was passt?':'Hangisi uygun?','Was passt nicht? 🤔':'Hangisi uymuyor? 🤔'
+};
 function draw(t){
   lock=false;X={};view='task';
   const c=S.cur,T=STG[c.s];
@@ -159,30 +173,30 @@ function draw(t){
   let h='';
   if(t.k==='ctx'){
     const left=t.lines[0][0];
-    h=`<div class="neu">⭐ Neu · Gelb = neu</div>${t.title?`<div class="task">${esc(t.title)}</div>`:''}
+    h=`<div class="neu">${uiText('⭐ Sarı kelimeler yeni','⭐ Neue Wörter sind gelb')}</div>${t.title?`<div class="task">${esc(t.title)}</div>`:''}
     <div class="stage">${stimHTML(t.stim,true)}<div class="cx">${t.lines.map(l=>`<button class="cxl${l[0]===left?'':' r'}" data-say="${esc(sayTxt(l[1]))}"><span class="cxa">${SPK[l[0]][0]}<small>${SPK[l[0]][1]}</small></span><span class="cxb">${mark(l[1])}<i>🔊</i></span></button>`).join('')}</div></div>
-    <div class="opts"><button class="o" id="cgo">Weiter ▶</button></div>`;
+    <div class="opts"><button class="o" id="cgo">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
   }else if(t.k==='mc'){
-    h=`<div class="task">${esc(t.task)}</div><div class="stage">${stimHTML(t.stim)}${t.hear?`<button class="spk big" data-say="${esc(sayTxt(t.hear))}">🔊 Hören</button>`:''}</div>
+    h=`<div class="task">${esc(uiText(taskTR[t.task]||t.task,t.task))}</div><div class="stage">${stimHTML(t.stim)}${t.hear?`<button class="spk big" data-say="${esc(sayTxt(t.hear))}">${uiText('🔊 Dinle','🔊 Hören')}</button>`:''}</div>
     <div class="opts${t.two?' two':''}">${t.opts.map(o=>`<button class="o${t.two?' big':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>${FB}`;
   }else if(t.k==='pic'){
-    h=`<div class="task">${esc(t.task)}</div><div class="word">${esc(t.word)} <button class="spk" data-say="${esc(sayTxt(t.word))}">🔊</button></div>
+    h=`<div class="task">${esc(uiText(taskTR[t.task]||t.task,t.task))}</div><div class="word">${esc(t.word)} <button class="spk" data-say="${esc(sayTxt(t.word))}">🔊</button></div>
     <div class="opts pics">${t.opts.map(o=>`<button class="po${o.indexOf('sw:')===0?' sq':''}" data-v="${esc(o)}">${optPic(o)}</button>`).join('')}</div>${FB}`;
   }else if(t.k==='tf'){
-    h=`<div class="task">${esc(t.task)}</div><div class="stage">${stimHTML(t.stim,true)}<div class="txt">„${esc(t.satz)}“</div></div>
-    <div class="opts two"><button class="o big" data-tf="1">✔ Richtig</button><button class="o big" data-tf="0">✘ Falsch</button></div>${FB}`;
+    h=`<div class="task">${esc(uiText(taskTR[t.task]||t.task,t.task))}</div><div class="stage">${stimHTML(t.stim,true)}<div class="txt">„${esc(t.satz)}“</div></div>
+    <div class="opts two"><button class="o big" data-tf="1">${uiText('✔ Doğru','✔ Richtig')}</button><button class="o big" data-tf="0">${uiText('✘ Yanlış','✘ Falsch')}</button></div>${FB}`;
   }else if(t.k==='ord'){
     X.built=[];
-    h=`<div class="task">${esc(t.task)}</div><div class="stage">${stimHTML(t.stim,true)}<div class="built" id="built"></div><div class="tiles" id="tiles"></div></div>
-    <div class="opts"><button class="o" id="chk" disabled>✔ OK</button></div>${FB}`;
+    h=`<div class="task">${esc(uiText(taskTR[t.task]||t.task,t.task))}</div><div class="stage">${stimHTML(t.stim,true)}<div class="built" id="built"></div><div class="tiles" id="tiles"></div></div>
+    <div class="opts"><button class="o" id="chk" disabled>${uiText('✔ Tamam','✔ OK')}</button></div>${FB}`;
   }else if(t.k==='wr'){
-    h=`<div class="task">${esc(t.task)}</div><div class="stage">${stimHTML(t.stim,true)}<input class="w" id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="…" enterkeyhint="done">
+    h=`<div class="task">${esc(uiText(taskTR[t.task]||t.task,t.task))}</div><div class="stage">${stimHTML(t.stim,true)}<input class="w" id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="…" enterkeyhint="done">
     <div class="keys">${['ä','ö','ü','ß'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div></div>
-    <div class="opts"><button class="o" id="chk">✔ OK</button></div>${FB}`;
+    <div class="opts"><button class="o" id="chk">${uiText('✔ Tamam','✔ OK')}</button></div>${FB}`;
   }else if(t.k==='match'){
     X.left=t.pairs.length;X.miss=0;X.bad=[];X.sel=null;
     let g='';for(let r=0;r<t.pairs.length;r++){const l=t.L[r],rr=t.Rr[r];g+=`<button data-ml="${l}">${mtSide(t.pairs[l][0])}</button><button data-mr="${rr}">${esc(t.pairs[rr][1])}</button>`}
-    h=`<div class="task">${esc(t.task)}</div><div class="mt" id="mt">${g}</div>${FB}`;
+    h=`<div class="task">${esc(uiText(taskTR[t.task]||t.task,t.task))}</div><div class="mt" id="mt">${g}</div>${FB}`;
   }
   app.innerHTML=h;app.scrollTop=0;
   if(t.k==='ord')ordDraw();
@@ -211,7 +225,7 @@ function result(ok,detail,sayText,keys){
   else{const ix=c.r.shift();if(!ok)c.r.push(ix)}
   save(false);
   const fb=$('#fb');fb.className='fb on '+(ok?'ok':'bad');
-  fb.innerHTML=`<span>${ok?'✔ Richtig!'+(detail&&t.k!=='mc'&&t.k!=='pic'||t.fb?' <small>'+esc(t.fb||detail)+'</small>':''):'✘ '+esc(t.fb||detail||'')}</span><button id="nx">Weiter ▶</button>`;
+  fb.innerHTML=`<span>${ok?uiText('✔ Doğru!','✔ Richtig!')+(detail&&t.k!=='mc'&&t.k!=='pic'||t.fb?' <small>'+esc(t.fb||detail)+'</small>':''):'✘ '+esc(t.fb||detail||'')}</span><button id="nx">${uiText('Devam et ▶','Weiter ▶')}</button>`;
   beep(ok);if(sayText)setTimeout(()=>say(t.say||sayText),ok?260:380);
   if(phase===1)bar(c.i/STG[c.s].length);else cnt('🔁 '+c.r.length);
   try{$('#nx').focus({preventScroll:true})}catch(e){}
@@ -219,7 +233,7 @@ function result(ok,detail,sayText,keys){
 }
 function interlude(){
   bar(1);cnt('🔁 '+S.cur.r.length);
-  app.innerHTML=`<div class="card"><div class="ico">🔁</div><h1>Noch einmal!</h1><p>${S.cur.r.length} ✘ → ✔</p><button class="o" id="nx">Weiter ▶</button></div>`;
+  app.innerHTML=`<div class="card"><div class="ico">🔁</div><h1>${uiText('Tekrar deneyelim!','Noch einmal!')}</h1><p>${S.cur.r.length} ✘ → ✔</p><button class="o" id="nx">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
 }
 function stageDone(){
   const c=S.cur,k=c.s,n=nSc(k),st=O.stages[k];
@@ -227,17 +241,17 @@ function stageDone(){
   if(S.done.every(Boolean)){S.fin=1;save(true);return end(true)}
   save(true);view='card';
   $('#home').hidden=true;const T=totals();bar(T.done/T.total);cnt(T.done+' / '+T.total);beep(true);
-  app.innerHTML=`<div class="card"><div class="ico">${esc(st.e)}</div><h1>Etappe ${k+1} ✔</h1><div class="stars">${stars(S.done[k].sc/Math.max(n,1))}</div><div class="score">${S.done[k].sc} / ${n}</div><p>${esc(st.n)}</p><button class="o big" id="tomap">Weiter ▶</button></div>`;
+  app.innerHTML=`<div class="card"><div class="ico">${esc(st.e)}</div><h1>${uiText('Etap ','Etappe ')}${k+1} ✔</h1><div class="stars">${stars(S.done[k].sc/Math.max(n,1))}</div><div class="score">${S.done[k].sc} / ${n}</div><p>${esc(st.n)}</p><button class="o big" id="tomap">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
 }
 function end(send){
   view='end';cur=null;
   const T=totals(),w=uniq(S.w);
   $('#home').hidden=true;bar(1);cnt('✔');
-  app.innerHTML=`<div class="card"><div class="ico">🎉</div><h1>Fertig!</h1><div class="stars">${stars(T.score/T.total)}</div><div class="score">${T.score} / ${T.total}</div>
-  ${w.length?`<p>Übe noch:</p><div class="list">${w.slice(0,14).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'<p>Alles richtig! 👏</p>'}
-  ${O.neu&&O.neu.length?`<p>⭐ Neu gelernt:</p><div class="list nw">${O.neu.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
-  <button class="o sec" id="again">🔁 Nochmal</button>
-  <p class="hint">${!IN?'':INFO.sv?'✅ Sonucun öğretmenine gönderildi.':'👀 Önizleme: sonuç kaydedilmedi.'}</p></div>`;
+  app.innerHTML=`<div class="card"><div class="ico">🎉</div><h1>${uiText('Bitti!','Fertig!')}</h1><div class="stars">${stars(T.score/T.total)}</div><div class="score">${T.score} / ${T.total}</div>
+  ${w.length?`<p>${uiText('Tekrar çalış:','Übe noch:')}</p><div class="list">${w.slice(0,14).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:uiText('<p>Hepsi doğru! 👏</p>','<p>Alles richtig! 👏</p>')}
+  ${O.neu&&O.neu.length?`<p>${uiText('⭐ Yeni öğrendiklerin:','⭐ Neu gelernt:')}</p><div class="list nw">${O.neu.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+  <button class="o sec" id="again">${uiText('🔁 Tekrarla','🔁 Nochmal')}</button>
+  <p class="hint">${!IN?'':INFO.sv?uiText('✅ Sonucun öğretmenine gönderildi.','✅ Dein Ergebnis wurde an deine Lehrkraft gesendet.'):uiText('👀 Önizleme: sonuç kaydedilmedi.','👀 Vorschau: Das Ergebnis wurde nicht gespeichert.')}</p></div>`;
   if(send&&!sent){sent=true;INFO.done={best:Math.max(T.score,INFO.done&&+INFO.done.best||0),total:T.total};
     if(IN)post({hq:'hw-done',score:T.score,total:T.total,wrong:w.slice(0,40)});
     else try{localStorage.removeItem(LK)}catch(e){}

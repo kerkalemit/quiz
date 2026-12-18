@@ -270,23 +270,25 @@ const avLocked=(k,v,u)=>{const key=avKey(k,v);return !!key&&!(u||avUnl()).has(ke
 function avFix(a,u){a=a.slice();if(avLocked(8,a[8],u))a[8]=0;if(avLocked(11,a[11],u))a[11]=a[11]%10;return a}
 const AVH={on:false};   // öğrenci ana sayfasından açılan düzenleyici
 function avEditHTML(){
+  const labels={'Ten':'Haut','Ten rengi':'Hautton','Yüz':'Gesicht','Yüz şekli':'Gesichtsform','Yüz süsü':'Gesichtsschmuck','Saç':'Haare','Saç stili':'Frisur','Saç rengi':'Haarfarbe','Göz':'Augen','Gözler':'Augen','Göz rengi':'Augenfarbe','Kaşlar':'Augenbrauen','Ağız':'Mund','Takı':'Zubehör','Gözlük':'Brille','Aksesuar':'Accessoires','Kıyafet':'Kleidung','Stil':'Stil','Renk':'Farbe','Zemin':'Hintergrund','Arka plan':'Hintergrund'};
+  const label=t=>uiText(t,labels[t]||t);
   const a=P.avE,tab=AV_TABS[P.avTab||0],u=avUnl();
   const rows=tab.rows.map(r=>{
     const opts=[],idx=[...Array(AV_N[r.k]).keys()].sort((x,y)=>!!avKey(r.k,x)-!!avKey(r.k,y));
     for(const i of idx){
       const on=a[r.k]===i?' on':'',lk=avLocked(r.k,i,u),rw=AV_REW[avKey(r.k,i)];
-      const tl=rw?` title="${esc(rw.e+' '+rw.n+(lk?' · 🔒 '+rw.why:''))}"`:'';
+      const tl=rw?` title="${esc(rw.e+' '+uiReward(rw.n)+(lk?' · 🔒 '+uiReward(rw.why):''))}"`:'';
       if(lk)opts.push(`<button class="avo lk${r.pal?' sw':''}"${r.pal?` style="background:${r.pal[i]}"`:''} disabled${tl}>${r.pal?'':(()=>{const b=a.slice();b[r.k]=i;return avSVG(b,r.face?avFace:(r.k===8&&i===17?null:r.vb||null))})()}<i>🔒</i></button>`);
       else if(r.pal)opts.push(`<button class="avo sw${on}${rw?' rw':''}" data-a="avset" data-k="${r.k}" data-v="${i}" style="background:${r.pal[i]}"${tl}></button>`);
       else{const b=a.slice();b[r.k]=i;opts.push(`<button class="avo${on}${rw?' rw':''}" data-a="avset" data-k="${r.k}" data-v="${i}"${tl}>${avSVG(b,r.face?avFace:(r.k===8&&i===17?null:r.vb||null))}</button>`)}
     }
     const rk=r.k===8||r.k===11?Object.keys(AV_REW).filter(x=>x.indexOf(r.k===8?'ac:':'bg:')===0):[];
-    const leg=rk.length?`<div class="avrw">🎁 <b>Ödül eşyaları</b> rozet kazandıkça açılır:${rk.map(x=>{const w=AV_REW[x],ok=u.has(x);return `<span class="${ok?'ok':''}">${w.e} ${esc(w.n)} <small>${ok?'✅ açık':'🔒 '+esc(w.why)}</small></span>`}).join('')}</div>`:'';
-    return `<div class="avl">${r.l}</div><div class="avg${r.pal?' avpl':''}">${opts.join('')}</div>${leg}`;
+    const leg=rk.length?`<div class="avrw">🎁 ${uiText('<b>Ödül eşyaları</b> rozet kazandıkça açılır:','Sammle Abzeichen, um neue Gegenstände freizuschalten.')}${rk.map(x=>{const w=AV_REW[x],ok=u.has(x);return `<span class="${ok?'ok':''}">${w.e} ${esc(uiReward(w.n))} <small>${ok?uiText('✅ açık','✅ verfügbar'):'🔒 '+esc(uiReward(w.why))}</small></span>`}).join('')}</div>`:'';
+    return `<div class="avl">${label(r.l)}</div><div class="avg${r.pal?' avpl':''}">${opts.join('')}</div>${leg}`;
   }).join('');
   return `<div class="avedit${AVH.on?' hm':''}"><div class="avbig">${avSVG(a)}</div>
-  <div class="avtabs">${AV_TABS.map((t,i)=>`<button class="avtb${i===(P.avTab||0)?' on':''}" data-a="avtab" data-t="${i}"><span>${t.n}</span><small>${t.t}</small></button>`).join('')}</div>
+  <div class="avtabs">${AV_TABS.map((t,i)=>`<button class="avtb${i===(P.avTab||0)?' on':''}" data-a="avtab" data-t="${i}"><span>${t.n}</span><small>${label(t.t)}</small></button>`).join('')}</div>
   <div class="avbody">${rows}</div>
-  <div class="avbt"><button class="btn ghost" data-a="avrnd">🎲 Rastgele</button><button class="btn go" data-a="avsave">✔ Kaydet</button></div>
-  <button class="btn ghost" data-a="avback">← Vazgeç</button></div>`;
+  <div class="avbt"><button class="btn ghost" data-a="avrnd">${uiText('🎲 Rastgele','🎲 Zufällig')}</button><button class="btn go" data-a="avsave">${uiText('✔ Kaydet','✔ Speichern')}</button></div>
+  <button class="btn ghost" data-a="avback">${uiText('← Vazgeç','← Abbrechen')}</button></div>`;
 }
