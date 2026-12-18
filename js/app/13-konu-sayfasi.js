@@ -30,7 +30,7 @@ function pvHTML(){
   else if(STEPT.has(s.t))body=`<div class="tc-m">${stepBodyHTML(s)}</div>`;
   else body=pvQ(s,v);
   let last=null;
-  const chips=v.steps.map((x,i)=>{const h=x.sg&&x.sg!==last?`<span class="pv-g">${esc(x.sg)}</span>`:'';if(x.sg)last=x.sg;return h+`<button class="pv-c${i===v.i?' on':''}${isQ(x)?'':' st'}" data-a="pvgo" data-i="${i}" title="${esc(x.title||x.key||x.q||'')}">${PV_IC[x.t]||'•'}</button>`}).join('');
+  const chips=v.steps.map((x,i)=>{const h=x.sg&&x.sg!==last?`<button class="pv-g" data-a="pvgo" data-i="${i>0&&v.steps[i-1].t==='banner'&&!v.steps[i-1].sg?i-1:i}">${esc(x.sg)}</button>`:'';if(x.sg)last=x.sg;return h+`<button class="pv-c${i===v.i?' on':''}${isQ(x)?'':' st'}" data-a="pvgo" data-i="${i}" title="${esc(x.title||x.key||x.q||'')}">${PV_IC[x.t]||'•'}</button>`}).join('');
   const nq=v.steps.filter(isQ).length;
   return `<div class="bq tch pv"><div class="bq-top"><button class="btn ghost" data-a="pvclose">← ${MODE==='host'?'Lobiye dön':(v.noLive?'Editöre dön':'Geri')}</button><span class="pill">👁 ${esc(v.q.n)}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span><span class="pill"><b>${v.i+1}</b>/${N} · ${nq} soru</span>${MODE==='host'||v.noLive?'':`<button class="btn go" data-a="pvstart">▶ Canlı sun</button>`}</div>
   <div class="pv-o">${chips}</div>

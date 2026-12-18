@@ -138,6 +138,7 @@ function act(a,el,ev){
     case'dlgsrc':case'dlggo':dlgAct(a,d.v);break;
     case'erkshow':case'erkbz':erkPAct(a);break;
     case'dlgtok':case'dlgdel':case'dlgsend':case'dlgans':dlgPAct(a,d);break;
+    case'hearq':{const q=LIB.pv?LIB.pv.steps[LIB.pv.i]:H.q;if(q)say(q.c&&q.c.hear?q.c.hear:(q.c&&q.c.say)||sayText(ITEMS[q.id]));break}
     case'hear':if(H.q)say(H.q.c?H.q.c.hear:sayText(ITEMS[H.q.id]));break;
     case'endg':if(Date.now()-H.endArm<4000){H.endArm=0;endGame()}else{H.endArm=Date.now();render();setTimeout(()=>{if(H.phase==='q'||H.phase==='rev'||H.phase==='teach'||(H.phase==='mg'&&H.mg&&H.mg.ph==='result'))render()},4100)}break;
     case'again':if(H.off)offStart();else toLobby();break;

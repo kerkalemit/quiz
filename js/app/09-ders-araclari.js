@@ -126,6 +126,7 @@ function stepShow(){
   if(s.t==='story'){s._k=0;s._all=0;if(!s.mute)setTimeout(()=>{if(H.q===s&&H.phase==='teach')stSay(s)},600)}
   plist().forEach(p=>{p.ans=null;p.last=null;p.jq=null;p.tr=null});
   bcast(teachMsg());render();
+  if(s.t==='banner'&&/Runde|Finale/.test(s.title||''))beep([[196,.09,'triangle',.1],[220,.09,'triangle',.1],[247,.09,'triangle',.11],[262,.09,'triangle',.12],[294,.09,'triangle',.13],[330,.09,'triangle',.14],[370,.09,'triangle',.15],[392,.09,'triangle',.16],[523,.16,'square',.09],[659,.16,'square',.09],[784,.42,'square',.1]]);   // heyecan: yükselen davul + fanfar
   if(s.t==='mola'){beep(SND.lvl);H.timer=setInterval(()=>{if(H.phase!=='teach'||H.q!==s)return;const e=$('#molat');if(e)e.textContent=mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)},500);
     if(MG_GAMES.length&&!s._mg&&!H.off){s._mg=1;mgOpen('teach')}}
 }
@@ -160,7 +161,7 @@ function stepBodyHTML(s){
     const L=H.qs.filter(q=>q._st&&q._st.n>0&&q._st.ok<q._st.n).sort((a,b)=>a._st.ok/a._st.n-b._st.ok/b._st.n).slice(0,3);
     body=`<div class="tc-t">🔎 Hata analizi · en çok zorlanılan sorular</div>`+(L.length?`<div class="ms">${L.map(q=>`<div class="mr"><div class="mq">${q.c&&q.c.pr&&q.c.pr.svg?`<span class="mp">${picSVG(q.c.pr.svg)}</span>`:''}${esc(q.key||'')}</div><div class="ma">✔ ${esc(q.fa||(q.c&&q.c.f1)||String(q.ans))}</div><div class="mn">${q._st.ok}/${q._st.n} doğru</div></div>`).join('')}</div>`:`<div class="tc-b"><div class="tb-e">🎉</div><div class="tb-t">Harika!</div><div class="tb-s">Bu derste herkesin yanlış yaptığı bir soru yok.</div></div>`);
   }else{
-    body=`<div class="tc-b"><div class="tb-e">${esc(s.e||'')}</div><div class="tb-t">${esc(s.title)}</div>${s.sub?`<div class="tb-s">${esc(s.sub)}</div>`:''}${s.pat?`<div class="tc-p">${s.pat.map(p=>`<button class="tpp" data-a="tsay" data-w="${esc(cxSay(p[0]))}"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</button>`).join('')}</div>`:''}${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}</div>`;
+    body=`<div class="tc-b${/Runde|Finale/.test(s.title||'')?' rnd':''}">${/Runde|Finale/.test(s.title||'')?'<i class="rnd-r"></i>':''}<div class="tb-e">${esc(s.e||'')}</div><div class="tb-t">${esc(s.title)}</div>${s.sub?`<div class="tb-s">${esc(s.sub)}</div>`:''}${s.pat?`<div class="tc-p">${s.pat.map(p=>`<button class="tpp" data-a="tsay" data-w="${esc(cxSay(p[0]))}"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</button>`).join('')}</div>`:''}${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}</div>`;
   }
   return body;
 }
@@ -192,7 +193,7 @@ function storyBody(s){
   const N=s.frames.length,k=Math.max(0,Math.min(s._k||0,N-1));
   const dots=`<div class="st-d">${s.frames.map((f,i)=>`<button class="${i===k&&!s._all?'on':''}" data-a="stgo" data-i="${i}">${i+1}</button>`).join('')}</div>`;
   const main=s._all?`<div class="st-a n${N}">${s.frames.map(stFrame).join('')}</div>`:stFrame(s.frames[k]);
-  const ctl=`<div class="st-c">${s._all?'':`<button class="tpp" data-a="stpv"${k?'':' disabled'}><span>◀</span></button>`}${dots}${s._all?'':(k<N-1?`<button class="tpp" data-a="stnx"><span>Weiter ▶</span></button>`:'')}<button class="tpp" data-a="sthear"><span>🔊 ${s._all?'Alles hören':'Hören'}</span></button><button class="tpp" data-a="stall"><span>${s._all?'🔍 Ein Bild':'🖼️ Alle Bilder'}</span></button>${trBtn()}</div>`;
+  const ctl=`<div class="st-c">${s._all?'':`<button class="tpp" data-a="stpv"${k?'':' disabled'}><span>◀</span></button>`}${dots}${s._all?'':(k<N-1?`<button class="tpp" data-a="stnx"><span>Weiter ▶</span></button>`:'')}<button class="tpp" data-a="sthear"><span>🔊 ${s._all?'Alles hören':'Hören'}</span></button><button class="tpp" data-a="stall"><span>${s._all?'🔍 Ein Bild':'🖼️ Alle Bilder'}</span></button>${s.ntr?'':trBtn()}</div>`;
   return `<div class="st">${s.title?`<div class="tc-t">${esc(s.title)}</div>`:''}${main}${ctl}${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}</div>`;
 }
 function stAct(a,d){

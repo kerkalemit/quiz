@@ -1760,3 +1760,27 @@ html.play .slg-lang{position:static;margin-top:1.1rem}
 .tc:nth-child(3n) .lp:has(image[href^="img/n1/"]) svg{animation-delay:-1.7s}
 img[src^="img/n1/"]:not(.stf>img){animation:cbreath 3.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.stf>img,.stl,.lp svg,.qm.pic svg,.cxp svg,img[src^="img/n1/"]{animation:none!important}}
+/* yeni resimli hikâyeler: konuşma balonları resmin ALTINDA (yüzleri kapatmasın) */
+.stf:has(>img[src^="img/n1/"]){background:#1b2040}
+.stf:has(>img[src^="img/n1/"]) .stb{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.5rem;padding:.6rem .6rem .7rem}
+.stf:has(>img[src^="img/n1/"]) .stl{max-width:none}
+/* önizlemede bölüm adları tıklanır */
+button.pv-g{border:0;background:none;padding:0;font:inherit;font-size:.95rem;font-weight:900;color:#fde68a;cursor:pointer}button.pv-g:hover{filter:brightness(1.25);text-decoration:underline}
+/* "Was hörst du?": büyük hoparlör dokununca çalar */
+button.hearb{border:0;background:none;color:inherit;font:inherit;cursor:pointer;animation:hpul 1.6s ease-in-out infinite}
+@keyframes hpul{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* "1. Runde / 2. Runde": heyecanlı giriş */
+.tc-b.rnd{position:relative;isolation:isolate}
+.rnd-r{position:fixed;inset:-50vmax;z-index:-1;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(#facc1522 0 9deg,transparent 9deg 18deg);animation:rndRay 1s ease-out .9s forwards,rndSpin 24s linear .9s infinite}
+@keyframes rndRay{to{opacity:1}}@keyframes rndSpin{to{transform:rotate(360deg)}}
+.tc-b.rnd .tb-e{animation:rndDrop .9s cubic-bezier(.3,1.6,.5,1) both,rndBob 2.4s ease-in-out 1.2s infinite}
+@keyframes rndDrop{0%{opacity:0;transform:translateY(-60vh) rotate(-200deg) scale(.4)}70%{opacity:1;transform:translateY(0) rotate(15deg) scale(1.25)}100%{transform:none}}
+@keyframes rndBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.4rem) rotate(-6deg)}}
+.tc-b.rnd .tb-t{animation:rndZoom .7s cubic-bezier(.2,1.4,.4,1) .75s both,rndGlow 1.8s ease-in-out 1.6s infinite;color:#fde047}
+@keyframes rndZoom{0%{opacity:0;transform:scale(3.2);filter:blur(12px)}60%{opacity:1;transform:scale(.92);filter:blur(0)}80%{transform:scale(1.06) rotate(-1.5deg)}100%{transform:none}}
+@keyframes rndGlow{0%,100%{text-shadow:0 0 .6rem #facc1566,0 .3rem 0 #0006}50%{text-shadow:0 0 2.4rem #facc15,0 .3rem 0 #0006}}
+.tc-b.rnd .tb-s,.tc-b.rnd .tc-p{animation:rndUp .5s ease-out 1.4s both}
+@keyframes rndUp{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rnd-r,.tc-b.rnd *,button.hearb{animation:none!important;opacity:1!important}}
+.st>.stf>img[src^="img/n1/"]{height:min(40vh,34rem)}   /* balonlar altta: resim biraz kısalır, düğmeler ekranda kalır */

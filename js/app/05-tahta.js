@@ -569,7 +569,7 @@ function lobbyHTML(){
 }
 function cardHTML(m){
   const o=m.pr;
-  const main=prImgH(o)+(((o.img||o.im)&&!o.w)?'':(o.svg?picH(o):o.big?`<div class="qm emo">${esc(o.w)}</div>${t2H(o)}`:`<div class="qm ${sizeCls(o.w+(o.a?' '+o.a:''))}">${pw(o)}</div>`));
+  const main=prImgH(o)+(((o.img||o.im)&&!o.w)?'':(o.svg?picH(o):o.big?(m.ty==='listen'?`<button class="qm emo hearb" data-a="hearq" title="Dinle">${esc(o.w)}</button>`:`<div class="qm emo">${esc(o.w)}</div>`)+`${t2H(o)}`:`<div class="qm ${sizeCls(o.w+(o.a?' '+o.a:''))}">${pw(o)}</div>`));
   return `<div class="qcard"><span class="qtag">${esc(m.tag)}</span>${m.x2?`<span class="x2b">×2</span>`:''}${m.star?`<span class="starb">⭐ Yeni kelime · Hocaya sorun!</span>`:''}${main}${m.sub?`<div class="qs">${esc(m.sub)}</div>`:''}</div>`;
 }
 const correctIdx=()=>{const q=H.q,v=optVals(q);return v.indexOf(q.t==='tf'?(q.truth?'t':'f'):q.ans)};

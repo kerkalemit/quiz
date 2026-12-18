@@ -350,7 +350,8 @@ const N1=(()=>{
 function n1k1Both(n){
   const a=N1.k1d1(n).filter(s=>s.t!=='scale'&&!(s.t==='banner'&&s.title==='Tschüss!'));
   const b=N1.k1d2(n).filter(s=>!(s.t==='story'&&s.mute));
-  return a.concat(b);
+  // Türkçe onay düğmesi ve alttaki Türkçe öğretmen notları bu derste gösterilmez
+  return a.concat(b).map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
 }
 QUIZZES.push(
   {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 19 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:n1k1Both},
