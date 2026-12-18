@@ -191,7 +191,7 @@ function sendState(p){
     if(H.sub==='vote'){sendSafe(p.conn,voteMsg(left));if(p.voted)sendSafe(p.conn,{t:'got'})}
     else{sendSafe(p.conn,Object.assign({},phoneQ(H.qm),{left},qExtra(p)));if(p.ans)sendSafe(p.conn,{t:'got'})}}
   else if(H.phase==='rev'){ranked();sendSafe(p.conn,resMsg(p))}
-  else if(H.phase==='end'){ranked();sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size})}
+  else if(H.phase==='end'){ranked();sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size,sum:H.mode==='solo'?null:sumMine(p)})}
   else if(H.phase==='mg')mgSync(p);
   else if(H.phase==='teach')sendSafe(p.conn,teachMsg());
   else if(H.phase==='x2')sendSafe(p.conn,{t:'x2',de:x2De()});
@@ -403,7 +403,7 @@ function endGame(){
   if(H.off){H.rep=null;render();beep(SND.win);confetti();return}
   pushLog();
   H.rep=null;repAuto();
-  plist().forEach(p=>p.online&&sendSafe(p.conn,H.mode==='solo'?spDoneMsg(p,1):{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
+  plist().forEach(p=>p.online&&sendSafe(p.conn,H.mode==='solo'?spDoneMsg(p,1):{t:'end',score:p.score,rank:p.rank,of:H.players.size,sum:sumMine(p)}));
   render();beep(SND.win);confetti();
 }
 function toLobby(){
@@ -691,10 +691,36 @@ function endHTML(){
   const cl=CLASSES.map(c=>{const ps=a.filter(p=>p.cls===c);return{c,n:ps.length,avg:ps.length?Math.round(ps.reduce((s,p)=>s+p.score,0)/ps.length):0}}).filter(x=>x.n).sort((x,y)=>y.avg-x.avg);
   const mx=Math.max(1,...cl.map(x=>x.avg));
   const pod=podiumHTML(a.filter(p=>p.score>0).map(p=>({rank:p.rank,av:p.av,name:p.name,cls:p.cls,pts:p.score})));
+  const sm=sumHTML();
   return `<div class="bq en"><div class="en-t">🏁 Oyun bitti!</div>
-  <div class="en-body"><div class="podium">${pod||`<div class="empty">${a.length?'Bu oyunda puan alan olmadı':'Oyuncu yok'}</div>`}</div>
+  <div class="en-body${sm?' has-sum':''}">${sm}<div class="podium">${pod||`<div class="empty">${a.length?'Bu oyunda puan alan olmadı':'Oyuncu yok'}</div>`}</div>
   <div class="cls2"><div class="lb-h">🏫 Sınıflar (ortalama puan)</div>${cl.map((x,i)=>`<div class="cr"><b>${x.c}</b><div class="cbar"><i style="width:${Math.max(6,x.avg/mx*100)}%" class="${i===0?'top':''}"></i></div><span>${x.avg}</span><small>${x.n} öğr.</small></div>`).join('')||'<div class="empty">—</div>'}</div></div>
   <div class="bq-foot"><button class="btn ghost" data-a="stop">← Ana sayfa</button>${dockHTML('end')}<span class="sp"></span>${repBtnHTML()}<button class="btn ghost" data-a="mgopen">🎮 Mini oyun</button><button class="btn go" data-a="again">🔁 Yeni oyun</button></div></div>`;
+}
+// ---- ders özeti (oyun sonu): "Heute gelernt" = dersin kelime kartları (dokununca okunur) + sınıfın en çok zorlandığı sorular ----
+function sumCards(){
+  const seen=new Set(),out=[];
+  (H.qs||[]).forEach(s=>{if(s.t==='teach'&&s.cards)s.cards.forEach(c=>{if(c[3]==='bonus'||seen.has(c[1]))return;seen.add(c[1]);out.push(c)})});
+  return out;
+}
+function sumHard(){   // doğru oranı %70'in altında kalan en zor 2 soru (en az 2 cevap)
+  return (H.qs||[]).filter(q=>isQ(q)&&q._st&&q._st.n>=2).map(q=>({q,r:q._st.ok/q._st.n})).filter(x=>x.r<.7).sort((a,b)=>a.r-b.r).slice(0,2)
+    .map(x=>({t:String((x.q.c&&x.q.c.f1)||x.q.key||'').replace(/^Doğrusu:\s*/,''),r:Math.round(x.r*100)}));
+}
+function sumHTML(){
+  const cs=sumCards();if(!cs.length)return '';
+  const hd=H.off?[]:sumHard();
+  return `<div class="sum"><div class="lb-h">📝 Heute gelernt</div>
+  <div class="sum-g${cs.length>8?' sm':''}">${cs.map(c=>`<button class="sum-c" data-a="tsay" data-w="${esc(c[1])}">${tPic(c[0])}<b>${deH(c[1])}</b></button>`).join('')}</div>
+  ${hd.length?`<div class="sum-h"><div class="lb-h">😓 Sınıfın en çok zorlandığı</div>${hd.map(x=>`<button class="sum-x" data-a="tsay" data-w="${esc(x.t)}"><span>${esc(x.t)}</span><em>%${x.r} doğru</em></button>`).join('')}</div>`:''}</div>`;
+}
+// telefona giden kişisel özet: doğru sayısı, yanlış yaptığı soruların doğrusu (en çok 4), karakter
+function sumMine(p){
+  const nq=(H.qs||[]).filter(isQ).length;if(!nq)return null;
+  const rn=p.rn||p.name,seen=new Set(),rev=[];
+  (H.rows||[]).forEach(r=>{if(r[1]===p.cls&&r[3]===rn&&r[7]&&!r[6]&&r[9]&&!seen.has(r[9])&&rev.length<4){seen.add(r[9]);rev.push(r[9])}});
+  const cast=[];(H.qs||[]).forEach(s=>(s.frames||[]).forEach(f=>(f.cast||[]).forEach(([id])=>{if(CHARS[id]&&CHARS[id].poses&&!cast.includes(id))cast.push(id)})));
+  return{ok:p.right||0,nq,rev,ch:cast.length?cast[(p.no?+p.no:rn.length)%cast.length]:''};
 }
 // Podyum: puanlar hıza bağlı olmadığı için eşitlik sık olur; aynı puandakiler aynı madalyayı paylaşır.
 // list: sıralı [{rank,av,name,cls,pts}]

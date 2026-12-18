@@ -1894,3 +1894,22 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .qds-l{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;line-height:1.25;color:#e2e8f0}
 .qds-l em{font-style:normal;font-weight:900;font-size:.75rem;margin-right:.2rem}.qds-l mark{background:#fde047;color:#1e293b;border-radius:.3rem;padding:0 .15rem}
 .v-mini .qds-p{height:4.5rem}
+
+/* oyun sonu ders özeti: tahtada podyumun solunda */
+.en-body.has-sum{grid-template-columns:minmax(20rem,28rem) minmax(0,1fr) minmax(15rem,22rem)}
+.has-sum .cls2{min-width:0}.has-sum .cls2 .cr small{display:none}
+.sum{background:#ffffff12;border-radius:1.6rem;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.8rem;align-self:center;max-height:100%;overflow:auto}
+.sum-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.sum-g.sm{grid-template-columns:repeat(4,1fr)}
+.sum-c{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:#fff;color:#1e293b;border:0;border-radius:1rem;padding:.45rem .3rem .5rem;font:inherit;cursor:pointer;line-height:1.1}
+.sum-c svg,.sum-c img{width:100%;height:3.8rem;object-fit:contain}.sum-g.sm .sum-c svg,.sum-g.sm .sum-c img{height:3.4rem}
+.sum-c b{font-size:.95rem;font-weight:900;text-align:center}.sum-g.sm .sum-c b{font-size:.78rem}
+.sum-h{display:flex;flex-direction:column;gap:.4rem}.sum-h .lb-h{font-size:1.15rem}.sum>.lb-h{font-size:1.5rem}
+.sum-x{display:flex;align-items:center;gap:.6rem;background:#7f1d1d55;border:1px solid #f8717166;color:#fff;border-radius:.9rem;padding:.5rem .8rem;font:inherit;font-weight:800;cursor:pointer;text-align:left}
+.sum-x span{flex:1}.sum-x em{font-style:normal;font-size:.8rem;color:#fca5a5;white-space:nowrap}
+/* telefonda kişisel özet */
+.psum{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%;max-width:24rem;margin-bottom:.6rem}
+.psum-ch{height:9.5rem;display:flex;align-items:flex-end}
+.psum-t{display:flex;flex-direction:column;align-items:center;gap:.1rem}.psum-t b{font-size:1.5rem}.psum-t span{opacity:.85;font-weight:800}
+.psum-r{display:flex;flex-direction:column;gap:.35rem;width:100%;background:#ffffff12;border-radius:1rem;padding:.6rem .7rem}
+.psum-r small{opacity:.75;font-weight:800}.psum-r.ok{text-align:center;font-weight:800}
+.psum-r button{background:#fff;color:#1e293b;border:0;border-radius:.7rem;padding:.45rem .7rem;font:inherit;font-weight:800;text-align:left;cursor:pointer}

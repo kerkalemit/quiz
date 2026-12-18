@@ -215,7 +215,11 @@ function pStarHTML(){
 }
 function endPlayHTML(){
   const e=P.end,med=e.rank<=3?['🥇','🥈','🥉'][e.rank-1]:'🏁';
-  return `<div class="center"><div class="em2">${med}</div><div class="big2">Oyun bitti!</div><div class="rb"><div><small>Puanın</small><b>${e.score}</b></div><div><small>Sıran</small><b>${e.rank}<span>/${e.of}</span></b></div></div>${pStarHTML()}${pAbzHTML()}<div class="msg2">Yeni oyun başlarsa bu ekran kendiliğinden devam eder.</div>${emoRow()}${P.abz&&!(P.grp&&P.grp.length)?'<button class="btn y" style="margin-top:.6rem" data-a="avopen">🎨 Karakterini düzenle</button>':''}<button class="btn ghost" style="margin-top:1.4rem" data-a="pexit">← Çık</button></div>`;
+  const sm=e.sum,r=sm&&sm.nq?sm.ok/sm.nq:0;
+  const me=sm&&sm.nq?`<div class="psum">${sm.ch?`<div class="psum-ch">${chHTML(sm.ch,{a:r>=.8?'happy':(r>=.5?'proud':'listen'),s:'9rem'})}</div>`:''}
+    <div class="psum-t"><b>${r>=.8?'Super! 🎉':(r>=.5?'Gut gemacht! 👍':'Weiter üben! 💪')}</b><span>✓ ${sm.ok}/${sm.nq} doğru</span></div>
+    ${sm.rev&&sm.rev.length?`<div class="psum-r"><small>🔁 Bunları tekrar et</small>${sm.rev.map(x=>`<button data-a="tsay" data-w="${esc(x)}">🔊 ${esc(x)}</button>`).join('')}</div>`:(sm.ok?`<div class="psum-r ok">Hiç yanlışın yok! ⭐</div>`:'')}</div>`:'';
+  return `<div class="center">${me}<div class="em2">${med}</div><div class="big2">Oyun bitti!</div><div class="rb"><div><small>Puanın</small><b>${e.score}</b></div><div><small>Sıran</small><b>${e.rank}<span>/${e.of}</span></b></div></div>${pStarHTML()}${pAbzHTML()}<div class="msg2">Yeni oyun başlarsa bu ekran kendiliğinden devam eder.</div>${emoRow()}${P.abz&&!(P.grp&&P.grp.length)?'<button class="btn y" style="margin-top:.6rem" data-a="avopen">🎨 Karakterini düzenle</button>':''}<button class="btn ghost" style="margin-top:1.4rem" data-a="pexit">← Çık</button></div>`;
 }
 function afterPlay(){
   if(P.scr==='q'&&P.ui){
