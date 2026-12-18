@@ -1,0 +1,349 @@
+// ===== Rosetta tarzı dersler · Deutschreise "Erste Schritte" · 1. Ünite (Seite 1–10) =====
+// Kural: tahtada Türkçe yok. Resim + Almanca cümle; anlamı öğrenci resimden çıkarır. Sorular yalnızca gösterilen kartlardan gelir.
+// Kartlar [resim, Almanca]; resim bir emoji dizisi ya da 'svg:...' (kendi çizimimiz).
+const RS=(()=>{
+  // gerçek fotoğraflar (Unsplash License · img/ph/CREDITS.txt) — 'svg:ph_<ad>' olarak her yerde resim gibi kullanılır
+  ['woman','man','girl','boy','girl_eats','boy_drinks','man_runs','woman_reads','woman_drinks','man_eats','girl_runs','boy_reads','two_girls','two_boys','two_men','two_women','boy_runs','girl_reads','boy_swims','girl_writes','sandwich','egg','apple','bread','coffee','milk','dog','cat','horse','fish','car','newspaper','bicycle','book','pencil','rice'].forEach(n=>{PICS['ph_'+n]=()=>`<image href="img/ph/${n}.jpg" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`});
+  PICS.tisch=()=>`<rect x="8" y="28" width="84" height="13" rx="3" fill="#b45309" ${PK}/><path d="M18 41 V90 M82 41 V90" fill="none" ${PK}/>`;
+  const NUMW=['eins','zwei','drei','vier','fünf','sechs'];
+  const isSvg=e=>String(e).indexOf('svg:')===0;
+  const pr=e=>isSvg(e)?SV(e.slice(4)):EM(e);
+  const kind=x=>/[.?!]$/.test(x[1])?'s':'n';
+  const isTxt=e=>/[0-9A-Za-z](?!\uFE0F?\u20E3)/.test(String(e));
+  const plain=L=>L.filter(x=>!isSvg(x[0])&&!isTxt(x[0]));
+  const uniq=L=>{const s=new Set();return L.filter(x=>{const k=x[0]+'|'+kind(x);return !s.has(k)&&s.add(k)})};
+  const cat=(...a)=>uniq([].concat(...a));
+  const NOTE='Hört zu und sprecht nach. 🔊';
+  const RT=(sg,title,L,o)=>teach(sg,title,L.map(x=>[x[0],x[1],'']),Object.assign({note:NOTE},o||{}));
+  // ---- soru kurucuları (resim → Almanca) ----
+  const wrongS=(L,i,n)=>{const c=L.filter((x,k)=>k!==i&&x[0]!==L[i][0]&&x[1]!==L[i][1]&&kind(x)===kind(L[i])),p=c.filter(x=>isTxt(x[0])===isTxt(L[i][0])&&isSvg(x[0])===isSvg(L[i][0]));return shuffle(p.length>=n?p:c).slice(0,n).map(x=>x[1])};
+  const qPic=(sg,L,i,T2,sub)=>{const x=L[i];return mc(sg,Object.assign(pr(x[0]),sub?{t2:sub}:{}),x[1],wrongS(L,i,3),T2||20,{f1:x[1],say:x[1],key:x[0]+' '+x[1]})};
+  const qRev=(sg,L,i,T2)=>{const x=L[i];if(isSvg(x[0]))return qPic(sg,L,i,T2);
+    const c=L.filter(y=>!isSvg(y[0])&&y[0]!==x[0]&&kind(y)===kind(x)),p=c.filter(y=>isTxt(y[0])===isTxt(x[0]));
+    const w=shuffle(p.length>=3?p:c).slice(0,3).map(y=>y[0]);
+    return mc(sg,'„'+x[1]+'“',x[0],w,T2||20,{f1:x[0]+'  '+x[1],say:x[1],key:'„'+x[1]+'“ → Bild'})};
+  const qTf=(sg,L,i)=>{const x=L[i];const oth=L.filter(y=>y[0]!==x[0]&&kind(y)===kind(x));const j=(Math.random()<.5||!oth.length)?null:oth[rnd(oth.length)];
+    const s=j?j[1]:x[1];return tf(sg,Object.assign(pr(x[0]),{t2:'„'+s+'“'}),!j,(j?'✘ → ':'✔ ')+x[1],15,{say:x[1]})};
+  const qPin=(sg,L,i,T2)=>{const x=L[i];if(isSvg(x[0])||isTxt(x[0]))return qPic(sg,L,i,T2);
+    const w=shuffle(plain(L).filter(y=>y[0]!==x[0]&&kind(y)===kind(x))).slice(0,4).map(y=>y[0]);
+    const q=pinE(sg,'„'+x[1]+'“',[x[0]].concat(w),0,'✔ '+x[1],T2||25);q.c.sub='Tippe auf das passende Bild 👆';q.c.say=x[1];return q};
+  const qOrd=(sg,L,i,T2)=>{const x=L[i];const parts=x[1].replace(/[.?!]$/,'').split(' ');if(parts.length<3||parts.length>7)return qPic(sg,L,i,T2);
+    const q=ordq(sg,parts,T2||35,{f1:x[1],say:x[1]});q.c.pr=Object.assign(pr(x[0]),{t2:'Baue den Satz.'});q.c.sub='Tippe die Wörter der Reihe nach 👆';return q};
+  const qWrite=(sg,e,ans)=>sa(sg,pr(e),ans,25,{sub:'Schreib das Wort ✍️'});
+  const qCnt=(sg,e,n,noun)=>sld(sg,'Wie viele '+noun+'? '+e.repeat(n),'Schiebe auf die Zahl',1,6,n,0,15,NUMW[n-1]);
+  const qHow=(sg,e,n,noun)=>{const w=shuffle([2,3,4,5,6].filter(k=>k!==n)).slice(0,3).map(k=>'Hier sind '+NUMW[k-1]+' '+noun+'.');
+    return mc(sg,EM(e.repeat(n),'Wie viele '+noun+' sind hier?'),'Hier sind '+NUMW[n-1]+' '+noun+'.',w,20,{f1:'Hier sind '+NUMW[n-1]+' '+noun+'.',say:'Hier sind '+NUMW[n-1]+' '+noun+'.',key:e+'×'+n+' Wie viele '+noun+'?'})};
+  // [resim, Frage, Antwort] → Frage/Antwort-Paare
+  const qQA=(sg,L,i,T2)=>{const x=L[i];const w=shuffle(L.filter((y,k)=>k!==i&&y[2]!==x[2]&&y[0]!==x[0])).slice(0,3).map(y=>y[2]);
+    return mc(sg,EM(x[0],x[1]),x[2],w,T2||20,{f1:x[2],say:x[2],key:x[0]+' '+x[1]})};
+  const qJN=(sg,x)=>mc(sg,EM(x[0],x[1]),x[2],[x[2]==='Ja.'?'Nein.':'Ja.'],15,{f1:x[2],say:x[1]+' '+x[2],key:x[0]+' '+x[1]});
+  // Kahoot tarzı etkinlikler (puansız, sınıf geneli): anket, kelime bulutu, beyin fırtınası, açık uçlu, resme dokun
+  const qPoll=(sg,q,o,g)=>({t:'poll',sg,q,g:g||'Tippe auf eine Antwort 👆',gs:g||'Tippe auf eine Antwort 👆',o,T:20});
+  const qCloud=(sg,q,g)=>({t:'cloud',sg,q,g:g||'',gs:g||'',T:25});
+  const qBrain=(sg,q,g)=>({t:'brain',sg,q,g:g||'',gs:g||'',T:40});
+  const qOpen=(sg,q,g)=>({t:'open',sg,q,g:g||'',gs:g||'',T:45});
+  const qDrop=(sg,q,sc,g)=>Object.assign(mkDrop(q,g||'Tippe auf das Bild 👆',sc),{sg,T:20,gs:g||'Tippe auf das Bild 👆'});
+  const idx=(L,n)=>shuffle(L.map((_,i)=>i)).slice(0,n);
+  const cyc=(L,n)=>{const a=shuffle(L.map((_,i)=>i)),o=[];for(let k=0;k<n;k++)o.push(a[k%a.length]);return o};
+  // n soru: soru türleri sırayla döner
+  const mix=(sg,L,n,kinds)=>cyc(L,n).map((i,k)=>kinds[k%kinds.length](sg,L,i));
+  const KINDS=[qPic,qRev,qTf,qPin,qOrd];
+  const MINI=(L,sg)=>[banner('⚡','Mini-Quiz','6 schnelle Fragen · Punkte sammeln')].concat(mix('⚡ Mini-Quiz',L,6,[qPic,qTf,qRev,qPin,qOrd,qPic]));
+  const MAIN=(L,sg,extra)=>[banner('🏆','Hauptquiz','8 Fragen · alles von heute')].concat(mix('🏆 Hauptquiz',L,8,[qPic,qRev,qTf,qPin,qOrd,qPic,qTf,qRev]),extra||[]);
+  const END=(L,sg)=>[{t:'miss',sg:'Fehleranalyse'}].concat(mix('🚪 Ausgang',L,2,[qPic,qTf]),
+    [{t:'scale',sg:'🚪 Ausgang',q:'Wie gut kann ich das? 🙂',g:'1 · 2 · 3 · 4 · 5',lo:'noch nicht',hi:'sehr gut',T:15}]);
+  const MOLA={t:'mola',sg:'Pause'};
+  // ============ 1.1 ============
+  const H11=[['👩👋👨','Guten Tag.'],['👋🚪','Auf Wiedersehen.']];
+  const PEOPLE=[['svg:ph_woman','die Frau'],['svg:ph_man','der Mann'],['svg:ph_girl','das Mädchen'],['svg:ph_boy','der Junge']];
+  const ACTA=[['svg:ph_girl_eats','Das Mädchen isst.'],['svg:ph_boy_drinks','Der Junge trinkt.'],['svg:ph_man_runs','Der Mann rennt.'],['svg:ph_woman_reads','Die Frau liest.']];
+  const ACTB=[['svg:ph_woman_drinks','Die Frau trinkt.'],['svg:ph_man_eats','Der Mann isst.'],['svg:ph_girl_runs','Das Mädchen rennt.'],['svg:ph_boy_reads','Der Junge liest.']];
+  const PLN=[['svg:ph_two_girls','die Mädchen'],['svg:ph_two_boys','die Jungen'],['svg:ph_two_men','die Männer'],['svg:ph_two_women','die Frauen']];
+  const PLS=[['👧👧🏃','Die Mädchen rennen.'],['👦👦🍽️','Die Jungen essen.'],['👨👨🥤','Die Männer trinken.'],['👩👩📖','Die Frauen lesen.']];
+  const PAT1=[['Das Mädchen isst.','Die Mädchen essen.'],['Der Junge liest.','Die Jungen lesen.'],['Der Mann trinkt.','Die Männer trinken.'],['Die Frau rennt.','Die Frauen rennen.']];
+  const ERS=[['svg:ph_boy_runs','Er rennt.'],['svg:ph_girl_reads','Sie liest.'],['👦🍳','Er kocht.'],['👧🍳','Sie kocht.'],['svg:ph_boy_swims','Er schwimmt.'],['svg:ph_girl_writes','Sie schreibt.']];
+  const SIEPL=[['👦👧🍽️','Sie essen.'],['👦👧🍳','Sie kochen.'],['👦👧🏊','Sie schwimmen.'],['👦👧✍️','Sie schreiben.']];
+  const POOL1=cat(PEOPLE,PLN,ACTA,ACTB,PLS,ERS,SIEPL);
+  function l11(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const ab=ACTA.concat(ACTB),as=ab.concat(PLS);
+    add(blk('b1',0,[
+      RT('Block 1','Guten Tag',H11),
+      qPic('Block 1',H11,1,15),
+      RT('Block 1','Wer?',PEOPLE),
+      qPic('Block 1',PEOPLE,0),qPoll('Block 1','Wer bist du? 👦 👧',['der Junge 👦','das Mädchen 👧']),qPin('Block 1',PEOPLE,3),qWrite('Block 1','svg:ph_boy',['Junge'])]));
+    add(blk('b2',0,[
+      RT('Block 2','🍽️ · 🥤 · 🏃 · 📖',ACTA),
+      qPic('Block 2',ACTA,0),qTf('Block 2',ACTA,1),qPin('Block 2',ACTA,3),
+      RT('Block 2','🥤 · 🍽️ · 🏃 · 📖',ACTB),
+      qPic('Block 2',ab,5),qTf('Block 2',ab,4),qOrd('Block 2',ab,7)]));
+    add(blk('b3',0,[
+      RT('Block 3','1 → 2',PLN),
+      RT('Block 3','Mehr als eins',PLS,{pat:PAT1}),
+      qPic('Block 3',as,8),qCloud('Block 3','Schreib ein Verb: 🍽️ 🥤 🏃 📖','isst · trinkt · rennt · liest'),qTf('Block 3',as,11),qOrd('Block 3',as,9)]));
+    add(MINI(POOL1.filter(x=>PEOPLE.concat(ACTA,ACTB,PLN,PLS).includes(x))));
+    add([MOLA]);
+    add(blk('b4',0,[
+      RT('Block 4','Er · Sie',ERS),
+      qPic('Block 4',ERS,0),qPic('Block 4',ERS,3),qTf('Block 4',ERS,2),
+      RT('Block 4','Sie · Sie',SIEPL),
+      qPic('Block 4',SIEPL,1),qBrain('Block 4','Schreib Sätze: 👦👧🍳 · 👦👧🏊 · 👦👧✍️','Sie kochen. Sie schwimmen. …'),qPic('Block 4',ERS.concat(SIEPL),4),qPin('Block 4',ERS.concat(SIEPL),8),qTf('Block 4',ERS.concat(SIEPL),9)]));
+    add(MAIN(POOL1,'Hauptquiz'));
+    add(END(POOL1));
+    return S;
+  }
+  // ============ 1.2 ============
+  const FOOD=[['svg:ph_sandwich','das belegte Brot'],['svg:ph_egg','das Ei'],['svg:ph_apple','der Apfel'],['svg:ph_bread','das Brot'],['svg:ph_coffee','der Kaffee'],['svg:ph_milk','die Milch']];
+  const ANIM=[['svg:ph_dog','der Hund'],['svg:ph_cat','die Katze'],['svg:ph_horse','das Pferd'],['svg:ph_fish','der Fisch']];
+  const THING=[['svg:ph_car','das Auto'],['svg:ph_newspaper','die Zeitung'],['svg:ph_bicycle','das Fahrrad'],['svg:ph_book','das Buch'],['svg:ph_pencil','der Stift']];
+  const EINL=[['svg:ph_dog','ein Hund'],['svg:ph_cat','eine Katze'],['svg:ph_horse','ein Pferd'],['svg:ph_car','ein Auto'],['svg:ph_newspaper','eine Zeitung'],['svg:ph_bicycle','ein Fahrrad']];
+  const EAT=[['👦🥛','Der Junge trinkt Milch.'],['👩☕','Die Frau trinkt Kaffee.'],['👧🍞','Das Mädchen isst Brot.'],['👨🥚','Der Mann isst ein Ei.'],['👩🍎','Sie isst einen Apfel.'],['👨👩🍚','Der Mann und die Frau essen Reis.']];
+  const MOVE=[['👨🚗','Der Mann fährt Auto.'],['👧🚶','Das Mädchen läuft.'],['👩📰','Sie liest Zeitung.']];
+  const HAS=[['👦🐱','Er hat eine Katze.'],['👧🐶','Sie hat einen Hund.'],['👦🚗','Er hat ein Auto.'],['👧🐟','Sie hat einen Fisch.'],['👦📚','Er hat Bücher.']];
+  const ANIMV=[['🐶🍖','Der Hund frisst.'],['🐴🌿','Das Pferd frisst.'],['🐟🌊','Der Fisch schwimmt.'],['🐱😴','Die Katze schläft.'],['👦😴','Er schläft.']];
+  const KIDN=[['🧒🧒','die Kinder'],['🧑🧑','die Erwachsenen']];
+  const KIDS=[['🧒🧒🥤','Die Kinder trinken.'],['🧑🧑🍽️','Die Erwachsenen essen.'],['🧒🧒🏊','Die Kinder schwimmen.'],['🧑🧑🏃','Die Erwachsenen rennen.']];
+  const NEG=[['👩🚲','Die Frau fährt.'],['👦🚲❌','Der Junge fährt nicht.'],['👨🍳','Der Mann kocht.'],['👨🍳❌','Der Mann kocht nicht.'],['👧🏊','Das Mädchen schwimmt.'],['👧🏊❌','Das Mädchen schwimmt nicht.'],
+    ['👨🍚','Der Mann hat Reis.'],['👨🍚❌','Der Mann hat keinen Reis.'],['👦✏️','Der Junge hat einen Stift.'],['👧✏️❌','Das Mädchen hat keinen Stift.']];
+  const QA=[['svg:ph_apple','Das ist ein Apfel.'],['svg:ph_newspaper','Das ist eine Zeitung.'],['svg:ph_cat','Das ist eine Katze.'],['svg:ph_bicycle','Das ist ein Fahrrad.'],['svg:ph_egg','Das ist ein Ei.'],['svg:ph_pencil','Das ist ein Stift.'],['svg:ph_fish','Das ist ein Fisch.'],['svg:ph_rice','Das ist Reis.']];
+  const JN=[['👦😴','Schläft er?','Ja.'],['🐴🌿','Schwimmt das Pferd?','Nein.'],['🐶🌊','Schwimmt der Hund?','Ja.'],['👩📰','Liest sie Zeitung?','Ja.'],['👩📖','Liest sie Zeitung?','Nein.']];
+  const POOL2=cat(FOOD,ANIM,THING,EAT,MOVE,HAS,ANIMV,KIDN,KIDS,NEG,QA);
+  function l12(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const at=ANIM.concat(THING),em=EAT.concat(MOVE,HAS),wasQ=(i)=>qPic('Block 5',QA,i,20,'Was ist das?');
+    add(blk('b1',0,[
+      RT('Block 1','☕ · 🥛 · 🍞',FOOD),
+      qPic('Block 1',FOOD,0),qPic('Block 1',FOOD,4),qRev('Block 1',FOOD,5),qPin('Block 1',FOOD,1),qWrite('Block 1','svg:ph_apple',['Apfel'])]));
+    add(blk('b2',0,[
+      RT('Block 2','🐶 · 🐱 · 🐴 · 🐟',ANIM),
+      RT('Block 2','🚗 · 📰 · 🚲 · 📖 · ✏️',THING),
+      qPic('Block 2',at,0),qPic('Block 2',at,4),qPic('Block 2',at,6),qPin('Block 2',at,2),qWrite('Block 2','svg:ph_fish',['Fisch']),
+      RT('Block 2','ein · eine',EINL),
+      qPic('Block 2',EINL,1),qPic('Block 2',EINL,0)]));
+    add(blk('b3',0,[
+      RT('Block 3','Essen und Trinken',EAT),
+      qPic('Block 3',EAT,0),qTf('Block 3',EAT,5),qOrd('Block 3',EAT,2),
+      RT('Block 3','fährt · läuft · hat',MOVE.concat(HAS)),
+      qPic('Block 3',em,6),qTf('Block 3',em,9),qPin('Block 3',em,7),
+      RT('Block 3','frisst · schläft',ANIMV),
+      qPic('Block 3',ANIMV,3),qTf('Block 3',ANIMV,2)]));
+    add(MINI(cat(FOOD,ANIM,THING,EAT,MOVE,HAS,ANIMV)));
+    add([MOLA]);
+    add(blk('b4',0,[
+      RT('Block 4','Kinder · Erwachsene',KIDN.concat(KIDS)),
+      qDrop('Block 4','Was isst du? 🍽️','food'),
+      RT('Block 4','✔ · ❌',NEG.slice(0,6)),
+      RT('Block 4','hat · hat keinen · hat kein',NEG.slice(6)),
+      qPic('Block 4',NEG,1),qPic('Block 4',NEG,5),qPic('Block 4',NEG,7),qPic('Block 4',NEG,9),qTf('Block 4',NEG,4),qOrd('Block 4',NEG,7)]));
+    add(blk('b5',1,[
+      RT('Block 5','Was ist das?',QA.map(x=>x),{pat:[['Was ist das?','Das ist ein Apfel.']]}),
+      wasQ(0),wasQ(2),qCloud('Block 5','Schreib ein Tier! 🐶 🐱 🐴 🐟','Hund · Katze · Pferd · Fisch'),
+      qJN('Block 5',JN[0]),qJN('Block 5',JN[1]),qPoll('Block 5','Kaffee oder Milch? ☕ 🥛',['☕ der Kaffee','🥛 die Milch'])]));
+    add(MAIN(POOL2));
+    add(END(POOL2));
+    return S;
+  }
+  // ============ 1.3 ============
+  const COL6=[['svg:sq:#ffffff','weiß'],['svg:sq:#111827','schwarz'],['svg:sq:#ef4444','rot'],['svg:sq:#3b82f6','blau'],['svg:sq:#22c55e','grün'],['svg:sq:#facc15','gelb']];
+  const COLS=[['🥛','Die Milch ist weiß.'],['🍚','Der Reis ist weiß.'],['🚗⬛','Das Auto ist schwarz.'],['🍎','Der Apfel ist rot.'],['🌹','Die Blume ist rot.'],['🚙','Das Auto ist blau.'],['🍏','Der Apfel ist grün.'],['🌿','Das Gras ist grün.'],['☀️','Die Sonne ist gelb.']];
+  const JOBN=[['👩‍⚕️','die Ärztin'],['👨‍🏫','der Lehrer'],['👮','der Polizist'],['🧑‍🎓','der Schüler']];
+  const JS=[['👩‍⚕️','Sie ist Ärztin.'],['👨‍🏫','Er ist Lehrer.'],['👮👮','Sie sind Polizisten.'],['🧑‍🎓🧑‍🎓','Sie sind Schüler.']];
+  const ICH=[['💬👩‍🏫','Ich bin Lehrerin.'],['💬👨‍⚕️','Ich bin Arzt.'],['💬🧑‍🎓','Ich bin Schüler.'],['💬👦','Ich bin ein Junge.'],['💬👧','Ich bin ein Mädchen.']];
+  const WIR=[['💬👨‍⚕️👩‍⚕️','Wir sind Ärzte.'],['💬👮👮','Wir sind Polizisten.'],['💬👧👧','Wir sind Mädchen.'],['💬👦👦','Wir sind Jungen.']];
+  const HAB=[['💬🍎','Ich habe einen roten Apfel.'],['💬🍏','Ich habe einen grünen Apfel.'],['💬📕','Ich habe ein rotes Buch.'],['💬📗','Ich habe ein grünes Buch.'],['💬📘','Ich habe ein blaues Buch.'],['💬🍏🍏','Wir haben grüne Äpfel.'],['💬🌹🌹','Wir haben rote Blumen.']];
+  const ICHQ=[['💬✍️','Was machen Sie?','Ich schreibe.'],['💬🚗','Was machen Sie?','Ich fahre Auto.'],['💬📖','Was machen Sie?','Ich lese.'],['💬🍚','Was essen Sie?','Ich esse Reis.'],['💬💧','Was trinken Sie?','Ich trinke Wasser.'],['💬🥪','Was haben Sie?','Ich habe ein belegtes Brot.']];
+  const WM=[['👨🍳','Was macht der Mann?','Der Mann kocht.'],['👩📖','Was macht die Frau?','Die Frau liest.'],['👦🏃','Was macht der Junge?','Der Junge rennt.'],['👧🚶','Was macht das Mädchen?','Das Mädchen läuft.'],['👩‍⚕️✍️','Was macht der Arzt?','Der Arzt schreibt.'],['👮🚗','Was macht der Polizist?','Der Polizist fährt.']];
+  const POOL3=cat(COL6,COLS,JOBN,JS,ICH,WIR,HAB);
+  function l13(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const cs=COLS,jb=JOBN.concat(JS),iw=ICH.concat(WIR),hb=HAB;
+    add(blk('b1',0,[
+      RT('Block 1','🟦 🟥 🟩 🟨 ⬛ ⬜',COL6),
+      qPic('Block 1',COL6,2),qPic('Block 1',COL6,0),qPic('Block 1',COL6,4),
+      pinS('Block 1','„schwarz“','col',60,30,9.5,'✔ schwarz'),qPoll('Block 1','Welche Farbe magst du?',['rot','blau','grün','gelb'])]));
+    add(blk('b2',0,[
+      RT('Block 2','Die Milch ist weiß.',cs.slice(0,5)),
+      RT('Block 2','Das Auto ist blau.',cs.slice(5)),
+      qPic('Block 2',cs,0),qCloud('Block 2','Was ist rot? 🔴','Apfel · Blume · …'),qPic('Block 2',cs,6),qTf('Block 2',cs,4),qOrd('Block 2',cs,7),qPin('Block 2',cs,1)]));
+    add(blk('b3',0,[
+      RT('Block 3','Beruf',JOBN),
+      RT('Block 3','Er · sie · sie',JS),
+      qPic('Block 3',jb,0),qPic('Block 3',jb,5),qPic('Block 3',jb,7),qTf('Block 3',jb,6),qPin('Block 3',jb,2)]));
+    add(MINI(cat(COL6,COLS,JOBN,JS)));
+    add([MOLA]);
+    add(blk('b4',0,[
+      RT('Block 4','Ich bin …',ICH),
+      RT('Block 4','Wir sind …',WIR),
+      qPic('Block 4',iw,0),qPic('Block 4',iw,3),qPic('Block 4',iw,5),qPic('Block 4',iw,7),qOpen('Block 4','Ich bin … 🙋','Schreib einen Satz: Ich bin …')]));
+    add(blk('b5',1,[
+      RT('Block 5','Ich habe … · Wir haben …',HAB),
+      qPic('Block 5',hb,0),qPic('Block 5',hb,4),qPic('Block 5',hb,5),qOrd('Block 5',hb,3),
+      teach('Block 5','Fragen · Antworten',[],{pat:[['Was macht der Mann?','Der Mann kocht.'],['Was machen Sie?','Ich schreibe.'],['Was machen Sie?','Ich fahre Auto.'],['Was essen Sie?','Ich esse Reis.'],['Was trinken Sie?','Ich trinke Wasser.'],['Was haben Sie?','Ich habe ein belegtes Brot.']],note:NOTE}),
+      qQA('Block 5',WM,0),qQA('Block 5',WM,4),qQA('Block 5',ICHQ,0),qQA('Block 5',ICHQ,3),qQA('Block 5',ICHQ,5)]));
+    add(MAIN(POOL3));
+    add(END(POOL3));
+    return S;
+  }
+  // ============ 1.4 ============
+  const NUM=[['1️⃣','eins'],['2️⃣','zwei'],['3️⃣','drei'],['4️⃣','vier'],['5️⃣','fünf'],['6️⃣','sechs']];
+  const CNTS=[['🚗','ein Auto'],['🐶🐶','zwei Hunde'],['🚲🚲🚲','drei Fahrräder'],['👦👦👦👦','vier Jungen'],['📕📕📕📕📕','fünf Bücher'],['🍎🍎🍎🍎🍎🍎','sechs Äpfel']];
+  const HIER=[['🐟','Hier ist ein Fisch.'],['📖','Hier ist ein Buch.'],['👩','Hier ist eine Frau.'],['🥚','Hier ist ein Ei.'],['👶','Hier ist ein Kind.'],['📱','Hier ist ein Handy.'],
+    ['🐟🐟🐟🐟🐟','Hier sind fünf Fische.'],['📖📖📖','Hier sind drei Bücher.'],['👩👩👩👩','Hier sind vier Frauen.'],['🥚🥚🥚🥚🥚🥚','Hier sind sechs Eier.'],['👶👶','Hier sind zwei Kinder.']];
+  const OBJ=[['📱','das Handy'],['🛏️','das Bett'],['🔑','der Schlüssel'],['🍵','die Tasse'],['🪑','der Stuhl'],['svg:tisch','der Tisch'],['☎️','das Telefon'],['🍽️','der Teller'],['🥣','die Schüssel'],['⚽','der Ball'],['🌳','der Baum']];
+  const CLOTH=[['👟','die Schuhe'],['👔','das Hemd'],['👖','die Hose'],['🧥','der Mantel'],['👗','das Kleid'],['svg:rock','der Rock'],['👚','die Bluse'],['svg:tshirt:#22c55e','das T-Shirt'],['🎩','der Hut']];
+  const TRAG=[['👧👗','Das Mädchen trägt ein Kleid.'],['👨🎩','Der Mann trägt einen Hut.'],['👩👖','Die Frau trägt eine Hose.'],['👦👟','Der Junge trägt Schuhe.'],['👩👗🛒','Sie kauft ein Kleid.'],['👨🎩🛒','Er kauft einen Hut.'],['👩👟🛒','Sie kauft Schuhe.']];
+  const HOWN=[['🍎','Äpfel'],['🍵','Tassen'],['🪑','Stühle'],['⚽','Bälle'],['🚲','Fahrräder'],['🔑','Schlüssel'],['🛏️','Betten'],['🌳','Bäume']];
+  const POOL4=cat(NUM,CNTS,HIER,OBJ,CLOTH,TRAG);
+  function l14(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const hw=(i,n)=>qHow('Block 2',HOWN[i][0],n,HOWN[i][1]),hi=HIER;
+    add(blk('b1',0,[
+      RT('Block 1','1 · 2 · 3 · 4 · 5 · 6',NUM),
+      RT('Block 1','ein · zwei · drei …',CNTS),
+      qPic('Block 1',NUM,1),qPic('Block 1',NUM,4),qPic('Block 1',NUM,5),qPic('Block 1',CNTS,3),qPic('Block 1',CNTS,2),
+      qCnt('Block 1','🍎',3,'Äpfel'),qPoll('Block 1','Welche Zahl magst du?',['eins','drei','fünf','sechs']),
+      ordq('Block 1',['eins','zwei','drei','vier'],25,{sep:', ',f1:'eins, zwei, drei, vier',pr:'Zahlen der Reihe nach'})]));
+    add(blk('b2',0,[
+      RT('Block 2','Hier ist … · Hier sind …',HIER.slice(0,6)),
+      RT('Block 2','Hier sind …',HIER.slice(6)),
+      qPic('Block 2',hi,0),qPic('Block 2',hi,6),qPic('Block 2',hi,10),qTf('Block 2',hi,9),
+      teach('Block 2','Wie viele?',[],{pat:[['Wie viele Fische sind hier?','Hier sind drei Fische.'],['Wie viele Äpfel sind hier?','Hier ist ein Apfel.']],note:NOTE}),
+      hw(0,4),hw(4,3),hw(2,5),hw(3,2)]));
+    add(blk('b3',0,[
+      RT('Block 3','📱 · 🛏️ · 🔑 · 🍵 · 🪑 · Tisch',OBJ.slice(0,6)),
+      RT('Block 3','☎️ · 🍽️ · 🥣 · ⚽ · 🌳',OBJ.slice(6)),
+      qPic('Block 3',OBJ,0),qPic('Block 3',OBJ,3),qPic('Block 3',OBJ,5),qBrain('Block 3','Schreib Dinge: 📱 🛏️ 🔑 🍵 🪑','Handy · Bett · Schlüssel …'),qRev('Block 3',OBJ,1),qPin('Block 3',OBJ,10),qWrite('Block 3','🔑',['Schlüssel'])]));
+    add(MINI(cat(NUM,CNTS,HIER,OBJ)));
+    add([MOLA]);
+    add(blk('b4',0,[
+      RT('Block 4','👟 · 👔 · 👖 · 🧥 · 👗',CLOTH.slice(0,5)),
+      RT('Block 4','Rock · Bluse · T-Shirt · Hut',CLOTH.slice(5)),
+      qPic('Block 4',CLOTH,0),qPic('Block 4',CLOTH,5),qPic('Block 4',CLOTH,7),qDrop('Block 4','Was trägst du? 👕','clothes'),qPin('Block 4',CLOTH,3),qWrite('Block 4','👗',['Kleid'])]));
+    add(blk('b5',1,[
+      RT('Block 5','trägt · kauft',TRAG),
+      qPic('Block 5',TRAG,0),qCloud('Block 5','Was trägst du? 👕','Hose · Kleid · Hut …'),qPic('Block 5',TRAG,4),qTf('Block 5',TRAG,3),qOrd('Block 5',TRAG,1)]));
+    add(MAIN(POOL4));
+    add(END(POOL4));
+    return S;
+  }
+  // ============ 1.5 Meilenstein ============
+  const MSQ=[['🐶','Haben Sie einen Hund?','Ja. Ich habe einen Hund.'],['🍵','Haben Sie eine Tasse?','Ja. Ich habe eine Tasse.'],['☕','Was ist das?','Das ist Kaffee.'],['💬🍞','Was haben Sie?','Ich habe Brot.'],['💬🍏🍏','Was haben Sie?','Wir haben grüne Äpfel.'],['💬📖','Was machen Sie?','Ich lese.'],['🐶🍖','Was macht der Hund?','Der Hund frisst.'],['💬🥛','Was trinken Sie?','Ich trinke Milch.']];
+  function l15(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const P=[POOL1,POOL2,POOL3,POOL4];
+    const two=(sg,L)=>mix(sg,L,2,[qPic,qTf]).concat(mix(sg,L,2,[qRev,qPin]),mix(sg,L,1,[qOrd]));
+    add([banner('🏁','Meilenstein','Einheit 1 · alles zusammen · 12 Fragen + Dialoge')]);
+    add(blk('b1',0,[].concat(two('🏁 Meilenstein · 1',POOL1),two('🏁 Meilenstein · 2',POOL2))));
+    add([MOLA]);
+    add(blk('b2',0,[].concat(two('🏁 Meilenstein · 3',POOL3),two('🏁 Meilenstein · 4',POOL4))));
+    add(blk('b3',0,[banner('💬','Dialog','Frage und Antwort')].concat(cyc(MSQ,6).map((i,k)=>k===5?qOpen('💬 Dialog','Was haben Sie? 🙋','Schreib: Ich habe …'):qQA('💬 Dialog',MSQ,i,20)))));
+    add(MAIN(POOL1.concat(POOL2,POOL3,POOL4)));
+    add(END(POOL1.concat(POOL2,POOL3,POOL4)));
+    return S;
+  }
+  return {l11,l12,l13,l14,l15,K:{RT,qPic,qRev,qTf,qPin,qOrd,qWrite,qQA,qPoll,qCloud,qBrain,qOpen,qDrop,mix,cyc,cat,MINI,MAIN,END,MOLA}};
+})();
+QUIZZES.push(
+  {id:'r1-1-menschen',folder:'5',e:'👩',u:1,o:1,ul:'1. Ünite · Ders 1',n:'Frau, Mann, Junge, Mädchen',d:'Rosetta tarzı · resim + Almanca · insanlar, isst/trinkt/rennt/liest, çoğul, er/sie (Seite 1–2)',lesson:1,off:1,topics:null,build:RS.l11},
+  {id:'r1-2-essen-tiere',folder:'5',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,off:1,hw:'odev-5-u1-d2',topics:null,build:RS.l12},
+  {id:'r1-3-farben-berufe',folder:'5',e:'🎨',u:1,o:3,ul:'1. Ünite · Ders 3',n:'Farben & Berufe',d:'Rosetta tarzı · renkler, meslekler, ich bin / wir sind, Was machen Sie? (Seite 5–7)',lesson:1,topics:null,build:RS.l13},
+  {id:'r1-4-zahlen-kleidung',folder:'5',e:'🔢',u:1,o:4,ul:'1. Ünite · Ders 4',n:'Zahlen, Dinge & Kleidung',d:'Rosetta tarzı · 1–6, Hier ist/sind, Wie viele?, eşyalar, giysiler (Seite 7–9)',lesson:1,topics:null,build:RS.l14},
+  {id:'r1-5-meilenstein',folder:'5',e:'🏁',u:1,o:5,ul:'1. Ünite · Meilenstein',n:'Meilenstein 1',d:'Rosetta tarzı · 1. ünite genel tekrar + diyaloglar (Seite 10)',lesson:1,topics:null,build:RS.l15}
+);
+// ===== 5. sınıf · Yeni müfredat · Ünite 1 · Hallo! (Emre in Köln) =====
+// Plan: "5. sınıf · Ünite 1 · Hallo! — ders planı" dokümanı. Her konu 2 ders; her ders önce öğretme (resimli hikâye → kalıp kartları;
+// telefonlarda ✅ Anladım / ✋ Sorum var), sorular ancak öğretme bitince: canlı yarışma → sınıf önünde üretme. Türkçe yalnızca kısa onay (🇹🇷 düğmesi, tahtada). Eşli/grup çalışması yok.
+// Resimler: img/ch/*.svg (tools/ch/gen.js üretir; karakterler tools/ch/chars.js).
+const N1=(()=>{
+  const IMG=n=>'img/ch/'+n+'.svg';
+  ['emre','lena','tim','elif','anna','zeynep','murat','meyer','schmidt','g-hallo','g-ichheisse','g-wieheisstdu','g-freutmich','g-willkommen','g-tschuess','g-werbistdu','g-ichbin','g-meinname','g-unddu','g-ja','g-nein']
+    .forEach(n=>{PICS['ch_'+n]=()=>`<image href="img/ch/${n}.svg" width="100" height="100"/>`});
+  const CH=(n,t2)=>SV('ch_'+n,t2);
+  const L=(who,txt,tr,side)=>[who,txt,tr||'',side||'l'];
+  const story=(sg,title,frames,note,o)=>Object.assign({t:'story',sg,title,frames:frames.map(f=>({img:IMG(f[0]),l:f[1]})),note},o||{});
+  const cxOf=st=>stLines(st).map(l=>[l[0],l[1]]);
+  const withPi=(q,n)=>Object.assign(q,{pi:IMG(n)});
+  // dinleme: tahta cümleyi okur, öğrenci duyduğunu seçer
+  const lsq=(sg,hear,opts,T)=>({t:'listen',sg,tg:'🔊 Hör zu!',key:'🔊 „'+hear+'“',c:{pr:{w:'🔊',big:1},sub:'Was hörst du? 👂',f1:hear,say:hear,hear},opts:shuffle(opts.slice()),ans:hear,T:T||20});
+  // kim söyledi: şıklar yalnız resim (görünmez boşluklu anahtarlar)
+  const ZW=['\u200b','\u200b\u200b','\u200b\u200b\u200b','\u200b\u200b\u200b\u200b'];
+  const who=(sg,pr,right,wrong,o)=>{
+    const ids=[right].concat(wrong),keys=ids.map((_,i)=>ZW[i]);
+    const q=mc(sg,pr,keys[0],keys.slice(1),(o&&o.T)||20,{f1:(o&&o.f1)||STN[right],say:(o&&o.say)||'',key:(o&&o.key)||(typeof pr==='string'?pr:pr.w||pr.t2||'')});
+    q.oi=q.opts.map(k=>IMG(ids[keys.indexOf(k)]));return q};
+  const ordW=(sg,pic,parts)=>{const full=parts.join(' ');const q=ordq(sg,parts,30,{f1:full,say:full,sub:'Tippe die Wörter der Reihe nach 👆'});q.c.pr=CH(pic,'Baue den Satz.');q.key='Satz: '+full;return q};
+  const act=(e,title,sub,note,pat)=>Object.assign(banner(e,title,sub),{note,pat});
+
+  // ---- Hikâye 1 · Ein neues Haus ----
+  const S1=()=>[
+    ['k1a-1',[L('lena','*Hallo*!','Merhaba!','r')]],
+    ['k1a-2',[L('emre','Hallo!','','l'),L('lena','*Ich heiße* Lena. *Wie heißt du*?','Benim adım Lena. Senin adın ne?','r')]],
+    ['k1a-3',[L('emre','Ich heiße Emre.','Benim adım Emre.','l'),L('lena','*Freut mich*, Emre! *Willkommen*!','Memnun oldum, Emre! Hoş geldin!','r')]],
+    ['k1a-4',[L('anna','Lena!','','r'),L('lena','*Tschüss*, Emre!','Hoşça kal, Emre!','r'),L('emre','Tschüss, Lena!','','l')]]
+  ];
+  // ---- Hikâye 2 · Wer bist du? ----
+  const S2=()=>[
+    ['k1b-1',[L('tim','Hallo! *Wer bist du*?','Merhaba! Sen kimsin?','r')]],
+    ['k1b-2',[L('emre','*Ich bin* Emre. *Und du*?','Ben Emre. Ya sen?','l'),L('tim','Ich bin Tim.','Ben Tim.','r')]],
+    ['k1b-3',[L('tim','Bist du Max?','Sen Max misin?','r'),L('emre','*Nein*! *Mein Name ist* Emre.','Hayır! Benim adım Emre.','l')]],
+    ['k1b-4',[L('tim','Ah, *ja*! Emre!','Ha, evet! Emre!','r'),L('lena','Tim! 😄','','l')]],
+    ['k1b-5',[L('tim','Und du? Wer bist du?','Ya sen? Sen kimsin?','l'),L('elif','Ich bin Elif!','Ben Elif!','r')]]
+  ];
+  const NOTE1='Kareleri tek tek açın, ses kendiliğinden çalar. Sonra sınıfa sorun: Lena ne soruyor? Sarı kelimeler ne demek olabilir? Doğru tahminden sonra 🇹🇷 ile kısa onay gösterin.';
+  const KORO1='Koro tekrarı: önce yavaş, sonra hızlı, fısıltıyla, bağırarak 🔊 · Her kalıbın jesti var: el sallama 👋, göğse el 🙋, karşıyı gösterme 👉.';
+
+  function k1d1(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const st1=story('📖 Geschichte','Ein neues Haus',S1(),NOTE1),cx1=cxOf(st1);
+    const R='🏆 1. Runde';
+    add([
+      act('👋','Hallo!','Ich heiße Herr Hercan. 🙋','Sınıfa el sallayın: „Hallo!“ Öğrenciler el sallayıp „Hallo!“ desin. Sonra elinizi göğsünüze koyun: „Ich heiße Herr Hercan.“',[['Hallo! 👋'],['Ich heiße Herr Hercan.']]),
+      st1,
+      teach('🃏 Wörter','Hallo! Ich heiße …',W([['svg:ch_g-hallo','Hallo!','Merhaba!'],['svg:ch_g-ichheisse','Ich heiße …','Benim adım …'],['svg:ch_g-wieheisstdu','Wie heißt du?','Senin adın ne?'],['svg:ch_g-freutmich','Freut mich!','Memnun oldum!'],['svg:ch_g-willkommen','Willkommen!','Hoş geldin!'],['svg:ch_g-tschuess','Tschüss!','Hoşça kal!']]),{trh:1,note:KORO1}),
+      banner('🏆','1. Runde','8 Fragen · Hallo! Ich heiße …'),
+      lsq(R,'Wie heißt du?',['Wie heißt du?','Ich heiße Lena.','Tschüss!','Hallo!']),
+      withPi(mc(R,'Was sagt Lena? 👋','Hallo!',['Tschüss!','Ich heiße Emre.'],20,{say:'Hallo!',key:'Bild 1: Was sagt Lena?'}),'k1a-1'),
+      mc(R,'„Wie heißt du?“','Ich heiße Emre.',['Tschüss!','Willkommen!','Freut mich!'],20,{say:'Wie heißt du? Ich heiße Emre.'}),
+      who(R,'„Wie heißt du?“ Wer fragt?','lena',['emre'],{say:'Wie heißt du?'}),
+      withPi(tf(R,'Lena sagt: „Hallo!“',false,'✘ → Lena sagt: „Tschüss!“',15,{say:'Tschüss, Emre!'}),'k1a-4'),
+      lsq(R,'Tschüss!',['Tschüss!','Hallo!','Willkommen!','Freut mich!']),
+      ordW(R,'emre',['Ich','heiße','Emre.']),
+      mc(R,EM('🤝😊','Emre: „Ich heiße Emre.“ Lena: „_____, Emre!“'),'Freut mich',['Wie heißt du','Ich heiße'],20,{f1:'Freut mich, Emre!',say:'Freut mich, Emre!',key:'Lena: „_____, Emre!“'}),
+      act('⚽','Namenskette','Ich heiße … Wie heißt du?','Topu bir öğrenciye atın: „Ich heiße Herr Hercan. Wie heißt du?“ Topu alan cevaplar, aynı soruyu sorup topu sıradakine atar.',[['Ich heiße …'],['Wie heißt du?']]),
+      SCALE('Hallo! Ich heiße … Kann ich das? 🙂'),
+      act('👋','Tschüss!','','Çıkarken kapıda her öğrenciyle vedalaşın: „Tschüss!“',[['Tschüss! 👋']])
+    ]);
+    return S;
+  }
+  function k1d2(){
+    const S=[],add=a=>a.forEach(x=>S.push(x));
+    const st1=story('🔁 Wiederholung','Ein neues Haus',S1(),'Ses kapalı 🔇: kareleri açın, sınıf balonları hep birlikte seslendirsin. Takılırlarsa 🔊 Hören.',{mute:1});
+    const st2=story('📖 Geschichte','Wer bist du?',S2(),'Kareleri tek tek açın. Sonra sorun: Tim neden komik? (Emre’nin adını unutuyor!) Sarı kelimeler ne demek olabilir? 🇹🇷 ile kısa onay.'),cx2=cxOf(st2);
+    const R='🏆 2. Runde';
+    add([
+      st1,st2,
+      teach('🃏 Wörter','Wer bist du?',W([['svg:ch_g-werbistdu','Wer bist du?','Sen kimsin?'],['svg:ch_g-ichbin','Ich bin …','Ben …'],['svg:ch_g-meinname','Mein Name ist …','Benim adım …'],['svg:ch_g-unddu','Und du?','Ya sen?'],['svg:ch_g-ja','ja','evet'],['svg:ch_g-nein','nein','hayır']]),{trh:1,note:'Ja derken başınızı aşağı yukarı, nein derken iki yana sallayın; sınıf jestle tekrar etsin. 🔊'}),
+      act('🙆','Ja oder nein?','Bist du Ayşe?','Bir öğrenciyi gösterip başka bir isim sorun: „Bist du Ayşe?“ Sınıf hep birlikte „Ja!“ ya da „Nein!“ desin. Sonra öğrenci kendisi söylesin: „Nein! Ich bin …“',[['Ja!'],['Nein!'],['Bist du …?'],['Ich bin …']]),
+      banner('🏆','2. Runde','10 Fragen · Ders 1 + Ders 2'),
+      ordq(R,['Hallo!','Wer bist du?','Ich bin Emre.','Und du?'],35,{pr:'Ordne den Dialog. 1 → 2 → 3 → 4',sub:'Tippe der Reihe nach 👆',f1:'Hallo! Wer bist du? Ich bin Emre. Und du?'}),
+      mc(R,'„Wie heißt du?“ – „Ich _____ Lena.“','heiße',['heißt','bist'],20,{f1:'Ich heiße Lena.',say:'Wie heißt du? Ich heiße Lena.'}),
+      mc(R,'„Wer bist du?“ – „Ich _____ Tim.“','bin',['bist','heißt'],20,{f1:'Ich bin Tim.',say:'Wer bist du? Ich bin Tim.'}),
+      withPi(mc(R,'Tim: „Bist du Max?“','Nein! Mein Name ist Emre.',['Ja! Ich bin Max.','Tschüss, Tim!'],20,{say:'Nein! Mein Name ist Emre.',key:'Bild 3: Tim: „Bist du Max?“'}),'k1b-3'),
+      tf(R,CH('elif','„Ich bin Tim.“'),false,'✘ → Ich bin Elif.',15,{say:'Ich bin Elif.'}),
+      lsq(R,'Wer bist du?',['Wer bist du?','Wie heißt du?','Und du?','Ich bin Tim.']),
+      who(R,'„Ich bin Lena.“ 👆','lena',['elif','tim','emre'],{say:'Ich bin Lena.'}),
+      Object.assign(sa(R,CH('emre','Emre: „Ich _____ Emre.“'),['heiße','bin'],25,{sub:'Schreib das Wort ✍️'}),{c:{pr:CH('emre','Emre: „Ich _____ Emre.“'),sub:'Schreib das Wort ✍️',f1:'Ich heiße Emre. / Ich bin Emre.',say:'Ich heiße Emre.'}}),
+      mc(R,'„Mein Name ist Lena.“ = ?','„Ich heiße Lena.“',['„Wie heißt du?“','„Und du?“'],20,{say:'Mein Name ist Lena.'}),
+      ordW(R,'elif',['Mein','Name','ist','Elif.']),
+      {t:'miss',sg:'🔎 Fehleranalyse'},
+      SCALE('Wer bist du? Ich bin … Kann ich das? 🙂'),
+      act('📚','Hausaufgabe','Ödev 1 · Hallo! Ich heiße …','Konu sayfasındaki 📚 Ödev ver düğmesiyle verin. Ödevde iki yeni selam var: Hi! ve Servus!',[['Tschüss! 👋']])
+    ]);
+    return S;
+  }
+  return {k1d1,k1d2};
+})();
+QUIZZES.push(
+  {id:'n1-k1-d1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d1},
+  {id:'n1-k1-d2',folder:'5',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d2}
+);

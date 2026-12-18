@@ -2,16 +2,16 @@
 
 Ev ödevleri, `games/` klasöründeki ayrı HTML uygulamalarıdır. Öğretmen girişi yapılmamış her cihazda site
 doğrudan öğrenci girişini açar (quiz klasörleri sadece öğretmen girişi yapılmış cihazda görünür). Öğrenci
-sınıf, numara ve şifresiyle girer; ev ödevlerini ve derslerdeki kendi quiz sonuçlarını görür; ödev uygulaması bir iframe içinde açılır. Giriş ve kayıt `index.html` yapar,
+sınıf, numara ve şifresiyle girer; ev ödevlerini ve derslerdeki kendi quiz sonuçlarını görür; ödev uygulaması bir iframe içinde açılır. Giriş ve kayıt ana site yapar (`js/app/15-odev-lesezeit.js`),
 uygulamanın şifre ya da Firebase ile işi yoktur.
 
 ## 1) Listeye ekle
-`index.html` içindeki `LINKS` dizisine bir satır ekle (`folder` mutlaka `'odev'`, `id` sadece `a-z 0-9 -`):
+`js/app/08-kutuphane.js` içindeki `LINKS` dizisine bir satır ekle (`folder` mutlaka `'odev'`, `id` sadece `a-z 0-9 -`):
 
 ```js
 {id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2',url:'games/odev-5-u1-d2.html'}
 ```
-Ödevi bir konuya bağlamak için o konunun `QUIZZES` kaydına `hw:'odev-5-u1-d2'` ekle. Konu sayfasındaki **📚 Ödev ver**
+Ödevi bir konuya bağlamak için o konunun `QUIZZES` kaydına (ders dosyalarında: `js/app/10-…`, `11-…`, `12-…`) `hw:'odev-5-u1-d2'` ekle. Konu sayfasındaki **📚 Ödev ver**
 düğmesi (ve lobi ekranındaki **📚 Ev ödevi**) o ödevi açar: öğretmen sınıfları ve son günü seçip ödevi verir
 (`hw/h/asg/<ödev>/<sınıf> = {due, at}`). Aynı pencerede **👀 Ödevi dene** ödevi önizleme olarak açar (hiçbir şey kaydedilmez).
 Öğrenci sadece kendi sınıfına verilmiş ödevleri görür. Son günden sonra yapılanlar raporda "Geç yaptı" görünür.
@@ -45,7 +45,7 @@ const ODEV={id:'odev-6-u3-d1',ver:1,icon:'🌦️',title:'Jahreszeiten & Wetter'
 - Yanlış yapılan sorular etabın sonunda yeniden sorulur; puan yalnızca ilk denemeyi sayar. `odev.js` ya da `odev.css` değişince sayfalardaki `?v=` artırılır.
 
 ## 4) İlerleme kaydı (yarıda kalan ödev)
-Motor her cevaptan sonra üst sayfaya `{hq:'hw-prog', id, done, total, score, st}` gönderir (`st` = kaldığı yer). `index.html` bunu
+Motor her cevaptan sonra üst sayfaya `{hq:'hw-prog', id, done, total, score, st}` gönderir (`st` = kaldığı yer). Ana site bunu
 `hw/res/<ödev>-p/<sınıf>/<no>/<token>` yoluna yazar (mevcut Firebase kurallarına uyar: `n=1, best=cevaplanan, last=doğru, total, ts, wrong=JSON(st)`)
 ve aynı cihazda da saklar. Uygulama açılırken `{hq:'hw-state?', id}` sorar, `{hq:'hw-state', st, name, sv, done}` cevabıyla kaldığı yerden devam eder
 (başka bir cihazdan girse de). Ödev bitip `hw-done` kaydedilince yarım kayıt silinir.

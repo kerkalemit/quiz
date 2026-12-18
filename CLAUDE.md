@@ -1,0 +1,37 @@
+# Deutsch mit Herr Hercan (herrhercan.com) — düzenleme kılavuzu
+
+Tek sayfalık sınıf quiz sitesi. Sunucu yok: canlı oyunu tahtadaki tarayıcı yönetir, telefonlar ile tahta
+Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı yok; dosyalar olduğu gibi yayınlanır.
+
+## Dosyalar
+- `index.html` — sadece iskelet + yükleyici (birkaç KB). Yüklenecek dosyaların listesi buradadır (`LIBS`, `APP`).
+- `css/app.css` — bütün stil.
+- `js/fb.js` — Firebase katmanı: giriş (AUTH), oda bağlantısı (PeerJS arayüzüyle), `FBX.get/getq/put/del`.
+- `js/lib/qrcode.js`, `js/lib/fflate.js` — QR kodu ve Excel (zip) kütüphaneleri.
+- `js/app/NN-*.js` — uygulama, konuya göre parçalar:
+  `00` kelime listesi (RAW) · `01` araçlar, soru üreticileri · `02` canlı quiz ortak ayarlar · `03` avatar ·
+  `04` sınıf listesi, kayıt, Excel raporu, kayıt önbelleği · `05` tahta (öğretmen) · `06` telefon (öğrenci) ·
+  `07` mini oyunlar · `08` klasörler, `QUIZZES`, `LINKS` · `09` ders ekranı araçları · `10/11/12` 6./5./7. sınıf ders içerikleri ·
+  `13` konu sayfası, oyun türü seçimi · `14` yan panel, ayarlar, davranış notları · `15` ev ödevi, öğrenci girişi, Lesezeit, rozetler ·
+  `16` Meine Wörter · `17` Oluştur (editör) · `18` öğretmen paneli (Panom, Sınıflar, İstatistikler) · `19` olaylar, adres çubuğu, başlangıç.
+- `games/` — ev ödevi ve Lesezeit uygulamaları (ayrı HTML, iframe içinde açılır; bkz. `ODEV-UYGULAMASI.md`).
+
+## Yükleyici nasıl çalışır
+`index.html` bütün dosyaları `cache:'no-cache'` ile ister (değişmeyen dosya 304 ile hızlı gelir; eski/yeni dosyalar karışmaz).
+`js/app/` parçaları listedeki sırayla **birleştirilip tek script olarak** çalıştırılır — eskiden tek dosyadaki gibi:
+her fonksiyon her parçadan görünür. Yani parçalar arası bağımlılık sorun değildir; sadece dosyanın en üst düzeyinde
+hemen çalışan kod (ör. `QUIZZES.push(...)`, `const X=f()`) kullandığı şeylerden **sonra** gelmelidir.
+
+## Kurallar
+- Bir özelliği değiştirirken ilgili `js/app/` parçasını düzenle. Yeni parça eklersen `index.html` içindeki `APP` listesine ekle.
+- Göndermeden önce: `node tools/kontrol.js` (sözdizimi + eksik dosya kontrolü, ek paket gerekmez).
+- Değişiklikler doğrudan `main`'e gönderilir (canlı site). GitHub Pages `main`'den yayınlar; Firebase Hosting iş akışı
+  `FIREBASE_SERVICE_ACCOUNT` secret'ı eklenene kadar yayını atlar.
+- Öğrenci soyadları uygulamada ve raporlarda asla görünmez. Öğretmen oturumu okul tahtasında kalıcı saklanmaz.
+
+## Oyun kayıtları (logs · mlogs · blogs)
+- Yazarken doğrudan `FBX.put` değil `logPut(tür, anahtar, metin)` kullan: düğümü yazar, sonra `lat/<tür>/<anahtar>` altına
+  sunucu saatiyle damga koyar.
+- Okurken `fetchAllRows / fetchAllMRows / fetchAllBRows` → `logSync(tür)`: anahtar listesi (shallow) + damgalar çekilir,
+  sadece yeni/değişmiş düğümler indirilir. Önbellek sekme hafızasında; öğretmen "Bu cihazda açık kalsın" dediyse
+  IndexedDB'de (`hq-logc`) de saklanır. Çıkışta ve "tüm kayıtları sil"de temizlenir.
