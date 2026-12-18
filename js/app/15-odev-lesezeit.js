@@ -478,13 +478,27 @@ const lsNeed=t=>Math.max(1,Math.round(LS_PASS*(+t||0)));
 const lsPass=r=>!!(r&&typeof r==='object'&&+r.total>0&&(+r.best||0)>=lsNeed(r.total));
 const lsLock=r=>!!(r&&typeof r==='object'&&+r.total>0&&!lsPass(r)&&dayIdx(+r.ts||0)===dayIdx());
 const lsBooks=done=>linksOf('lesen').filter(l=>lsPass((done||{})[l.id]));
+// Lesezeit kitaplığı: kapaklı kartlar, seviyeye göre sekmeler (Tüm Hikayeler · Başlangıç · A1), en sonda "Yakında" kartı.
+// Kitap bilgisi LINKS'te (08-kutuphane.js): lv ('start'|'a1'), q (soru sayısı), img (kapak, img/lesen/*.svg).
+const LS_LV={start:['⭐','Start'],a1:['⭐⭐','A1']};
+const LS_TABS=[['all','Tüm Hikayeler'],['start','Başlangıç (Start)'],['a1','Seviye A1']];
+const lsLvOf=l=>l.lv||(/A1/.test(l.d||'')?'a1':'start');
+function lsCardHTML(l){
+  const r=HW.done[l.id],pg=!lsPass(r)&&hwPOpen(HW.prog[l.id])?HW.prog[l.id]:null,ok=lsPass(r),lock=lsLock(r);
+  const q=l.q||(r&&r.total)||(String(l.d||'').match(/(\d+)\s*Fragen/)||[])[1]||'',lv=LS_LV[lsLvOf(l)]||LS_LV.start;
+  const tag=ok?`<i class="lsb ok">✅ Gelesen ${r.best}/${r.total}</i>`:pg?`<i class="lsb go">⏳ Angefangen</i>`:r?`<i class="lsb rt">🔁 Beste ${r.best}/${r.total}</i>`:`<i class="lsb neu">✨ Neu</i>`;
+  const btn=ok?'📖 Noch einmal lesen':pg?`▶ Weiterlesen · Frage ${Math.min(pg.total,(+pg.best||0)+1)}/${pg.total}`:lock?`🔒 Fragen morgen wieder (heute ${r.last}/${r.total})`:r?`🔁 Noch einmal (Ziel ${lsNeed(r.total)}/${r.total})`:'📖 Oku / Start';
+  return `<button class="lsc${ok?' ok':''}${lock?' lk':''}" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}">
+  <span class="lsc-cv">${l.img?`<img src="${esc(l.img)}" alt="" loading="lazy">`:`<b>${l.e||'📖'}</b>`}</span>
+  <span class="lsc-bd"><span class="lsc-t">${esc(l.n)}</span><span class="lsc-bs">${tag}<i class="lsb lv">${lv[0]} ${lv[1]}</i>${q?`<i class="lsb fq">📘 ${q} Fragen</i>`:''}</span>
+  <span class="lsc-go">${esc(btn)}<em>›</em></span></span></button>`;
+}
 function lsListHTML(){
-  const ls=linksOf('lesen');
-  if(!ls.length)return `<div class="fo-empty"><div class="fo-ei">📖</div><div class="fo-et">Bald gibt es Texte</div><div class="fo-es">Öğretmenin okuma metni ekleyince burada görünecek.</div></div>`;
-  return `<div class="fo-items">${ls.map(l=>{
-    const r=HW.done[l.id],pg=!lsPass(r)&&hwPOpen(HW.prog[l.id])?HW.prog[l.id]:null;
-    const st=lsPass(r)?`✅ Gelesen · ${r.best}/${r.total}`:pg?`⏳ Angefangen · Frage ${Math.min(pg.total,(+pg.best||0)+1)}/${pg.total} · weiter ▶`:lsLock(r)?`🔒 Morgen wieder · heute ${r.last}/${r.total} (Ziel ${lsNeed(r.total)})`:r?`🔁 Noch einmal · beste ${r.best}/${r.total} (Ziel ${lsNeed(r.total)})`:'📖 Neu';
-    return `<button class="fo-item${lsPass(r)?' ls-ok':''}" data-a="hwgame" data-id="${esc(l.id)}" data-u="${esc(l.url)}" data-n="${esc(l.n)}"><span class="fo-e">${l.e||'📖'}</span><span class="fo-n">${esc(l.n)}</span><span class="fo-k">${esc(st)} · ${esc(l.d||'')}</span></button>`}).join('')}</div>
+  const all=linksOf('lesen');
+  if(!all.length)return `<div class="fo-empty"><div class="fo-ei">📖</div><div class="fo-et">Bald gibt es Texte</div><div class="fo-es">Öğretmenin okuma metni ekleyince burada görünecek.</div></div>`;
+  const f=LS_TABS.some(t=>t[0]===STU.lsf)?STU.lsf:'all',ls=f==='all'?all:all.filter(l=>lsLvOf(l)===f);
+  return `<div class="lst">${LS_TABS.map(t=>`<button class="${f===t[0]?'on':''}" data-a="lsf" data-f="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div class="lsg">${ls.map(lsCardHTML).join('')}<div class="lsc soon"><span class="lsc-sb">📚<i>🔒</i></span><b>Yakında Yeni Hikayeler!</b><small>Çok yakında yeni metinler eklenecek</small></div></div>
   <div class="ls-rule">📏 Bir metin, soruların yaklaşık %90'ını doğru yapınca <b>okundu</b> sayılır. Geçemezsen sorular ertesi gün tekrar açılır.</div>`;
 }
 // Öğrenci sayfası sekmeli: ilk açılışta ödevler; menü hep aynı yerde (telefonda altta, geniş ekranda solda).

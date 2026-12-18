@@ -89,6 +89,7 @@ function act(a,el,ev){
     case'savopen':{if(!HW.tok)break;P.avE=avFix(HW.av||P.av,HW.unl);P.avTab=0;AVH.on=true;render();try{window.scrollTo(0,0)}catch(e){}break}
     case'abzcx':{const o=document.getElementById('abzc');if(o)o.remove();break}
     case'pexit':{P.bg=null;P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;clearTimeout(P.retry);try{P.conn&&P.conn.close()}catch(e){}try{P.peer&&P.peer.destroy()}catch(e){}P.conn=null;P.peer=null;P.roster=null;P.rid=null;P.no='';P.sno='';P.abz=null;P.unl=null;P.msg='';P.scr='join';try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no');localStorage.removeItem('dr6q.sno')}catch(e){}MODE='home';render();break}
+    case'lsf':STU.lsf=el.dataset.f;render();break;
     case'gsgo':gsResume();break;
     case'gsdel':gsClear();render();break;
     case'gscont':gsContinue();break;
