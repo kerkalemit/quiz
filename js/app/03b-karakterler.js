@@ -5,7 +5,7 @@
 // no (hızlı "hayır" titremesi), wave (selam sallanması), think (yana eğilip düşünme), talk (konuşma ritmi), enter (yandan zıplayarak giriş).
 // Gölge, karakter zıplarken küçülür/açılır. "Hareketi azalt" açık cihazlarda hareket yok.
 const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
-  poldi:{n:'Poldi',e:'🐿️',r:'Sincap'},
+  poldi:{n:'Poldi',e:'🐿️',r:'Sincap',poses:['bekle','selam','sevin','uzul','dusun','goster','gul','kafa','gurur','dinle','sus','alkis']},
   timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle','selam','sevin']},
   max:{n:'Max',e:'🔧',r:'Mucit'},
   clara:{n:'Clara',e:'🥨',r:'Fırıncı'},
@@ -16,30 +16,43 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   lina:{n:'Lina',e:'☔',r:'Yağmur'},
   benno:{n:'Benno',e:'🛹',r:'Kaykay'}
 };
-const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş']];
+const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş'],
+  ['point','👉 Göster'],['laugh','😂 Gül'],['shrug','🤷 Emin değil'],['proud','👍 Aferin'],['listen','👂 Dinle'],['shh','🤫 Sus'],['clap','👏 Alkış']];
+// poz resimleri: img/karakter/<id>/<poz>.png (hepsi aynı tuval, ayaklar aynı hizada). Hareket → poz:
+const CH_POSE={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',point:'goster',laugh:'gul',shrug:'kafa',proud:'gurur',listen:'dinle',shh:'sus',clap:'alkis',cheer:'alkis',talk:'bekle'};
+// poz resmi olmayan karakterde yeni hareketlerin yerine geçen CSS hareketi
+const CH_FALL={point:'talk',laugh:'happy',shrug:'think',proud:'happy',listen:'think',shh:'no',clap:'happy',cheer:'happy'};
+const CH_KF=['idle','happy','sad','no','wave','think','talk','enter'];   // kendi CSS hareketi olanlar
+const CH_T={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200,pose:2600};
+const chHasPose=(id,a)=>{const c=CHARS[id];return !!(c&&c.poses&&c.poses.includes(CH_POSE[a]))};
 // video klipler: vid/karakter/<id>-<klip>.mp4 (+ .webm). Hareket → klip: bekle (döngü) · selam · sevin · uzul · dusun · konus · goster · kutla.
 // Bir hareketin klibi yoksa resim + CSS hareketi kullanılır.
 const CH_CLIP={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',talk:'konus',point:'goster',cheer:'kutla'};
 const chClip=(id,a)=>{const c=CHARS[id],k=CH_CLIP[a]||a;return c&&c.clips&&c.clips.includes(k)?'vid/karakter/'+id+'-'+k:''};
 const chVid=(src,loop)=>`<video class="chv" autoplay muted playsinline${loop?' loop':''} preload="auto" disablepictureinpicture><source src="${src}.webm" type="video/webm"><source src="${src}.mp4" type="video/mp4"></video>`;
-const chImg=(id,pose)=>{const c=CHARS[id];return (c&&c.poses&&pose&&c.poses[pose])||'img/karakter/'+id+'.png'};
+const chImg=(id,a)=>chHasPose(id,a||'idle')?'img/karakter/'+id+'/'+CH_POSE[a||'idle']+'.png':'img/karakter/'+id+'.png';
+const chPre={};function chPreload(id){const c=CHARS[id];if(!c||!c.poses||chPre[id])return;chPre[id]=c.poses.map(p=>{const i=new Image();i.src='img/karakter/'+id+'/'+p+'.png';return i})}
 function chHTML(id,o){
   o=o||{};const c=CHARS[id];if(!c)return '';
   const a=o.a||'idle',d=o.d!=null?o.d:((Object.keys(CHARS).indexOf(id)*0.37)%2);   // her karakter biraz farklı zamanda nefes alır
   const v=chClip(id,'idle');
   if(v)return `<span class="chr chr-v" data-ch="${id}" data-a="${a}" style="--s:${o.s||'10rem'}">${chVid(v,1)}</span>`;
-  return `<span class="chr chr-${a}" data-ch="${id}" style="--s:${o.s||'10rem'};--d:-${d.toFixed(2)}s"><i class="chr-sh"></i><img src="${chImg(id,o.p)}" alt="${esc(c.n)}" draggable="false"></span>`;
+  chPreload(id);
+  return `<span class="chr chr-${a}${c.poses?' chr-pz':''}" data-ch="${id}" style="--s:${o.s||'10rem'};--d:-${d.toFixed(2)}s"><i class="chr-sh"></i><img src="${chImg(id,a)}" alt="${esc(c.n)}" draggable="false"></span>`;
 }
 function chPlay(el,a,hold){   // tek seferlik tepki, sonra beklemeye döner
   if(!el)return;
   if(el.classList.contains('chr-v')){   // video karakter: klibi varsa bir kez oynat, sonra bekle klibine dön; yoksa video kutusuna CSS hareketi
     const id=el.dataset.ch,src=a!=='idle'&&chClip(id,a),idle=chClip(id,'idle');
     if(src){el.innerHTML=chVid(src,0);const v=el.querySelector('video');v.onended=()=>{if(el.isConnected)el.innerHTML=chVid(idle,1)}}
-    else{el.classList.remove('chr-'+(el._a||'x'));void el.offsetWidth;el.classList.add('chr-'+a);el._a=a;clearTimeout(el._chT);el._chT=setTimeout(()=>el.classList.remove('chr-'+a),{happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200}[a]||0)}
+    else{const b=CH_KF.includes(a)?a:(CH_FALL[a]||'talk');el.classList.remove('chr-'+(el._a||'x'));void el.offsetWidth;el.classList.add('chr-'+b);el._a=b;clearTimeout(el._chT);el._chT=setTimeout(()=>el.classList.remove('chr-'+b),CH_T[b]||0)}
     return;
-  }const t={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200}[a]||0;
-  el.className='chr chr-'+a;void el.offsetWidth;
-  clearTimeout(el._chT);if(t&&!hold)el._chT=setTimeout(()=>{el.className='chr chr-idle'},t);
+  }
+  const id=el.dataset.ch,img=el.querySelector('img'),pz=chHasPose(id,a)&&a!=='idle';
+  const b=CH_KF.includes(a)?a:(pz?'pose':(CH_FALL[a]||'talk')),t=CH_T[b]||0;
+  if(img&&CHARS[id]&&CHARS[id].poses)img.src=chImg(id,pz?a:'idle');
+  el.className='chr chr-'+b+(CHARS[id]&&CHARS[id].poses?' chr-pz':'')+(pz?' chr-sw':'');void el.offsetWidth;
+  clearTimeout(el._chT);if(t&&!hold)el._chT=setTimeout(()=>{if(img&&CHARS[id].poses)img.src=chImg(id,'idle');el.className='chr chr-idle'+(CHARS[id].poses?' chr-pz chr-sw':'')},t);
 }
 // öğretmen için deneme sayfası (#karakterler): bütün kadro + her hareketin düğmesi
 const CHG={on:false,sel:null};
@@ -55,5 +68,5 @@ function chgAct(a,d){
   if(a==='chgall'){document.querySelectorAll('.chg .chr').forEach((el,i)=>setTimeout(()=>chPlay(el,d.k,d.k==='idle'),i*90));return}
   const el=document.querySelector(`.chg .chr[data-ch="${d.ch}"]`);
   if(a==='chgone')chPlay(el,d.k);
-  else if(a==='chgtap')chPlay(el,pickOne(['happy','wave','talk','think']));
+  else if(a==='chgtap')chPlay(el,pickOne(['happy','wave','laugh','think','point','clap','proud']));
 }
