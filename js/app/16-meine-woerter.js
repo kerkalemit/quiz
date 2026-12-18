@@ -4,11 +4,15 @@
 //       wrong=JSON {d:[[anahtar,seviye,tekrar günü,(Lesezeit: Almanca,Türkçe)]], L:[[öğrenilenin kısa kodu,gün]], lc:toplam öğrenilen}
 //   hw/res/serie/<sınıf>/<no>/<token>: n=şu anki seri (gün), best=en uzun seri, last=son aktif gün (2026-01-01'den beri), total=toplam aktif gün
 // Kart anahtarları: i:<kelime bankasındaki kelime>, q:<ders sorusunun kısa kodu> (soru aynen tekrar sorulur), l:<Lesezeit'ta ⭐ ile kaydedilen>
-// Seviye 0→1→2→3: her doğru cevapta kart 1, 3, 7 gün sonraya kayar; seviye 3'teyken bir doğru daha → öğrenildi. Yanlış → seviye 0, ertesi gün.
+// Seviye 0→1→2→3: her doğru cevapta kart 1, 3, 7 gün sonraya kayar; seviye 3'teyken bir doğru daha → öğrenildi (✅, sayaç artar).
+// Müfredattaki aralıklı tekrar (3 hafta, 2 ay) için öğrenilen kart desteden hemen çıkmaz: seviye 4'te 21, seviye 5'te 60 gün sonra
+// birer tazeleme sorusu gelir; ikisi de bilinince desteden çıkar. Yanlış → seviye 0, ertesi gün (tazelemedeyse öğrenilen sayısı bir azalır).
+// MW_MAX (60) yalnız öğrenilmekte olan kartları sayar; kayıt büyürse önce tazeleme kartları düşer.
 // Alev: o gün bir Meine Wörter turu, bir ödev ya da bir okuma metni bitince yanar; üst üste günlerde seri büyür ve rengi değişir.
 const MW={d:[],L:[],lc:0,n:0,last:0,first:0,loaded:false,err:false,stale:false};
 const SER={n:0,best:0,last:-9,total:0,first:0,loaded:false,err:false};
-const MW_MAX=60,MW_INT=[0,1,3,7];
+const MW_MAX=60,MW_INT=[0,1,3,7,21,60],MW_LEARN=4;
+const mwAct=()=>MW.d.reduce((n,c)=>n+(c[1]<MW_LEARN?1:0),0);   // öğrenilmekte olan (tazeleme olmayan) kart sayısı
 const dayIdx=t=>{const d=t?new Date(t):new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)};
 const mwHash=s=>{let h=5381;for(const ch of String(s))h=(Math.imul(h,33)^ch.codePointAt(0))>>>0;return h.toString(36)};
 const mwShort=s=>{s=String(s||'');const x=s.replace(/\s*\(.*$/,'').trim();return x||s};
@@ -42,18 +46,21 @@ function mwCard(c){
 // derste yanlış yapılanları desteye ekler (öğrenilmiş bir kelime, öğrenildikten sonraki bir derste yine yanlış yapılırsa geri gelir)
 function mwMerge(){
   if(!Array.isArray(HW.rep))return 0;
-  const have=new Set(MW.d.map(c=>c[0])),t=dayIdx(),I=mwIIdx();let Q=null,add=0;
+  const have=new Map(MW.d.map(c=>[c[0],c])),t=dayIdx(),I=mwIIdx();let Q=null,add=0,act=mwAct();
   for(const g of HW.rep){const gd=dayIdx(+g.t||Date.now());
     for(const w of (Array.isArray(g.w)?g.w:[])){
-      if(MW.d.length>=MW_MAX)return add;
+      if(act>=MW_MAX)return add;
       const q=String(w&&w[0]||'');if(!q)continue;
       let k='';
       if(q.includes(' = ')&&I.has('i:'+q.split(' = ')[0]))k='i:'+q.split(' = ')[0];
       else{if(w[3]&&w[3]!=='kelime'&&w[3]!=='artikel')continue;Q=Q||mwQIdx();k='q:'+mwHash(q);if(!Q.has(k))continue}
-      if(have.has(k))continue;
+      const ex=have.get(k);
+      if(ex){   // tazeleme bekleyen (öğrenilmiş) kart, öğrenildikten sonraki bir derste yine yanlış yapıldıysa baştan öğrenilir
+        if(ex[1]>=MW_LEARN&&gd>ex[2]-MW_INT[ex[1]]){MW.lc=Math.max(0,MW.lc-1);ex[1]=0;ex[2]=t;act++;add++}
+        continue}
       const h=mwHash(k),li=MW.L.findIndex(x=>x[0]===h);
       if(li>=0){if(gd<=(+MW.L[li][1]||0))continue;MW.L.splice(li,1)}
-      MW.d.push([k,0,t]);have.add(k);add++;
+      const nc=[k,0,t];MW.d.push(nc);have.set(k,nc);act++;add++;
     }}
   return add;
 }
@@ -61,8 +68,17 @@ const mwJSON=()=>JSON.stringify({v:1,d:MW.d,L:MW.L,lc:MW.lc});
 function mwTrim(){
   while(MW.L.length>150)MW.L.shift();
   let s=mwJSON();
-  while(s.length>3800&&(MW.L.length||MW.d.length)){if(MW.L.length>20)MW.L.shift();else if(MW.d.length)MW.d.pop();else MW.L.shift();s=mwJSON()}
+  while(s.length>3800&&(MW.L.length||MW.d.length)){
+    if(MW.L.length>20)MW.L.shift();
+    else{const j=mwDropIdx();if(j>=0)MW.d.splice(j,1);else if(MW.d.length)MW.d.pop();else MW.L.shift()}
+    s=mwJSON()}
   return s;
+}
+// yer kalmazsa ilk düşecek kart: tazelemedeki kartlardan seviyesi en yüksek, sırası en uzak olan (öğrenilmekte olan kartlar korunur)
+function mwDropIdx(){
+  let j=-1;
+  MW.d.forEach((c,i)=>{if(c[1]<MW_LEARN)return;const b=MW.d[j];if(j<0||c[1]>b[1]||(c[1]===b[1]&&c[2]>b[2]))j=i});
+  return j;
 }
 let MW_SAVE=Promise.resolve(),MW_T=0;
 function mwSave(){
@@ -84,7 +100,7 @@ function mwApply(a,b){
   Object.assign(MW,{d:[],L:[],lc:0,n:0,last:0,first:0,err:false});
   if(a&&typeof a==='object'){MW.n=+a.n||0;MW.last=+a.last||0;MW.first=+a.first||0;
     try{const j=JSON.parse(typeof a.wrong==='string'?a.wrong:'{}')||{};
-      if(Array.isArray(j.d))MW.d=j.d.filter(c=>Array.isArray(c)&&typeof c[0]==='string').map(c=>[c[0],Math.min(3,Math.max(0,c[1]|0)),c[2]|0].concat(c[0].slice(0,2)==='l:'?[String(c[3]||''),String(c[4]||'')]:[]));
+      if(Array.isArray(j.d))MW.d=j.d.filter(c=>Array.isArray(c)&&typeof c[0]==='string').map(c=>[c[0],Math.min(MW_INT.length-1,Math.max(0,c[1]|0)),c[2]|0].concat(c[0].slice(0,2)==='l:'?[String(c[3]||''),String(c[4]||'')]:[]));
       if(Array.isArray(j.L))MW.L=j.L.filter(x=>Array.isArray(x)&&typeof x[0]==='string');
       MW.lc=Math.max(+j.lc||0,MW.L.length)}catch(e){}}
   Object.assign(SER,{n:0,best:0,last:-9,total:0,first:0,err:false});
@@ -123,7 +139,7 @@ function mwAddL(m){
   if(!de||!tr)return 'Kaydedilemedi.';
   const k='l:'+de.toLowerCase();
   if(MW.d.some(c=>c[0]===k))return true;
-  if(MW.d.length>=MW_MAX)return 'Listen dolu. Önce biraz tekrar et!';
+  if(mwAct()>=MW_MAX)return 'Listen dolu. Önce biraz tekrar et!';
   const h=mwHash(k),li=MW.L.findIndex(x=>x[0]===h);if(li>=0)MW.L.splice(li,1);
   MW.d.push([k,0,dayIdx(),de,tr]);mwSaveSoon();return true;
 }
@@ -171,11 +187,11 @@ function mwHTML(){
   const h='<div class="sx-h">⭐ Meine Wörter</div>';
   if(!MW.loaded)return `<div class="sx">${h}<div class="mw-e">Yükleniyor…</div></div>`;
   if(MW.err)return `<div class="sx">${h}<div class="mw-e">Bağlanılamadı. İnternetini kontrol edip sayfayı yenile.</div></div>`;
-  const cards=MW.d.map(c=>[c,mwCard(c)]).filter(x=>x[1]),t=dayIdx(),due=cards.filter(x=>x[0][2]<=t).length;
+  const cards=MW.d.map(c=>[c,mwCard(c)]).filter(x=>x[1]),t=dayIdx(),due=cards.filter(x=>x[0][2]<=t).length,fr=cards.filter(x=>x[0][1]>=MW_LEARN).length;
   if(!cards.length)return `<div class="sx">${h}<div class="mw-e">${MW.lc?`✅ ${mwPl(MW.lc,'Wort','Wörter')} gelernt! Şu an tekrar edilecek kelime yok. `:'<b>Noch keine Wörter.</b> '}Derste quizde yanlış yaptığın kelimeler ve Lesezeit'ta ⭐ Merken ile kaydettiğin kelimeler burada birikir.</div></div>`;
-  return `<div class="sx">${h}<div class="mw-st"><span>📚 ${mwPl(cards.length,'Wort','Wörter')}</span>${due?`<span class="due">⏰ ${due} heute</span>`:''}${MW.lc?`<span class="ok">✅ ${MW.lc} gelernt</span>`:''}</div>
+  return `<div class="sx">${h}<div class="mw-st"><span>📚 ${mwPl(cards.length-fr,'Wort','Wörter')}</span>${fr?`<span>🔁 ${fr} zum Auffrischen</span>`:''}${due?`<span class="due">⏰ ${due} heute</span>`:''}${MW.lc?`<span class="ok">✅ ${MW.lc} gelernt</span>`:''}</div>
   ${due?`<button class="btn go mw-go" data-a="mwgo">Üben ▶</button>`:`<div class="mw-e">✅ Für heute fertig! Yeni tekrarlar yarın gelecek.</div><button class="btn ghost mw-go" data-a="mwextra">Trotzdem üben</button>`}
-  <details class="mw-ls"><summary>Wortliste</summary><div class="mw-e">Her kelimeyi farklı günlerde 4 kez doğru bilince ✅ öğrenilmiş olur.</div><div class="mw-li">${cards.map(([c,C])=>`<div><b>${mwDeH(C.de)}</b><span>${esc(C.hint)}</span><em title="${c[1]}/4">${'●'.repeat(c[1])}${'○'.repeat(4-c[1])}</em></div>`).join('')}</div></details></div>`;
+  <details class="mw-ls"><summary>Wortliste</summary><div class="mw-e">Her kelimeyi farklı günlerde 4 kez doğru bilince ✅ öğrenilmiş olur. Sonra 3 hafta ve 2 ay sonra birer kez daha sorulur (🔁); ikisini de bilirsen listeden çıkar.</div><div class="mw-li">${cards.map(([c,C])=>`<div><b>${mwDeH(C.de)}</b><span>${esc(C.hint)}</span>${c[1]>=MW_LEARN?`<em title="Gelernt · Auffrischen ${c[1]-MW_LEARN+1}/2">✅🔁</em>`:`<em title="${c[1]}/4">${'●'.repeat(c[1])}${'○'.repeat(4-c[1])}</em>`}</div>`).join('')}</div></details></div>`;
 }
 // ---- tekrar turu ----
 let MWO=null;
@@ -191,6 +207,7 @@ function mwOpts(ans,pool){
 function mwMode(c,C){
   if(C.kind==='q')return 'q';
   const lv=c[1],hear=voiceAvail();
+  if(lv>=MW_LEARN)return lv>MW_LEARN&&hear?'hear':'tr';   // tazeleme: Türkçeden Almancaya, son tazelemede dinleyerek
   if(lv===0)return 'de';
   if(lv===2){if(C.art&&(!hear||parseInt(mwHash(C.k),36)%2===0))return 'art';return hear?'hear':'de'}
   return 'tr';
@@ -231,16 +248,17 @@ function mwStart(extra){
 }
 function mwGrade(c,ok){
   const t=dayIdx();
-  if(c[2]>t){if(!ok){c[1]=0;c[2]=t+1}return}          // vakti gelmemiş kart (Trotzdem üben): sadece yanlışta başa döner
-  if(!ok){c[1]=0;c[2]=t+1;return}
-  if(c[1]>=3){const j=MW.d.indexOf(c);if(j>=0)MW.d.splice(j,1);MW.L.push([mwHash(c[0]),t]);MW.lc++;if(MWO)MWO.learned++;return}
+  if(!ok){if(c[1]>=MW_LEARN)MW.lc=Math.max(0,MW.lc-1);c[1]=0;c[2]=t+1;return}   // yanlış: başa döner (tazelemedeki kart öğrenilenlerden düşer)
+  if(c[2]>t)return;                                                               // vakti gelmemiş kart (Trotzdem üben): doğru cevap seviyeyi değiştirmez
+  if(c[1]>=MW_INT.length-1){const j=MW.d.indexOf(c);if(j>=0)MW.d.splice(j,1);MW.L.push([mwHash(c[0]),t]);return}   // son tazeleme de bilindi: desteden çıkar
   c[1]++;c[2]=t+MW_INT[c[1]];
+  if(c[1]===MW_LEARN){MW.lc++;if(MWO)MWO.learned++}                               // 4. doğru: öğrenildi ✅ (tazelemeler 21 ve 60 gün sonra)
 }
 function mwNextQ(){
   const R=MWO;if(!R||R.end)return;
   R.i++;R.pick=null;
   if(R.i>=R.q.length){mwEnd();return}
-  R.cur=mwMake(R.q[R.i].c,R.q[R.i].C);mwDraw();
+  R.cur=mwMake(R.q[R.i].c,R.q[R.i].C);R.cur.fr=R.q[R.i].c[1]>=MW_LEARN;mwDraw();
   if(R.cur.m==='hear')mwSay(R.cur.say);
 }
 function mwPick(i){
@@ -288,7 +306,7 @@ function mwDraw(){
     const info=C.kind==='q'?(!ok?`Doğrusu: <b>${mwOptH(Q.ans,'q')}</b>`:'')+(f1&&f1!==Q.ans?`<div>${esc(f1)}</div>`:''):`<b>${mwDeH(C.de)}</b> = ${esc(C.tr)} ${esc(C.em||'')}${C.ex?`<div class="mwo-ex">${esc(C.ex[0])}<br><i>${esc(C.ex[1])}</i></div>`:''}`;
     fb=`<div class="mwo-fb ${ok?'ok':'bad'}"><span><b>${ok?'✅ Richtig!':'❌ Leider falsch.'}</b>${info?`<div class="mwo-inf">${info}</div>`:''}</span><button class="mwo-nx" data-a="mwnext">Weiter ▶</button></div>`;
   }
-  o.innerHTML=top+`<div class="mwo-b"><div class="mwo-tag">${it.re?'🔁 Noch einmal · ':''}${MW_TAG[Q.m]}</div><div class="mwo-c">${mwPromptH(Q,C)}</div><div class="mwo-o${Q.m==='art'?' art':''}">${opts}</div>${fb}</div>`;
+  o.innerHTML=top+`<div class="mwo-b"><div class="mwo-tag">${it.re?'🔁 Noch einmal · ':Q.fr?'✨ Auffrischen · ':''}${MW_TAG[Q.m]}</div><div class="mwo-c">${mwPromptH(Q,C)}</div><div class="mwo-o${Q.m==='art'?' art':''}">${opts}</div>${fb}</div>`;
   if(ans){const b=o.querySelector('.mwo-fb');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})}
 }
 document.addEventListener('keydown',e=>{
