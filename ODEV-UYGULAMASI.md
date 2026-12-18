@@ -112,3 +112,14 @@ Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme say
 - Oluştur'da "Oyun" grubunda **Dialog-Duell** türü: başlık + her satıra `Frage? = Antwort.` (en az 3). Derste adım `{t:'duel',title,L}` olur; tahtada **▶ Turnuvayı başlat** mini oyunu açar (`mgOpen('teach','dlg')`), kurulumda bu adımın soruları (✏️) seçili gelir. Turnuva bitince ders kaldığı yerden sürer.
 - Her turun başında 5 sn **"⚡ Zeit zum Reden!"** gösterisi (`DLG_VS`): tahtada bütün eşleşmeler (avatarlar iki yandan gelir, ortada VS), telefonda öğrencinin kendisi ile rakibi ve ilk kimin soru kuracağı. Sonra sorular başlar.
 - Ping Pong'da da aynı gösteri: oyunun başındaki ilk eşleşmeler tahtada 5 sn büyük ekranda ("🏓 Bereit? Los geht's!"), sonraki rövanşlarda telefonda 3 sn VS ekranı ve tahtadaki maç kartında küçük VS (`PP_VS1`, `PP_VS2`).
+
+## 15. Avatar 2.0 (Aralık 2026)
+
+- Çizim artık yumuşak gölgeli "3D" görünümde: ten, saç, kıyafet ve zemin gradyanlı; saç alına gölge düşürür, saç parlaklığı saç şekline kırpılır. Zayıf akıllı tahtalar için SVG filtresi kullanılmaz (gölgeler gradyanla).
+- Her çizim önbellekte `§` önekiyle durur; `avSVG` her kullanımda yeni bir kimlik öneki verir (aynı sayfadaki avatarların gradyan kimlikleri çakışmaz).
+- Kod 14 parça: `[ten, yüz, saç stili, saç rengi, göz, kaş, ağız, yüz süsü, aksesuar, kıyafet stili, kıyafet rengi, zemin, göz rengi, gözlük]`.
+- Eski 12 parçalı kodlar `avParse` içinde çevrilir: eski aksesuar 1–3 (yuvarlak / kare / güneş gözlüğü) yeni gözlük parçasına taşınır, göz rengi kahverengi olur.
+- Seçenekler: ten 8, saç stili 16 (kısa kazıma, dalgalı uzun, tepe topuz, örgü, mohawk, perçemli yeni), saç rengi 14, göz 9 (kirpikli, kararlı yeni), göz rengi 6, ağız 8, yüz süsü 6 (ben, yara bandı yeni), gözlük 6 (kalp, pilot yeni), kıyafet 7 (gömlek yakası, ceket, forma yeni), kıyafet rengi 14, zemin 22 (6 iki renkli geçiş yeni).
+- Aksesuar: 1 fiyonk, 2 çiçek taç, 3 bandana, 4 şapka, 5 bere, 6 kulaklık, 7 saç bandı, 8 kedi kulağı, 9 taç, 19 tavşan kulağı, 20 parti şapkası, 21 yıldız tokalar. 10–18 ödül eşyaları (değişmedi).
+- Kilit: `AV_LOCK` (ac 10–18, bg 10–15) = `AV_REW` anahtarları. Yeni ödül eklenirse ikisine birden eklenmeli.
+- Düzenleyici: Göz sekmesinde "Göz rengi", Takı sekmesinde "Gözlük" satırı. Saç ve aksesuar küçük resimleri baş odaklı (`avHead`). Önce herkese açık seçenekler, sonra ödüller sıralanır.
