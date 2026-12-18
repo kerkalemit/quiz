@@ -1784,3 +1784,12 @@ button.hearb{border:0;background:none;color:inherit;font:inherit;cursor:pointer;
 @keyframes rndUp{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rnd-r,.tc-b.rnd *,button.hearb{animation:none!important;opacity:1!important}}
 .st>.stf>img[src^="img/n1/"]{height:min(40vh,34rem)}   /* balonlar altta: resim biraz kısalır, düğmeler ekranda kalır */
+/* bölüm hapları (Geschichte · Wörter · Runde · Fehleranalyse · Ausgang): renkli, parlak; o anki bölüm ışıl ışıl */
+.sgp{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;font:inherit;font-size:.9rem;font-weight:800;color:#fff;border-radius:.75rem;padding:.3rem .75rem;margin:0 .25rem 0 .5rem;border:1.5px solid #ffffff40;
+  background:linear-gradient(180deg,#ffffff26,#ffffff00 60%),var(--sg);box-shadow:0 .15rem .6rem color-mix(in srgb,var(--sg) 55%,transparent),inset 0 1px 0 #ffffff40;cursor:default}
+button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
+.sgp i{font-style:normal;opacity:.75}
+.sgp-g{--sg:#7c3aed}.sgp-w{--sg:#2563eb}.sgp-r{--sg:#b45309;color:#fde68a}.sgp-f{--sg:#4f46e5}.sgp-a{--sg:#0d9488}.sgp-x{--sg:#475569}
+.sgp.on{border-color:#fde047;box-shadow:0 0 0 2px #fde04755,0 0 1.2rem color-mix(in srgb,var(--sg) 80%,#fde047),inset 0 1px 0 #ffffff55;animation:sgGlow 2s ease-in-out infinite}
+@keyframes sgGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@media (prefers-reduced-motion:reduce){.sgp.on{animation:none}}

@@ -349,7 +349,7 @@ const N1=(()=>{
 // Birleşirken: Ders 1'in kapanışı (Kann ich das? + Tschüss) ve Ders 2'nin başındaki aynı hikâyenin tekrarı çıkarılır.
 function n1k1Both(n){
   const a=N1.k1d1(n).filter(s=>s.t!=='scale'&&!(s.t==='banner'&&s.title==='Tschüss!'));
-  const b=N1.k1d2(n).filter(s=>!(s.t==='story'&&s.mute));
+  const b=N1.k1d2(n).filter(s=>!(s.t==='story'&&s.mute)&&s.t!=='scale');
   // Türkçe onay düğmesi ve alttaki Türkçe öğretmen notları bu derste gösterilmez
   return a.concat(b).map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
 }

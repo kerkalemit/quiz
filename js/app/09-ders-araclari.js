@@ -3,6 +3,10 @@
 //   teach = tahtada kelime kartları · banner = bölüm başlığı · mola = 3 dk mola (+ mini oyun) · miss = hata analizi
 //   diğerleri soru/etkinliktir. Özel sorular "c" alanı taşır ve kelime listesine (ITEMS) bağlı değildir.
 // Öğretme içeriği yalnızca tahtada gösterilir; telefona sadece "Tahtaya bak" ekranı gider.
+// bölüm etiketi (s.sg) → renkli hap: 📖 Geschichte · 📘 Wörter · 🏆 Runde · 📊 Fehleranalyse · 🚪 Ausgang
+const SG_K=sg=>/Geschichte/.test(sg)?['📖','sgp-g']:/Wörter/.test(sg)?['📘','sgp-w']:/Runde|Finale/.test(sg)?['🏆','sgp-r']:/Fehler/.test(sg)?['📊','sgp-f']:/Ausgang/.test(sg)?['🚪','sgp-a']:['','sgp-x'];
+const sgName=sg=>String(sg||'').replace(/^[^\wÄÖÜäöü]+/u,'').trim();
+function sgPill(sg,on,extra,attrs){const k=SG_K(sg);return `<${attrs?'button':'span'} class="sgp ${k[1]}${on?' on':''}"${attrs||''}>${k[0]?k[0]+' ':''}${esc(sgName(sg))}${extra?` <i>•</i> ${esc(extra)}`:''}</${attrs?'button':'span'}>`}
 const STEPT=new Set(['teach','ctx','banner','mola','miss','slide','story','duel']);
 const isQ=x=>!STEPT.has(x.t);
 const isDe=()=>!!(H.quiz&&H.quiz.de);
@@ -167,7 +171,7 @@ function stepBodyHTML(s){
 }
 function teachHTML(){
   const s=H.q;if(!s)return '';
-  const top=`<div class="bq-top"><span class="pill">${esc(H.quiz?H.quiz.n:'')}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span>${trBarHTML()}<span class="pill">👥 ${onl().length}</span></div>`;
+  const top=`<div class="bq-top"><span class="pill">${esc(H.quiz?H.quiz.n:'')}</span>${s.sg?sgPill(s.sg,1):''}<span class="sp"></span>${trBarHTML()}<span class="pill">👥 ${onl().length}</span></div>`;
   return `<div class="bq tch">${top}${trHandsHTML()}<div class="tc-m">${stepBodyHTML(s)}</div>${stepFoot(s)}</div>`;
 }
 const teachPlayHTML=()=>P.tch&&P.tch.mola

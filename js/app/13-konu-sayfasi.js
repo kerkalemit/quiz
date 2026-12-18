@@ -30,9 +30,10 @@ function pvHTML(){
   else if(STEPT.has(s.t))body=`<div class="tc-m">${stepBodyHTML(s)}</div>`;
   else body=pvQ(s,v);
   let last=null;
-  const chips=v.steps.map((x,i)=>{const h=x.sg&&x.sg!==last?`<button class="pv-g" data-a="pvgo" data-i="${i>0&&v.steps[i-1].t==='banner'&&!v.steps[i-1].sg?i-1:i}">${esc(x.sg)}</button>`:'';if(x.sg)last=x.sg;return h+`<button class="pv-c${i===v.i?' on':''}${isQ(x)?'':' st'}" data-a="pvgo" data-i="${i}" title="${esc(x.title||x.key||x.q||'')}">${PV_IC[x.t]||'•'}</button>`}).join('');
+  const gid=[];{let g=0,l=null;v.steps.forEach((x,i)=>{if(x.sg&&x.sg!==l){g++;l=x.sg}gid[i]=g})}   // aynı adlı bölümler (iki Geschichte) ayrı sayılır
+  const chips=v.steps.map((x,i)=>{const act=gid[i]===gid[v.i]&&!!s.sg;const h=x.sg&&x.sg!==last?sgPill(x.sg,act,act&&isQ(s)?(TAGN[s.t]||TAG[s.t]||''):'',` data-a="pvgo" data-i="${i>0&&v.steps[i-1].t==='banner'&&!v.steps[i-1].sg?i-1:i}"`):'';if(x.sg)last=x.sg;return h+`<button class="pv-c${i===v.i?' on':''}${isQ(x)?'':' st'}" data-a="pvgo" data-i="${i}" title="${esc(x.title||x.key||x.q||'')}">${PV_IC[x.t]||'•'}</button>`}).join('');
   const nq=v.steps.filter(isQ).length;
-  return `<div class="bq tch pv"><div class="bq-top"><button class="btn ghost" data-a="pvclose">← ${MODE==='host'?'Lobiye dön':(v.noLive?'Editöre dön':'Geri')}</button><span class="pill">👁 ${esc(v.q.n)}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span><span class="pill"><b>${v.i+1}</b>/${N} · ${nq} soru</span>${MODE==='host'||v.noLive?'':`<button class="btn go" data-a="pvstart">▶ Canlı sun</button>`}</div>
+  return `<div class="bq tch pv"><div class="bq-top"><button class="btn ghost" data-a="pvclose">← ${MODE==='host'?'Lobiye dön':(v.noLive?'Editöre dön':'Geri')}</button><span class="pill">👁 ${esc(v.q.n)}</span>${s.sg?sgPill(s.sg,1):''}<span class="sp"></span><span class="pill"><b>${v.i+1}</b>/${N} · ${nq} soru</span>${MODE==='host'||v.noLive?'':`<button class="btn go" data-a="pvstart">▶ Canlı sun</button>`}</div>
   <div class="pv-o">${chips}</div>
   ${body}
   <div class="bq-foot"><span class="pv-h">⚠ Doğru cevaplar görünür · ← → tuşlarıyla da gezebilirsiniz · şıkların sırası derste karışır</span><span class="sp"></span><button class="btn ghost" data-a="pvprev"${v.i?'':' disabled'}>◀ Önceki</button><button class="btn y" data-a="pvnext"${v.i<N-1?'':' disabled'}>Sonraki ▶</button></div></div>`;
