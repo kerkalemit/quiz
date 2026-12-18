@@ -97,7 +97,7 @@ function act(a,el,ev){
     case'mmtap':mmTap(+d.i);break;
     case'mmx':P.mm=null;render();break;
     case'chg':CHG.on=true;render();break;
-    case'chgx':case'chgall':case'chgone':case'chgtap':chgAct(a,d);break;
+    case'chgx':case'chgall':case'chgone':case'chgtap':case'chgvid':chgAct(a,d);break;
     case'lsf':STU.lsf=el.dataset.f;render();break;
     case'gsgo':gsResume();break;
     case'gsdel':gsClear();render();break;

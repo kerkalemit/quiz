@@ -6,7 +6,7 @@
 // Gölge, karakter zıplarken küçülür/açılır. "Hareketi azalt" açık cihazlarda hareket yok.
 const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   poldi:{n:'Poldi',e:'🐿️',r:'Sincap',poses:['bekle','selam','sevin','uzul','dusun','goster','gul','kafa','gurur','dinle','sus','alkis']},
-  timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle','selam','sevin']},
+  timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle','selam','sevin'],poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   max:{n:'Max',e:'🔧',r:'Mucit',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   clara:{n:'Clara',e:'🥨',r:'Fırıncı',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   mia:{n:'Mia',e:'🎸',r:'Müzisyen',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
@@ -35,8 +35,8 @@ const chPre={};function chPreload(id){const c=CHARS[id];if(!c||!c.poses||chPre[i
 function chHTML(id,o){
   o=o||{};const c=CHARS[id];if(!c)return '';
   const a=o.a||'idle',d=o.d!=null?o.d:((Object.keys(CHARS).indexOf(id)*0.37)%2);   // her karakter biraz farklı zamanda nefes alır
-  const v=chClip(id,'idle');
-  if(v)return `<span class="chr chr-v" data-ch="${id}" data-a="${a}" style="--s:${o.s||'10rem'}">${chVid(v,1)}</span>`;
+  const v=(o.v||!c.poses)&&chClip(id,'idle');   // poz resmi olan karakter videoyu sadece özel anlarda (o.v) kullanır
+  if(v)return `<span class="chr chr-v" data-ch="${id}" data-a="${a}"${o.back?' data-back="1"':''} style="--s:${o.s||'10rem'}">${chVid(v,1)}</span>`;
   chPreload(id);
   return `<span class="chr chr-${a}${c.poses?' chr-pz':''}" data-ch="${id}" style="--s:${o.s||'10rem'};--d:-${d.toFixed(2)}s"><i class="chr-sh"></i><img src="${chImg(id,a)}" alt="${esc(c.n)}" draggable="false"></span>`;
 }
@@ -44,7 +44,7 @@ function chPlay(el,a,hold){   // tek seferlik tepki, sonra beklemeye döner
   if(!el)return;
   if(el.classList.contains('chr-v')){   // video karakter: klibi varsa bir kez oynat, sonra bekle klibine dön; yoksa video kutusuna CSS hareketi
     const id=el.dataset.ch,src=a!=='idle'&&chClip(id,a),idle=chClip(id,'idle');
-    if(src){el.innerHTML=chVid(src,0);const v=el.querySelector('video');v.onended=()=>{if(el.isConnected)el.innerHTML=chVid(idle,1)}}
+    if(src){el.innerHTML=chVid(src,0);const v=el.querySelector('video');v.onended=()=>{if(!el.isConnected)return;if(el.dataset.back)el.outerHTML=chHTML(id,{s:el.style.getPropertyValue('--s')});else el.innerHTML=chVid(idle,1)}}
     else{const b=CH_KF.includes(a)?a:(CH_FALL[a]||'talk');el.classList.remove('chr-'+(el._a||'x'));void el.offsetWidth;el.classList.add('chr-'+b);el._a=b;clearTimeout(el._chT);el._chT=setTimeout(()=>el.classList.remove('chr-'+b),CH_T[b]||0)}
     return;
   }
@@ -61,12 +61,14 @@ function chGalleryHTML(){
   <span class="chg-hint">Bir karaktere dokun ya da hepsine aynı hareketi yaptır</span></div>
   <div class="chg-all">${CH_ANIMS.map(([k,t])=>`<button class="btn ghost" data-a="chgall" data-k="${k}">${t}</button>`).join('')}</div>
   <div class="chg-g">${Object.keys(CHARS).map(id=>`<div class="chg-c"><button class="chg-p" data-a="chgtap" data-ch="${id}">${chHTML(id,{s:'15rem'})}</button><b>${CHARS[id].e} ${esc(CHARS[id].n)}</b>
-    <div class="chg-b">${CH_ANIMS.slice(1).map(([k,t])=>`<button data-a="chgone" data-ch="${id}" data-k="${k}" title="${t}">${t.split(' ')[0]}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+    <div class="chg-b">${CH_ANIMS.slice(1).map(([k,t])=>`<button data-a="chgone" data-ch="${id}" data-k="${k}" title="${t}">${t.split(' ')[0]}</button>`).join('')}</div>
+    ${CHARS[id].clips&&CHARS[id].poses?`<div class="chg-b">${CHARS[id].clips.filter(k=>k!=='bekle').map(k=>`<button data-a="chgvid" data-ch="${id}" data-k="${k}">🎬 ${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>`:''}</div>`).join('')}</div></div>`;
 }
 function chgAct(a,d){
   if(a==='chgx'){CHG.on=false;render();return}
   if(a==='chgall'){document.querySelectorAll('.chg .chr').forEach((el,i)=>setTimeout(()=>chPlay(el,d.k,d.k==='idle'),i*90));return}
   const el=document.querySelector(`.chg .chr[data-ch="${d.ch}"]`);
+  if(a==='chgvid'){const k=Object.keys(CH_CLIP).find(x=>CH_CLIP[x]===d.k);el.outerHTML=chHTML(d.ch,{s:'15rem',v:1,back:1});chPlay(document.querySelector(`.chg .chr[data-ch="${d.ch}"]`),k);return}
   if(a==='chgone')chPlay(el,d.k);
   else if(a==='chgtap')chPlay(el,pickOne(['happy','wave','laugh','think','point','clap','proud','surprise']));
 }

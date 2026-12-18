@@ -8,7 +8,11 @@ Q=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','img','karakter')
 def mask(im):
     a=np.asarray(im).astype(int);r,g,b=a[...,0],a[...,1],a[...,2]
     bgc=np.median(a[:30].reshape(-1,3),axis=0);d=np.abs(a-bgc).sum(axis=2)
-    bg=(d<18)|((r+g+b<80)&(b>=r)&(b>=g-2))
+    strict=d<18
+    sl,_=ndimage.label(strict);se=set(np.unique(np.r_[sl[0],sl[-1],sl[:,0],sl[:,-1]]))-{0}
+    rows=np.where((~np.isin(sl,list(se))).any(axis=1))[0];y0,y1=rows.min(),rows.max()
+    band=np.zeros_like(strict);band[int(y1-0.1*(y1-y0)):]=True   # koyu-gölge kuralı sadece ayak hizasında (siyah kıyafet delinmesin)
+    bg=strict|((r+g+b<80)&(b>=r)&(b>=g-2)&band)
     lab,_=ndimage.label(bg);edge=set(np.unique(np.r_[lab[0],lab[-1],lab[:,0],lab[:,-1]]))-{0}
     fg=~np.isin(lab,list(edge))
     hl,hn=ndimage.label((d<16)&fg)   # kapalı boşluklar (askı-gövde arası): arka plan renginde ve yeterince büyükse sil
