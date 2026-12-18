@@ -1883,3 +1883,14 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .pv .stf.stc{--chs:min(30vh,26rem)}
 .st-a .stf.stc{--chs:9rem}.st-a .stf.stc:has(.n3){--chs:7rem}.st-a .stg{min-width:0;padding:1.6rem .6rem .2rem;height:calc(var(--chs) + 2rem);gap:.4rem}
 @media (prefers-reduced-motion:reduce){.stc .stl{animation:none}}
+
+/* konu sayfası: hikâye kartı (tüm genişlik) */
+.qd-c.qd-sty{grid-column:1/-1}
+.qds{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem;padding:.2rem 0 .3rem}
+.qds-f{display:flex;flex-direction:column;gap:.35rem;background:#1b2040;border-radius:.9rem;padding:.5rem .6rem .6rem;position:relative}
+.qds-f>b{position:absolute;top:.35rem;left:.5rem;font-size:.75rem;background:#ffffff22;border-radius:.5rem;padding:0 .4rem;color:#fff}
+.qds-p{display:flex;justify-content:center;align-items:flex-end;gap:.2rem;height:7.5rem}
+.qds-p{overflow:hidden}.qds-p img{height:132%;width:auto;flex:none}.qds-p.im img{border-radius:.6rem;height:100%}
+.qds-l{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;line-height:1.25;color:#e2e8f0}
+.qds-l em{font-style:normal;font-weight:900;font-size:.75rem;margin-right:.2rem}.qds-l mark{background:#fde047;color:#1e293b;border-radius:.3rem;padding:0 .15rem}
+.v-mini .qds-p{height:4.5rem}

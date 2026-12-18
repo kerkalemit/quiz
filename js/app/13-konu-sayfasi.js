@@ -135,10 +135,18 @@ function qdCard(s,k,v){
   Object.assign(H,keep);
   return out;
 }
+// hikâye kartı: kareler küçük karakter resimleri (ya da kare resmi) + konuşma satırları
+function qdStoryCard(s){
+  const fr=(f,i)=>{
+    const pic=f.cast?`<div class="qds-p">${f.cast.map(([id,a])=>`<img src="${chImg(id,a)}" alt="">`).join('')}</div>`:(f.img?`<div class="qds-p im"><img src="${esc(f.img)}" alt=""></div>`:'');
+    return `<div class="qds-f"><b>${i+1}</b>${pic}<div class="qds-l">${f.l.map(l=>`<div><em style="color:${STC[l[0]]||'#475569'}">${esc(STN[l[0]]||l[0])}</em> ${cxMark(l[1])}</div>`).join('')}</div></div>`};
+  return `<div class="qd-c qd-sty"><div class="qd-ct"><b>📖</b><span>${esc(s.title||'Geschichte')}</span><em>${s.frames.length} kare</em></div><div class="qds">${s.frames.map(fr).join('')}</div></div>`;
+}
 function qdHTML(){
   const v=LIB.qd,q=v.q,f=folderOf(q.folder),qs=v.steps.filter(isQ),nT=v.steps.length-qs.length;
   let last=null,k=0;
-  const cards=qs.map(s=>{const g=s.sg&&s.sg!==last?`<div class="qd-g">${esc(s.sg)}</div>`:'';if(s.sg)last=s.sg;return g+qdCard(s,++k,v)}).join('');
+  // sorular + hikâyeler ders sırasıyla (diğer anlatım ekranları sayılır)
+  const cards=v.steps.filter(s=>isQ(s)||s.t==='story').map(s=>{const g=s.sg&&s.sg!==last?`<div class="qd-g">${esc(s.sg)}</div>`:'';if(s.sg)last=s.sg;return g+(s.t==='story'?qdStoryCard(s):qdCard(s,++k,v))}).join('');
   if(!QD.gn&&!QD.busy)setTimeout(qdStats,0);
   const vb=(id,ic,t)=>`<button class="${QD.view===id?'on':''}" data-a="qdview" data-v="${id}" title="${t}">${ic}</button>`;
   const st=qdStatHTML(q);
