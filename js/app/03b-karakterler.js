@@ -6,7 +6,7 @@
 // Gölge, karakter zıplarken küçülür/açılır. "Hareketi azalt" açık cihazlarda hareket yok.
 const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   poldi:{n:'Poldi',e:'🐿️',r:'Sincap'},
-  timo:{n:'Timo',e:'⚽',r:'Futbolcu'},
+  timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle']},
   max:{n:'Max',e:'🔧',r:'Mucit'},
   clara:{n:'Clara',e:'🥨',r:'Fırıncı'},
   mia:{n:'Mia',e:'🎸',r:'Müzisyen'},
@@ -17,14 +17,27 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   benno:{n:'Benno',e:'🛹',r:'Kaykay'}
 };
 const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş']];
+// video klipler: vid/karakter/<id>-<klip>.mp4 (+ .webm). Hareket → klip: bekle (döngü) · selam · sevin · uzul · dusun · konus · goster · kutla.
+// Bir hareketin klibi yoksa resim + CSS hareketi kullanılır.
+const CH_CLIP={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',talk:'konus',point:'goster',cheer:'kutla'};
+const chClip=(id,a)=>{const c=CHARS[id],k=CH_CLIP[a]||a;return c&&c.clips&&c.clips.includes(k)?'vid/karakter/'+id+'-'+k:''};
+const chVid=(src,loop)=>`<video class="chv" autoplay muted playsinline${loop?' loop':''} preload="auto" disablepictureinpicture><source src="${src}.webm" type="video/webm"><source src="${src}.mp4" type="video/mp4"></video>`;
 const chImg=(id,pose)=>{const c=CHARS[id];return (c&&c.poses&&pose&&c.poses[pose])||'img/karakter/'+id+'.png'};
 function chHTML(id,o){
   o=o||{};const c=CHARS[id];if(!c)return '';
   const a=o.a||'idle',d=o.d!=null?o.d:((Object.keys(CHARS).indexOf(id)*0.37)%2);   // her karakter biraz farklı zamanda nefes alır
+  const v=chClip(id,'idle');
+  if(v)return `<span class="chr chr-v" data-ch="${id}" data-a="${a}" style="--s:${o.s||'10rem'}">${chVid(v,1)}</span>`;
   return `<span class="chr chr-${a}" data-ch="${id}" style="--s:${o.s||'10rem'};--d:-${d.toFixed(2)}s"><i class="chr-sh"></i><img src="${chImg(id,o.p)}" alt="${esc(c.n)}" draggable="false"></span>`;
 }
 function chPlay(el,a,hold){   // tek seferlik tepki, sonra beklemeye döner
-  if(!el)return;const t={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200}[a]||0;
+  if(!el)return;
+  if(el.classList.contains('chr-v')){   // video karakter: klibi varsa bir kez oynat, sonra bekle klibine dön; yoksa video kutusuna CSS hareketi
+    const id=el.dataset.ch,src=a!=='idle'&&chClip(id,a),idle=chClip(id,'idle');
+    if(src){el.innerHTML=chVid(src,0);const v=el.querySelector('video');v.onended=()=>{if(el.isConnected)el.innerHTML=chVid(idle,1)}}
+    else{el.classList.remove('chr-'+(el._a||'x'));void el.offsetWidth;el.classList.add('chr-'+a);el._a=a;clearTimeout(el._chT);el._chT=setTimeout(()=>el.classList.remove('chr-'+a),{happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200}[a]||0)}
+    return;
+  }const t={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200}[a]||0;
   el.className='chr chr-'+a;void el.offsetWidth;
   clearTimeout(el._chT);if(t&&!hold)el._chT=setTimeout(()=>{el.className='chr chr-idle'},t);
 }
