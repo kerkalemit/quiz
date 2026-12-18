@@ -207,8 +207,8 @@ FBPeer.prototype.connect=function(id){
     st('2/4 Oda bulundu, tahtaya sinyal gönderiliyor…');
     if(c.closed||self.destroyed)return;
     c.lastH=Date.now();
-    st('3/4 Tahtanın yanıtı bekleniyor…');c.st1=stream(id+'/dn/'+sid,(segs,data)=>{flat(segs,data,(s,v)=>{if(s[0]!==undefined)c.inbox.add(keyNum(s[0]),v)},1)});
-    c.st2=stream(id+'/h',(segs,data)=>{c.lastH=Date.now()});
+    st('3/4 Tahtanın yanıtı bekleniyor…');c.st1=stream(id+'/dn/'+sid,(segs,data)=>{if(!segs.length&&data==null){if(c.open)c._end(false);return}flat(segs,data,(s,v)=>{if(s[0]!==undefined)c.inbox.add(keyNum(s[0]),v)},1)});   // gelen kutum silindi = oda yeniden açıldı/kapandı: yeniden bağlan
+    c.st2=stream(id+'/h',(segs,data)=>{if(!segs.length&&data==null&&c.open){c._end(false);return}c.lastH=Date.now()});   // oda silindi (tahta oyunu kapattı ya da yeniden açıyor): hemen yeniden bağlan
     c._raw({__open:1});
     c.to=setTimeout(()=>{if(!c.open){st('Tahta yanıt vermedi (7 sn)');c._end(false);self.emit('error',{type:'peer-unavailable'})}},7000);
     c.hb=setInterval(()=>{put(id+'/hb/'+sid,Date.now()).catch(()=>{})},5000);put(id+'/hb/'+sid,Date.now()).catch(()=>{});

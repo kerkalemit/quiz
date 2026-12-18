@@ -1675,3 +1675,14 @@ html.play .slg-f input,html.play .slg-f select{font-size:1rem}
 html.play .slg-go{height:3rem}
 html.play .slg-tip{font-size:.78rem}
 html.play .slg-lang{position:static;margin-top:1.1rem}
+/* ---- oyun kurtarma (yarım kalan oyun) ---- */
+.gs-card{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:900;width:min(34rem,calc(100% - 2rem));background:#1e1b4b;border:2px solid #f59e0b;border-radius:1.2rem;padding:1rem 1.2rem;box-shadow:0 12px 40px #0008;color:#fff;text-align:left}
+.gs-t{font-weight:800;font-size:1.15rem}.gs-s{opacity:.8;margin:.3rem 0 .8rem;font-size:.95rem}
+.gs-b{display:flex;gap:.6rem;flex-wrap:wrap}
+.gs-r{gap:1rem;text-align:center;padding:1.5rem}
+.gs-ht{font-size:2rem;font-weight:800}.gs-hs{opacity:.75;font-size:1.1rem}
+.gs-code{font-size:1.3rem}.gs-code b{font-size:2.6rem;letter-spacing:.15em;margin-left:.5rem;color:#fbbf24}.gs-code small{display:block;font-size:.95rem;color:#fca5a5;margin-top:.3rem}
+.gs-n{font-size:1.3rem}.gs-n b{color:#4ade80}
+.gs-pl{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-width:60rem;max-height:30vh;overflow:auto}
+.gs-pl span{padding:.3rem .7rem;border-radius:999px;background:#ffffff14;opacity:.55;font-size:.95rem}
+.gs-pl span.on{background:#16a34a;opacity:1}

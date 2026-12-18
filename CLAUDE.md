@@ -35,3 +35,10 @@ hemen çalışan kod (ör. `QUIZZES.push(...)`, `const X=f()`) kullandığı şe
 - Okurken `fetchAllRows / fetchAllMRows / fetchAllBRows` → `logSync(tür)`: anahtar listesi (shallow) + damgalar çekilir,
   sadece yeni/değişmiş düğümler indirilir. Önbellek sekme hafızasında; öğretmen "Bu cihazda açık kalsın" dediyse
   IndexedDB'de (`hq-logc`) de saklanır. Çıkışta ve "tüm kayıtları sil"de temizlenir.
+
+## Oyun kurtarma (yarım kalan oyun)
+- Canlı oyun sırasında her adım değişince durum tahtanın tarayıcısına yazılır (`localStorage 'hq.live'`, `gsTick` → render içinde).
+  Öğretmen ana sayfasında "Yarım kalan oyun" kartı (`gsOfferHTML`) çıkar; devam edilince aynı oyun kodu yeniden açılır (`gsResume`/`gsHost`),
+  tahtada bekleme ekranı (`H.phase='resume'`) kimin geri geldiğini gösterir, "Kaldığımız yerden devam" ile `nextQ()` sürer.
+- Telefonlar gelen kutuları (`dn/<sid>`) silinince (oda yeniden açıldı/kapandı) hemen yeniden bağlanır (`js/fb.js`).
+- Kayıt oyun bitince, lobiye dönünce, yeni oyun başlayınca, "Sil"de, çıkışta ya da 3 saat sonra silinir.

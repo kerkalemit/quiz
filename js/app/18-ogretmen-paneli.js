@@ -105,7 +105,7 @@ async function dstLoad(force){
   DST.busy=false;dshRe();
 }
 function dshReset(){Object.assign(DSH,{tab:'panom',cls:'',qs:'',qall:false,tm:null,q:'',sOpen:false,bell:false,init:false,busy:false,p:null,sg:''});Object.assign(DST,{rows:null,brows:null,at:0,busy:false,err:''})}
-{const lo=AUTH.logout;AUTH.logout=function(){dshReset();logcClear();return lo.apply(this,arguments)}}   // çıkışta kayıt önbelleği de silinir
+{const lo=AUTH.logout;AUTH.logout=function(){dshReset();logcClear();gsClear();return lo.apply(this,arguments)}}   // çıkışta kayıt önbelleği de silinir
 
 // ---- canlı ders kayıtlarından sayılar ----
 // satır: [zaman, sınıf, no, ad, tür, soru, doğru, cevapladı, verilen, doğrusu, süre, grup, misafir, beceri, oyun]

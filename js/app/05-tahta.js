@@ -181,7 +181,7 @@ function ranked(){
 function resMsg(p){return{t:'res',ok:!!(p.last&&p.last.ok),pts:p.last?p.last.pts:0,score:p.score,rank:p.rank||1,of:H.players.size,streak:p.streak,ans:!!(p.last&&p.last.answered),right:H.ev?H.ev.f1:'',to:!!(p.last&&p.last.to),info:!!(H.q&&ACTT.has(H.q.t)),el:(H.mode==='hiz'&&p.ans&&p.last&&p.last.ok&&p.ans.el!=null)?Math.round(p.ans.el*10)/10:null}}
 function sendState(p){
   sendSafe(p.conn,{t:'bg',c:H.set.bg});
-  if(H.phase==='lobby')sendSafe(p.conn,{t:'lobby'});
+  if(H.phase==='lobby'||H.phase==='resume')sendSafe(p.conn,{t:'lobby'});
   else if(H.phase==='q'&&H.rd)sendSafe(p.conn,rdMsg(Math.max(300,H.rdEnd-Date.now())));
   else if(H.phase==='q'){
     const left=Math.max(0,H.T-(Date.now()-H.t0)/1000);
@@ -265,7 +265,7 @@ function pickN(all,n){
   return idx.map(i=>all[i]);
 }
 function startGame(){
-  H.gid=Date.now();H.rows=[];H.fxQ=-9;H.lbQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
+  gsClear();H.gid=Date.now();H.rows=[];H.fxQ=-9;H.lbQ=-9;H.mrows=[];H.mgAll=new Map();H.mgN=0;mgKill();H.rep=null;
   if(!onl().length&&!H.off)return;H.mgT0=Date.now();
   ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
   let base=H.quiz&&typeof H.quiz.build==='function'?H.quiz.build(H.set.n):pickN(buildLadder(),H.set.n);
@@ -395,7 +395,7 @@ function reveal(){
 }
 function endGame(){
   if(H.phase==='mg'&&H.mg){if(H.mg.ph==='play'){try{mgFinish()}catch(e){console.warn(e)}}mgKill()}
-  rdStop();clearInterval(H.timer);advStop();H.phase='end';ranked();
+  rdStop();clearInterval(H.timer);advStop();H.phase='end';ranked();gsClear();
   if(H.off){H.rep=null;render();beep(SND.win);confetti();return}
   pushLog();
   H.rep=null;repAuto();
@@ -403,7 +403,7 @@ function endGame(){
   render();beep(SND.win);confetti();
 }
 function toLobby(){
-  rdStop();mgKill();advStop();H.rep=null;H.phase='lobby';H.q=null;plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
+  gsClear();rdStop();mgKill();advStop();H.rep=null;H.phase='lobby';H.q=null;plist().forEach(p=>{p.score=0;p.streak=0;p.ans=null;p.last=null;p.right=0});
   plist().filter(p=>!p.online).forEach(p=>{releaseUid(p.uid);H.players.delete(p.uid)});
   bcast({t:'lobby'});render();
 }
@@ -491,6 +491,8 @@ function render(){
   app.style.overflowY=(MODE==='home'||(MODE==='host'&&LIB.pv&&H.phase==='lobby'))?'auto':'';
   app.innerHTML=MODE==='play'?playHTML():(MODE==='home'?homeHTML():hostHTML()+menuHTML());
   if(MODE==='play')afterPlay();
+  if(MODE==='host')gsTick();
+  else if(MODE==='home'){const g=gsOfferHTML();if(g)app.insertAdjacentHTML('beforeend',g)}
   try{bgApply()}catch(e){}
   try{routeSync()}catch(e){}
   try{dshAfter()}catch(e){}
@@ -515,6 +517,7 @@ function homeHTML(){
   ${(!AUTH.secure||AUTH.teacher)?`<div class="hbar"><button class="btn ghost oz-hb" data-a="lopen" data-f="olustur">✏️ Oluştur</button><button class="btn ghost" data-a="tpanel">⚙️ Ayarlar</button>${AUTH.secure?`<button class="btn ghost${Date.now()-TPN.armOut<4000?' warn':''}" data-a="hout">${Date.now()-TPN.armOut<4000?'Emin misin? Tekrar bas':'🚪 Çıkış'}</button>`:''}</div>`:''}</div>`;
 }
 function hostHTML(){
+  if(H.phase==='resume')return gsResumeHTML();
   const ofb=H.quiz&&H.quiz.off?`<button class="btn y" data-a="offstart">📝 Telefonsuz başlat</button>`:'';
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
   if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button>${ofb}<button class="btn ghost" data-a="stop">Geri</button></div></div>`;
@@ -762,6 +765,7 @@ function upd(){
     const c=$('#pc');if(c)c.textContent=H.players.size;
     const g=$('#gob');if(g)g.disabled=!onl().length;
   }else if(H.phase==='q'){const a=$('#ansc');if(a)a.textContent=ansTxt()}
+  else if(H.phase==='resume')render();
 }
 
 // ===== yeni türlerin tahta görünümleri =====
@@ -828,4 +832,94 @@ function menuHTML(){
     right=`<div class="mp-h">${a.e} ${a.n}</div><div class="mp-l">${list.map((t,i)=>`<button class="mp" data-a="mpre" data-i="${i}">${esc(t)}</button>`).join('')}</div>${cust}`;
   }
   return `<div class="modal"><div class="mbox"><div class="mh"><b>➕ Etkinlik ekle</b><span>${mn.where==='next'?'Bu sorudan sonra hemen oynanır':'Oyunun içine karışık yerleştirilir'}</span><button class="btn ghost" data-a="mclose">✕ Kapat</button></div><div class="mb"><div class="mtl">${types}</div><div class="mpr">${right}</div></div></div></div>`;
+}
+
+// ===== Oyun kurtarma: tahta sekmesi yenilenir, kapanır ya da oyundan yanlışlıkla çıkılırsa kaldığı yerden devam =====
+// Oyun sırasında her adım değişince oyunun durumu (adımlar, sıra, oyuncular, puanlar, kayıtlar) bu cihazın tarayıcısına
+// yazılır (localStorage 'hq.live'). Öğretmen girişinden sonra ana sayfada "Yarım kalan oyun" kartı çıkar. Devam edilince aynı
+// oyun kodu yeniden açılır; telefonlar zaten aynı koda yeniden bağlanmayı denediği için kendiliğinden geri gelir ve puanlarıyla
+// oyuna döner. Soru sırasında kopan oyun o sorudan (cevaplar sıfırlanarak), sonuç ekranı / mini oyun sırasında kopan oyun
+// sıradaki adımdan devam eder. Kayıt oyun bitince, lobiye dönünce, yeni oyun başlayınca, "Sil"e basınca, çıkış yapınca
+// ya da 3 saat sonra silinir (öğrenci adları tahtada uzun süre kalmasın).
+const GS_KEY='hq.live',GS_TTL=3*3600e3;
+function gsRead(){
+  try{const s=JSON.parse(localStorage.getItem(GS_KEY)||'null');if(!s||s.v!==1||!Array.isArray(s.qs))return null;
+    if(Date.now()-s.at>GS_TTL||s.tp!==tp()){gsClear();return null}return s}catch(e){return null}
+}
+function gsClear(){H.gsKey='';try{localStorage.removeItem(GS_KEY)}catch(e){}}
+function gsTick(){   // render() her çağrıldığında: durum değiştiyse kaydet
+  if(MODE!=='host'||H.solo||!H.qs||!H.qs.length||!['q','teach','x2','rev','mg'].includes(H.phase))return;
+  const next=(H.phase==='rev'||H.phase==='mg')?H.qi+1:H.qi;
+  const key=next+'|'+H.phase+'|'+H.rows.length+'|'+H.players.size+'|'+plist().reduce((a,p)=>a+(+p.score||0)+(+p.to||0),0);
+  if(key===H.gsKey)return;H.gsKey=key;
+  try{
+    const players=plist().map(p=>JSON.parse(JSON.stringify(p,(k,v)=>k==='conn'?undefined:v)));
+    localStorage.setItem(GS_KEY,JSON.stringify({v:1,at:Date.now(),tp:tp(),code:H.code,off:H.off?1:0,mode:H.mode,
+      quiz:H.quiz?H.quiz.id:null,topic:TOPIC?[...TOPIC]:null,topicn:TOPICN,gid:H.gid,qs:H.qs,next,
+      rows:H.rows,mrows:H.mrows,mgN:H.mgN||0,offKey:H.offKey||null,claims:H.claims,players}));
+  }catch(e){console.warn('Oyun durumu kaydedilemedi',e)}
+}
+function gsOfferHTML(){   // ana sayfadaki kart
+  if(MODE!=='home'||TPN.on||(AUTH.secure&&!AUTH.teacher))return '';
+  const s=gsRead();if(!s)return '';
+  const N=s.qs.length,k=Math.min(s.next+1,N),min=Math.max(1,Math.round((Date.now()-s.at)/60000));
+  return `<div class="gs-card"><div class="gs-t">⏸️ Yarım kalan oyun</div>
+  <div class="gs-s">${esc(s.topicn||'Quiz')} · ${k}/${N}. adım · ${s.off?'telefonsuz':(s.players||[]).length+' öğrenci'} · ${min} dk önce</div>
+  <div class="gs-b"><button class="btn go" data-a="gsgo">▶ Kaldığı yerden devam</button><button class="btn ghost" data-a="gsdel">Sil</button></div></div>`;
+}
+async function gsResume(){
+  const s=gsRead();if(!s)return;
+  clearTimeout(H.conTo);if(H.peer){try{H.peer.destroy()}catch(e){}H.peer=null}
+  rdStop();clearInterval(H.timer);advStop();mgKill();
+  LIB.pv=null;LIB.qd=null;LIB.ms=null;H.solo=null;
+  H.quiz=s.quiz?(QUIZZES.find(x=>x.id===s.quiz)||null):null;
+  TOPIC=s.topic?new Set(s.topic):null;TOPICN=s.topicn||'';
+  H.mode=s.mode==='hiz'?'hiz':'klasik';H.off=s.off?1:0;H.offKey=s.offKey||[];
+  H.gid=s.gid;H.rows=s.rows||[];H.mrows=s.mrows||[];H.mgAll=new Map();H.mgN=s.mgN||0;H.mgT0=Date.now();H.rep=null;
+  H.qs=s.qs;H.qi=s.next-1;H.q=null;H.x2At=null;H.claims=s.claims||{};H.tries={};
+  H.players=new Map();(s.players||[]).forEach(p=>{if(!p||!p.uid)return;p.conn=null;p.online=false;p.offAt=Date.now();p.ans=null;H.players.set(p.uid,p)});
+  ST.set.star=H.set.star?2:0;ST.set.sfx=H.set.sfx;
+  H.gsKey='';H.gsWait=false;H.gsNew=false;H.err='';MODE='host';H.phase='resume';
+  if(H.off){H.status='ready';wake();render();return}
+  H.code=s.code||newCode();H.status='connecting';render();
+  try{await loadRoster()}catch(e){}      // gruplu telefonlar geri gelince liste lazım
+  if(MODE==='host'&&H.phase==='resume')gsHost(0);
+}
+function gsHost(n){   // aynı oyun kodunu yeniden aç
+  let peer;
+  try{peer=new Peer(CODE_PRE+H.code,peerOpts())}catch(e){H.status='error';H.err='Bağlantı kurulamadı.';render();return}
+  H.peer=peer;
+  clearTimeout(H.conTo);H.conTo=setTimeout(()=>{if(H.peer===peer&&H.status==='connecting'){H.status='error';H.err='Sunucuya 15 saniyede ulaşılamadı.';try{peer.destroy()}catch(e){}render()}},15000);
+  peer.on('open',()=>{if(H.peer!==peer)return;clearTimeout(H.conTo);H.status='ready';H.gsWait=false;render();wake()});
+  peer.on('connection',onConn);
+  peer.on('disconnected',()=>{setTimeout(()=>{try{if(H.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+  peer.on('error',e=>{
+    if(H.peer!==peer)return;
+    if(e.type==='unavailable-id'){   // eski oda birkaç saniye daha "canlı" görünür: odayı silmeden bırak, biraz sonra yeniden dene
+      clearTimeout(H.conTo);try{peer.isHost=false;peer.destroy()}catch(x){}
+      if(n<12){H.gsWait=true;render();setTimeout(()=>{if(H.peer===peer&&MODE==='host'&&H.phase==='resume')gsHost(n+1)},3000);return}
+      H.code=newCode();H.gsNew=true;gsHost(0);return;
+    }
+    if(H.status==='connecting'){clearTimeout(H.conTo);H.status='error';H.err=ERRS[e.type]||'Bağlantı hatası.';render()}
+  });
+}
+function gsContinue(){
+  if(MODE!=='host'||H.phase!=='resume'||(!H.off&&H.status!=='ready'))return;
+  H.gsWait=false;H.gsNew=false;H.mgT0=Date.now();
+  if(H.qi+1>=H.qs.length){endGame();return}
+  nextQ();
+}
+function gsResumeHTML(){   // tahtada bekleme ekranı: kim geri geldi, devam düğmesi
+  const N=H.qs.length,k=Math.min(H.qi+2,N),ps=plist(),on=ps.filter(p=>p.online).length;
+  const head=`<div class="gs-ht">⏸️ ${esc(TOPICN||'Quiz')}</div><div class="gs-hs">Oyun ${k}/${N}. adımdan devam edecek</div>`;
+  const out=`<button class="btn ghost" data-a="stop">← Çık</button>`;
+  let body;
+  if(H.off)body=`<div class="row"><button class="btn go" data-a="gscont">▶ Kaldığımız yerden devam</button>${out}</div>`;
+  else if(H.status==='error')body=`<div class="msg2">📡 ${esc(H.err)}</div><div class="row"><button class="btn go" data-a="gsgo">Tekrar dene</button>${out}</div>`;
+  else if(H.status!=='ready')body=`<div class="spin"></div><div class="msg2">Oyun yeniden açılıyor…${H.gsWait?'<br><small>Eski bağlantının kapanması bekleniyor (en fazla yarım dakika).</small>':''}</div><div class="row">${out}</div>`;
+  else body=`<div class="gs-code">Oyun kodu <b>${H.code}</b>${H.gsNew?'<small>Kod değişti: öğrenciler bu kodla yeniden girsin.</small>':''}</div>
+    <div class="gs-n">📱 <b>${on}</b> / ${ps.length} öğrenci geri bağlandı</div>
+    ${ps.length?`<div class="gs-pl">${ps.map(p=>`<span class="${p.online?'on':''}">${esc(p.name)}</span>`).join('')}</div>`:''}
+    <div class="row"><button class="btn go" data-a="gscont">▶ Kaldığımız yerden devam</button>${out}</div>`;
+  return `<div class="center gs-r">${head}${body}</div>`;
 }
