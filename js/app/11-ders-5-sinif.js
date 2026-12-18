@@ -243,12 +243,13 @@ const RS=(()=>{
   }
   return {l11,l12,l13,l14,l15,K:{RT,qPic,qRev,qTf,qPin,qOrd,qWrite,qQA,qPoll,qCloud,qBrain,qOpen,qDrop,mix,cyc,cat,MINI,MAIN,END,MOLA}};
 })();
+// Rosetta tarzı eski 1. Ünite: 5. sınıf klasöründen kaldırıldı (öğretmen isteği); eski kayıtlar/istatistikler için tanımlı duruyor
 QUIZZES.push(
-  {id:'r1-1-menschen',folder:'5',e:'👩',u:1,o:1,ul:'1. Ünite · Ders 1',n:'Frau, Mann, Junge, Mädchen',d:'Rosetta tarzı · resim + Almanca · insanlar, isst/trinkt/rennt/liest, çoğul, er/sie (Seite 1–2)',lesson:1,off:1,topics:null,build:RS.l11},
-  {id:'r1-2-essen-tiere',folder:'5',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,off:1,hw:'odev-5-u1-d2',topics:null,build:RS.l12},
-  {id:'r1-3-farben-berufe',folder:'5',e:'🎨',u:1,o:3,ul:'1. Ünite · Ders 3',n:'Farben & Berufe',d:'Rosetta tarzı · renkler, meslekler, ich bin / wir sind, Was machen Sie? (Seite 5–7)',lesson:1,topics:null,build:RS.l13},
-  {id:'r1-4-zahlen-kleidung',folder:'5',e:'🔢',u:1,o:4,ul:'1. Ünite · Ders 4',n:'Zahlen, Dinge & Kleidung',d:'Rosetta tarzı · 1–6, Hier ist/sind, Wie viele?, eşyalar, giysiler (Seite 7–9)',lesson:1,topics:null,build:RS.l14},
-  {id:'r1-5-meilenstein',folder:'5',e:'🏁',u:1,o:5,ul:'1. Ünite · Meilenstein',n:'Meilenstein 1',d:'Rosetta tarzı · 1. ünite genel tekrar + diyaloglar (Seite 10)',lesson:1,topics:null,build:RS.l15}
+  {id:'r1-1-menschen',folder:'',e:'👩',u:1,o:1,ul:'1. Ünite · Ders 1',n:'Frau, Mann, Junge, Mädchen',d:'Rosetta tarzı · resim + Almanca · insanlar, isst/trinkt/rennt/liest, çoğul, er/sie (Seite 1–2)',lesson:1,off:1,topics:null,build:RS.l11},
+  {id:'r1-2-essen-tiere',folder:'',e:'🍎',u:1,o:2,ul:'1. Ünite · Ders 2',n:'Essen, Tiere, Dinge',d:'Rosetta tarzı · yiyecek, hayvanlar, ein/eine, nicht/kein, Was ist das? (Seite 3–4)',lesson:1,off:1,hw:'odev-5-u1-d2',topics:null,build:RS.l12},
+  {id:'r1-3-farben-berufe',folder:'',e:'🎨',u:1,o:3,ul:'1. Ünite · Ders 3',n:'Farben & Berufe',d:'Rosetta tarzı · renkler, meslekler, ich bin / wir sind, Was machen Sie? (Seite 5–7)',lesson:1,topics:null,build:RS.l13},
+  {id:'r1-4-zahlen-kleidung',folder:'',e:'🔢',u:1,o:4,ul:'1. Ünite · Ders 4',n:'Zahlen, Dinge & Kleidung',d:'Rosetta tarzı · 1–6, Hier ist/sind, Wie viele?, eşyalar, giysiler (Seite 7–9)',lesson:1,topics:null,build:RS.l14},
+  {id:'r1-5-meilenstein',folder:'',e:'🏁',u:1,o:5,ul:'1. Ünite · Meilenstein',n:'Meilenstein 1',d:'Rosetta tarzı · 1. ünite genel tekrar + diyaloglar (Seite 10)',lesson:1,topics:null,build:RS.l15}
 );
 // ===== 5. sınıf · Yeni müfredat · Ünite 1 · Hallo! (Emre in Köln) =====
 // Plan: "5. sınıf · Ünite 1 · Hallo! — ders planı" dokümanı. Her konu 2 ders; her ders önce öğretme (resimli hikâye → kalıp kartları;
