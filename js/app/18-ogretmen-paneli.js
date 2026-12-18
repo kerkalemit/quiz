@@ -361,7 +361,7 @@ function dshGradeHTML(id){
     <div class="dfh-b"><button class="dsh-b new" data-a="oznew">${dshIc('plus')}<span>Yeni Oluştur</span></button><button class="dsh-b gh" data-a="dgst" data-g="${n}">${dshIc('chart')}<span>İstatistikler</span></button><button class="dsh-b gh" data-a="dhw" data-c="">📚 <span>Ev ödevi</span></button></div></section>`;
   const card=x=>{
     const {q,qn,T}=x,pl=dshPlayed(q),np=dshPlays(q),pc=T?dstPc(T.ok,T.q):null,dk=(String(q.d||'').match(/(\d+)\s*dk/)||[])[1];
-    return `<div class="dqz">
+    return `<div class="dqz" data-a="lquiz" data-q="${esc(q.id)}" title="Konuyu aç">
       <div class="dqz-h"><span class="dqz-e">${esc(q.e||'📝')}</span><div class="dqz-t">${q.ul?`<small>${esc(q.ul)}</small>`:''}<b>${esc(q.n)}</b><span title="${esc(q.d||'')}">${esc(dshShort(q.d))}</span></div>
         ${pl?'<span class="dqz-st ok">✓ İşlendi</span>':'<span class="dqz-st nw">Yeni</span>'}</div>
       <div class="dqz-m"><span>${qn.n} soru</span>${dk?`<span>${dk} dk</span>`:''}${np?`<span>${np} kez oynandı</span>`:''}${pc!=null?`<span class="dqz-pc" style="color:${rpCol(pc)}">%${pc} ortalama</span>`:''}${q.hw?'<span>📚 ödevi var</span>':''}</div>

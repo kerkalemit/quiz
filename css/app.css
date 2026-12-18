@@ -1707,3 +1707,5 @@ html.play .slg-lang{position:static;margin-top:1.1rem}
 .lsc.soon{cursor:default;align-items:center;justify-content:center;text-align:center;gap:.4rem;padding:1.5rem;background:transparent;border:2px dashed #ffffff33;box-shadow:none;min-height:14rem}
 .lsc.soon:hover{transform:none}.lsc.soon small{opacity:.65}
 .lsc-sb{position:relative;font-size:3.2rem}.lsc-sb i{position:absolute;right:-.6rem;bottom:-.2rem;font-size:1.5rem;font-style:normal}
+/* quiz kartı: her yeri tıklanır (konuyu açar) */
+.dqz[data-a]{cursor:pointer;transition:border-color .15s,transform .15s}.dqz[data-a]:hover{border-color:#818cf888;transform:translateY(-.1rem)}
