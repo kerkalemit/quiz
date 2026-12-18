@@ -9,7 +9,7 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
 - `js/fb.js` — Firebase katmanı: giriş (AUTH), oda bağlantısı (PeerJS arayüzüyle), `FBX.get/getq/put/del`.
 - `js/lib/qrcode.js`, `js/lib/fflate.js` — QR kodu ve Excel (zip) kütüphaneleri.
 - `js/app/NN-*.js` — uygulama, konuya göre parçalar:
-  `00` kelime listesi (RAW) · `01` araçlar, soru üreticileri · `02` canlı quiz ortak ayarlar · `03` avatar ·
+  `00` kelime listesi (RAW) · `01` araçlar, soru üreticileri · `02` canlı quiz ortak ayarlar · `03` avatar · `03b` 🎭 canlı karakterler (CHARS, chHTML/chPlay, #karakterler deneme sayfası) ·
   `04` sınıf listesi, kayıt, Excel raporu, kayıt önbelleği · `05` tahta (öğretmen) · `06` telefon (öğrenci) ·
   `07` mini oyunlar · `08` klasörler, `QUIZZES`, `LINKS` · `09` ders ekranı araçları · `10/11/12` 6./5./7. sınıf ders içerikleri ·
   `13` konu sayfası, oyun türü seçimi · `13b` 🏃 kendi hızında modu (telefonda kartlar+sorular, tahtada ilerleme, Memory) · `14` yan panel, ayarlar, davranış notları · `15` ev ödevi, öğrenci girişi, Lesezeit, rozetler ·

@@ -508,6 +508,7 @@ function render(){
 }
 function homeHTML(){
   if(TPN.on)return teacherHTML();
+  if(CHG.on&&(!AUTH.secure||AUTH.teacher))return chGalleryHTML();
   if(GATE.pend)return `<div class="center"><div class="spin"></div></div>`;
   if(stuView())return stuHTML();
   if(LIB.pv)return pvHTML();

@@ -145,6 +145,7 @@ function dshShell(inner){
       <button class="dsh-pill" data-a="dhw" data-c="" title="Süresi devam eden ödevler"><span class="dsh-fl">🔥</span><span><b>${DSH.init?op.length:'…'}</b><small>Aktif ödev</small></span></button>
       <div class="dsh-bw"><button class="dsh-ib" data-a="dbell" title="Yaklaşan teslimler">${dshIc('bell')}${soon.length?`<span class="dsh-dot">${soon.length}</span>`:''}</button><div class="dsh-bell${DSH.bell?' on':''}">${dshBellHTML(op)}</div></div>
       <button class="dsh-ib" data-a="tpanel" title="Ayarlar">${dshIc('gear')}</button>
+      <button class="dsh-b gh" data-a="chg" title="Karakterler">🎭<span>Karakterler</span></button>
       <button class="dsh-b new" data-a="lopen" data-f="olustur">${dshIc('pen')}<span>Yeni Oluştur</span></button>
       ${AUTH.secure?`<button class="dsh-b out${warn?' arm':''}" data-a="hout">${dshIc('out')}<span>${warn?'Emin misin? Tekrar bas':'Çıkış'}</span></button>`:''}
     </div></header>

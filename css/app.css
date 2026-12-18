@@ -1793,3 +1793,46 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .sgp.on{border-color:#fde047;box-shadow:0 0 0 2px #fde04755,0 0 1.2rem color-mix(in srgb,var(--sg) 80%,#fde047),inset 0 1px 0 #ffffff55;animation:sgGlow 2s ease-in-out infinite}
 @keyframes sgGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 @media (prefers-reduced-motion:reduce){.sgp.on{animation:none}}
+/* ---- 🎭 canlı karakterler ---- */
+.chr{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;height:var(--s);line-height:0;user-select:none}
+.chr img{height:100%;width:auto;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 .3rem .5rem #0005)}
+.chr-sh{position:absolute;left:50%;bottom:-.2rem;width:55%;height:7%;margin-left:-27.5%;border-radius:50%;background:radial-gradient(#000a,#0000 70%);transform-origin:50% 50%}
+.chr-idle img{animation:chBreath 3.2s ease-in-out var(--d) infinite}
+.chr-idle .chr-sh{animation:chShB 3.2s ease-in-out var(--d) infinite}
+@keyframes chBreath{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.008,.985) rotate(-.6deg)}50%{transform:scale(.995,1.022) rotate(0)}75%{transform:scale(1.008,.99) rotate(.6deg)}}
+@keyframes chShB{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.95)}}
+/* sevin: çömel → zıpla (esne) → in (ezil) ×2 */
+.chr-happy img{animation:chHappy 1.05s cubic-bezier(.3,.7,.4,1) 2}
+.chr-happy .chr-sh{animation:chShJ 1.05s cubic-bezier(.3,.7,.4,1) 2}
+@keyframes chHappy{0%{transform:scale(1,1)}15%{transform:scale(1.12,.84)}40%{transform:translateY(-32%) scale(.9,1.12) rotate(-4deg)}55%{transform:translateY(-36%) scale(.95,1.06) rotate(3deg)}78%{transform:translateY(0) scale(1.14,.86)}90%{transform:scale(.97,1.04)}100%{transform:scale(1,1)}}
+@keyframes chShJ{0%,15%,78%,100%{transform:scaleX(1);opacity:1}45%,55%{transform:scaleX(.55);opacity:.45}}
+/* üzül: çöker, yavaşça sallanır */
+.chr-sad img{animation:chSad 2.6s ease-in-out forwards}
+@keyframes chSad{0%{transform:scale(1,1)}20%{transform:scale(1.05,.9) rotate(-2deg)}50%{transform:scale(1.04,.92) rotate(2deg)}80%{transform:scale(1.04,.92) rotate(-1.5deg)}100%{transform:scale(1,1)}}
+.chr-sad{filter:saturate(.75)}
+/* hayır: hızlı titreme */
+.chr-no img{animation:chNo .5s ease-in-out 2}
+@keyframes chNo{0%,100%{transform:rotate(0)}20%{transform:translateX(-5%) rotate(-4deg)}40%{transform:translateX(5%) rotate(4deg)}60%{transform:translateX(-4%) rotate(-3deg)}80%{transform:translateX(3%) rotate(2deg)}}
+/* selam: sevimli sağa-sola sallanma */
+.chr-wave img{animation:chWave .6s ease-in-out 3}
+@keyframes chWave{0%,100%{transform:rotate(0) scale(1,1)}25%{transform:rotate(-7deg) scale(1.02,.98)}75%{transform:rotate(7deg) scale(1.02,.98)}}
+/* düşün: yana eğil, bekle, hafifçe sallan */
+.chr-think img{animation:chThink 2.6s ease-in-out forwards}
+@keyframes chThink{0%{transform:rotate(0)}20%{transform:rotate(-6deg) translateX(-2%)}40%{transform:rotate(-5deg) translateY(-1%)}60%{transform:rotate(-6.5deg)}80%{transform:rotate(-5deg) translateY(-1%)}100%{transform:rotate(0)}}
+/* konuş: hızlı küçük sekmeler */
+.chr-talk img{animation:chTalk .3s ease-in-out 8}
+@keyframes chTalk{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.96) translateY(-1.5%)}}
+/* giriş: yandan zıplayarak gelir */
+.chr-enter img{animation:chEnter 1.1s cubic-bezier(.3,1.3,.5,1) both}
+.chr-enter .chr-sh{animation:chShE 1.1s ease-out both}
+@keyframes chEnter{0%{transform:translate(-160%,0) rotate(-12deg);opacity:0}30%{transform:translate(-90%,-22%) rotate(-6deg);opacity:1}55%{transform:translate(-35%,0) scale(1.1,.9)}75%{transform:translate(-10%,-10%) scale(.96,1.05)}90%{transform:translate(0,0) scale(1.06,.94)}100%{transform:none}}
+@keyframes chShE{0%{opacity:0;transform:translateX(-160%) scaleX(.6)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chr img,.chr-sh{animation:none!important}}
+/* deneme sayfası */
+.chg{display:flex;flex-direction:column;gap:1rem;padding:1rem 1.2rem 3rem;max-width:90rem;margin:0 auto}
+.chg-h{display:flex;align-items:center;gap:1rem}.chg-h h1{margin:0;font-size:1.8rem}.chg-hint{opacity:.6;font-size:.9rem}
+.chg-all{display:flex;flex-wrap:wrap;gap:.5rem}
+.chg-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem}
+.chg-c{display:flex;flex-direction:column;align-items:center;gap:.5rem;background:#151b38;border:1px solid #ffffff17;border-radius:1.2rem;padding:1.2rem .6rem .8rem;overflow:hidden}
+.chg-p{background:none;border:0;padding:0;cursor:pointer;height:16rem;display:flex;align-items:flex-end}
+.chg-b{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem}.chg-b button{background:#ffffff12;border:1px solid #ffffff22;border-radius:.6rem;font-size:1.15rem;padding:.2rem .45rem;cursor:pointer}

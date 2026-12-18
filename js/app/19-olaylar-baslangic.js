@@ -96,6 +96,8 @@ function act(a,el,ev){
     case'spend':if(Date.now()-H.endArm<4000){H.endArm=0;spEnd()}else{H.endArm=Date.now();render();setTimeout(()=>{if(H.phase==='sp')render()},4100)}break;
     case'mmtap':mmTap(+d.i);break;
     case'mmx':P.mm=null;render();break;
+    case'chg':CHG.on=true;render();break;
+    case'chgx':case'chgall':case'chgone':case'chgtap':chgAct(a,d);break;
     case'lsf':STU.lsf=el.dataset.f;render();break;
     case'gsgo':gsResume();break;
     case'gsdel':gsClear();render();break;
@@ -222,13 +224,14 @@ function folderSlug(id){const f=folderOf(id);if(!f)return '';const me=slugTR(f.n
 function routeOf(){
   if(MODE!=='home'||GATE.pend||(AUTH.secure&&!AUTH.done))return null;
   if(TPN.on)return (AUTH.secure&&!AUTH.teacher)?'giris':'ayarlar';
+  if(CHG.on)return 'karakterler';
   if(stuView())return '';
   if(LIB.qd){const f=folderSlug(LIB.qd.q.folder);return (f?f+'/':'')+LIB.qd.id+(LIB.ms?'/canli':'')}
   return LIB.open?folderSlug(LIB.open)+(DSH.qs?'/'+DSH.qs+'/istatistik':''):dshRoute();
 }
 function applyRoute(h){
   h=decodeURIComponent(String(h||'').replace(/^#\/?/,''));
-  LIB.pv=null;
+  LIB.pv=null;CHG.on=h==='karakterler';if(CHG.on){TPN.on=false;LIB.qd=null;LIB.ms=null;LIB.open=null;return}
   if(h==='ayarlar'||h==='giris'){TPN.on=true;TPN.msg='';TPN.draft={};LIB.open=null;if(window.FBX)loadRoster().then(()=>{if(TPN.on)render()});return}
   TPN.on=false;LIB.qd=null;LIB.ms=null;DSH.qs='';
   {const ps=h.split('/'),q=ps.length>=2&&ps[ps.length-1]==='istatistik'?QUIZZES.find(x=>x.id===ps[ps.length-2]):null;
