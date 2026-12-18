@@ -6,7 +6,7 @@
 // Gölge, karakter zıplarken küçülür/açılır. "Hareketi azalt" açık cihazlarda hareket yok.
 const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   poldi:{n:'Poldi',e:'🐿️',r:'Sincap'},
-  timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle']},
+  timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle','selam','sevin']},
   max:{n:'Max',e:'🔧',r:'Mucit'},
   clara:{n:'Clara',e:'🥨',r:'Fırıncı'},
   mia:{n:'Mia',e:'🎸',r:'Müzisyen'},

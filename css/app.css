@@ -1837,7 +1837,7 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .chg-p{background:none;border:0;padding:0;cursor:pointer;height:16rem;display:flex;align-items:flex-end}
 .chg-b{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem}.chg-b button{background:#ffffff12;border:1px solid #ffffff22;border-radius:.6rem;font-size:1.15rem;padding:.2rem .45rem;cursor:pointer}
 /* video karakter: kenarlar arka plana yumuşakça karışır (klibin laciverdi sayfayla birleşir) */
-.chr-v{height:var(--s);aspect-ratio:380/690}
+.chr-v{height:var(--s);aspect-ratio:400/700}
 .chr-v video{height:100%;width:100%;object-fit:cover;display:block;pointer-events:none;transform-origin:50% 100%;
   -webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 78%,transparent 100%)}
 .chr-v.chr-happy video{animation:chHappy 1.05s cubic-bezier(.3,.7,.4,1) 2}.chr-v.chr-no video{animation:chNo .5s ease-in-out 2}
