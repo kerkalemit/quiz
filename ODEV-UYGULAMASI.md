@@ -101,3 +101,9 @@ Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme say
 - Kalıp kartlarında `trh:1` Türkçeyi gizler, 🇹🇷 düğmesiyle açılır. Afiş adımı (`banner`) `note` ve konuşulabilir `pat` alabilir.
 - Ödev motorunda `IM('img/ch/emre.svg')` (hikâye karesi için `IM(src,'',true)`), seçeneklerde `'im:img/ch/…'`, dinleme için `mc(…,{hear:'cümle'})`, kendi konuşanlar için `ODEV.spk`.
 - Öğretme adımlarında (hikâye, kartlar, afiş…) telefonda **✅ Anladım** ve **✋ Sorum var** düğmeleri çıkar (`{t:'tr',k:'ok'|'q',n:adım}`). Tahtada üst çubukta sayaç (✅ 12/20 · ✋ 2), sağda eli kalkanların adları; öğretmen ada dokununca el iner ve telefona "Öğretmenin sorunu gördü" gider. Puana etkisi yoktur, her adımda sıfırlanır.
+
+## 13) Davranış notları: anlık kart ve ders yıldızları
+- Öğretmen 👥 Davranış panelinden not verince öğrencinin telefonunda hemen bir kart çıkar: olumlu → yeşil "⭐ Super! +1" (tahtada da kısa övgü şeridi + konfeti); olumsuz → sadece kendi telefonunda sakin bir kart ve ipucu (`BEH_TIP`); time out → "⏸ Time out". Olumsuzlar tahtada görünmez.
+- **Ders yıldızları:** her ders 3 yıldızla başlar; olumsuz not / time out bir yıldızı söndürür, olumlu not geri yakar (en fazla 3). Raporda her dersin `st` alanı, özette `st3` (⭐⭐⭐ ders sayısı). Notlar zamanla derse bağlanır (`hwStars`: ilk cevaptan 45 dk önce – son cevaptan 20 dk sonra). `STAR_FROM` öncesi derslere yıldız verilmez.
+- ⭐⭐⭐ dersler karakter ödülü açar (`STAR_R`): 3 → 🌠 Sternschnuppe, 6 → ✨ Sternenreif, 10 → 💫 Sternenregen, 15 → 🏅 Goldmedaille, 20 → 🤩 Superstar-Brille. Öğrenme rozetlerine dokunmaz, kazanılan eşya geri alınmaz.
+- Öğrenci/veli sayfasında "🌟 Meine Sterne" kartı: ⭐⭐⭐ ders sayısı, seri (🔥), son dersler, sıradaki ödül. Telefonda oyun sonunda o günün yıldızı görünür.
