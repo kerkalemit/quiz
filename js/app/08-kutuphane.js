@@ -22,11 +22,11 @@ const LINKS=[
   {id:'odev-6-u3-d1',folder:'odev',e:'🌦️',n:'Jahreszeiten & Wetter',d:'6. sınıf · 3. Ünite · Ders 1 · 6 etap · 36 soru',url:'games/odev-6-u3-d1.html'},
   {id:'odev-6-u3-d2',folder:'odev',e:'🧥',n:'Kleidung & Farben',d:'6. sınıf · 3. Ünite · Ders 2 · 6 etap · 37 soru',url:'games/odev-6-u3-d2.html'},
   {id:'odev-deneme',folder:'odev',e:'🧪',n:'Ödev denemesi (test)',d:'3 soruluk deneme · sistemi denemek için',url:'games/odev-deneme.html'},
-  {id:'lesen-bello',folder:'lesen',lv:'start',q:8,img:'img/lesen/bello.svg',e:'🐶',n:'Bello und die Wurst',d:'⭐ Start · 8 Fragen',url:'games/lesen-bello.html'},
-  {id:'lesen-anna',folder:'lesen',lv:'start',q:8,img:'img/lesen/anna.svg',e:'🎂',n:'Annas Geburtstag',d:'⭐ Start · 8 Fragen',url:'games/lesen-anna.html'},
-  {id:'lesen-monster',folder:'lesen',lv:'start',q:8,img:'img/lesen/monster.svg',e:'👻',n:'Ein Monster im Schrank?',d:'⭐ Start · 8 Fragen',url:'games/lesen-monster.html'},
-  {id:'lesen-markus',folder:'lesen',lv:'a1',q:12,img:'img/lesen/markus.svg',e:'👨‍🍳',n:'Markus und seine Gäste',d:'⭐⭐ A1 · 12 Fragen',url:'games/lesen-markus.html'},
-  {id:'lesen-lena',folder:'lesen',lv:'a1',q:12,img:'img/lesen/lena.svg',e:'🌷',n:'Lenas Samstag auf dem Markt',d:'⭐⭐ A1 · 12 Fragen',url:'games/lesen-lena.html'},
+  {id:'lesen-bello',folder:'lesen',lv:'start',q:8,img:'img/lesen/bello.jpg',e:'🐶',n:'Bello und die Wurst',d:'⭐ Start · 8 Fragen',url:'games/lesen-bello.html'},
+  {id:'lesen-anna',folder:'lesen',lv:'start',q:8,img:'img/lesen/anna.jpg',e:'🎂',n:'Annas Geburtstag',d:'⭐ Start · 8 Fragen',url:'games/lesen-anna.html'},
+  {id:'lesen-monster',folder:'lesen',lv:'start',q:8,img:'img/lesen/monster.jpg',e:'👻',n:'Ein Monster im Schrank?',d:'⭐ Start · 8 Fragen',url:'games/lesen-monster.html'},
+  {id:'lesen-markus',folder:'lesen',lv:'a1',q:12,img:'img/lesen/markus.jpg',e:'👨‍🍳',n:'Markus und seine Gäste',d:'⭐⭐ A1 · 12 Fragen',url:'games/lesen-markus.html'},
+  {id:'lesen-lena',folder:'lesen',lv:'a1',q:12,img:'img/lesen/lena.jpg',e:'🌷',n:'Lenas Samstag auf dem Markt',d:'⭐⭐ A1 · 12 Fragen',url:'games/lesen-lena.html'},
   {id:'zeit-wetter-kleidung',folder:'6-mini',e:'🕒',n:'Zeit, Wetter & Kleidung',d:'Sınıf meydan okuması · saat, günler, aylar, mevsimler, hava durumu, kıyafet · 40 soru',url:'games/zeit-wetter-kleidung.html'}
 ];
 const LIB={open:null,qd:null,ms:null};
