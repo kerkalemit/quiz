@@ -255,9 +255,11 @@ QUIZZES.push(
 // telefonlarda ✅ Anladım / ✋ Sorum var), sorular ancak öğretme bitince: canlı yarışma → sınıf önünde üretme. Türkçe yalnızca kısa onay (🇹🇷 düğmesi, tahtada). Eşli/grup çalışması yok.
 // Resimler: img/ch/*.svg (tools/ch/gen.js üretir; karakterler tools/ch/chars.js).
 const N1=(()=>{
-  const IMG=n=>'img/ch/'+n+'.svg';
+  // Yeni çizimler (öğretmenin hazırladığı, img/n1/): hikâye kareleri .jpg, kartlar ve karakterler .png; olmayanlar eski img/ch/*.svg
+  const NEW=new Set(['k1a-1','k1a-2','k1a-3','k1a-4','k1b-1','k1b-2','k1b-3','k1b-4','k1b-5','lena','emre','elif','tim','g-hallo','g-ichheisse','g-wieheisstdu','g-freutmich','g-willkommen','g-tschuess','g-werbistdu','g-ichbin','g-meinname','g-unddu','g-ja','g-nein']);
+  const IMG=n=>NEW.has(n)?'img/n1/'+n+(/^k1/.test(n)?'.jpg':'.png'):'img/ch/'+n+'.svg';
   ['emre','lena','tim','elif','anna','zeynep','murat','meyer','schmidt','g-hallo','g-ichheisse','g-wieheisstdu','g-freutmich','g-willkommen','g-tschuess','g-werbistdu','g-ichbin','g-meinname','g-unddu','g-ja','g-nein']
-    .forEach(n=>{PICS['ch_'+n]=()=>`<image href="img/ch/${n}.svg" width="100" height="100"/>`});
+    .forEach(n=>{PICS['ch_'+n]=()=>`<image href="${IMG(n)}" width="100" height="100"/>`});
   const CH=(n,t2)=>SV('ch_'+n,t2);
   const L=(who,txt,tr,side)=>[who,txt,tr||'',side||'l'];
   const story=(sg,title,frames,note,o)=>Object.assign({t:'story',sg,title,frames:frames.map(f=>({img:IMG(f[0]),l:f[1]})),note},o||{});
