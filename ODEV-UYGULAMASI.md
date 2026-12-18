@@ -85,3 +85,10 @@ Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme say
 ## 10) Öğretmen girişi (okul tahtası)
 - Varsayılan: giriş sadece o sekmede kalır (sessionStorage), sekme kapanınca biter; 15 dk dokunulmazsa (canlı ders sürerken 60 dk) çıkış yapılır, son 60 sn uyarı çıkar.
 - "Bu cihazda açık kalsın" işaretlenirse (ev bilgisayarı) giriş kalıcıdır. Şifre kutusu gerçek bir şifre alanı olmadığı için tarayıcı şifreyi kaydetmeyi önermez.
+
+## 11) Öğretmen paneli (Panom · Sınıflar · İstatistikler)
+- Öğretmen girişinden sonra ana sayfa `dshShell()` çerçevesidir: üstte arama, 🔥 aktif ödev sayısı, 🔔 yaklaşan teslimler (bugün/yarın son gün olanlar kırmızı rozetle), ⚙️ Ayarlar, Yeni Oluştur, Çıkış; altında üç sekme. Klasör sayfaları da bu çerçevenin içinde açılır. Kütüphane sekmesi yok.
+- **Panom**: karşılama + sayılar, 5/6/7. sınıf kartları ("işlendi" çubuğu = canlı derste en az bir kez oynanan konular, `gn` adlarından), Mini Oyunlar, Ev Ödevi, Lesezeit; altta yaklaşan teslimler, son canlı dersler, kısayollar.
+- **Sınıflar** (`#siniflar`, `#siniflar/6a`): şube kartları; sınıfa dokununca her öğrencinin canlı ders sayısı, doğruluk, ödev (bitirdiği/verilen) ve davranış (+/−) tablosu.
+- **İstatistikler** (`#istatistikler`): 5./6./7. sınıf süzgeci, canlı ders/katılım/doğruluk/ödev teslimi, sınıflara ve becerilere göre doğruluk, en çok zorlanılan kelimeler, ödev teslim oranları, son canlı dersler.
+- Sınıflar ve İstatistikler canlı ders kayıtlarını (`logs`, `blogs`) sadece açılınca okur (5 dk önbellek, 🔄 Yenile). TEST adlı hesaplar ve anket/fikir etkinlikleri sayılmaz. Sınıf seviyesi etiketleri `DSH_LV` içinde.

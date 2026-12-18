@@ -1220,6 +1220,212 @@ html.host .avedit.hm{display:flex}
 .mgmid.many .mgg{width:auto;flex:1 1 0;min-width:0;padding:1rem 1.1rem}
 .mgmid.many .mge{font-size:4.4rem}.mgmid.many .mgg b{font-size:2.1rem}.mgmid.many .mgg small{font-size:1.15rem}
 .mgmid.many .mgvc{font-size:1.6rem}.mgmid.many .mgcd b{font-size:5.5rem}
+/* ===== Öğretmen paneli (Panom · Sınıflar · İstatistikler) — düz, sakin arka plan ===== */
+.dsh{flex:1 0 auto;display:flex;flex-direction:column;background:#0e1227;color:#e6e9fb;-webkit-user-select:none;user-select:none}
+.dsh-hd{position:sticky;top:0;z-index:20;background:#0e1227}
+.dsh-top{display:flex;align-items:center;gap:1.4rem;padding:.85rem 2.2rem;background:#12172f;border-bottom:1px solid #ffffff14}
+.dsh-id{display:flex;align-items:center;gap:.85rem;min-width:0;background:none;padding:0;text-align:left;flex:none}
+.dsh-id .logo.dsh-lg{width:3.3rem;height:3.3rem;border-width:.14rem;border-color:#f59e0b;box-shadow:0 0 0 .2rem #f59e0b22;flex:none}
+.dsh-nm{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.dsh-nm b{font-size:1.32rem;font-weight:800;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:.55rem}
+.dsh-de{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:800;padding:.14rem .45rem;border-radius:.4rem;background:#ffffff10;border:1px solid #ffffff22;color:#c9cee6;letter-spacing:.02em}
+.dsh-flag{display:inline-block;width:1.05rem;height:.72rem;border-radius:.12rem;background:linear-gradient(#1b1b1b 0 33.4%,#dd0000 33.4% 66.7%,#ffce00 66.7%)}
+.dsh-nm small{font-size:.84rem;color:#9aa3c7;font-weight:600;white-space:nowrap}
+.dsh-nm small i{font-style:normal;color:#4ade80}
+.dsh-srch{flex:1;max-width:27rem;margin:0 auto;position:relative;min-width:12rem}
+.dsh-srch label{display:flex;align-items:center;gap:.6rem;height:2.7rem;padding:0 .9rem;background:#0b0f22;border:1px solid #ffffff22;border-radius:.75rem;color:#8a93b8;cursor:text}
+.dsh-srch label:focus-within{border-color:#818cf8;box-shadow:0 0 0 .2rem #6366f140}
+.dsh-srch svg{width:1.15rem;height:1.15rem;flex:none}
+.dsh-srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:1rem}
+.dsh-srch input::placeholder{color:#7d86ab}
+.dsh-res{display:none;position:absolute;left:0;right:0;top:calc(100% + .45rem);background:#151b3a;border:1px solid #ffffff26;border-radius:.9rem;box-shadow:0 1rem 2.6rem #000b;padding:.4rem;max-height:65vh;overflow:auto;z-index:40}
+.dsh-res.on{display:block}
+.dsr-i{width:100%;display:flex;align-items:center;gap:.75rem;padding:.55rem .7rem;border-radius:.6rem;background:none;text-align:left;color:#fff}
+.dsr-i:hover,.dsr-i.k{background:#ffffff12}
+.dsr-e{width:2rem;flex:none;text-align:center;font-size:1.45rem;line-height:1}
+.dsr-n{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:linear-gradient(160deg,#fde68a,#f59e0b);color:#3b1d00;font-weight:900;font-size:1rem}
+.dsr-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.dsr-t b{font-size:1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsr-t small{font-size:.8rem;color:#9aa3c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsr-k{flex:none;font-size:.72rem;font-weight:800;color:#c7d2fe;background:#6366f12e;padding:.18rem .55rem;border-radius:99rem}
+.dsr-0{padding:.9rem;color:#9aa3c7;font-size:.95rem;text-align:center}
+.dsh-act{display:flex;align-items:center;gap:.6rem;flex:none}
+.dsh-pill{display:flex;align-items:center;gap:.5rem;height:2.7rem;padding:0 .85rem;border-radius:.75rem;background:#2b1e12;border:1px solid #f59e0b66;text-align:left}
+.dsh-pill:hover{background:#3a2814}
+.dsh-fl{font-size:1.3rem;line-height:1}
+.dsh-pill b{display:block;font-size:1.05rem;line-height:1.05;color:#fbbf24;font-weight:900}
+.dsh-pill small{display:block;font-size:.66rem;color:#e7d3ad;font-weight:700;white-space:nowrap}
+.dsh-bw{position:relative}
+.dsh-ib{position:relative;width:2.7rem;height:2.7rem;display:grid;place-items:center;border-radius:.75rem;background:#ffffff0d;border:1px solid #ffffff22;color:#cfd5f2}
+.dsh-ib:hover{background:#ffffff1c;color:#fff}
+.dsh-ib svg,.dsh-b svg{width:1.2rem;height:1.2rem;flex:none}
+.dsh-dot{position:absolute;top:-.35rem;right:-.35rem;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:99rem;background:#ef4444;color:#fff;font-size:.72rem;font-weight:900;display:grid;place-items:center;border:.14rem solid #12172f}
+.dsh-bell{display:none;position:absolute;right:0;top:calc(100% + .5rem);width:25rem;max-width:calc(100vw - 2rem);background:#151b3a;border:1px solid #ffffff26;border-radius:.95rem;box-shadow:0 1rem 2.6rem #000b;padding:.75rem;z-index:40;flex-direction:column;gap:.45rem}
+.dsh-bell.on{display:flex}
+.dsh-bh{display:flex;align-items:baseline;justify-content:space-between;padding:.1rem .3rem .3rem}
+.dsh-bh b{font-size:1.02rem}.dsh-bh small{font-size:.8rem;color:#9aa3c7;font-weight:700}
+.dsh-b{height:2.7rem;display:inline-flex;align-items:center;gap:.5rem;padding:0 1rem;border-radius:.75rem;font-weight:800;font-size:1rem;white-space:nowrap;color:#fff}
+.dsh-b.new{background:linear-gradient(90deg,#6366f1,#a855f7);box-shadow:0 .25rem 1rem #7c3aed59}
+.dsh-b.new:hover{filter:brightness(1.1)}
+.dsh-b.out{background:#ef44441c;border:1px solid #ef444470;color:#fca5a5}
+.dsh-b.out:hover{background:#ef44442e}
+.dsh-b.out.arm{background:#b91c1c;border-color:#fca5a5;color:#fff}
+.dsh-b.gh{background:#ffffff0f;border:1px solid #ffffff24;color:#e6e9fb}
+.dsh-b.gh:hover{background:#ffffff1c}
+.dsh-tabs{display:flex;justify-content:center;gap:.5rem;padding:.55rem 1rem;border-bottom:1px solid #ffffff12}
+.dsh-tab{position:relative;display:flex;align-items:center;gap:.55rem;padding:.5rem 1.1rem;border-radius:.6rem;background:none;color:#aab2d5;font-weight:700;font-size:1.02rem}
+.dsh-tab svg{width:1.15rem;height:1.15rem}
+.dsh-tab:hover{color:#fff;background:#ffffff0b}
+.dsh-tab.on{color:#fff;background:#1d2452}
+.dsh-tab.on::after{content:'';position:absolute;left:.9rem;right:.9rem;bottom:-.58rem;height:.16rem;border-radius:1rem;background:#818cf8}
+.dsh-main{flex:1;width:100%;max-width:74rem;margin:0 auto;padding:1.7rem 2rem 3rem;display:flex;flex-direction:column;gap:1.5rem}
+.dsh-main.fo{max-width:none;padding:0 0 2rem}
+.dsh-main.fo .fo-page{padding-top:1.4rem}
+/* karşılama */
+.dsh-wel{display:flex;align-items:center;gap:1.5rem;padding:1.25rem 1.6rem;border-radius:1.2rem;background:#151b38;border:1px solid #ffffff17}
+.dsh-wt{min-width:0}
+.dsh-wel h1{margin:0;font-size:1.85rem;font-weight:900;color:#fff;line-height:1.15}
+.dsh-wel p{margin:.35rem 0 0;color:#a9b1d6;font-size:1rem;font-weight:500}
+.dsh-ks{margin-left:auto;display:flex;gap:.7rem;flex:none}
+.dsh-k{min-width:5.6rem;padding:.55rem .8rem;border-radius:.8rem;background:#1c2346;border:1px solid #ffffff1c;text-align:center}
+.dsh-k b{display:block;font-size:1.5rem;font-weight:900;line-height:1.15;color:#fff}
+.dsh-k small{font-size:.74rem;color:#a9b1d6;font-weight:700;white-space:nowrap}
+/* kartlar */
+.dsh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.dsh-c{position:relative;display:flex;flex-direction:column;min-height:15.5rem;padding:1rem 1.3rem 1rem;border-radius:1.2rem;border:1px solid #ffffff24;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s;box-shadow:0 .5rem 1.4rem #0005}
+.dsh-c:hover{transform:translateY(-.2rem);box-shadow:0 .9rem 2rem #0008}
+.dsh-c:focus-visible,.dsh-li:focus-visible,.dcl:focus-visible{outline:.15rem solid #a5b4fc;outline-offset:.15rem}
+.dsh-c.g5{background:linear-gradient(165deg,#5b5224 0%,#36301b 55%,#2a2719 100%);border-color:#e3c76a40}
+.dsh-c.g6{background:linear-gradient(165deg,#7d5419 0%,#4b3316 55%,#3a2814 100%);border-color:#f0b04f45}
+.dsh-c.g7{background:linear-gradient(165deg,#81401b 0%,#4e2816 55%,#3c2014 100%);border-color:#f48a4a45}
+.dsh-c.mini{background:linear-gradient(165deg,#3f2d93 0%,#2e2070 55%,#261a5c 100%);border-color:#a78bfa90;box-shadow:0 0 0 1px #a78bfa40,0 0 1.6rem #8b5cf650}
+.dsh-c.hw{background:linear-gradient(165deg,#363a80 0%,#262a5e 55%,#1f234f 100%);border-color:#8ea0ff40}
+.dsh-c.ls{background:linear-gradient(165deg,#126a80 0%,#0e4c62 55%,#0c3f53 100%);border-color:#5fd3f045}
+.dsh-art{position:relative;height:7.4rem;display:grid;place-items:center}
+.dsh-num{font-size:6.6rem;font-weight:900;line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#fff7c2 0%,#fde047 30%,#f59e0b 68%,#c2410c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .22rem 0 #7c2d12) drop-shadow(0 .6rem 1rem #0009)}
+.dsh-sp{position:absolute;color:#fef3c7;filter:drop-shadow(0 0 .35rem #fbbf24)}
+.dsh-sp.sp1{top:.5rem;left:calc(50% + 2.3rem);width:1.35rem;height:1.35rem}
+.dsh-sp.sp2{top:3.6rem;left:calc(50% - 3.7rem);width:1.05rem;height:1.05rem}
+.dsh-sp.sp3{top:2.3rem;left:calc(50% + 3.5rem);width:.7rem;height:.7rem;opacity:.85}
+.dsh-big{font-size:5.6rem;line-height:1;filter:drop-shadow(0 .5rem 1rem #0008)}
+.dsh-cn{font-size:1.32rem;font-weight:800;color:#fff;margin:.35rem 0 .55rem}
+.dsh-ch{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.dsh-ch>span{font-size:.76rem;font-weight:700;padding:.22rem .55rem;border-radius:99rem;background:#00000038;border:1px solid #ffffff26;color:#f3f0e8;white-space:nowrap}
+.dsh-play{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .85rem;border-radius:.6rem;background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;font-weight:800;font-size:.86rem;box-shadow:0 0 0 1px #c4b5fd80,0 .3rem 1rem #6d28d966}
+.dsh-play svg{width:1rem;height:1rem}
+.dsh-cf{margin-top:auto;padding-top:.75rem;border-top:1px solid #ffffff1f;display:flex;align-items:center;gap:.7rem;color:#f2e6c8;font-size:.8rem;font-weight:700}
+.dsh-cf>svg{width:1.15rem;height:1.15rem;color:#fbbf24;flex:none}
+.dsh-c.mini,.dsh-c.hw,.dsh-c.ls{min-height:0}
+.dsh-pb{flex:1;height:.42rem;border-radius:99rem;background:#00000050;overflow:hidden;min-width:3rem}
+.dsh-pb i{display:block;height:100%;border-radius:99rem;background:linear-gradient(90deg,#fbbf24,#f97316)}
+.dsh-pt{white-space:nowrap}
+.dsh-go{flex:none;width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:.5rem;background:#00000030;border:1px solid #ffffff28;color:#fff}
+.dsh-go svg{width:1rem;height:1rem}
+/* alt sıra: paneller */
+.dsh-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.dsh-p{display:flex;flex-direction:column;gap:.5rem;padding:1.05rem 1.15rem;border-radius:1.2rem;background:#151b38;border:1px solid #ffffff17;min-width:0}
+.dsh-ph{display:flex;align-items:center;gap:.55rem;font-size:1.04rem;margin-bottom:.15rem}
+.dsh-ph svg{width:1.2rem;height:1.2rem;color:#a5b4fc}
+.dsh-ph small{margin-left:auto;color:#9aa3c7;font-size:.8rem;font-weight:700;white-space:nowrap}
+.dsh-li{width:100%;display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border-radius:.75rem;background:#ffffff08;border:1px solid #ffffff0d;text-align:left;color:#fff;min-width:0}
+button.dsh-li:hover{background:#ffffff14}
+.dsh-li .dsh-go{width:1.6rem;height:1.6rem;background:none;border-color:#ffffff1a}
+.dsh-lc{flex:none;min-width:2.6rem;height:2.1rem;display:grid;place-items:center;border-radius:.55rem;background:#6366f130;color:#c7d2fe;font-weight:900;font-size:.95rem}
+.dsh-ld{flex:none;min-width:3.4rem;text-align:center;font-weight:800;font-size:.85rem;color:#c7d2fe;background:#ffffff0d;border-radius:.5rem;padding:.35rem .3rem}
+.dsh-si{flex:none;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:.55rem;background:#ffffff0f;font-size:1.15rem}
+.dsh-lt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dsh-lt b{font-size:.94rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsh-lt small{font-size:.76rem;color:#9aa3c7;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsh-lb{flex:none;font-size:.74rem;font-weight:800;color:#c7d2fe;background:#ffffff10;border-radius:99rem;padding:.2rem .55rem;white-space:nowrap}
+.dsh-lb.hot{background:#f59e0b30;color:#fcd34d}
+.dsh-more{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;background:none;color:#a5b4fc;font-weight:800;font-size:.85rem;padding:.3rem .3rem}
+.dsh-more svg{width:1rem;height:1rem}
+.dsh-e{color:#9aa3c7;font-size:.9rem;font-weight:600;padding:.4rem .2rem;line-height:1.45}
+.dsh-e.big{text-align:center;padding:3rem 1rem;font-size:1.05rem;background:#151b38;border:1px solid #ffffff17;border-radius:1.2rem}
+.dsh-note{color:#b7bfe3;background:#6366f115;border:1px solid #6366f140;border-radius:.9rem;padding:.75rem 1rem;font-size:.92rem;line-height:1.45}
+.dsh-note.sm{font-size:.8rem;color:#9aa3c7;background:none;border:0;padding:0 .2rem}
+.dsh-err{color:#fecaca;background:#7f1d1d55;border:1px solid #ef444466;border-radius:.9rem;padding:.7rem 1rem;font-size:.92rem}
+/* sayfa başlığı (Sınıflar / İstatistikler) */
+.dsh-hr{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.dsh-hrt{flex:1;min-width:12rem}
+.dsh-hr h2{margin:0;font-size:1.65rem;font-weight:900;color:#fff;display:flex;align-items:center;gap:.6rem}
+.dsh-hr p{margin:.25rem 0 0;color:#9aa3c7;font-size:.92rem;font-weight:500}
+.dsh-sec{display:flex;align-items:center;gap:.6rem;font-size:1.08rem;margin-bottom:.7rem}
+.dsh-sec small{color:#9aa3c7;font-weight:700;font-size:.82rem}
+.dcl-n{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:linear-gradient(160deg,#fde68a,#f59e0b 55%,#f97316);color:#3b1d00;font-weight:900;font-size:1.1rem;flex:none}
+.dcl-t .dcl-n{width:2.3rem;height:2.3rem;font-size:1.3rem}
+.dcl-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;align-items:start}
+.dcl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem}
+.dcl{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n m g" "f f f";align-items:center;column-gap:1rem;row-gap:.65rem;padding:.9rem 1rem;border-radius:1rem;background:#151b38;border:1px solid #ffffff17;text-align:left;color:#fff;transition:transform .15s}
+.dcl:hover{transform:translateY(-.15rem);background:#19204a}
+.dcl-nm{grid-area:n;font-size:1.75rem;font-weight:900;line-height:1;min-width:3.2rem}
+.dcl>.dsh-go{grid-area:g}
+.dcl-m{grid-area:m;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;font-weight:700;color:#b7bfe3;min-width:0}
+.dcl-m>span{display:flex;align-items:center;gap:.4rem}
+.dcl-m svg{width:1rem;height:1rem}
+.dcl-m .on{color:#fcd34d}
+.dcl-f{grid-area:f;display:flex;align-items:center;gap:.6rem;min-height:1.2rem}
+.dcl-f small{font-size:.76rem;color:#9aa3c7;font-weight:700;white-space:nowrap}
+.dcl-f .dsh-pb i{background:#818cf8}
+/* istatistik */
+.dst-f{display:flex;gap:.45rem;flex-wrap:wrap}
+.dst-fb{padding:.45rem .95rem;border-radius:99rem;background:#ffffff0d;border:1px solid #ffffff22;color:#c9cfee;font-weight:800;font-size:.9rem}
+.dst-fb.on{background:#818cf8;border-color:#818cf8;color:#0e1227}
+.dst-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem}
+.dst-k{padding:.9rem 1.05rem;border-radius:1rem;background:#151b38;border:1px solid #ffffff17;display:flex;flex-direction:column;gap:.1rem}
+.dst-k b{font-size:1.85rem;font-weight:900;color:#fff;line-height:1.1}
+.dst-k small{font-size:.84rem;color:#a9b1d6;font-weight:700}
+.dst-k i{font-style:normal;font-size:.74rem;color:#8790b5;font-weight:600}
+.dst-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.dbar{display:grid;grid-template-columns:minmax(7rem,38%) 1fr 3.4rem;align-items:center;gap:.8rem;padding:.3rem .2rem;border-radius:.5rem}
+.dbar:hover{background:#ffffff08}
+.dbar-l{min-width:0;display:flex;flex-direction:column}
+.dbar-l b{font-size:.92rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar-l small{font-size:.72rem;color:#8f98bd;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar-t{height:.75rem;border-radius:99rem;background:#ffffff10;overflow:hidden}
+.dbar-t i{display:block;height:100%;border-radius:99rem;background:#818cf8}
+.dbar-t i.bad{background:#f87171}
+.dbar-t i.hw{background:#38bdf8}
+.dbar-v{text-align:right;font-size:.92rem;font-weight:900;color:#fff;white-space:nowrap}
+.dtb-w{overflow-x:auto;border-radius:1rem;border:1px solid #ffffff17;background:#151b38}
+.dsh-p .dtb-w{border:0;background:none}
+.dtb{width:100%;border-collapse:collapse;font-size:.94rem}
+.dtb th{text-align:left;font-size:.76rem;color:#9aa3c7;font-weight:800;padding:.7rem .9rem;background:#1a2146;white-space:nowrap}
+.dtb td{padding:.58rem .9rem;border-top:1px solid #ffffff0f;color:#e6e9fb;font-weight:600;white-space:nowrap}
+.dtb tbody tr:hover td{background:#ffffff06}
+.dtb-no{color:#9aa3c7;font-weight:800;width:3.5rem}
+.dtb-nm{font-weight:800;color:#fff;white-space:normal}
+.dtb-pc{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;min-width:3.6rem}
+.dtb-pc i{width:.6rem;height:.6rem;border-radius:50%;display:inline-block}
+.dtb-bar{display:inline-block;vertical-align:middle;width:5rem;height:.4rem;border-radius:99rem;background:#ffffff12;overflow:hidden;margin-left:.4rem}
+.dtb-bar i{display:block;height:100%;background:#818cf8;border-radius:99rem}
+.dtb b.ok{color:#4ade80}.dtb b.no{color:#fca5a5}
+.dtb-pl{color:#4ade80;font-weight:900}.dtb-mi{color:#fca5a5;font-weight:900}
+/* dar ekranlar */
+@media (max-width:1100px){.dsh-pill small{display:none}.dsh-b.out span{display:none}.dsh-b.out.arm span{display:inline}}
+@media (max-width:1000px){
+  .dsh-grid,.dsh-row3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dsh-wel{flex-direction:column;align-items:flex-start}.dsh-ks{margin-left:0;flex-wrap:wrap}
+  .dsh-top{flex-wrap:wrap;padding:.7rem 1.2rem;gap:.8rem}.dsh-srch{order:3;flex-basis:100%;max-width:none}.dsh-act{margin-left:auto}
+  .dst-2,.dcl-cols{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .dsh-main{padding:1.1rem .9rem 2.5rem;gap:1.1rem}
+  .dsh-grid,.dsh-row3{grid-template-columns:1fr}
+  .dsh-nm small,.dsh-de,.dsh-pill,.dsh-b.new span{display:none}
+  .dsh-nm b{font-size:1.05rem;white-space:normal}
+  .dsh-id .logo.dsh-lg{width:2.6rem;height:2.6rem}
+  .dsh-ib,.dsh-b{height:2.4rem}.dsh-ib{width:2.4rem}.dsh-b{padding:0 .7rem}
+  .dsh-tabs{gap:.2rem;padding:.45rem .4rem}.dsh-tab{padding:.45rem .7rem;font-size:.92rem}
+  .dsh-wel{padding:1rem}.dsh-wel h1{font-size:1.45rem}.dsh-k{min-width:4.6rem;padding:.45rem .5rem}
+  .dsh-c{min-height:13rem}.dsh-art{height:6rem}.dsh-num{font-size:5.4rem}.dsh-big{font-size:4.6rem}
+  .dbar{grid-template-columns:minmax(6rem,40%) 1fr 3rem}
+}
+/* klasör sayfaları panelin içinde: başlık ve kartlar aynı sakin lacivert tonda */
+.dsh-main.fo .fo-head .btn.ghost{font-size:1.05rem;padding:.55rem 1.05rem;border-radius:.75rem;background:#ffffff0f;border:1px solid #ffffff24}
+.dsh-main.fo .fo-head .fo-title{font-size:2rem}
+.dsh-main.fo .fo-item{background:#161c3c;border:1px solid #ffffff1a;box-shadow:0 .35rem 1rem #0005}
+.dsh-main.fo .fo-item:hover{background:#1d2550}
 </style></head>
 <body><div id="app"></div>
 <script>// ===== Firebase Realtime Database taşıyıcısı (PeerJS ile aynı arayüz) =====
@@ -5271,6 +5477,7 @@ function render(){
   if(MODE==='play')afterPlay();
   try{bgApply()}catch(e){}
   try{routeSync()}catch(e){}
+  try{dshAfter()}catch(e){}
   {const pw=$('#tpw');if(pw)pw.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-a="tlogin"]');if(b)b.click()}}}
   if(MODE==='host'&&H.phase==='rev'&&H.q&&!ACTT.has(H.q.t))lbAnim();
   sideSync();
@@ -5283,7 +5490,9 @@ function homeHTML(){
   if(LIB.pv)return pvHTML();
   if(LIB.ms&&LIB.qd)return msHTML();
   if(LIB.qd)return qdHTML();
-  if(LIB.open)return folderHTML(LIB.open);
+  if(LIB.open&&!folderOf(LIB.open))LIB.open=null;
+  if(LIB.open)return dshOn()?dshShell(folderHTML(LIB.open)):folderHTML(LIB.open);
+  if(dshOn())return dshShell(dshBody());
   return `<div class="home${(!AUTH.secure||AUTH.teacher)?' th':''}"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>
   ${libHTML()}
   ${(!AUTH.secure||AUTH.teacher)?`<div class="hbar"><button class="btn ghost oz-hb" data-a="lopen" data-f="olustur">✏️ Oluştur</button><button class="btn ghost" data-a="tpanel">⚙️ Ayarlar</button>${AUTH.secure?`<button class="btn ghost${Date.now()-TPN.armOut<4000?' warn':''}" data-a="hout">${Date.now()-TPN.armOut<4000?'Emin misin? Tekrar bas':'🚪 Çıkış'}</button>`:''}</div>`:''}</div>`;
@@ -10162,9 +10371,348 @@ function gameOpen(url,name){
   o.querySelector('#gmX').onclick=close;
 }
 
+// ===== Öğretmen paneli: Panom · Sınıflar · İstatistikler =====
+// Öğretmen girişinden sonra açılan ana sayfa. Üst çubuk: kimlik, arama, aktif ödev sayısı, zil (yaklaşan teslimler),
+// Ayarlar, Yeni Oluştur, Çıkış. Altında üç sekme (Kütüphane bilerek yok). Klasör sayfaları da bu çerçevenin içinde açılır.
+// Panom ucuz verilerle dolar: sınıf listesi, ödev atamaları (hw/h/asg), oynanan dersler (gn: g<zaman> → konu adı).
+// Sınıflar ve İstatistikler canlı ders kayıtlarını (logs) yalnızca bu sekmeler açılınca okur (5 dk önbellek, 🔄 Yenile).
+const DSH={tab:'panom',cls:'',q:'',sOpen:false,sFocus:false,bell:false,init:false,busy:false,p:null,sg:''};
+const DST={rows:null,brows:null,at:0,busy:false,err:''};
+const DSH_LV={5:'Başlangıç Seviyesi',6:'A1 Seviye',7:'A2 Seviye'};
+const dshOn=()=>!AUTH.secure||AUTH.teacher;
+const DSH_IC={
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  pen:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  grid:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  chev:'<path d="m9 18 6-6-6-6"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
+  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  bars:'<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  play:'<polygon points="7 4 19 12 7 20 7 4"/>',
+  zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>'
+};
+const DSH_STAR='<svg class="dsh-sp %" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z" fill="currentColor"/></svg>';
+const dshIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DSH_IC[k]||''}</svg>`;
+const dshFold=s=>String(s||'').toLocaleLowerCase('tr').replace(/[çğıöşüäß]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','ä':'a','ß':'ss'})[c]).replace(/[^a-z0-9]+/g,' ').trim();
+const dshPad=n=>String(n).padStart(2,'0');
+const dshDate=t=>{const d=new Date(t);return dshPad(d.getDate())+'.'+dshPad(d.getMonth()+1)};
+const dshDays=a=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(a.due+'T00:00:00').getTime()-t.getTime())/864e5)};
+const dshKids=c=>(H.roster[c]||[]).filter(x=>x&&!isTestName(x.n));
+const dshRosterN=()=>CLASSES.reduce((s,c)=>s+dshKids(c).length,0);
+const dshQName=q=>String(q.e+' '+q.n).slice(0,60);
+const dshQByName=nm=>QUIZZES.find(q=>folderOf(q.folder)&&dshQName(q)===nm);
+function dshPlayed(q){if(!QD.gn)return false;const nm=dshQName(q);for(const k in QD.gn)if(QD.gn[k]===nm)return true;return false}
+function dshAsg(){   // bütün ödev atamaları: {l: ödev, c: sınıf, a: {due,at}, due, open}
+  const out=[];if(!HWA.asg)return out;
+  hwLinks().forEach(l=>{const m=HWA.asg[l.id];if(!m||typeof m!=='object')return;Object.keys(m).forEach(c=>{const a=hwAsgOf(l.id,c);if(a&&CLASSES.includes(c))out.push({l,c,a,due:hwtDue(a),open:hwtOpenOf(a)})})});
+  return out;
+}
+const dshOpenAsg=()=>dshAsg().filter(x=>x.open).sort((p,q)=>(p.due||9e15)-(q.due||9e15)||CLASSES.indexOf(p.c)-CLASSES.indexOf(q.c));
+function dshClsList(){
+  const s=new Set(CLASSES.filter(c=>dshKids(c).length));dshAsg().forEach(x=>s.add(x.c));
+  return s.size?CLASSES.filter(c=>s.has(c)):CLASSES.slice();
+}
+function dshLast(n){   // son canlı dersler (gn anahtarı oyunun başladığı zamanı taşır)
+  if(!QD.gn)return [];
+  return Object.keys(QD.gn).map(k=>({t:+k.replace(/^g/,'')||0,n:String(QD.gn[k]||'')})).filter(x=>x.t&&x.n).sort((a,b)=>b.t-a.t).slice(0,n)
+    .map(x=>Object.assign(x,{d:dshDate(x.t),q:dshQByName(x.n)}));
+}
+function dshRe(){   // panel görünüyorsa yeniden çiz (oluştur editörü açıksa dokunma)
+  if(MODE!=='home'||TPN.on||!dshOn()||LIB.qd||LIB.pv)return;
+  const o=document.getElementById('oz');if(o&&o.style.display!=='none')return;
+  render();
+}
+function dshInit(force){
+  if(!window.FBX)return Promise.resolve();
+  if(DSH.busy)return DSH.p;
+  if(DSH.init&&!force)return Promise.resolve();
+  DSH.busy=true;
+  DSH.p=(async()=>{
+    try{
+      await Promise.all([
+        CLASSES.some(c=>(H.roster[c]||[]).length)&&!force?null:loadRoster(),
+        hwAsgLoad(),
+        TQ.code?Promise.all([FBX.get(tp()+'/gn').catch(()=>null),FBX.get(tp()+'/st').catch(()=>null)]).then(r=>{QD.gn=r[0]&&typeof r[0]==='object'?r[0]:{};QD.st=r[1]&&typeof r[1]==='object'?r[1]:{};QD.at=Date.now()}):null
+      ]);
+    }catch(e){}
+    DSH.init=true;DSH.busy=false;dshRe();
+  })();
+  return DSH.p;
+}
+async function dstLoad(force){
+  if(DST.busy||!window.FBX)return;
+  if(!force&&DST.rows&&Date.now()-DST.at<5*60000)return;
+  if(!TQ.code){DST.err='Kayıtlar bu sitede kapalı.';dshRe();return}
+  DST.busy=true;DST.err='';dshRe();
+  try{
+    const r=await Promise.all([fetchAllRows(),fetchAllBRows().catch(()=>[]),dshInit(true)]);
+    DST.rows=r[0]||[];DST.brows=r[1]||[];
+    const cs=[...new Set(dshAsg().map(x=>x.c))];
+    await Promise.all(cs.map(c=>hwtLoadCls(c).catch(()=>{})));
+    DST.at=Date.now();
+  }catch(e){DST.err='Veriler alınamadı ('+(e&&e.message||e)+'). İnterneti kontrol edip 🔄 Yenile’ye bas.'}
+  DST.busy=false;dshRe();
+}
+function dshReset(){Object.assign(DSH,{tab:'panom',cls:'',q:'',sOpen:false,bell:false,init:false,busy:false,p:null,sg:''});Object.assign(DST,{rows:null,brows:null,at:0,busy:false,err:''})}
+{const lo=AUTH.logout;AUTH.logout=function(){dshReset();return lo.apply(this,arguments)}}
+
+// ---- canlı ders kayıtlarından sayılar ----
+// satır: [zaman, sınıf, no, ad, tür, soru, doğru, cevapladı, verilen, doğrusu, süre, grup, misafir, beceri, oyun]
+const dstOK=r=>Array.isArray(r)&&r[1]&&!isTestName(r[3])&&!ACTT.has(r[4]);
+const dstKid=r=>r[1]+'|'+(hwNo(r[2])||'~'+String(r[3]||'').trim().toLowerCase());
+const dstPc=(ok,n)=>n?Math.round(ok/n*100):0;
+function dstCalc(g){
+  const R=(DST.rows||[]).filter(r=>dstOK(r)&&(!g||String(r[1])[0]===g));
+  const G=new Map(),K=new Set(),C=new Map(),S=new Map(),W=new Map();let ok=0,ans=0;
+  R.forEach(r=>{
+    const gid=String(r[r.length-1]),k=dstKid(r),o=r[6]?1:0;ok+=o;if(r[7])ans++;K.add(k);
+    let x=G.get(gid);if(!x){x={id:gid,t:+gid.replace(/^g/,'')||+r[0]||0,c:new Set(),k:new Set(),q:0,ok:0};G.set(gid,x)}
+    x.c.add(r[1]);x.k.add(k);x.q++;x.ok+=o;
+    let c=C.get(r[1]);if(!c){c={g:new Set(),k:new Set(),q:0,ok:0};C.set(r[1],c)}
+    c.g.add(gid);c.k.add(k);c.q++;c.ok+=o;
+    const sk=rowSkill(r);if(sk){const s=S.get(sk)||[0,0];s[0]+=o;s[1]++;S.set(sk,s)}
+    if(sk==='kelime'||sk==='artikel'){
+      const t=rpWord(r[9])||rpWord(r[5]);
+      if(t&&!t.includes(',')&&!/^[\d\s:.]+$/.test(t)&&!/[.?!…]$/.test(t)&&skWords(t)<=3&&t.length<=28){const w=W.get(t)||[0,0];w[1]++;if(!o)w[0]++;W.set(t,w)}
+    }
+  });
+  const words=[...W.entries()].filter(([t,w])=>w[0]>=2).sort((a,b)=>b[1][0]-a[1][0]||b[1][0]/b[1][1]-a[1][0]/a[1][1]).slice(0,8);
+  return {n:R.length,ok,ans,G,K,C,S,words};
+}
+
+// ---- üst çubuk + sekmeler ----
+function dshShell(inner){
+  if(!DSH.init&&!DSH.busy)setTimeout(()=>dshInit(),0);
+  DSH.sFocus=!!(document.activeElement&&document.activeElement.id==='dsq');
+  const op=DSH.init?dshOpenAsg():[],soon=op.filter(x=>dshDays(x.a)<=1),warn=Date.now()-TPN.armOut<4000;
+  const tab=(k,i,n)=>`<button class="dsh-tab${DSH.tab===k?' on':''}" data-a="dtab" data-t="${k}">${dshIc(i)}<span>${n}</span></button>`;
+  const sq=DSH.q.trim();
+  return `<div class="dsh"><div class="dsh-hd"><header class="dsh-top">
+    <button class="dsh-id" data-a="dtab" data-t="panom" title="Panom">${logoImg('dsh-lg')}<span class="dsh-nm"><b>${APP_NAME}<span class="dsh-de"><i class="dsh-flag"></i>DE</span></b><small>Öğretmen paneli · <i>● Aktif</i></small></span></button>
+    <div class="dsh-srch"><label>${dshIc('search')}<input id="dsq" type="search" autocomplete="off" spellcheck="false" placeholder="Ara… (sınıf, konu, ödev, oyun)" value="${esc(DSH.q)}"></label><div id="dsr" class="dsh-res${DSH.sOpen&&sq?' on':''}">${sq?dshSrHTML():''}</div></div>
+    <div class="dsh-act">
+      <button class="dsh-pill" data-a="dhw" data-c="" title="Süresi devam eden ödevler"><span class="dsh-fl">🔥</span><span><b>${DSH.init?op.length:'…'}</b><small>Aktif ödev</small></span></button>
+      <div class="dsh-bw"><button class="dsh-ib" data-a="dbell" title="Yaklaşan teslimler">${dshIc('bell')}${soon.length?`<span class="dsh-dot">${soon.length}</span>`:''}</button><div class="dsh-bell${DSH.bell?' on':''}">${dshBellHTML(op)}</div></div>
+      <button class="dsh-ib" data-a="tpanel" title="Ayarlar">${dshIc('gear')}</button>
+      <button class="dsh-b new" data-a="lopen" data-f="olustur">${dshIc('pen')}<span>Yeni Oluştur</span></button>
+      ${AUTH.secure?`<button class="dsh-b out${warn?' arm':''}" data-a="hout">${dshIc('out')}<span>${warn?'Emin misin? Tekrar bas':'Çıkış'}</span></button>`:''}
+    </div></header>
+    <nav class="dsh-tabs">${tab('panom','grid','Panom')}${tab('siniflar','users','Sınıflar')}${tab('istatistik','chart','İstatistikler')}</nav></div>
+    <main class="dsh-main${LIB.open?' fo':''}">${inner}</main></div>`;
+}
+const dshAsgLi=x=>{const hot=dshDays(x.a)<=1;return `<button class="dsh-li" data-a="dhw" data-c="${x.c}"><span class="dsh-lc">${x.c}</span><span class="dsh-lt"><b>${esc(x.l.e||'📝')} ${esc(x.l.n)}</b><small>Son gün ${esc(hwDmy(x.a.due))}</small></span><span class="dsh-lb${hot?' hot':''}">${esc(hwtLeft(x.a)||'')}</span></button>`};
+function dshBellHTML(op){
+  if(!DSH.init)return '<div class="dsh-e">Yükleniyor…</div>';
+  return `<div class="dsh-bh"><b>Yaklaşan teslimler</b><small>${op.length} aktif ödev</small></div>${op.length?op.slice(0,6).map(dshAsgLi).join(''):'<div class="dsh-e">Süresi devam eden ödev yok 🎉</div>'}${op.length?`<button class="dsh-more" data-a="dhw" data-c="">Ev ödevi takibini aç ${dshIc('arrow')}</button>`:''}`;
+}
+
+// ---- arama: klasörler, konular, ödevler, Lesezeit, mini oyunlar, sınıflar ----
+function dshIndex(){
+  const L=[];
+  FOLDERS.concat(SUBFOLDERS).forEach(f=>L.push({k:'Klasör',eh:f.num?`<span class="dsr-n">${f.num}</span>`:'',e:f.e,n:f.n,d:f.parent?((folderOf(f.parent)||{}).n||''):'',a:`data-a="lopen" data-f="${esc(f.id)}"`}));
+  QUIZZES.forEach(q=>{if(!folderOf(q.folder)||q.id==='oz-pv')return;L.push({k:'Konu',e:q.e,n:q.n,d:[(folderOf(q.folder)||{}).n,q.ul].filter(Boolean).join(' · '),x:q.d||'',a:`data-a="dsrq" data-q="${esc(q.id)}"`})});
+  LINKS.forEach(l=>{
+    if(l.folder==='odev')L.push({k:'Ödev',e:l.e,n:l.n,d:l.d||'',a:'data-a="dhw" data-c=""'});
+    else L.push({k:l.folder==='lesen'?'Lesezeit':'Oyun',e:l.e,n:l.n,d:l.d||'',a:`data-a="lgame" data-u="${esc(l.url)}" data-n="${esc(l.n)}"`});
+  });
+  MG_GAMES.forEach(g=>L.push({k:'Mini oyun',e:g.e,n:g.n,d:g.t||g.d||'',a:`data-a="msolo0" data-g="${esc(g.id)}"`}));
+  dshClsList().forEach(c=>{const n=dshKids(c).length;L.push({k:'Sınıf',e:'🏫',n:c,d:n?n+' öğrenci':'',x:c[0]+'. sınıf '+c[0]+' '+c[1],a:`data-a="dcls" data-c="${c}"`})});
+  return L;
+}
+function dshSrHTML(){
+  const q=dshFold(DSH.q);if(!q)return '';
+  const ws=q.split(' ');
+  const hits=dshIndex().map(x=>{
+    const n=dshFold(x.n),h=n+' '+dshFold(x.d)+' '+dshFold(x.x)+' '+dshFold(x.k);
+    if(!ws.every(w=>h.includes(w)))return null;
+    return [n===q?0:n.startsWith(q)?1:n.includes(q)?2:3,x];
+  }).filter(Boolean).sort((a,b)=>a[0]-b[0]).slice(0,8);
+  if(!hits.length)return `<div class="dsr-0">“${esc(DSH.q.trim())}” için sonuç yok</div>`;
+  return hits.map(([s,x],i)=>`<button class="dsr-i${i?'':' k'}" ${x.a}><span class="dsr-e">${x.eh||esc(x.e||'')}</span><span class="dsr-t"><b>${esc(x.n)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}</span><span class="dsr-k">${x.k}</span></button>`).join('');
+}
+function dshSrUpd(){const r=$('#dsr');if(!r)return;const on=DSH.sOpen&&!!DSH.q.trim();r.innerHTML=on?dshSrHTML():'';r.classList.toggle('on',on)}
+function dshAfter(){   // yeniden çizimden sonra arama kutusundaki imleç kaybolmasın
+  if(!DSH.sFocus)return;const i=$('#dsq');if(!i)return;
+  try{i.focus({preventScroll:true});const n=i.value.length;i.setSelectionRange(n,n)}catch(e){}
+}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='dsq'){DSH.q=e.target.value;DSH.sOpen=true;dshSrUpd()}});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='dsq'&&!DSH.sOpen){DSH.sOpen=true;dshSrUpd()}});
+document.addEventListener('keydown',e=>{
+  if(!e.target||e.target.id!=='dsq')return;
+  if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('#dsr .dsr-i');if(b)b.click()}
+  else if(e.key==='Escape'){DSH.q='';e.target.value='';DSH.sOpen=false;dshSrUpd();e.target.blur()}
+});
+document.addEventListener('pointerdown',e=>{
+  const t=e.target,in_=s=>!!(t&&t.closest&&t.closest(s));
+  if(DSH.sOpen&&!in_('.dsh-srch')){DSH.sOpen=false;dshSrUpd()}
+  if(DSH.bell&&!in_('.dsh-bw')){DSH.bell=false;const b=$('.dsh-bell');if(b)b.classList.remove('on')}
+},true);
+document.addEventListener('click',e=>{   // sonuca dokununca arama temizlenir
+  const t=e.target;if(!(t&&t.closest&&t.closest('#dsr .dsr-i')))return;
+  DSH.q='';DSH.sOpen=false;DSH.sFocus=false;const i=$('#dsq');if(i){i.value='';i.blur()}dshSrUpd();
+},true);
+
+// ---- Panom ----
+function dshPanomHTML(){
+  const nQ=['5','6','7'].reduce((s,f)=>s+folderItems(f).length,0),nS=dshRosterN(),op=DSH.init?dshOpenAsg():[];
+  const k=(v,t)=>`<div class="dsh-k"><b>${v}</b><small>${t}</small></div>`;
+  const wel=`<section class="dsh-wel"><div class="dsh-wt"><h1>Willkommen, Herr Hercan! 👋</h1><p>Almanca öğretim paneline hoş geldin. Bugün sınıflarının durumuna göz at.</p></div>
+    <div class="dsh-ks">${k(DSH.init?(nS||'–'):'…','Öğrenci')}${k(nQ,'Toplam quiz')}${k(linksOf('odev').length,'Ödev')}${k(MG_GAMES.length,'Mini oyun')}</div></section>`;
+  const grade=n=>{
+    const f=folderOf(String(n));if(!f)return '';
+    const its=folderItems(f.id),sn=subsOf(f.id).length,un=new Set(its.map(q=>q.u).filter(Boolean)).size;
+    const pl=its.filter(dshPlayed).length,pc=its.length?Math.round(pl/its.length*100):0;
+    return `<div class="dsh-c g${n}" role="button" tabindex="0" data-a="lopen" data-f="${f.id}">
+      <div class="dsh-art"><span class="dsh-num">${n}</span>${DSH_STAR.replace('%','sp1')}${DSH_STAR.replace('%','sp2')}${DSH_STAR.replace('%','sp3')}</div>
+      <div class="dsh-cn">${n}. Sınıf Almanca</div>
+      <div class="dsh-ch">${sn?`<span>📁 ${sn} Klasör · ${its.length} Quiz</span>`:`<span>⭐ ${its.length} Quiz</span>`}${un?`<span>${un} Ünite</span>`:''}<span>${DSH_LV[n]||''}</span></div>
+      <div class="dsh-cf" title="Canlı derste en az bir kez oynanan konular">${dshIc('bars')}<span class="dsh-pb"><i style="width:${pc}%"></i></span><span class="dsh-pt">${QD.gn?`${pl}/${its.length} işlendi`:'…'}</span><span class="dsh-go">${dshIc('chev')}</span></div></div>`;
+  };
+  const nm=MG_GAMES.length,nh=linksOf('odev').length,nl=linksOf('lesen').length;
+  const mini=`<div class="dsh-c mini" role="button" tabindex="0" data-a="lopen" data-f="mini"><div class="dsh-art"><span class="dsh-big">🎮</span></div><div class="dsh-cn">Mini Oyunlar</div>
+    <div class="dsh-ch"><span>${nm} Oyun</span><span>Eğitici &amp; Eğlenceli</span><button class="dsh-play" data-a="lopen" data-f="mini">Hemen Oyna ${dshIc('arrow')}</button></div></div>`;
+  const hw=`<div class="dsh-c hw" role="button" tabindex="0" data-a="dhw" data-c=""><div class="dsh-art"><span class="dsh-big">📚</span></div><div class="dsh-cn">Ev Ödevi</div>
+    <div class="dsh-ch"><span>${nh} Ödev</span><span>${DSH.init?op.length+' aktif teslim':'Teslim tarihleri'}</span><span>Öğrenci takibi</span></div></div>`;
+  const ls=`<div class="dsh-c ls" role="button" tabindex="0" data-a="lopen" data-f="lesen"><div class="dsh-art"><span class="dsh-big">📖</span></div><div class="dsh-cn">Lesezeit (Okuma Saati)</div>
+    <div class="dsh-ch"><span>${nl} Metin</span><span>Okuma &amp; Anlama</span><span>Kelime Dağarcığı</span></div></div>`;
+  const up=op.slice(0,4),last=dshLast(4),nG=QD.gn?Object.keys(QD.gn).length:0;
+  const p1=`<section class="dsh-p"><div class="dsh-ph">${dshIc('clock')}<b>Yaklaşan teslimler</b><small>${DSH.init?op.length+' aktif':''}</small></div>
+    ${!DSH.init?'<div class="dsh-e">Yükleniyor…</div>':up.length?up.map(dshAsgLi).join('')+(op.length>up.length?`<button class="dsh-more" data-a="dhw" data-c="">+${op.length-up.length} ödev daha ${dshIc('arrow')}</button>`:''):'<div class="dsh-e">Süresi devam eden ödev yok. Bir konuyu açıp <b>📚 Ödev ver</b>’e basabilirsin.</div>'}</section>`;
+  const p2=`<section class="dsh-p"><div class="dsh-ph">${dshIc('play')}<b>Son canlı dersler</b><small>${nG?nG+' ders':''}</small></div>
+    ${!QD.gn?`<div class="dsh-e">${DSH.init?'Kayıtlar okunamadı.':'Yükleniyor…'}</div>`:last.length?last.map(x=>`<${x.q?`button class="dsh-li" data-a="dsrq" data-q="${esc(x.q.id)}"`:'div class="dsh-li"'}><span class="dsh-ld">${esc(x.d)}</span><span class="dsh-lt"><b>${esc(x.n)}</b>${x.q?`<small>${esc((folderOf(x.q.folder)||{}).n||'')}${x.q.ul?' · '+esc(x.q.ul):''}</small>`:''}</span>${x.q?`<span class="dsh-go">${dshIc('chev')}</span>`:''}</${x.q?'button':'div'}>`).join(''):'<div class="dsh-e">Henüz canlı ders oynanmadı.</div>'}</section>`;
+  const sc=(a,ic,t,s,x)=>`<button class="dsh-li" data-a="${a}"${x||''}><span class="dsh-si">${ic}</span><span class="dsh-lt"><b>${t}</b><small>${s}</small></span><span class="dsh-go">${dshIc('chev')}</span></button>`;
+  const p3=`<section class="dsh-p"><div class="dsh-ph">${dshIc('zap')}<b>Kısayollar</b></div>
+    ${sc('lopen','✏️','Oluşturduklarım','Kendi slayt ve soruların',' data-f="olustur"')}
+    ${sc('drep','📊','Excel raporu','Bütün canlı ders sonuçları')}
+    ${sc('tpanel','👥','Öğrenci listesi ve şifreler','Ayarlar · Excel’den yükle')}
+    ${sc('dtab','📈','İstatistikler','Sınıf ve beceri başarısı',' data-t="istatistik"')}</section>`;
+  return `${wel}<div class="dsh-grid">${grade(5)}${grade(6)}${grade(7)}${mini}${hw}${ls}</div><div class="dsh-row3">${p1}${p2}${p3}</div>`;
+}
+
+// ---- Sınıflar ----
+const dshHead=(t,s,right)=>`<div class="dsh-hr"><div class="dsh-hrt"><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div>${right||''}<button class="dsh-b gh" data-a="dstrf"${DST.busy?' disabled':''}>${dshIc('refresh')}<span>${DST.busy?'Yükleniyor…':'Yenile'}</span></button></div>`;
+function dshClassesHTML(){
+  if(DSH.cls)return dshClassHTML(DSH.cls);
+  const cls=dshClsList(),op=DSH.init?dshOpenAsg():[],st=DST.rows?dstCalc(''):null;
+  const card=c=>{
+    const n=dshKids(c).length,a=op.filter(x=>x.c===c).length,s=st&&st.C.get(c),pc=s?dstPc(s.ok,s.q):0;
+    return `<button class="dcl" data-a="dcls" data-c="${c}"><b class="dcl-nm">${c}</b><span class="dsh-go">${dshIc('chev')}</span>
+      <span class="dcl-m"><span>${dshIc('users')}${DSH.init?(n?n+' öğrenci':'liste yok'):'…'}</span><span class="${a?'on':''}">📚 ${DSH.init?(a?a+' aktif ödev':'aktif ödev yok'):'…'}</span></span>
+      <span class="dcl-f">${st?(s?`<span class="dsh-pb"><i style="width:${pc}%"></i></span><small>%${pc} doğru · ${s.g.size} ders</small>`:'<small>Henüz canlı ders yok</small>'):`<small>${DST.busy?'Yükleniyor…':'–'}</small>`}</span></button>`;
+  };
+  const groups=`<div class="dcl-cols">${['5','6','7'].map(g=>{const cs=cls.filter(c=>c[0]===g);return cs.length?`<section class="dcl-g"><div class="dsh-sec"><span class="dcl-n">${g}</span><b>${g}. sınıflar</b><small>${cs.length} şube</small></div><div class="dcl-grid">${cs.map(card).join('')}</div></section>`:''}).join('')}</div>`;
+  const info=DSH.init&&!CLASSES.some(c=>dshKids(c).length)?`<div class="dsh-note">Henüz öğrenci listesi yüklenmedi. <b>⚙️ Ayarlar → Öğrenci listesi (Excel)</b> bölümünden yükleyebilirsin.</div>`:'';
+  return `${dshHead('Sınıflar','Bir sınıfa dokun: her öğrencinin canlı ders, ödev ve davranış özeti açılır.')}${DST.err?`<div class="dsh-err">${esc(DST.err)}</div>`:''}${info}${groups}`;
+}
+function dshClassHTML(c){
+  const kids=dshKids(c),asg=DSH.init?hwtList(c):[];
+  const P=new Map(),get=(key,no,n)=>{let p=P.get(key);if(!p){p={no,n:n||'',g:new Set(),q:0,ok:0,hw:0,pl:0,mi:0};P.set(key,p)}if(!p.n&&n)p.n=n;return p};
+  kids.forEach(x=>{const no=hwNo(x.no);get(no||'~'+x.n,no,x.n)});
+  const rows=DST.rows?DST.rows.filter(r=>dstOK(r)&&r[1]===c):[];
+  const games=new Set();let ok=0;
+  rows.forEach(r=>{const no=hwNo(r[2]),gid=String(r[r.length-1]),p=get(no||'~'+String(r[3]||'').trim(),no,String(r[3]||''));p.g.add(gid);p.q++;if(r[6]){p.ok++;ok++}games.add(gid)});
+  const asgL=asg.filter(x=>HWT.res[c]&&HWT.res[c][x.l.id]);let hwDone=0;
+  asgL.forEach(x=>hwtRows(c,x.l.id,x.a).forEach(r=>{if(r.rec){const p=P.get(r.no);if(p){p.hw++;hwDone++}}}));
+  (DST.brows||[]).forEach(r=>{if(!Array.isArray(r)||r[1]!==c||isTestName(r[3]))return;const no=hwNo(r[2]);const p=P.get(no);if(!p)return;if(+r[4]>0)p.pl++;else p.mi++});
+  const L=[...P.values()].sort((a,b)=>(a.no?0:1)-(b.no?0:1)||(+a.no||0)-(+b.no||0)||a.n.localeCompare(b.n,'tr'));
+  const nK=kids.length||L.length,pc=dstPc(ok,rows.length),hwPc=asgL.length&&nK?Math.round(hwDone/(asgL.length*nK)*100):null;
+  const op=asg.filter(x=>hwtOpenOf(x.a)).length;
+  const k=(v,t,s)=>`<div class="dst-k"><b>${v}</b><small>${t}</small>${s?`<i>${s}</i>`:''}</div>`;
+  const kp=`<div class="dst-ks">${k(nK||'–','Öğrenci')}${k(DST.rows?games.size:'…','Canlı ders')}${k(DST.rows&&rows.length?'%'+pc:'–','Ortalama doğruluk',DST.rows&&rows.length?rows.length+' cevap':'')}${k(hwPc==null?'–':'%'+hwPc,'Ödev teslimi',asg.length?asg.length+' ödev · '+op+' aktif':'ödev verilmedi')}</div>`;
+  const cell=p=>{
+    const a=p.q?dstPc(p.ok,p.q):null;
+    return `<tr><td class="dtb-no">${esc(p.no||'–')}</td><td class="dtb-nm">${esc(p.n||'(listede yok)')}</td><td>${p.g.size||'–'}</td>
+      <td>${a==null?'–':`<span class="dtb-pc"><i style="background:${rpCol(a)}"></i>%${a}</span><span class="dtb-bar"><i style="width:${a}%"></i></span>`}</td>
+      <td>${asgL.length?`<b class="${p.hw>=asgL.length?'ok':p.hw?'':'no'}">${p.hw}/${asgL.length}</b>`:'–'}</td>
+      <td>${p.pl||p.mi?[p.pl?`<span class="dtb-pl">+${p.pl}</span>`:'',p.mi?`<span class="dtb-mi">−${p.mi}</span>`:''].filter(Boolean).join(' '):'–'}</td></tr>`;
+  };
+  const body=!DST.rows?`<div class="dsh-e big">${DST.busy?'⏳ Kayıtlar yükleniyor…':DST.err?esc(DST.err):'–'}</div>`
+    :L.length?`<div class="dtb-w"><table class="dtb"><thead><tr><th>No</th><th>Ad</th><th>Canlı ders</th><th>Doğruluk</th><th>Ödev</th><th>Davranış</th></tr></thead><tbody>${L.map(cell).join('')}</tbody></table></div>`
+    :`<div class="dsh-e big">Bu sınıfın öğrenci listesi ve kaydı yok.</div>`;
+  const right=`<button class="dsh-b gh" data-a="dhw" data-c="${c}">📚 <span>Ev ödevleri</span></button>`;
+  return `<div class="dsh-hr"><button class="dsh-b gh" data-a="dclsx">${dshIc('back')}<span>Sınıflar</span></button><div class="dsh-hrt"><h2 class="dcl-t"><span class="dcl-n">${c[0]}</span>${c}</h2></div>${right}<button class="dsh-b gh" data-a="dstrf"${DST.busy?' disabled':''}>${dshIc('refresh')}<span>${DST.busy?'Yükleniyor…':'Yenile'}</span></button></div>
+    ${DST.err&&DST.rows?`<div class="dsh-err">${esc(DST.err)}</div>`:''}${kp}${body}
+    <div class="dsh-note sm">Doğruluk: canlı derslerdeki puanlı soruların doğru oranı (anket ve fikir etkinlikleri sayılmaz). Ödev: verilen ödevlerden bitirdikleri. Davranış: artı / eksi notlar (yalnızca öğretmen görür).</div>`;
+}
+
+// ---- İstatistikler ----
+const dbar=(lab,sub,pc,val,tip,cls)=>`<div class="dbar" title="${esc(tip||'')}"><span class="dbar-l"><b>${lab}</b>${sub?`<small>${sub}</small>`:''}</span><span class="dbar-t"><i class="${cls||''}" style="width:${Math.max(1.5,Math.min(100,pc))}%"></i></span><b class="dbar-v">${val}</b></div>`;
+function dshStatsHTML(){
+  const g=DSH.sg;
+  const flt=`<div class="dst-f">${[['','Tümü'],['5','5. sınıflar'],['6','6. sınıflar'],['7','7. sınıflar']].map(([v,t])=>`<button class="dst-fb${g===v?' on':''}" data-a="dsg" data-g="${v}">${t}</button>`).join('')}</div>`;
+  const head=dshHead('İstatistikler','Canlı derslerden ve ev ödevlerinden çıkan özet. TEST adlı hesaplar sayılmaz.');
+  if(!DST.rows)return `${head}<div class="dsh-e big">${DST.busy?'⏳ Kayıtlar yükleniyor…':DST.err?esc(DST.err):'–'}</div>`;
+  const s=dstCalc(g),pc=dstPc(s.ok,s.n);
+  // ödev teslim oranı: verilen her (ödev, sınıf) için bitiren / sınıf mevcudu
+  const hw=dshAsg().filter(x=>(!g||x.c[0]===g)&&HWT.res[x.c]&&HWT.res[x.c][x.l.id]).map(x=>{const rs=hwtRows(x.c,x.l.id,x.a),d=rs.filter(r=>r.rec).length;return Object.assign(x,{d,N:rs.length})}).filter(x=>x.N).sort((p,q)=>(q.due||0)-(p.due||0)||CLASSES.indexOf(p.c)-CLASSES.indexOf(q.c));
+  const hwD=hw.reduce((a,x)=>a+x.d,0),hwN=hw.reduce((a,x)=>a+x.N,0);
+  const k=(v,t,sub)=>`<div class="dst-k"><b>${v}</b><small>${t}</small>${sub?`<i>${sub}</i>`:''}</div>`;
+  const kp=`<div class="dst-ks">${k(s.G.size,'Canlı ders')}${k(s.K.size,'Katılan öğrenci')}${k(s.ans,'Cevaplanan soru')}${k(s.n?'%'+pc:'–','Ortalama doğruluk')}${k(hwN?'%'+dstPc(hwD,hwN):'–','Ödev teslimi',hw.length?hw.length+' ödev':'')}</div>`;
+  if(!s.n&&!hw.length)return `${head}${flt}${kp}<div class="dsh-e big">Bu seçimde henüz canlı ders ya da ödev kaydı yok.</div>`;
+  const byC=[...s.C.entries()].sort((a,b)=>CLASSES.indexOf(a[0])-CLASSES.indexOf(b[0])).map(([c,x])=>{const p=dstPc(x.ok,x.q);return dbar(c,`${x.g.size} ders · ${x.k.size} öğrenci`,p,'%'+p,`${c}: ${x.ok} doğru / ${x.q} soru`)}).join('');
+  const byS=SK_ORDER.filter(sk=>s.S.has(sk)).map(sk=>{const x=s.S.get(sk),p=dstPc(x[0],x[1]);return dbar(SK_TR[sk],`${x[1]} cevap`,p,'%'+p,`${SK_TR[sk]}: ${x[0]} doğru / ${x[1]}`)}).join('');
+  const words=s.words.map(([t,w])=>{const p=dstPc(w[0],w[1]);return dbar(esc(t),'',p,`${w[0]}/${w[1]}`,`${t}: ${w[0]} yanlış / ${w[1]} cevap (%${p})`,'bad')}).join('');
+  const hwB=hw.slice(0,8).map(x=>{const p=dstPc(x.d,x.N);return dbar(`${x.c} · ${esc(x.l.n)}`,`son gün ${esc(hwDmy(x.a.due))}${x.open?'':' · bitti'}`,p,`${x.d}/${x.N}`,`${x.c} · ${x.l.n}: ${x.d} öğrenci bitirdi / ${x.N}`,'hw')}).join('');
+  const rec=[...s.G.values()].sort((a,b)=>b.t-a.t).slice(0,8).map(x=>{const p=dstPc(x.ok,x.q),nm=(QD.gn&&QD.gn[x.id])||'—';
+    return `<tr><td class="dtb-no">${x.t?dshDate(x.t):'–'}</td><td class="dtb-nm">${esc(nm)}</td><td>${[...x.c].sort((a,b)=>CLASSES.indexOf(a)-CLASSES.indexOf(b)).join(', ')}</td><td>${x.k.size}</td><td><span class="dtb-pc"><i style="background:${rpCol(p)}"></i>%${p}</span></td></tr>`}).join('');
+  const pnl=(t,ic,body,sub)=>`<section class="dsh-p"><div class="dsh-ph">${ic}<b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>${body}</section>`;
+  return `${head}${flt}${kp}
+    <div class="dst-2">${pnl('Sınıflara göre doğruluk','🏫',byC||'<div class="dsh-e">Canlı ders yok.</div>','canlı dersler')}${pnl('Becerilere göre doğruluk','🧩',byS||'<div class="dsh-e">Canlı ders yok.</div>','bütün sorular')}</div>
+    <div class="dst-2">${pnl('En çok zorlanılan kelimeler','🧠',words||'<div class="dsh-e">Henüz belirgin bir zorluk yok.</div>','yanlış / cevap')}${pnl('Ev ödevi teslimi','📚',hwB||'<div class="dsh-e">Verilmiş ödev yok.</div>','bitiren / sınıf')}</div>
+    ${rec?pnl('Son canlı dersler','▶️',`<div class="dtb-w"><table class="dtb"><thead><tr><th>Tarih</th><th>Konu</th><th>Sınıf</th><th>Katılım</th><th>Doğruluk</th></tr></thead><tbody>${rec}</tbody></table></div>`):''}`;
+}
+
+// ---- sayfa seçimi + olaylar ----
+function dshBody(){
+  if(DSH.tab==='siniflar')return dshClassesHTML();
+  if(DSH.tab==='istatistik')return dshStatsHTML();
+  return dshPanomHTML();
+}
+const dshRoute=()=>DSH.tab==='siniflar'?'siniflar'+(DSH.cls?'/'+DSH.cls.toLowerCase():''):DSH.tab==='istatistik'?'istatistikler':'';
+async function dshRep(){
+  if(!TQ.code)return;
+  toast('📊 Excel raporu hazırlanıyor…');
+  try{
+    if(!CLASSES.some(c=>(H.roster[c]||[]).length))await loadRoster();
+    const r=await Promise.all([fetchAllRows(),fetchAllMRows(),fetchAllBRows()]);
+    if(!r[0].length&&!r[1].length&&!r[2].length){toast('Henüz kayıtlı oyun yok.');return}
+    dlXlsx(r[0],H.roster,r[1],r[2]);toast('✅ Rapor indirildi');
+  }catch(e){toast('Rapor alınamadı: '+(e&&e.message||e))}
+}
+function dshAct(a,el){
+  if(!/^d(tab|cls|clsx|bell|srq|hw|strf|sg|rep)$/.test(a))return false;
+  if(stuView())return true;
+  const d=el.dataset;
+  DSH.bell=a==='dbell'?!DSH.bell:false;
+  switch(a){
+    case'dtab':DSH.tab=d.t||'panom';DSH.cls='';LIB.open=null;LIB.qd=null;LIB.ms=null;render();if(DSH.tab!=='panom')dstLoad(false);{const ap=$('#app');if(ap)ap.scrollTop=0}break;
+    case'dcls':DSH.tab='siniflar';DSH.cls=d.c||'';LIB.open=null;LIB.qd=null;LIB.ms=null;render();dstLoad(false);{const ap=$('#app');if(ap)ap.scrollTop=0}break;
+    case'dclsx':DSH.cls='';render();break;
+    case'dbell':render();if(!DSH.init)dshInit();break;
+    case'dsrq':{const q=QUIZZES.find(x=>x.id===d.q);if(!q)break;LIB.open=folderOf(q.folder)?q.folder:null;qdOpen(q.id);break}
+    case'dhw':{
+      const c=d.c||'';LIB.open='odev';LIB.qd=null;LIB.ms=null;HWT.stu=false;HWT.cls=c;render();
+      if(c&&HWT.init&&!HWT.busy){HWT.busy=true;hwtLoadCls(c).catch(()=>{}).then(()=>{HWT.busy=false;HWT.at=Date.now();render()})}
+      {const ap=$('#app');if(ap)ap.scrollTop=0}break}
+    case'dstrf':if(DSH.tab==='panom'&&!LIB.open)dshInit(true);else dstLoad(true);break;
+    case'dsg':DSH.sg=d.g||'';render();break;
+    case'drep':dshRep();break;
+  }
+  return true;
+}
+
 // ===== olaylar =====
 function act(a,el,ev){
   const d=el.dataset;
+  if(dshAct(a,el))return;
   if(stuView()&&/^(ozopen|oznew|ozedit|ozcopy|ozdel|ozrl|hwasg|hwasave|hwadel|hwapv|hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin|qdclose|qdhide|qdview|qdlive|qdasg|qdpv|msback|mssel|msgo)$/.test(a))return;
   switch(a){
     case'hoststart':MODE='host';hostStart();break;
@@ -10359,7 +10907,7 @@ function act(a,el,ev){
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;e.preventDefault();act(el.dataset.a,el,e)});
 document.addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
-addEventListener('resize',()=>{if(MODE==='home'||(MODE==='host'&&0))render()});
+addEventListener('resize',()=>{if(document.activeElement&&document.activeElement.id==='dsq')return;if(MODE==='home'||(MODE==='host'&&0))render()});
 // ===== Adres çubuğu ↔ sayfa: herrhercan.com/#5-sinif, #ayarlar … (geri tuşu ve yenileme çalışsın) =====
 const slugTR=t=>String(t||'').toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function folderSlug(id){const f=folderOf(id);if(!f)return '';const me=slugTR(f.n)||id;return f.parent?folderSlug(f.parent)+'/'+me:me}
@@ -10368,13 +10916,15 @@ function routeOf(){
   if(TPN.on)return (AUTH.secure&&!AUTH.teacher)?'giris':'ayarlar';
   if(stuView())return '';
   if(LIB.qd){const f=folderSlug(LIB.qd.q.folder);return (f?f+'/':'')+LIB.qd.id+(LIB.ms?'/canli':'')}
-  return LIB.open?folderSlug(LIB.open):'';
+  return LIB.open?folderSlug(LIB.open):dshRoute();
 }
 function applyRoute(h){
   h=decodeURIComponent(String(h||'').replace(/^#\/?/,''));
   LIB.pv=null;
   if(h==='ayarlar'||h==='giris'){TPN.on=true;TPN.msg='';TPN.draft={};LIB.open=null;if(window.FBX)loadRoster().then(()=>{if(TPN.on)render()});return}
   TPN.on=false;LIB.qd=null;LIB.ms=null;
+  {const dm=h.match(/^(?:siniflar(?:\/([5-7][a-e]))?|(istatistikler))$/i);
+    if(dm||!h){LIB.open=null;DSH.tab=dm?(dm[2]?'istatistik':'siniflar'):'panom';DSH.cls=dm&&dm[1]?dm[1].toUpperCase():'';if(dm)AUTH.ready.then(()=>{if(dshOn())dstLoad(false)});return}}
   {const ps=h.split('/'),live=ps[ps.length-1]==='canli';if(live)ps.pop();
     const v=ps.length?qdMake(ps[ps.length-1]):null;
     if(v){LIB.qd=v;LIB.open=folderOf(v.q.folder)?v.q.folder:null;if(live)LIB.ms={id:v.id,sel:'klasik'};qdStats();return}}
