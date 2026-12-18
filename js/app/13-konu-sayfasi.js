@@ -64,7 +64,7 @@ function bgSet(i){H.set.bg=Math.max(0,Math.min(BGS.length-1,i|0));saveSet();bcas
 const GMODES=[
   {k:'klasik',e:'🧠',n:'Klasik',s:'Hız önemsiz',tags:['Yarışma','Düşünerek'],d:'Soru tahtada, cevap telefonda. Her doğru cevap aynı puanı alır; acele etmek kazandırmaz, doğru düşünen kazanır. Üst üste doğrular küçük bir seri bonusu getirir.'},
   {k:'hiz',e:'⚡',n:'Hız yarışı',s:'Hızlı olan kazanır',tags:['Yarışma','Hız'],d:'Soru tahtada, cevap telefonda. Doğru cevap 500 puan + ne kadar hızlıysa 500 puana kadar hız bonusu. Yanlış cevap 0 puan: rastgele basmak kazandırmaz.'},
-  {k:'solo',e:'🏃',n:'Kendi hızında',s:'Sorular telefonda',tags:['Bireysel','Yakında'],d:'Her öğrenci soruları ve anlatım kartlarını kendi telefonunda, kendi hızında geçer. Tahtada herkesin ilerlemesi görünür. Yeterince doğru yapıp bitiren mini oyun hakkı kazanır. Bu tür hazırlanıyor.',soon:1},
+  {k:'solo',e:'🏃',n:'Kendi hızında',s:'Sorular telefonda',tags:['Bireysel','Yarış yok'],d:'Her öğrenci anlatım kartlarını ve soruları kendi telefonunda, kendi hızında geçer. Tahtada herkesin avatarı ve ilerlemesi görünür; sıralama yok. En az %70 doğru yapıp bitiren telefonunda mini oyun oynar; yapamayan yanlışlarının doğrularını görür.'},
   {k:'off',e:'📝',n:'Telefonsuz',s:'Cevap deftere',tags:['Telefon yok','Defter'],d:'Sorular tahtada görünür, öğrenciler cevabı defterine yazar (ör. 7 A). Telefon, puan ve sıralama yok.'}
 ];
 const gmOf=k=>GMODES.find(m=>m.k===k)||GMODES[0];
@@ -167,7 +167,7 @@ function msOpen(id){
 function msGo(){
   const v=LIB.ms,d=LIB.qd;if(!v||!d)return;const m=gmOf(v.sel),q=d.q;if(!msOk(m,q))return;
   try{localStorage.setItem('dr6q.mode',m.k)}catch(e){}
-  LIB.ms=null;H.mode=m.k==='hiz'?'hiz':'klasik';
+  LIB.ms=null;H.mode=m.k==='hiz'?'hiz':(m.k==='solo'?'solo':'klasik');
   if(m.k==='off'){LIB.pv=null;H.solo=null;H.quiz=q;TOPIC=q.topics&&q.topics.length?new Set(q.topics):null;TOPICN=q.e+' '+q.n;offStart();return}
   libStart(v.id);
 }

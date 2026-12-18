@@ -39,7 +39,8 @@ function onMsg(c,m){
   if(m.t==='join')return Array.isArray(m.grp)?joinGrp(c,m):join(c,m);
   if(m.t==='vfy')return vfy(c,m);
   const p=plist().find(x=>x.conn===c);if(!p)return;
-  if(m.t==='ans')answer(p,m);
+  if(m.t==='ans'){if(H.phase==='sp')spAns(p,m);else answer(p,m)}
+  else if(m.t==='spn'||m.t==='spb')spNav(p,m);
   else if(m.t==='jk')joker(p,m);
   else if(m.t==='emo')hEmo(p,m);
   else if(m.t==='tr')hTr(p,m);
@@ -192,6 +193,7 @@ function sendState(p){
   else if(H.phase==='mg')mgSync(p);
   else if(H.phase==='teach')sendSafe(p.conn,teachMsg());
   else if(H.phase==='x2')sendSafe(p.conn,{t:'x2',de:x2De()});
+  else if(H.phase==='sp')spSend(p);
 }
 const bcast=m=>plist().forEach(p=>p.online&&sendSafe(p.conn,m));
 
@@ -399,7 +401,7 @@ function endGame(){
   if(H.off){H.rep=null;render();beep(SND.win);confetti();return}
   pushLog();
   H.rep=null;repAuto();
-  plist().forEach(p=>p.online&&sendSafe(p.conn,{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
+  plist().forEach(p=>p.online&&sendSafe(p.conn,H.mode==='solo'?spDoneMsg(p,1):{t:'end',score:p.score,rank:p.rank,of:H.players.size}));
   render();beep(SND.win);confetti();
 }
 function toLobby(){
@@ -522,7 +524,7 @@ function hostHTML(){
   if(H.status==='connecting')return `<div class="center"><div class="spin"></div><div class="big2">Bağlanıyor…</div><div class="row"><button class="btn ghost" data-a="stop">← Geri</button></div></div>`;
   if(H.status==='error')return `<div class="center"><div class="em2">📡</div><div class="big2">Bağlanamadı</div><div class="msg2">${esc(H.err)}</div><div class="row"><button class="btn go" data-a="hoststart">Tekrar dene</button>${ofb}<button class="btn ghost" data-a="stop">Geri</button></div></div>`;
   if(LIB.pv&&H.phase==='lobby')return pvHTML();
-  switch(H.phase){case'lobby':return lobbyHTML();case'q':return H.off?offQHTML():qHTML();case'teach':return teachHTML();case'x2':return x2HTML();case'rev':return H.off?offRevHTML():revHTML();case'end':return H.off?offEndHTML():endHTML();case'mg':return mgHTML()}
+  switch(H.phase){case'lobby':return lobbyHTML();case'q':return H.off?offQHTML():qHTML();case'teach':return teachHTML();case'x2':return x2HTML();case'rev':return H.off?offRevHTML():revHTML();case'end':return H.off?offEndHTML():(H.mode==='solo'?spEndHTML():endHTML());case'sp':return spHTML();case'mg':return mgHTML()}
   return '';
 }
 const planHTML=()=>H.plan.length?H.plan.map((x,i)=>`<span class="pl">${esc(specName(x))}<b data-a="planx" data-i="${i}">✕</b></span>`).join(''):'<span class="pl0">Henüz yok</span>';
@@ -766,6 +768,7 @@ function upd(){
     const g=$('#gob');if(g)g.disabled=!onl().length;
   }else if(H.phase==='q'){const a=$('#ansc');if(a)a.textContent=ansTxt()}
   else if(H.phase==='resume')render();
+  else if(H.phase==='sp')spBoard();
 }
 
 // ===== yeni türlerin tahta görünümleri =====

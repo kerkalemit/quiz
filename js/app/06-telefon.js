@@ -67,9 +67,10 @@ function pMsg(m){
       P.vote=m;P.ui=freshP();P.scr='vote';P.tEnd=performance.now()+m.left*1000;P.lost=false;render();break;
     case'got':if(P.scr==='q'||P.scr==='vote'){P.scr='got';render()}break;
     case'jk':if(P.q&&P.q.n===m.n&&P.ui){P.q.jk=m.jk;P.ui.jq=m.jq||null;P.ui.jwait=false;if(P.scr==='q')render()}break;
-    case'res':m.up=(P.prevRank&&m.rank<P.prevRank)?P.prevRank-m.rank:0;P.prevRank=m.rank;P.res=m;P.scr='res';P.lost=false;render();if(!m.re){rewardFx(m);try{navigator.vibrate&&navigator.vibrate(m.ok?[30,40,30]:90)}catch(e){}}break;
+    case'res':m.up=(!m.sp&&P.prevRank&&m.rank<P.prevRank)?P.prevRank-m.rank:0;P.prevRank=m.rank;P.res=m;P.scr='res';P.lost=false;render();if(!m.re){rewardFx(m);try{navigator.vibrate&&navigator.vibrate(m.ok?[30,40,30]:90)}catch(e){}}break;
     case'end':P.end=m;P.scr='end';pAbzGame();render();break;
     case'mgm':case'mg':mgPMsg(m);break;
+    case'sp':spPMsg(m);break;
   }
 }
 function pSend(o){if(sendSafe(P.conn,Object.assign({t:'ans',n:P.q.n},o))){P.ansGame=true;P.scr='got';render()}else{P.lost=true;render()}}
@@ -89,7 +90,9 @@ function playHTML(){
     case'vote':return net+votePlayHTML();
     case'teach':return net+teachPlayHTML();
     case'x2':return net+x2Body(P.x2&&P.x2.de);
-    case'got':return `${net}<div class="center"><div class="em2">✅</div><div class="big2">Cevabın alındı!</div><div class="msg2">Diğerleri bekleniyor…</div><div class="dots"><i></i><i></i><i></i></div>${emoRow()}</div>`;
+    case'spt':return net+spTeachPlayHTML();
+    case'spd':return net+spDonePlayHTML();
+    case'got':return `${net}<div class="center"><div class="em2">✅</div><div class="big2">Cevabın alındı!</div><div class="msg2">${P.q&&P.q.sp?'Kontrol ediliyor…':'Diğerleri bekleniyor…'}</div><div class="dots"><i></i><i></i><i></i></div>${emoRow()}</div>`;
     case'res':return net+resPlayHTML();
     case'end':return net+endPlayHTML();
     case'mg':return net+mgPlayHTML();
@@ -184,11 +187,11 @@ function resPlayHTML(){
   const t=!r.ans?'Süre doldu':(r.info?'Cevabın kaydedildi':(r.ok?'Doğru!':(near?'Yaklaştın!':'Yanlış')));
   const ic=!r.ans?'⏰':(good?'✓':(near?'👍':'✗'));
   const combo=r.ok&&r.streak>=3?`<div class="combo">🔥 KOMBO ×${r.streak}</div>`:(r.streak>=2?`<div class="rs">🔥 ${r.streak} üst üste</div>`:'');
-  const badges=(r.up>0?`<span class="bdg b2">📈 ${r.up} sıra yükseldin</span>`:'')+(r.ok&&r.rank===1?'<span class="bdg b3">👑 Birincisin</span>':'');
+  const badges=r.sp?'':(r.up>0?`<span class="bdg b2">📈 ${r.up} sıra yükseldin</span>`:'')+(r.ok&&r.rank===1?'<span class="bdg b3">👑 Birincisin</span>':'');
   const cheer=(!good&&!near)?`<div class="cheer">${CHEER[(r.score+r.rank)%CHEER.length]}</div>`:'';
   return `<div class="pres ${good?'good':(near?'near':'bad')} fx"><div class="ric">${ic}</div><div class="rt">${t}</div>${r.pts>0?`<div class="rp" id="rp">+0</div>`:''}${r.el!=null&&r.ok?`<div class="rsp">⚡ ${String(r.el).replace('.',',')} sn</div>`:''}${r.to?`<div class="rs">⏸ Time out: bu sorudan puan yok</div>`:''}${combo}${badges?`<div class="bdgs">${badges}</div>`:''}
   ${!r.ok&&r.right?`<div class="rr">${esc(r.right)}</div>`:''}${cheer}
-  <div class="rb"><div><small>Puanın</small><b>${r.score}</b></div><div><small>Sıran</small><b>${r.rank}<span>/${r.of}</span></b></div></div><div class="msg2">Sıradaki soruyu bekle…</div>${emoRow()}</div>`;
+  ${r.sp?`<div class="rb"><div><small>Doğru</small><b>${r.score}<span>/${r.N}</span></b></div><div><small>Adım</small><b>${esc(r.spk)}</b></div></div><div class="msg2">Sıradaki adım geliyor…</div>`:`<div class="rb"><div><small>Puanın</small><b>${r.score}</b></div><div><small>Sıran</small><b>${r.rank}<span>/${r.of}</span></b></div></div><div class="msg2">Sıradaki soruyu bekle…</div>`}${emoRow()}</div>`;
 }
 function pBeh(m){
   if(m.st!=null)P.st=m.st;

@@ -12,7 +12,7 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
   `00` kelime listesi (RAW) · `01` araçlar, soru üreticileri · `02` canlı quiz ortak ayarlar · `03` avatar ·
   `04` sınıf listesi, kayıt, Excel raporu, kayıt önbelleği · `05` tahta (öğretmen) · `06` telefon (öğrenci) ·
   `07` mini oyunlar · `08` klasörler, `QUIZZES`, `LINKS` · `09` ders ekranı araçları · `10/11/12` 6./5./7. sınıf ders içerikleri ·
-  `13` konu sayfası, oyun türü seçimi · `14` yan panel, ayarlar, davranış notları · `15` ev ödevi, öğrenci girişi, Lesezeit, rozetler ·
+  `13` konu sayfası, oyun türü seçimi · `13b` 🏃 kendi hızında modu (telefonda kartlar+sorular, tahtada ilerleme, Memory) · `14` yan panel, ayarlar, davranış notları · `15` ev ödevi, öğrenci girişi, Lesezeit, rozetler ·
   `16` Meine Wörter · `17` Oluştur (editör) · `18` öğretmen paneli (Panom, Sınıflar, İstatistikler) · `19` olaylar, adres çubuğu, başlangıç.
 - `games/` — ev ödevi ve Lesezeit uygulamaları (ayrı HTML, iframe içinde açılır; bkz. `ODEV-UYGULAMASI.md`).
 

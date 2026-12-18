@@ -20,7 +20,7 @@
 // böylece telefonda eski ve yeni parçalar asla karışmaz.
 (function(){
 var LIBS=['js/fb.js','js/lib/qrcode.js','js/lib/fflate.js'];
-var APP=["00-kelimeler", "01-temel", "02-ortak", "03-avatar", "04-kayit-rapor", "05-tahta", "06-telefon", "07-mini-oyunlar", "08-kutuphane", "09-ders-araclari", "10-ders-6-sinif", "11-ders-5-sinif", "12-ders-7-sinif", "13-konu-sayfasi", "14-yan-panel-davranis", "15-odev-lesezeit", "16-meine-woerter", "17-olustur", "18-ogretmen-paneli", "19-olaylar-baslangic"];
+var APP=["00-kelimeler", "01-temel", "02-ortak", "03-avatar", "04-kayit-rapor", "05-tahta", "06-telefon", "07-mini-oyunlar", "08-kutuphane", "09-ders-araclari", "10-ders-6-sinif", "11-ders-5-sinif", "12-ders-7-sinif", "13-konu-sayfasi", "13b-kendi-hizinda", "14-yan-panel-davranis", "15-odev-lesezeit", "16-meine-woerter", "17-olustur", "18-ogretmen-paneli", "19-olaylar-baslangic"];
 var FILES=['css/app.css'].concat(LIBS,APP.map(function(n){return 'js/app/'+n+'.js'}));
 function get(u,n){
   return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' ('+r.status+')');return r.text()})
