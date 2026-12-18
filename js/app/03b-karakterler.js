@@ -20,6 +20,9 @@ const CH_POSE={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',
 // poz resmi olmayan karakterde yeni hareketlerin yerine geçen CSS hareketi
 const CH_FALL={point:'talk',laugh:'happy',shrug:'think',proud:'happy',listen:'think',shh:'no',clap:'happy',cheer:'happy',surprise:'think'};
 const CH_KF=['idle','happy','sad','no','wave','think','talk','enter'];   // kendi CSS hareketi olanlar
+// her poza özel vücut hareketi (CSS: .chr-p-<poz>) ve başın üstünde uçuşan küçük efekt
+const CH_PK={selam:'p-selam',sevin:'happy',uzul:'sad',dusun:'think',goster:'p-goster',sasir:'p-sasir',gul:'p-gul',kafa:'p-kafa',gurur:'p-gurur',dinle:'p-dinle',sus:'p-sus',alkis:'p-alkis'};
+const CH_FX={sevin:'✨',gul:'😆',sasir:'❗',kafa:'❓',gurur:'⭐',dinle:'🎵',alkis:'👏',dusun:'💭',uzul:'💧'};
 const CH_T={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200,pose:2600};
 const chHasPose=(id,a)=>{const c=CHARS[id];return !!(c&&c.poses&&c.poses.includes(CH_POSE[a]))};
 // video klipler: vid/karakter/<id>-<klip>.mp4 (+ .webm). Hareket → klip: bekle (döngü) · selam · sevin · uzul · dusun · konus · goster · kutla.
@@ -46,7 +49,9 @@ function chPlay(el,a,hold){   // tek seferlik tepki, sonra beklemeye döner
     return;
   }
   const id=el.dataset.ch,img=el.querySelector('img'),pz=chHasPose(id,a)&&a!=='idle';
-  const b=CH_KF.includes(a)?a:(pz?'pose':(CH_FALL[a]||'talk')),t=CH_T[b]||0;
+  const ps=pz&&CH_POSE[a],b=ps?(CH_PK[ps]||'pose'):(CH_KF.includes(a)?a:(CH_FALL[a]||'talk')),t=CH_T[b]||2600;
+  el.querySelectorAll('.chr-fx').forEach(x=>x.remove());
+  if(ps&&CH_FX[ps]){const n=CH_FX[ps];for(let i=0;i<3;i++){const f=document.createElement('i');f.className='chr-fx';f.textContent=n;f.style.cssText=`--x:${[-30,0,30][i]+Math.random()*6-3}%;--y:${[0,-16,0][i]}%;--r:${(i-1)*18}deg;animation-delay:${.15+i*.22}s`;el.appendChild(f);setTimeout(()=>f.remove(),2400)}}
   if(img&&CHARS[id]&&CHARS[id].poses)img.src=chImg(id,pz?a:'idle');
   el.className='chr chr-'+b+(CHARS[id]&&CHARS[id].poses?' chr-pz':'')+(pz?' chr-sw':'');void el.offsetWidth;
   clearTimeout(el._chT);if(t&&!hold)el._chT=setTimeout(()=>{if(img&&CHARS[id].poses)img.src=chImg(id,'idle');el.className='chr chr-idle'+(CHARS[id].poses?' chr-pz chr-sw':'')},t);

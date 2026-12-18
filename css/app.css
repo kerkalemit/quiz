@@ -1834,7 +1834,7 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .chg-all{display:flex;flex-wrap:wrap;gap:.5rem}
 .chg-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem}
 .chg-c{display:flex;flex-direction:column;align-items:center;gap:.5rem;background:#151b38;border:1px solid #ffffff17;border-radius:1.2rem;padding:1.2rem .6rem .8rem;overflow:hidden}
-.chg-p{background:none;border:0;padding:0;cursor:pointer;height:16rem;display:flex;align-items:flex-end}
+.chg-p{background:none;border:0;padding:0;cursor:pointer;height:19rem;display:flex;align-items:flex-end}
 .chg-b{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem}.chg-b button{background:#ffffff12;border:1px solid #ffffff22;border-radius:.6rem;font-size:1.15rem;padding:.2rem .45rem;cursor:pointer}
 /* video karakter: kenarlar arka plana yumuşakça karışır (klibin laciverdi sayfayla birleşir) */
 .chr-v{height:var(--s);aspect-ratio:400/700}
@@ -1853,3 +1853,21 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 @keyframes chPoseB{0%,100%{transform:none}50%{transform:translateY(-2.5%) rotate(-1.5deg)}}
 
 .chr-pz img{height:134.3%}
+
+/* poz hareketleri (tüm vücut, ayak tabanından) */
+.chr.chr-pz[class*=" chr-p-"] img{animation-duration:.38s,var(--pd,2.2s);animation-timing-function:cubic-bezier(.3,1.5,.5,1),ease-in-out;animation-delay:0s,.3s;animation-fill-mode:none,both}
+.chr.chr-pz.chr-p-selam img{animation-name:chSw,pSelam}.chr.chr-pz.chr-p-goster img{animation-name:chSw,pGoster}.chr.chr-pz.chr-p-sasir img{animation-name:chSw,pSasir;--pd:1.4s}
+.chr.chr-pz.chr-p-gul img{animation-name:chSw,pGul}.chr.chr-pz.chr-p-kafa img{animation-name:chSw,pKafa}.chr.chr-pz.chr-p-gurur img{animation-name:chSw,pGurur}
+.chr.chr-pz.chr-p-dinle img{animation-name:chSw,pDinle}.chr.chr-pz.chr-p-sus img{animation-name:chSw,pSus}.chr.chr-pz.chr-p-alkis img{animation-name:chSw,pAlkis}
+@keyframes pSelam{0%,100%{transform:none}12%,37%,62%{transform:rotate(-4deg)}25%,50%,75%{transform:rotate(3deg)}}
+@keyframes pGoster{0%,100%{transform:none}20%,60%{transform:translateX(4%) rotate(3deg)}40%,80%{transform:translateX(2%) rotate(1.5deg)}}
+@keyframes pSasir{0%{transform:none}12%{transform:translateY(-9%) scale(.96,1.06)}24%{transform:translateY(0) scale(1.06,.94)}34%,46%,58%{transform:translateX(-1.5%)}40%,52%{transform:translateX(1.5%)}70%,100%{transform:none}}
+@keyframes pGul{0%,100%{transform:none}8%,24%,40%,56%,72%{transform:translateY(-3%) rotate(-2.5deg)}16%,32%,48%,64%,80%{transform:translateY(0) rotate(2.5deg) scale(1.02,.98)}}
+@keyframes pKafa{0%,100%{transform:none}15%,55%{transform:scale(1.03,.95) rotate(-3deg)}35%,75%{transform:scale(.98,1.04) rotate(2deg)}}
+@keyframes pGurur{0%{transform:none}25%{transform:translateY(-3%) scale(1.06)}45%,85%{transform:translateY(-1%) scale(1.04)}100%{transform:none}}
+@keyframes pDinle{0%,100%{transform:none}20%,80%{transform:rotate(-5deg) translateX(-2%)}35%,65%{transform:rotate(-3.5deg) translateX(-2%)}50%{transform:rotate(-5.5deg) translateX(-2%)}}
+@keyframes pSus{0%,100%{transform:none}20%,80%{transform:scale(1.04) translateY(-1%)}50%{transform:scale(1.05) translateY(-1%) rotate(-1.5deg)}}
+@keyframes pAlkis{0%,100%{transform:none}6%,18%,30%,42%,54%,66%,78%{transform:translateY(-4%) scale(.98,1.03)}12%,24%,36%,48%,60%,72%,84%{transform:translateY(0) scale(1.03,.97)}}
+.chr-fx{position:absolute;left:calc(50% + var(--x));top:calc(-6% + var(--y,0%));font-style:normal;font-size:calc(var(--s)*.13);line-height:1;pointer-events:none;opacity:0;animation:chFx 1.6s ease-out forwards;z-index:2}
+@keyframes chFx{0%{opacity:0;transform:translate(-50%,40%) scale(.3) rotate(0)}20%{opacity:1;transform:translate(-50%,-10%) scale(1.15) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-120%) scale(.9) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.chr-fx{display:none}}
