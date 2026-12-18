@@ -132,13 +132,32 @@ function dstCalc(g){
 }
 
 // ---- üst çubuk + sekmeler ----
+// Görünüm tercihi bu tarayıcıya özeldir. Görsel yüklenemezse klasik panel çalışmaya devam eder.
+const panoKey='hq.pano.classic';
+let panoClassic=false, panoImage=null;
+try{panoClassic=localStorage.getItem(panoKey)==='1'}catch(e){}
+function panoReady(){
+  if(panoClassic || !window.CSS || !CSS.supports('width','1cqw'))return false;
+  if(!panoImage){
+    panoImage=new Image();
+    panoImage.onload=()=>{if(!panoClassic)document.querySelector('.dsh')?.classList.add('illustrated')};
+    panoImage.src='pano.webp';
+  }
+  return panoImage.naturalWidth>0;
+}
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.dsh-c[role=button]')){
+    e.preventDefault();
+    if(!e.repeat)e.target.click();
+  }
+});
 function dshShell(inner){
   if(!DSH.init&&!DSH.busy)setTimeout(()=>dshInit(),0);
   DSH.sFocus=!!(document.activeElement&&document.activeElement.id==='dsq');
   const op=DSH.init?dshOpenAsg():[],soon=op.filter(x=>dshDays(x.a)<=1),warn=Date.now()-TPN.armOut<4000;
   const tab=(k,i,n)=>`<button class="dsh-tab${DSH.tab===k?' on':''}" data-a="dtab" data-t="${k}">${dshIc(i)}<span>${n}</span></button>`;
   const sq=DSH.q.trim();
-  return `<div class="dsh"><div class="dsh-hd"><header class="dsh-top">
+  return `<div class="dsh${panoReady()?' illustrated':''}"><div class="dsh-hd"><header class="dsh-top">
     <button class="dsh-id" data-a="dtab" data-t="panom" title="Panom">${logoImg('dsh-lg')}<span class="dsh-nm"><b>${APP_NAME}<span class="dsh-de"><i class="dsh-flag"></i>DE</span></b><small>Öğretmen paneli · <i>● Aktif</i></small></span></button>
     <div class="dsh-srch"><label>${dshIc('search')}<input id="dsq" type="search" autocomplete="off" spellcheck="false" placeholder="Ara… (sınıf, konu, ödev, oyun)" value="${esc(DSH.q)}"></label><div id="dsr" class="dsh-res${DSH.sOpen&&sq?' on':''}">${sq?dshSrHTML():''}</div></div>
     <div class="dsh-act">
@@ -146,10 +165,10 @@ function dshShell(inner){
       <div class="dsh-bw"><button class="dsh-ib" data-a="dbell" title="Yaklaşan teslimler">${dshIc('bell')}${soon.length?`<span class="dsh-dot">${soon.length}</span>`:''}</button><div class="dsh-bell${DSH.bell?' on':''}">${dshBellHTML(op)}</div></div>
       <button class="dsh-ib" data-a="tpanel" title="Ayarlar">${dshIc('gear')}</button>
       <button class="dsh-b gh" data-a="chg" title="Karakterler">🎭<span>Karakterler</span></button>
-      <button class="dsh-b new" data-a="lopen" data-f="olustur">${dshIc('pen')}<span>Yeni Oluştur</span></button>
-      ${AUTH.secure?`<button class="dsh-b out${warn?' arm':''}" data-a="hout">${dshIc('out')}<span>${warn?'Emin misin? Tekrar bas':'Çıkış'}</span></button>`:''}
+      <button class="dsh-b new" data-a="lopen" aria-label="Yeni Oluştur" data-f="olustur">${dshIc('pen')}<span>Yeni Oluştur</span></button>
+      ${AUTH.secure?`<button class="dsh-b out${warn?' arm':''}" data-a="hout" aria-label="${warn?'Emin misin? Tekrar bas':'Çıkış'}">${dshIc('out')}<span>${warn?'Emin misin? Tekrar bas':'Çıkış'}</span></button>`:''}
     </div></header>
-    <nav class="dsh-tabs">${tab('panom','grid','Panom')}${tab('siniflar','users','Sınıflar')}${tab('istatistik','chart','İstatistikler')}</nav></div>
+    <nav class="dsh-tabs">${tab('panom','grid','Panom')}${tab('siniflar','users','Sınıflar')}${tab('istatistik','chart','İstatistikler')}<button type="button" data-a="panoStyle" class="pano-switch">${panoClassic?'Yeni görünümü aç':'↶ Eski görünüme dön'}</button></nav></div>
     <main class="dsh-main${LIB.open&&!dshIsGrade(LIB.open)?' fo':''}">${inner}</main></div>`;
 }
 const dshAsgLi=x=>{const hot=dshDays(x.a)<=1;return `<button class="dsh-li" data-a="dhw" data-c="${x.c}"><span class="dsh-lc">${x.c}</span><span class="dsh-lt"><b>${esc(x.l.e||'📝')} ${esc(x.l.n)}</b><small>Son gün ${esc(hwDmy(x.a.due))}</small></span><span class="dsh-lb${hot?' hot':''}">${esc(hwtLeft(x.a)||'')}</span></button>`};
@@ -225,7 +244,7 @@ function dshPanomHTML(){
     <div class="dsh-ch"><span>${nm} Oyun</span><span>Eğitici &amp; Eğlenceli</span><button class="dsh-play" data-a="lopen" data-f="mini">Hemen Oyna ${dshIc('arrow')}</button></div></div>`;
   const hw=`<div class="dsh-c hw" role="button" tabindex="0" data-a="dhw" data-c=""><div class="dsh-art"><span class="dsh-big">📚</span></div><div class="dsh-cn">Ev Ödevi</div>
     <div class="dsh-ch"><span>${nh} Ödev</span><span>${DSH.init?op.length+' aktif teslim':'Teslim tarihleri'}</span><span>Öğrenci takibi</span></div></div>`;
-  const ls=`<div class="dsh-c ls" role="button" tabindex="0" data-a="lopen" data-f="lesen"><div class="dsh-art"><span class="dsh-big">📖</span></div><div class="dsh-cn">Lesezeit (Okuma Saati)</div>
+  const ls=`<div class="dsh-c ls" role="button" tabindex="0" data-a="lopen" data-f="lesen"><div class="dsh-art"><span class="dsh-big">📖</span></div><div class="dsh-cn">Lesezeit <span>(Okuma Saati)</span></div>
     <div class="dsh-ch"><span>${nl} Metin</span><span>Okuma &amp; Anlama</span><span>Kelime Dağarcığı</span></div></div>`;
   const up=op.slice(0,4),last=dshLast(4),nG=QD.gn?Object.keys(QD.gn).length:0;
   const p1=`<section class="dsh-p"><div class="dsh-ph">${dshIc('clock')}<b>Yaklaşan teslimler</b><small>${DSH.init?op.length+' aktif':''}</small></div>
@@ -441,6 +460,14 @@ async function dshRep(){
   }catch(e){toast('Rapor alınamadı: '+(e&&e.message||e))}
 }
 function dshAct(a,el){
+  if(a==='panoStyle'){
+    if(!dshOn())return true;
+    panoClassic=!panoClassic;
+    try{localStorage.setItem(panoKey,panoClassic?'1':'0')}catch(e){}
+    render();
+    document.querySelector('.pano-switch')?.focus({preventScroll:true});
+    return true;
+  }
   if(!/^d(tab|cls|clsx|bell|srq|hw|strf|sg|rep|qs|qsx|qall|gst)$/.test(a))return false;
   if(stuView())return true;
   const d=el.dataset;
