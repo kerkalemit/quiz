@@ -219,26 +219,30 @@ async function hwAsgSave(del){
   v.busy=false;hwAsgDraw();
 }
 async function hwLoadStatus(){
-  if(!HW.tok)return;
+  const tok=HW.tok;if(!tok)return;
   const mp=mwLoad().catch(()=>{});
-  await hwAsgLoad();
-  await Promise.all([...hwMine(),...linksOf('lesen')].map(async l=>{try{const r=await FBX.get(hwPath(l.id));if(r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}));
+  await hwAsgLoad();if(HW.tok!==tok)return;
+  await Promise.all([...hwMine(),...linksOf('lesen')].map(async l=>{try{const r=await FBX.get(hwPath(l.id));if(HW.tok===tok&&r&&typeof r==='object')HW.done[l.id]=r}catch(e){}}));
+  if(HW.tok!==tok)return;
   await Promise.all(hwMine().filter(l=>!HW.done[l.id]).concat(linksOf('lesen').filter(l=>!lsPass(HW.done[l.id]))).map(l=>hwPGet(l.id).catch(()=>{})));   // yarıda kalan ödevler ve Lesezeit denemeleri
+  if(HW.tok!==tok)return;
   await abzAvLoad();
   await mp;
   if(hwVisible())render();
 }
 // sayfa yenilenince (aynı sekmede oturum sürüyorsa) raporu ve ödev durumunu yeniden al
 async function hwRefresh(){
-  if(!HW.tok)return;
+  const tok=HW.tok;if(!tok)return;
   await null;                        // betiğin geri kalanı (Meine Wörter bölümü) yüklensin
   const mp=mwLoad().catch(()=>{});   // alev ve kelimeler raporla aynı anda istenir
   try{
     const v=await FBX.get('hw/who/'+HW.cls+'/'+HW.no+'/'+HW.tok);
+    if(HW.tok!==tok)return;
     if(v==null){hwLogout();if(hwVisible())render();return}   // şifre değişmiş: yeniden giriş
     HW.rep=hwRepParse(v);HW.rs=hwJ(v,'s');HW.rb=hwJ(v,'b');
   }catch(e){}
   await mp;
+  if(HW.tok!==tok)return;
   if(MW.loaded&&!MW.stale&&!MW.err&&mwMerge())mwSave().catch(()=>{});
   await hwLoadStatus();
 }
@@ -504,7 +508,7 @@ function lsListHTML(){
 // Öğrenci sayfası sekmeli: ilk açılışta ödevler; menü hep aynı yerde (telefonda altta, geniş ekranda solda).
 const STU={tab:(()=>{try{return sessionStorage.getItem('stu.tab')||'home'}catch(e){return 'home'}})()};
 const STU_T=[['home','🏠','Start'],['hw','📚','Aufgaben'],['ls','📖','Lesezeit'],['rep','📊','Ergebnisse'],['me','🏅','Ich']];
-function stuTab(t){if(!STU_T.some(x=>x[0]===t))t='home';STU.tab=t;try{sessionStorage.setItem('stu.tab',t)}catch(e){}render();const a=$('#app');if(a)a.scrollTop=0}
+function stuTab(t){if(t!=='learn'&&!STU_T.some(x=>x[0]===t))t='home';STU.tab=t;try{sessionStorage.setItem('stu.tab',t)}catch(e){}render();const a=$('#app');if(a)a.scrollTop=0}
 const stuOpenN=()=>{try{return hwMine().filter(l=>!HW.done[l.id]).length}catch(e){return 0}};
 function stuNavHTML(){
   const n=stuOpenN();
@@ -611,8 +615,8 @@ function starHTML(){
 }
 // kayıtlı karakteri yükle (giriş yapınca)
 async function abzAvLoad(){
-  if(!HW.tok)return;
-  try{const r=await FBX.get(hwPath('avatar'));const a=avParse(r&&typeof r==='object'?r.wrong:null);if(a)HW.av=a}catch(e){}
+  const tok=HW.tok;if(!tok)return;
+  try{const r=await FBX.get(hwPath('avatar'));const a=avParse(r&&typeof r==='object'?r.wrong:null);if(a&&HW.tok===tok)HW.av=a}catch(e){}
 }
 const abzAvRec=(a,old)=>{const now=Date.now();return{n:1,best:0,last:0,total:1,ts:now,first:(old&&+old.first)||now,wrong:avCode(a)}};
 async function abzAvSave(a){
@@ -768,9 +772,60 @@ function hwHTML(){
   return `<div class="fo-page stu stu-pv"><div class="fo-head"><button class="btn ghost" data-a="${HWT.stu?'hwtstu':'lback'}">← ${HWT.stu?'Öğretmen görünümü':'Geri'}</button><div class="fo-title">${fIcon(f)} ${esc(f.n)}${HWT.stu?' · öğrenci görünümü':''}</div><span class="fo-sp"></span></div>${t?hwtHTML():hwBodyHTML()}</div>`;
 }
 // öğrencinin ana sayfası: giriş → ev ödevi + kendi raporu (quiz klasörleri yok)
+// Öğrenci panosu yalnızca doğrulanmış öğrenci görünümünde kullanılır.
+let lernClassic=false;
+try{lernClassic=localStorage.getItem('hq.lern.classic')==='1'}catch(e){}
+const lernCards=[
+ ['learn','📚','Öğren','Lernen','Her gün yeni kelimeler öğren ve tekrar et.','Neue Wörter lernen und wiederholen.','Öğrenmeye Başla','Jetzt lernen'],
+ ['hw','📋','Aufgaben','Aufgaben','Öğretmeninin verdiği ödevleri tamamla.','Die Aufgaben deiner Lehrkraft erledigen.','Ödevlere Git','Zu den Aufgaben'],
+ ['ls','📖','Lesezeit','Lesezeit','Almanca metinler oku, anlama becerini geliştir.','Deutsch lesen und Texte verstehen.','Okumaya Başla','Jetzt lesen'],
+ ['rep','📊','Ergebnisse','Ergebnisse','İlerlemeni takip et, başarılarını gör.','Deine Fortschritte und Erfolge sehen.','Sonuçları Gör','Zum Fortschritt']
+];
+const lernPair=(a,b)=>`<span class="ln-wide">${a}</span><span class="ln-small">${b}</span>`;
+function lernMenu(){
+ const menu=[['home','🏠','Start','Start'],...lernCards,['me','👤','Ich','Ich']],open=stuOpenN();
+ return `<nav class="ln-nav" aria-label="Öğrenci menüsü"><div class="ln-brand">${logoImg('lg')}Deutsch mit<br>Herr Hercan</div>${menu.map(([tab,icon,tr,de])=>`<button data-a="stab" data-t="${tab}" ${STU.tab===tab?'aria-current="page"':''}><i aria-hidden="true"><span class="ln-wide">${icon}</span><span class="ln-small">${dshIc(({home:'house',learn:'layers',hw:'file',ls:'cap',rep:'chart',me:'person'})[tab])}</span></i>${lernPair(tr,de)}${tab==='hw'&&open?`<b>${open}</b>`:''}</button>`).join('')}</nav>`;
+}
+function lernWords(){
+ const words=ITEMS.filter(i=>i.de&&i.tr&&Array.isArray(i.ex)&&i.ex.length>1);
+ const list=Array.from({length:Math.min(5,words.length)},(_,i)=>words[(dayIdx()*5+i)%words.length]);
+ return `<section class="ln-words"><h2>📚 Wörter des Tages</h2><p>Önce anlamını tahmin et. Sonra kelimeye dokun.</p>${list.map(w=>`<details><summary>${esc(w.em||'')} ${esc(w.de)}</summary><strong>${esc(w.tr)}</strong><div>${esc(w.ex[0])}</div><small>${esc(w.ex[1])}</small></details>`).join('')}</section>${mwHTML()}`;
+}
+function lernStart(){
+ const games=HW.rep||[],s=HW.rs&&HW.rs.g!=null?HW.rs:hwRepSum(games),mine=hwMine();
+ const badges=abzCalc({q:s.g,books:lsBooks(HW.done),games,s,hw:{total:mine.length,done:mine.filter(l=>HW.done[l.id]).length}});
+ HW.unl=badges.unl;
+ const avatar=avFix(HW.av||P.av,badges.unl),ready=SER.loaded&&!SER.err;
+ const days=ready?SER.total:0,streak=ready?serNow().cur:'–';
+ const stage=days>=60?'Der Baum':days>=14?'Der Setzling':days>=3?'Der Keimling':'Der Samen';
+ const today=dayIdx(),done=[...mine,...linksOf('lesen')].filter(l=>{
+   const r=HW.done[l.id];return r&&r.ts&&dayIdx(r.ts)===today&&(l.folder!=='lesen'||lsPass(r));
+ }).length;
+ const goal=Math.min(3,done);
+ return `<section class="ln-scene">
+   <button class="ln-user" data-a="stab" data-t="me"><span class="ln-av">${avSVG(avatar)}</span>
+   <span class="ln-name"><strong>Hallo ${esc(HW.name)}! 👋</strong><span>🏆 ${badges.n}　⭐ ${badges.st3}　🔥 ${streak}</span></span>
+   <b>${lernPair('Profilim','Profil')} ›</b></button>
+   <span class="ln-sr">${lernPair('Was möchtest du heute machen?','Bereit, Deutsch zu lernen?')}</span></section>
+   <section class="ln-cards">${lernCards.map(([tab,icon,tr,de,desc,info,action,cta])=>`<button class="ln-card ln-${tab}" data-a="stab" data-t="${tab}"><i aria-hidden="true"></i><strong>${lernPair(tr,de)}</strong><span>${lernPair(desc,info)}</span><b>${lernPair(action,cta)} ›</b></button>`).join('')}</section>
+   <section class="ln-progress">
+   <div class="ln-tree" style="--growth:${days>=60?1:days>=14 ? 0.92 : days>=3 ? 0.8 : 0.66}"><strong>🌱 Mein Lernbaum</strong><span>Lerne jeden Tag und lass dein Wissen wachsen!</span><div><b>Aktuelle Stufe</b><strong>${ready?stage:'…'}</strong><b>📅 ${ready?mwPl(days,'Tag','Tage'):'–'}</b><span>Dein Baum wächst mit jedem Lerntag.</span></div></div>
+   <button class="ln-goal" data-a="stab" data-t="${stuOpenN()?'hw':'ls'}"><i>🎯</i><span><strong>${lernPair('Günlük Hedefin','Tagesziel')}</strong>${lernPair(goal===3?'Hedefine ulaştın!':'Bugün 3 ödev veya okuma tamamla.',goal===3?'Ziel erreicht!':'Heute 3 Aufgaben oder Texte abschließen.')}<span class="ln-track"><span><i style="width:${goal*100/3}%"></i></span>${goal} / 3</span></span></button>
+   <button class="ln-streak" data-a="stab" data-t="rep">🔥 <span>Seri<b>${streak} gün</b></span></button></section>`;
+}
+function lernPage(){
+ const count=stuOpenN(),stars=(HW.rep||[]).reduce((v,g)=>v+Math.max(0,Math.min(3,Number(g.st)||0)),0);
+ return `<div class="lern">${lernMenu()}<div class="ln-wrap">
+ <header class="ln-head"><div>${logoImg('lg')}<b>Deutsch mit <span>Herr Hercan</span></b><small>🇩🇪 DE</small></div>
+ <button data-a="stab" data-t="hw" aria-label="${count} açık ödev">${dshIc('bell')}${count?`<i>${count}</i>`:''}</button>
+ <button data-a="stab" data-t="me" title="Kayıtlı derslerdeki yıldızlar">⭐ ${stars}</button></header>
+ ${STU.tab==='home'?lernStart():`<div class="stu-body ln-sub">${STU.tab==='learn'?lernWords():stuTabHTML()}</div>`}
+ <button class="ln-switch" data-a="lernStyle">↶ Eski görünüme dön</button></div></div>`;
+}
 function stuHTML(){
+  if(HW.tok&&!AVH.on&&!lernClassic)return lernPage();
   if(!HW.tok){const T=slgT();return `<div class="fo-page stu slg-page">${SLGDECO}<div class="slg-top"><img class="slg-av" src="${LOGO}" alt=""><div class="slg-ht"><div class="slg-t1"><span><span class="a">Deutsch mit</span> <span class="b">Herr&nbsp;Hercan</span></span><span class="slg-de">${slgFlag('de')}DE</span></div><div class="slg-sub">${T.sub}</div></div></div>${hwLoginHTML()}<button class="slg-tb" data-a="tpanel">${slgI(SLGIC.key)} ${T.tb}</button><div class="slg-lang">${['tr','de'].map(l=>`<button class="${SLG.lang===l?'on':''}" data-a="slglang" data-l="${l}" aria-pressed="${SLG.lang===l}">${l.toUpperCase()} ${slgFlag(l)}</button>`).join('<i></i>')}</div></div>`}
-  return `<div class="fo-page stu"><div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">Öğretmen girişi</button>`}</div>`;
+  return `<div class="fo-page stu">${lernClassic&&!AVH.on?'<button class="ln-switch" data-a="lernStyle">Yeni görünümü aç</button>':''}<div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">Öğretmen girişi</button>`}</div>`;
 }
 // öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)
 async function hwFetch(id){

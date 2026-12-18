@@ -120,6 +120,11 @@ function act(a,el,ev){
     case'tsay':say(d.w,+d.p||0);break;
     case'ptr':{if(P.scr!=='teach'||!P.tch||P.tch.mola)break;const k=d.k==='ok'||d.k==='q'?d.k:null;if(sendSafe(P.conn,{t:'tr',k,n:P.tch.n})){P.tr=k;try{navigator.vibrate&&navigator.vibrate(k==='q'?[30,40,30]:20)}catch(e){}render()}else toast('Bağlantı yok, tekrar dene');break}
     case'trclr':trClear(d.u);break;
+    case'lernStyle':
+      if(!stuView()||!HW.tok)break;
+      lernClassic=!lernClassic;
+      try{localStorage.setItem('hq.lern.classic',lernClassic?'1':'0')}catch(e){}
+      stuTab('home');break;
     case'stab':stuTab(d.t);break;
     case'duelgo':if(MODE==='host'&&H.phase==='teach'&&H.q&&H.q.t==='duel'){if(onl().length<2){toast('Turnuva için en az 2 oyuncu gerekli');break}mgOpen('teach','dlg')}break;
     case'stnx':case'stpv':case'stgo':case'stall':case'sthear':stAct(a,d);break;
