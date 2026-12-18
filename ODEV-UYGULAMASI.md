@@ -110,3 +110,4 @@ Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme say
 
 ## 14) Oluştur: 💬 Dialog-Duell adımı
 - Oluştur'da "Oyun" grubunda **Dialog-Duell** türü: başlık + her satıra `Frage? = Antwort.` (en az 3). Derste adım `{t:'duel',title,L}` olur; tahtada **▶ Turnuvayı başlat** mini oyunu açar (`mgOpen('teach','dlg')`), kurulumda bu adımın soruları (✏️) seçili gelir. Turnuva bitince ders kaldığı yerden sürer.
+- Her turun başında 5 sn **"⚡ Zeit zum Reden!"** gösterisi (`DLG_VS`): tahtada bütün eşleşmeler (avatarlar iki yandan gelir, ortada VS), telefonda öğrencinin kendisi ile rakibi ve ilk kimin soru kuracağı. Sonra sorular başlar.

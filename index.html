@@ -1170,6 +1170,28 @@ html.ozon,html.ozon body{overflow:hidden}
 /* ===== Abzeichen kartı (öğrenci sayfası) ===== */
 .sx.abz{width:100%;max-width:80rem;box-sizing:border-box;flex-direction:row;align-items:flex-start;gap:1.3rem;flex-wrap:wrap}
 .sx.sst{width:100%;max-width:80rem;box-sizing:border-box}
+/* Dialog-Duell: tur başında eşleşme gösterisi (tahta + telefon) */
+.vs-h{text-align:center;margin-top:.4rem}
+.vs-t{font-size:3.6rem;font-weight:900;color:#fde047;text-shadow:0 0 1.4rem #f59e0b,0 .3rem 0 #92400e;animation:vsT .7s cubic-bezier(.2,1.6,.4,1) both;line-height:1.1}
+.vs-s{font-size:1.35rem;color:#c7d2fe;font-weight:800;margin-top:.2rem}
+@keyframes vsT{from{transform:scale(2.6);opacity:0;filter:blur(6px)}}
+.vs-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:1rem;align-content:center;padding:.8rem 2rem;overflow:hidden;--av:6rem}
+.vs-g.z1{--av:11rem;grid-template-columns:repeat(auto-fit,minmax(min(36rem,100%),1fr))}.vs-g.z2{--av:8rem}.vs-g.z3{--av:5.6rem}.vs-g.z4{--av:3.8rem;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:.6rem}
+.vs-c{position:relative;display:flex;align-items:center;justify-content:center;gap:.8rem;background:#1e1b4b;border:.15rem solid #ffffff22;border-radius:1.6rem;padding:.9rem 1rem;overflow:hidden}
+.vs-c::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:vsF .55s ease-out both;animation-delay:calc(var(--d) + .5s)}
+@keyframes vsF{0%{opacity:.5}100%{opacity:0}}
+.vs-p{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.vs-p .avs{width:var(--av)!important;height:var(--av)!important;border-radius:50%;overflow:hidden;display:block;border:.25rem solid #fde047;box-shadow:0 .4rem 1.2rem #0009;background:#312e81}
+.vs-p.r .avs{border-color:#60a5fa}.vs-p .avs svg{width:100%;height:100%;display:block}
+.vs-p b{font-size:1.25rem;font-weight:900;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-g.z4 .vs-p b{font-size:.95rem}.vs-g.z1 .vs-p b{font-size:2rem}
+.vs-p.l{animation:vsL .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d)}.vs-p.r{animation:vsR .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d)}
+@keyframes vsL{from{transform:translateX(-110vw) rotate(-20deg)}}@keyframes vsR{from{transform:translateX(110vw) rotate(20deg)}}
+.vs-x{flex:none;font-size:calc(var(--av)*.3);min-width:calc(var(--av)*.62);height:calc(var(--av)*.62);font-weight:900;color:#fff;font-style:italic;background:linear-gradient(135deg,#ef4444,#f97316);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .25rem #fde04799,0 0 1.8rem #f97316;animation:vsX .5s cubic-bezier(.2,1.8,.4,1) both;animation-delay:calc(var(--d) + .45s)}
+@keyframes vsX{from{transform:scale(0) rotate(-200deg);opacity:0}}
+.vs-c.bye .vs-p.l{flex:none}.vs-fl{font-size:1.4rem;font-weight:900;color:#fde68a;animation:vsX .5s both;animation-delay:calc(var(--d) + .45s)}
+.vs-cd{background:#ef4444!important;color:#fff!important;font-size:1.6rem!important;font-weight:900;min-width:3rem;text-align:center;animation:trpul 1s infinite}
+.vsp .vs-t{font-size:2.3rem;margin-top:.6rem}.vsp .vs-c{--av:6.4rem;width:100%;max-width:24rem;margin:1rem 0 .6rem;background:#1e1b4b}.vsp .vs-p b{font-size:1.15rem}
 .oz-dta{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;line-height:1.5;border-radius:.8rem;padding:.6rem .8rem;resize:vertical}.oz-dtn{font-size:.9rem;font-weight:700;opacity:.8;margin-top:.3rem}
 /* öğrenci sayfası: sabit menü (telefonda altta, geniş ekranda solda) */
 .fo-page.stu:has(.stu-nav){padding-bottom:6.5rem}
@@ -7306,8 +7328,10 @@ function dlgBase(M,m,i,k){
   if(m)Object.assign(o,{opp:dlgOpp(m.u[1-i]),x:m.x,X:DLG.MAXX});
   return o;
 }
+const DLG_VS=5000;
 function dlgMsg(M,m,i){   // i: 0/1 = maçtaki taraf
   const ask=i===m.ask,now=Date.now(),pl=Math.max(0,(m.dl-now)/1000);
+  if(m.st==='vs')return Object.assign(dlgBase(M,m,i,'vs'),{pl:Math.max(0,(M.d.vsUntil-now)/1000),T:DLG_VS/1000,me:dlgOpp(m.u[i]),first:ask?1:0});
   if(m.st==='ord')return Object.assign(dlgBase(M,m,i,ask?'ord':'ordw'),{pl,T:dlgTO(m.x)},ask?{toks:m.toks,s:m.ss||null,pic:dlgPic(m.pr)}:{});
   if(m.st==='ans')return Object.assign(dlgBase(M,m,i,ask?'answ':'ans'),{pl,T:dlgTA(m.x),q:m.pr.q,pic:dlgPic(m.pr)},ask?{}:{opts:m.opts});
   if(m.st==='ok')return Object.assign(dlgBase(M,m,i,'ok'),{q:m.pr.q,a:m.pr.a,nx:ask?'ans':'ask'});
@@ -7353,13 +7377,17 @@ function dlgRound(M){
   }
   const nx=[];
   for(let k=0;k+1<L.length;k+=2){
-    const m={id:++d.seq,u:[L[k],L[k+1]],ask:rnd(2),x:0,st:'ord',seen:[],pr:null,toks:null,opts:null,dl:0,t0:0,tm:[0,0],w:-1,why:'',got:'',until:0};
-    d.mt.set(m.id,m);d.cur.push(m.id);nx.push(L[k],L[k+1]);dlgAsk(M,m);
+    const m={id:++d.seq,u:[L[k],L[k+1]],ask:rnd(2),x:0,st:'vs',seen:[],pr:null,toks:null,opts:null,dl:0,t0:0,tm:[0,0],w:-1,why:'',got:'',until:0};
+    d.mt.set(m.id,m);d.cur.push(m.id);nx.push(L[k],L[k+1]);
   }
   d.order=nx.concat([...d.bye]);
+  // önce 5 sn "Zeit zum Reden!": tahtada bütün eşleşmeler, telefonda kendi rakibi; sonra sorular başlar
+  d.vsUntil=d.cur.length?now+DLG_VS:0;
+  d.cur.forEach(id=>dlgSend(M,d.mt.get(id)));
   d.bye.forEach(u=>{const p=H.players.get(u);if(p&&p.online)sendSafe(p.conn,dlgIdle(M,p))});
   plist().forEach(p=>{if(p.online&&!d.alive.has(p.uid))sendSafe(p.conn,dlgIdle(M,p))});
-  d.next=0;d.dirty=true;render();beep(SND.lvl);
+  d.next=0;d.dirty=true;render();
+  try{beep([[98,.16,'sawtooth',.14],[98,.16,'sawtooth',.14],[131,.16,'sawtooth',.14],[196,.55,'square',.12]])}catch(e){}
 }
 function dlgStart(M){
   const d=M.d,cur=dlgSrcs().find(x=>x.k===d.src);
@@ -7446,6 +7474,12 @@ const DLGG={id:'dlg',n:'Dialog-Duell',e:'💬',dur:40*60,
   tick(M,now){
     const d=M.d;if(!d||d.ph==='setup')return false;
     if(d.ph==='done')return now>=d.endAt;
+    if(d.vsUntil){
+      const c=$('#vscd');if(c)c.textContent=Math.max(1,Math.ceil((d.vsUntil-now)/1000));
+      if(now<d.vsUntil)return false;
+      d.vsUntil=0;d.cur.forEach(id=>{const m=d.mt.get(id);if(m&&m.st==='vs')dlgAsk(M,m)});
+      render();try{beep(SND.lvl)}catch(e){}return false;
+    }
     d.cur.forEach(id=>{
       const m=d.mt.get(id);if(!m||m.st==='fin')return;
       const gone=[0,1].filter(i=>{const p=H.players.get(m.u[i]);return !p||(!p.online&&now-(p.offAt||0)>DLG.FF)});
@@ -7472,6 +7506,7 @@ const DLGG={id:'dlg',n:'Dialog-Duell',e:'💬',dur:40*60,
     if(d.ph==='setup')return `<div class="bq mgb erk"><div class="bq-top"><span class="pill">💬 Dialog-Duell</span><span class="pill">Hazırlık</span><span class="sp"></span><span class="pill">👥 ${onl().length}</span></div>
       ${dlgSetupHTML(M)}
       <div class="bq-foot"><button class="btn ghost" data-a="mgstop">${Date.now()-M.endArm<4000?'Emin misin? Tekrar dokun':(M.back==='lobby'?'⏹ Oyunu bitir':'⏹ Molayı bitir')}</button>${dockHTML()}<span class="sp"></span><button class="btn go" data-a="dlggo">🏆 Turnuvayı başlat</button></div></div>`;
+    if(d.vsUntil)return dlgVsHTML(M);
     if(d.ph==='done')return `<div class="bq mgb"><div class="bq-top"><span class="pill">💬 Dialog-Duell</span><span class="sp"></span></div><div class="mgmid">${dlgChampHTML(M)}</div><div class="bq-foot">${dockHTML()}<span class="sp"></span><span class="mghint">Sonuçlar birazdan…</span></div></div>`;
     return `<div class="bq mgb"><div class="bq-top"><span class="pill">💬 Dialog-Duell</span><span class="pill" id="dlgr">${dlgRdTxt(M)}</span><span class="sp"></span><span class="mghint">✍️ soru kuruyor · 💬 cevaplıyor · ✅ ikisi de doğru</span></div>
     <div class="mgbody"><div class="mga s${duScale(d.cur.length+d.bye.size)}" id="mga">${dlgArenaHTML(M)}</div><div class="mgch"><div class="lb-h">🏆 Turnuva</div><div id="dlgs">${dlgSideHTML(M)}</div></div></div>
@@ -7487,6 +7522,17 @@ const DLGG={id:'dlg',n:'Dialog-Duell',e:'💬',dur:40*60,
     const x=(M.rk||[]).find(r=>r.uid===p.uid),d=M.d;
     return Object.assign({t:'mg',g:'dlg',k:'end',solo:M.back==='lobby'?1:0,champ:d.champ===p.uid?1:0,ch:d.champ?dlgOpp(d.champ).n:''},x?{rank:x.rank,of:M.rk.length,w:x.w,l:x.l}:{none:1});
   }};
+// tahtada eşleşme gösterisi: avatarlar iki yandan gelip çarpışır, ortada VS
+function dlgVsHTML(M){
+  const d=M.d,ms=d.cur.map(id=>d.mt.get(id)).filter(Boolean),n=ms.length+d.bye.size,z=n<=2?1:n<=4?2:n<=8?3:4;
+  const side=(u,c)=>{const o=dlgOpp(u);return `<div class="vs-p ${c}">${avImg(o.av)}<b>${esc(o.n)}</b></div>`},st=Math.min(.16,1.4/Math.max(1,n));
+  const cards=ms.map((m,k)=>`<div class="vs-c" style="--d:${(k*st).toFixed(2)}s">${side(m.u[0],'l')}<div class="vs-x">VS</div>${side(m.u[1],'r')}</div>`).join('')
+    +[...d.bye].map((u,k)=>`<div class="vs-c bye" style="--d:${((ms.length+k)*st).toFixed(2)}s">${side(u,'l')}<div class="vs-fl">✨ Freilos</div></div>`).join('');
+  return `<div class="bq mgb vsb"><div class="bq-top"><span class="pill">💬 Dialog-Duell</span><span class="pill">Runde ${d.rd}</span><span class="sp"></span><span class="pill vs-cd" id="vscd">${Math.max(1,Math.ceil((d.vsUntil-Date.now())/1000))}</span></div>
+  <div class="vs-h"><div class="vs-t">⚡ Zeit zum Reden! ⚡</div><div class="vs-s">İletişim zamanı · kim kiminle eşleşti?</div></div>
+  <div class="vs-g z${z}">${cards}</div>
+  <div class="bq-foot">${dockHTML()}<span class="sp"></span><span class="mghint">📱 Rakibin telefonunda da görünüyor</span></div></div>`;
+}
 function dlgRdTxt(M){const d=M.d;return d.rd?`Runde ${d.rd} · ${d.alive.size} dabei`:'—'}
 MG_GAMES.push(DLGG);
 
@@ -7501,6 +7547,7 @@ function xPMsg(m){   // mgPMsg içinden: g = erk / dlg
       const key=m.mid+'|'+m.x+'|'+m.k;
       if(!P.dlg||P.dlg.key!==key){P.dlg={key,sel:Array.isArray(m.s)?m.s.slice():[],sent:Array.isArray(m.s)&&!!m.s.length,pick:null};
         if(m.k==='ord'||m.k==='ans')navigator.vibrate&&navigator.vibrate(40);
+        if(m.k==='vs')navigator.vibrate&&navigator.vibrate([60,50,60,50,220]);
         if(m.k==='fin')navigator.vibrate&&navigator.vibrate(m.res==='w'?[40,40,40,40,80]:120)}
     }
   }catch(e){}
@@ -7555,6 +7602,9 @@ function dlgPlayHTML(g){
   const rd=m.rd?`Runde ${m.rd}`:'Dialog-Duell';
   const rules=`<div class="mgr"><div>✍️ Biri karışık kelimeleri dizip <b>soruyu kurar</b>, öteki <b>cevabı seçer</b>.</div><div>İkiniz de doğru yaparsanız roller değişir, konuşma sürer.</div><div>Yanlış yapan ya da süresi biten <b>elenir</b> · son kalan 🏆 şampiyon!</div></div>`;
   switch(m.k){
+    case'vs':return `<div class="center mgw vsp">${xTop('⚔️ '+rd,m.pl)}${xBar(m)}<div class="vs-t">Zeit zum Reden!</div><div class="vs-s">İletişim zamanı</div>
+      <div class="vs-c" style="--d:0s"><div class="vs-p l">${avImg(m.me?m.me.av:avCode(P.av))}<b>Du</b></div><div class="vs-x">VS</div><div class="vs-p r">${avImg(m.opp.av)}<b>${esc(m.opp.n)}</b></div></div>
+      <div class="msg2">${m.first?'✍️ <b>Sen başlıyorsun:</b> soruyu sen kuracaksın!':'👂 <b>'+esc(m.opp.n)+'</b> soruyu kuracak, sen cevaplayacaksın.'}</div></div>`;
     case'setup':return `<div class="center mgw">${xTop('💬 Dialog-Duell')}<div class="em2">💬</div><div class="big2">Dialog-Duell</div><div class="msg2">Öğretmen turnuvayı hazırlıyor…</div>${rules}${emoRow()}${mgExit()}</div>`;
     case'ord':{
       const tk=i=>(m.toks.find(t=>t.i===i)||{}).w||'';
