@@ -106,3 +106,10 @@ mark{background:#fde047;color:#1e1b4b;border-radius:6px;padding:0 .22em;font-wei
 .load{margin:auto;opacity:.7;font-weight:800;font-size:1.2rem}
 @media (min-width:700px){.task{font-size:1.4rem}button.o{font-size:1.2rem}.cxb{font-size:1.3rem}}
 @media (max-height:560px){.ph{width:min(44vw,26vh,220px);height:min(44vw,26vh,220px)}.emo{font-size:min(13vw,8vh,3.4rem)}}
+
+/* site resimleri (img/ch: Emre hikâyesinin karakterleri ve kareleri) */
+.ph.im{object-fit:contain;background:#cfe8f7}
+.ph.im.wd{width:min(88vw,44vh*1.6,480px);height:auto;aspect-ratio:8/5}.ph.im.wd.sm{width:min(84vw,30vh*1.6,400px);height:auto}
+button.po img.im{object-fit:contain;background:#fff}
+.mt button img.im{object-fit:contain;background:#fff}
+.spk.big{font-size:1.5rem;font-weight:800;padding:.4em 1em;margin-top:.6rem}

@@ -94,3 +94,9 @@ Her ödevde ilerleme çubuğu, **✅ Yaptı** (en iyi puan, ⏰ Geç, deneme say
 - **Sınıf klasörleri** (5./6./7. sınıf): başlık kartı (quiz, toplam soru, öğrenci, ortalama başarı, son ders), konu kartları (soru sayısı, kaç kez oynandı, ortalama doğruluk, ✓ İşlendi / Yeni, ▶ Oynat, İstatistik) ve sağda sınıf özeti (işlenen konular, şubeler, zorlanılan kelimeler, aktif ödevler).
 - **Konu istatistiği** (`#6-sinif/<konu>/istatistik`): canlı ders, katılım, doğruluk, boş bırakılan; şubelere ve becerilere göre doğruluk; en çok zorlanılan sorular (en sık yanlış cevapla); öğrenciler en çok zorlanandan başlayarak; ders geçmişi. Konu, oyun adından (`gn`) eşleşir.
 - Sınıflar ve İstatistikler canlı ders kayıtlarını (`logs`, `blogs`) sadece açılınca okur (5 dk önbellek, 🔄 Yenile). TEST adlı hesaplar ve anket/fikir etkinlikleri sayılmaz. Sınıf seviyesi etiketleri `DSH_LV` içinde.
+
+## 12) Yeni müfredat: Emre hikâyesi (5. sınıf · Ünite 1 …)
+- Karakterler ve hikâye kareleri `img/ch/*.svg` dosyalarıdır; `node tools/ch/gen.js` üretir (çizimler `tools/ch/chars.js`, kareler `gen.js` içindeki `S` listesi). Resimlerde yazı yoktur.
+- Derste resimli hikâye adımı: `{t:'story',sg,title,frames:[{img,l:[[kim,'metin *yeni*','Türkçe onay','l'|'r']]}],note,mute}`. Kareler tek tek açılır (Weiter ▶), her karede konuşmalar karakterin ses perdesiyle okunur; 🖼️ Alle Bilder hepsini gösterir; 🇹🇷 Türkçe onay balonların altına kısa Türkçe ekler (sadece tahtada).
+- Kalıp kartlarında `trh:1` Türkçeyi gizler, 🇹🇷 düğmesiyle açılır. Afiş adımı (`banner`) `note` ve konuşulabilir `pat` alabilir.
+- Ödev motorunda `IM('img/ch/emre.svg')` (hikâye karesi için `IM(src,'',true)`), seçeneklerde `'im:img/ch/…'`, dinleme için `mc(…,{hear:'cümle'})`, kendi konuşanlar için `ODEV.spk`.

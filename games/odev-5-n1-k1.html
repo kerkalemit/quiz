@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hallo! Ich heiße … · Hausaufgabe</title>
+<link rel="stylesheet" href="odev.css?v=2">
+</head><body>
+<script>
+// 5. sınıf · Ünite 1 (yeni müfredat) · Konu 1 "Hallo! Ich heiße …" ev ödevi.
+// Derste işlenenleri pekiştirir: Hikâye 1 "Ein neues Haus" ve Hikâye 2 "Wer bist du?" (Emre, Lena, Tim, Elif).
+// Yeni kelimeler (Türkçesi verilmez, küçük konuşmadan ve resimden anlaşılır): Hi! · Servus!
+// Resimler: img/ch/ (tools/ch/gen.js). Motor: odev.js.
+const C=n=>'img/ch/'+n+'.svg';
+const ODEV={id:'odev-5-n1-k1',ver:1,icon:'👋',title:'Hallo! Ich heiße …',neu:['Hi! 👋','Servus! 🇦🇹'],
+ spk:{emre:['🧒','Emre'],lena:['👧','Lena'],tim:['👦','Tim'],elif:['👧','Elif'],paul:['👦','Paul']},
+ stages:[
+  {e:'📖',n:'Die Geschichte',tasks:()=>[
+    match([['im:'+C('emre'),'Emre'],['im:'+C('lena'),'Lena'],['im:'+C('tim'),'Tim'],['im:'+C('elif'),'Elif']]),
+    mc('Was sagt Lena? 👋',IM(C('k1a-1'),'',true),'Hallo!',['Tschüss!','Ich heiße Emre.'],{say:'Hallo!'}),
+    ord('Ordne den Dialog. 👆',IM(C('k1a-2'),'',true),['Hallo! Ich heiße Lena.','Wie heißt du?','Ich heiße Emre.','Freut mich, Emre!']),
+    mc('Was passt?',TX('Emre: „Ich heiße Emre.“\nLena: „_____, Emre!“'),'Freut mich',['Wie heißt du','Tschüss'],{say:'Freut mich, Emre!',key:'Freut mich, Emre!'}),
+    pic('Ich heiße Emre.','im:'+C('emre'),['im:'+C('lena'),'im:'+C('tim')]),
+    mc('Lena geht. 🏠 Was sagt sie?',IM(C('k1a-4'),'',true),'Tschüss, Emre!',['Hallo, Emre!','Wie heißt du?'],{say:'Tschüss, Emre!'})
+  ]},
+  {e:'🔊',n:'Hören',tasks:()=>[
+    mc('Hör zu! 👂 Was hörst du?',EM('👂'),'Wie heißt du?',['Wer bist du?','Und du?'],{hear:'Wie heißt du?'}),
+    mc('Hör zu! 👂 Was hörst du?',EM('👂'),'Ich bin Tim.',['Ich bin Emre.','Ich heiße Lena.'],{hear:'Ich bin Tim.'}),
+    mc('Hör zu! 👂 Was hörst du?',EM('👂'),'Tschüss, Lena!',['Hallo, Lena!','Freut mich, Lena!'],{hear:'Tschüss, Lena!'}),
+    mc('Hör zu! 👂 Wer sagt das?',IM(C('k1b-3'),'',true),'Emre',['Tim','Lena'],{hear:'Nein! Mein Name ist Emre.',key:'Nein! Mein Name ist Emre. → Emre'}),
+    tf(IM(C('elif')),'Ich bin Tim.',false,'Ich bin Elif.')
+  ]},
+  {e:'✍️',n:'Ich bin …',tasks:()=>[
+    wr(TX('Lena: „Wie heißt du?“\nEmre: „Ich _____ Emre.“'),['heiße','bin'],'heiße'),
+    ord('Baue den Satz. 👆',IM(C('tim')),['Ich','bin','Tim'],{dot:true}),
+    mc('Was passt?',TX('Tim: „Bist du Max?“\nEmre: „_____! Ich bin Emre.“'),'Nein',['Ja','Hallo'],{say:'Nein! Ich bin Emre.',key:'Nein! Ich bin Emre.'}),
+    ord('Baue den Satz. 👆',IM(C('elif')),['Mein','Name','ist','Elif'],{dot:true})
+  ]},
+  {e:'⭐',n:'Hi! Servus!',tasks:()=>[
+    ctx('Hi! 👋',[['tim','*Hi*, Lena!'],['lena','Hi, Tim! 😄']],IM(C('k1b-4'),'',true)),
+    ctx('Servus! 🇦🇹',[['paul','*Servus*, Lena! Ich bin Paul. 🏔️'],['lena','Servus, Paul! Ich bin Lena.']],EM('🇦🇹 🏔️','Österreich')),
+    mc('Paul ist in Österreich. 🇦🇹 Was sagt er?',EM('👦👋'),'Servus!',['Tschüss!','Freut mich!'],{say:'Servus!'}),
+    tf(EM('👋😄'),'Hi! = Hallo!',true,'Hi! = Hallo!'),
+    mc('Was passt nicht? 🤔',TX('Hallo! · Hi! · Servus! · Tschüss!'),'Tschüss!',['Hallo!','Hi!','Servus!'],{key:'Tschüss! (nicht: Hallo)'})
+  ]}
+ ]};
+</script>
+<script src="odev.js?v=2"></script>
+</body></html>

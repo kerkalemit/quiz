@@ -19,6 +19,7 @@ function SW(hex,cap){return{sw:hex,cap:cap||''}}        // renk karesi
 function EM(e,cap){return{emo:e,cap:cap||''}}           // büyük emoji
 function TX(t){return{txt:t}}                           // büyük yazı ( _____ boşluk olur)
 function WK(hl,cap){return{wk:hl||[],cap:cap||''}}      // hafta şeridi Mo…So, hl: vurgulanan günler (0–6)
+function IM(src,cap,wide){return{im:src,cap:cap||'',wide:!!wide}}   // site resmi (ör. img/ch/emre.svg); wide: 8:5 hikâye karesi
 
 // ---- görev kurucuları ----
 function ctx(title,lines,stim){return{k:'ctx',title:title,lines:lines,stim:stim||null}}
@@ -42,7 +43,7 @@ document.body.insertAdjacentHTML('afterbegin','<div id="top"><button id="home" h
 const app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=n=>'../img/ph/'+n+'.jpg';
-const SPK={M:['🧒','Max'],E:['👧','Elif'],A:['👩','Mama'],P:['👨','Papa']};
+const SPK=Object.assign({M:['🧒','Max'],E:['👧','Elif'],A:['👩','Mama'],P:['👨','Papa']},O.spk||{});
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const NST=O.stages.length,VER=O.ver||1,LK='odev:'+O.id;
 const IN=!!(window.parent&&window.parent!==window);
@@ -104,6 +105,7 @@ const wkHTML=hl=>`<div class="wk">${DAYS.map((d,i)=>`<span${hl.indexOf(i)>=0?' c
 function stimHTML(s,small){
   if(!s)return '';let h='';
   if(s.ph)h=`<img class="ph${small?' sm':''}" src="${P(s.ph)}" alt="">`;
+  else if(s.im)h=`<img class="ph im${s.wide?' wd':''}${small?' sm':''}" src="../${esc(s.im)}" alt="">`;
   else if(s.sw)h=`<div class="sw" style="background:${esc(s.sw)}"></div>`;
   else if(s.emo)h=`<div class="emo${s.cap?' c':''}">${esc(s.emo)}</div>`;
   else if(s.txt)h=`<div class="txt">${gapH(s.txt)}</div>`;
@@ -111,10 +113,10 @@ function stimHTML(s,small){
   if(s.cap)h+=`<div class="cap">${gapH(s.cap)}</div>`;
   return h;
 }
-const optPic=o=>o.indexOf('sw:')===0?`<i style="background:${esc(o.slice(3))}"></i>`:`<img src="${P(o.replace(/^ph:/,''))}" alt="">`;
-const mtSide=x=>x.indexOf('ph:')===0?`<img src="${P(x.slice(3))}" alt="">`:x.indexOf('sw:')===0?`<i style="background:${esc(x.slice(3))}"></i>`:esc(x);
+const optPic=o=>o.indexOf('im:')===0?`<img class="im" src="../${esc(o.slice(3))}" alt="">`:o.indexOf('sw:')===0?`<i style="background:${esc(o.slice(3))}"></i>`:`<img src="${P(o.replace(/^ph:/,''))}" alt="">`;
+const mtSide=x=>x.indexOf('im:')===0?`<img class="im" src="../${esc(x.slice(3))}" alt="">`:x.indexOf('ph:')===0?`<img src="${P(x.slice(3))}" alt="">`:x.indexOf('sw:')===0?`<i style="background:${esc(x.slice(3))}"></i>`:esc(x);
 const FB='<div class="fb" id="fb"></div>';
-function preload(t){if(!t)return;const a=[];if(t.stim&&t.stim.ph)a.push(t.stim.ph);(t.opts||[]).forEach(o=>{if(t.k==='pic'&&o.indexOf('sw:')!==0)a.push(o.replace(/^ph:/,''))});(t.pairs||[]).forEach(p=>{if(p[0].indexOf('ph:')===0)a.push(p[0].slice(3))});a.forEach(n=>{try{new Image().src=P(n)}catch(e){}})}
+function preload(t){if(!t)return;const a=[];if(t.stim&&t.stim.ph)a.push(t.stim.ph);(t.opts||[]).forEach(o=>{if(t.k==='pic'&&o.indexOf('sw:')!==0&&o.indexOf('im:')!==0)a.push(o.replace(/^ph:/,''))});(t.pairs||[]).forEach(p=>{if(p[0].indexOf('ph:')===0)a.push(p[0].slice(3))});a.forEach(n=>{try{new Image().src=P(n)}catch(e){}})}
 
 // ---- harita ----
 function map(){
@@ -161,7 +163,7 @@ function draw(t){
     <div class="stage">${stimHTML(t.stim,true)}<div class="cx">${t.lines.map(l=>`<button class="cxl${l[0]===left?'':' r'}" data-say="${esc(sayTxt(l[1]))}"><span class="cxa">${SPK[l[0]][0]}<small>${SPK[l[0]][1]}</small></span><span class="cxb">${mark(l[1])}<i>🔊</i></span></button>`).join('')}</div></div>
     <div class="opts"><button class="o" id="cgo">Weiter ▶</button></div>`;
   }else if(t.k==='mc'){
-    h=`<div class="task">${esc(t.task)}</div><div class="stage">${stimHTML(t.stim)}</div>
+    h=`<div class="task">${esc(t.task)}</div><div class="stage">${stimHTML(t.stim)}${t.hear?`<button class="spk big" data-say="${esc(sayTxt(t.hear))}">🔊 Hören</button>`:''}</div>
     <div class="opts${t.two?' two':''}">${t.opts.map(o=>`<button class="o${t.two?' big':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>${FB}`;
   }else if(t.k==='pic'){
     h=`<div class="task">${esc(t.task)}</div><div class="word">${esc(t.word)} <button class="spk" data-say="${esc(sayTxt(t.word))}">🔊</button></div>
@@ -184,6 +186,7 @@ function draw(t){
   }
   app.innerHTML=h;app.scrollTop=0;
   if(t.k==='ord')ordDraw();
+  if(t.hear)setTimeout(()=>{if(cur===t)say(t.hear)},350);
   preload(phase===1?T[c.i+1]:null);
 }
 function ordDraw(){
