@@ -503,6 +503,21 @@ svg.ph{border-radius:1.1rem;overflow:hidden;box-shadow:0 .2rem .7rem #0004}
 .oimg[src^="img/ch/"]{width:9rem;height:auto;background:none}.bo .oimg[src^="img/ch/"]{width:min(10rem,15vh)}.po .oimg[src^="img/ch/"]{width:4.6rem}.qd-b .oimg[src^="img/ch/"]{width:3rem}
 .qimg img[src^="img/ch/k"]{height:30vh;width:auto;max-height:none}.pv .qimg img[src^="img/ch/k"]{height:22vh}.pcard .qimg img[src^="img/ch/k"]{height:auto;width:100%;max-height:28vh}.qd-q .qimg img[src^="img/ch/k"]{height:7rem}
 .tc-b .tc-p{margin-top:.6rem}.tc-b .tpp b{font-size:1.9rem}
+/* öğretme ekranı: telefonda ✅ Anladım / ✋ Sorum var, tahtada sayaç ve kalkan eller */
+.trp{display:inline-flex;align-items:center;gap:.35rem;border-radius:99px;padding:.3rem .9rem;font-weight:900;font-size:1.25rem}
+.trp.ok{background:#14532d;color:#bbf7d0}.trp.q{background:#78350f;color:#fde68a}.trp.q.on{background:#f59e0b;color:#1e293b;animation:trpul 1.2s infinite}
+@keyframes trpul{50%{transform:scale(1.08)}}
+.trhd{position:absolute;right:1rem;top:4.2rem;z-index:5;display:flex;flex-direction:column;gap:.4rem;max-height:60vh;overflow:auto}
+.trhd button{display:flex;align-items:center;gap:.5rem;background:#fde68a;color:#1e293b;border:.15rem solid #1e293b;border-radius:1rem;padding:.35rem .8rem;font:inherit;font-weight:900;font-size:1.2rem;cursor:pointer;box-shadow:0 .25rem 0 #b45309;animation:trin .3s}
+.trhd button small{font-size:.8rem;font-weight:700;opacity:.7}
+@keyframes trin{from{transform:translateX(120%)}}
+.bq.tch{position:relative}
+.ptr{display:flex;flex-direction:column;gap:.7rem;width:100%;max-width:22rem;margin-top:1.2rem;flex:none}.ptr button{flex:none!important;height:auto!important;min-height:0!important}
+.ptr button{border:0;border-radius:1.1rem;padding:1rem;font:inherit;font-size:1.35rem;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.ptr button small{font-size:.8rem;font-weight:700;opacity:.75}
+.ptr .pok{background:#16a34a;color:#fff;box-shadow:0 .3rem 0 #14532d}.ptr .pok.on{background:#bbf7d0;color:#14532d;box-shadow:0 .3rem 0 #16a34a}
+.ptr .pq{background:#f59e0b;color:#1e293b;box-shadow:0 .3rem 0 #b45309}.ptr .pq.on{background:#fde68a;box-shadow:0 .3rem 0 #f59e0b}
+.ptr .px{background:none;color:#cbd5e1;font-size:1rem;box-shadow:none;padding:.4rem;text-decoration:underline}
 .cxb mark{background:#fde68a;color:#7c2d12;font-weight:900;border-radius:.4rem;padding:0 .3rem}
 .cxs{flex:none;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;background:#ffffff14;border-radius:1.2rem;padding:.55rem 1.2rem;font-size:1.4rem;font-weight:700;color:#e0e7ff;line-height:1.25}
 .cxs b{color:#a5b4fc}.cxs mark{background:none;color:#fde68a;font-weight:900}
@@ -5235,9 +5250,33 @@ function onMsg(c,m){
   if(m.t==='ans')answer(p,m);
   else if(m.t==='jk')joker(p,m);
   else if(m.t==='emo')hEmo(p,m);
+  else if(m.t==='tr')hTr(p,m);
   else if(m.t==='mgc'||m.t==='mgv')mgOnMsg(p,m);
   else if(m.t==='av'){if(avParse(m.a)&&!(p.members&&p.members.length)){p.av=m.a;upd()}}
 }
+// ---- öğretme ekranı: telefondan ✅ Anladım / ✋ Sorum var (yalnız tahtada görünür, puana etkisi yok) ----
+function hTr(p,m){
+  if(MODE!=='host'||H.phase!=='teach'||!H.q||H.q.t==='mola'||m.n!==H.qi)return;
+  const k=m.k==='ok'||m.k==='q'?m.k:null,was=p.tr;p.tr=k;p.trAt=Date.now();
+  if(k==='q'&&was!=='q')beep([[660,.07,'sine',.08],[880,.12,'sine',.08]]);
+  trSync();
+}
+function trSync(){
+  const a=$('#trbar'),b=$('#trh');
+  if(a)a.outerHTML=trBarHTML();if(b)b.outerHTML=trHandsHTML();
+  if(!a&&!b&&H.phase==='teach')render();
+}
+function trBarHTML(){
+  const s=H.q;if(!s||s.t==='mola'||H.off)return '<span id="trbar"></span>';
+  const L=onl(),ok=L.filter(p=>p.tr==='ok').length,q=L.filter(p=>p.tr==='q').length;
+  return `<span id="trbar" class="trbar"><span class="trp ok" title="Anladım diyenler">✅ ${ok}/${L.length}</span><span class="trp q${q?' on':''}" title="Sorusu olanlar">✋ ${q}</span></span>`;
+}
+function trHandsHTML(){
+  const s=H.q;if(!s||s.t==='mola')return '<div id="trh"></div>';
+  const L=onl().filter(p=>p.tr==='q').sort((x,y)=>(x.trAt||0)-(y.trAt||0));
+  return `<div id="trh" class="trhd">${L.map(p=>`<button data-a="trclr" data-u="${esc(p.uid)}" title="Cevaplandı: eli indir">✋ ${esc(p.name)}<small>✓ cevaplandı</small></button>`).join('')}</div>`;
+}
+function trClear(uid){const p=H.players.get(uid);if(!p)return;p.tr=null;sendSafe(p.conn,{t:'trc'});trSync()}
 let whoT=0;
 function whoSoon(){clearTimeout(whoT);whoT=setTimeout(()=>{if(H.phase!=='lobby')return;const l=onl().map(p=>p.name).slice(0,80);bcast({t:'who',l})},500)}
 function hEmo(p,m){
@@ -6050,7 +6089,8 @@ function pMsg(m){
     case'err':if(m.pick&&P.roster){P.scr='pick';P.msg=m.m||'';P.rid=null;P.no='';render();break}P.scr='join';P.msg=m.m||'Katılınamadı.';P.kicked=false;try{P.conn.close()}catch(e){}render();break;
     case'kick':P.grp=null;P.gl=[];P.gmode=false;P.adding=false;try{localStorage.removeItem('dr6q.grp')}catch(e){}P.kicked=true;try{localStorage.removeItem('dr6q.last');localStorage.removeItem('dr6q.rid');localStorage.removeItem('dr6q.no')}catch(e){}P.scr='join';P.msg=m.m||'Oyundan çıkarıldın.';try{P.conn&&P.conn.close()}catch(e){}render();break;
     case'lobby':P.scr='lobby';P.lost=false;render();break;
-    case'teach':P.tch=m;P.q=null;P.scr='teach';P.lost=false;render();break;
+    case'teach':if(!P.tch||P.tch.n!==m.n)P.tr=null;P.tch=m;P.q=null;P.scr='teach';P.lost=false;render();break;
+    case'trc':if(P.tr==='q'){P.tr=null;if(P.scr==='teach')render();toast('👍 Öğretmenin sorunu gördü')}break;
     case'x2':P.x2=m;P.q=null;P.scr='x2';P.lost=false;render();try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(e){}break;
     case'vok':{if(!P.gl.some(x=>x.cls===m.cls&&x.rid===m.rid))P.gl.push({cls:m.cls,rid:m.rid,no:P.vno,n:m.name});P.vno='';P.scr='gm';P.msg='';P.lost=false;render();break}
     case'drop':{if(P.grp){P.grp=P.grp.filter(x=>!(x.cls===m.cls&&x.rid===m.rid));P.gl=P.gl.filter(x=>!(x.cls===m.cls&&x.rid===m.rid));try{localStorage.setItem('dr6q.grp',JSON.stringify(P.grp))}catch(e){}if(P.scr==='lobby')render()}break}
@@ -7677,13 +7717,13 @@ function qStat(q){const a=plist().filter(p=>p.online||p.ans);q._st={n:a.length,o
 
 // ---- adım ekranları (tahta) ----
 const MOLA_S=180;
-const teachMsg=()=>{const s=H.q||{};return{t:'teach',mola:s.t==='mola'?1:0}};
+const teachMsg=()=>{const s=H.q||{};return{t:'teach',mola:s.t==='mola'?1:0,n:H.qi}};
 function stepShow(){
   const s=H.q=H.qs[H.qi];
   clearInterval(H.timer);clearTimeout(H.allT);H.allT=null;advStop();
   H.phase='teach';H.ev=null;H.menu=null;H.sub='';H.stepT0=Date.now();BTR=false;
   if(s.t==='story'){s._k=0;s._all=0;if(!s.mute)setTimeout(()=>{if(H.q===s&&H.phase==='teach')stSay(s)},600)}
-  plist().forEach(p=>{p.ans=null;p.last=null;p.jq=null});
+  plist().forEach(p=>{p.ans=null;p.last=null;p.jq=null;p.tr=null});
   bcast(teachMsg());render();
   if(s.t==='mola'){beep(SND.lvl);H.timer=setInterval(()=>{if(H.phase!=='teach'||H.q!==s)return;const e=$('#molat');if(e)e.textContent=mgFmt(MOLA_S-(Date.now()-H.stepT0)/1000)},500);
     if(MG_GAMES.length&&!s._mg&&!H.off){s._mg=1;mgOpen('teach')}}
@@ -7722,12 +7762,13 @@ function stepBodyHTML(s){
 }
 function teachHTML(){
   const s=H.q;if(!s)return '';
-  const top=`<div class="bq-top"><span class="pill">${esc(H.quiz?H.quiz.n:'')}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span><span class="pill">👥 ${onl().length}</span></div>`;
-  return `<div class="bq tch">${top}<div class="tc-m">${stepBodyHTML(s)}</div>${stepFoot(s)}</div>`;
+  const top=`<div class="bq-top"><span class="pill">${esc(H.quiz?H.quiz.n:'')}</span>${s.sg?`<span class="pill g">${esc(s.sg)}</span>`:''}<span class="sp"></span>${trBarHTML()}<span class="pill">👥 ${onl().length}</span></div>`;
+  return `<div class="bq tch">${top}${trHandsHTML()}<div class="tc-m">${stepBodyHTML(s)}</div>${stepFoot(s)}</div>`;
 }
 const teachPlayHTML=()=>P.tch&&P.tch.mola
   ?`<div class="center"><div class="em2">☕</div><div class="big2">Mola!</div><div class="msg2">Birazdan kaldığımız yerden devam ediyoruz.</div>${emoRow()}</div>`
-  :`<div class="center"><div class="em2">👀</div><div class="big2">Tahtaya bak!</div><div class="msg2">Öğretmenini dinle ve sesli tekrar et. Soru birazdan telefonuna gelecek.</div></div>`;
+  :`<div class="center"><div class="em2">${P.tr==='q'?'✋':'👀'}</div><div class="big2">${P.tr==='q'?'Elin kalktı!':'Tahtaya bak!'}</div><div class="msg2">${P.tr==='q'?'Öğretmenin seni tahtada görüyor. Sırası gelince sorunu sor.':P.tr==='ok'?'Süper! Öğretmenini dinlemeye devam et. 🎧':'Öğretmenini dinle ve sesli tekrar et. Anladıysan ✅, sorun varsa ✋ bas.'}</div>
+    <div class="ptr"><button class="pok${P.tr==='ok'?' on':''}" data-a="ptr" data-k="ok">✅ Anladım<small>Verstanden</small></button>${P.tr==='q'?`<button class="px" data-a="ptr" data-k="">Elimi indir</button>`:`<button class="pq" data-a="ptr" data-k="q">✋ Sorum var<small>Ich habe eine Frage</small></button>`}</div></div>`;
 
 // ---- resimli hikâye (tahtada kare kare) ----
 // {t:'story',sg,title,frames:[{img,l:[[kim,'metin *yeni*','Türkçe onay','l'|'r']]}],note,mute}
@@ -8230,8 +8271,8 @@ QUIZZES.push(
   {id:'r1-5-meilenstein',folder:'5',e:'🏁',u:1,o:5,ul:'1. Ünite · Meilenstein',n:'Meilenstein 1',d:'Rosetta tarzı · 1. ünite genel tekrar + diyaloglar (Seite 10)',lesson:1,topics:null,build:RS.l15}
 );
 // ===== 5. sınıf · Yeni müfredat · Ünite 1 · Hallo! (Emre in Köln) =====
-// Plan: "5. sınıf · Ünite 1 · Hallo! — ders planı" dokümanı. Her konu 2 ders; her ders: resimli hikâye → keşfet → kalıp kartları
-// → canlı yarışma → sınıf önünde üretme. Türkçe yalnızca kısa onay (🇹🇷 düğmesi, tahtada). Eşli/grup çalışması yok.
+// Plan: "5. sınıf · Ünite 1 · Hallo! — ders planı" dokümanı. Her konu 2 ders; her ders önce öğretme (resimli hikâye → kalıp kartları;
+// telefonlarda ✅ Anladım / ✋ Sorum var), sorular ancak öğretme bitince: canlı yarışma → sınıf önünde üretme. Türkçe yalnızca kısa onay (🇹🇷 düğmesi, tahtada). Eşli/grup çalışması yok.
 // Resimler: img/ch/*.svg (tools/ch/gen.js üretir; karakterler tools/ch/chars.js).
 const N1=(()=>{
   const IMG=n=>'img/ch/'+n+'.svg';
@@ -8278,9 +8319,6 @@ const N1=(()=>{
     add([
       act('👋','Hallo!','Ich heiße Herr Hercan. 🙋','Sınıfa el sallayın: „Hallo!“ Öğrenciler el sallayıp „Hallo!“ desin. Sonra elinizi göğsünüze koyun: „Ich heiße Herr Hercan.“',[['Hallo! 👋'],['Ich heiße Herr Hercan.']]),
       st1,
-      Object.assign(mc('🔍 Entdecken','Lena: „Wie heißt du?“','Ich heiße Emre.',['Tschüss!','Willkommen!'],25,{f1:'Emre: „Ich heiße Emre.“',say:'Ich heiße Emre.',key:'Lena: „Wie heißt du?“ → Emre'}),{cx:cx1}),
-      Object.assign(who('🔍 Entdecken','„Ich heiße Lena.“ Wer sagt das?','lena',['emre','elif'],{T:25,say:'Ich heiße Lena.'}),{cx:cx1}),
-      withPi(Object.assign(mc('🔍 Entdecken','Lena geht. 🏠 Was sagt sie?','Tschüss, Emre!',['Hallo, Emre!','Ich heiße Emre.'],25,{say:'Tschüss, Emre!'}),{cx:cx1}),'k1a-4'),
       teach('🃏 Wörter','Hallo! Ich heiße …',W([['svg:ch_g-hallo','Hallo!','Merhaba!'],['svg:ch_g-ichheisse','Ich heiße …','Benim adım …'],['svg:ch_g-wieheisstdu','Wie heißt du?','Senin adın ne?'],['svg:ch_g-freutmich','Freut mich!','Memnun oldum!'],['svg:ch_g-willkommen','Willkommen!','Hoş geldin!'],['svg:ch_g-tschuess','Tschüss!','Hoşça kal!']]),{trh:1,note:KORO1}),
       banner('🏆','1. Runde','8 Fragen · Hallo! Ich heiße …'),
       lsq(R,'Wie heißt du?',['Wie heißt du?','Ich heiße Lena.','Tschüss!','Hallo!']),
@@ -8304,15 +8342,13 @@ const N1=(()=>{
     const R='🏆 2. Runde';
     add([
       st1,st2,
-      Object.assign(mc('🔍 Entdecken','Tim: „Bist du Max?“','Nein! Mein Name ist Emre.',['Ja! Ich bin Max.','Tschüss, Tim!'],25,{say:'Nein! Mein Name ist Emre.',key:'Tim: „Bist du Max?“'}),{cx:cx2}),
-      Object.assign(who('🔍 Entdecken','„Ich bin Tim.“ 👆','tim',['emre','lena','elif'],{T:25,say:'Ich bin Tim.',f1:'Tim 🧡'}),{cx:cx2}),
       teach('🃏 Wörter','Wer bist du?',W([['svg:ch_g-werbistdu','Wer bist du?','Sen kimsin?'],['svg:ch_g-ichbin','Ich bin …','Ben …'],['svg:ch_g-meinname','Mein Name ist …','Benim adım …'],['svg:ch_g-unddu','Und du?','Ya sen?'],['svg:ch_g-ja','ja','evet'],['svg:ch_g-nein','nein','hayır']]),{trh:1,note:'Ja derken başınızı aşağı yukarı, nein derken iki yana sallayın; sınıf jestle tekrar etsin. 🔊'}),
       act('🙆','Ja oder nein?','Bist du Ayşe?','Bir öğrenciyi gösterip başka bir isim sorun: „Bist du Ayşe?“ Sınıf hep birlikte „Ja!“ ya da „Nein!“ desin. Sonra öğrenci kendisi söylesin: „Nein! Ich bin …“',[['Ja!'],['Nein!'],['Bist du …?'],['Ich bin …']]),
       banner('🏆','2. Runde','10 Fragen · Ders 1 + Ders 2'),
       ordq(R,['Hallo!','Wer bist du?','Ich bin Emre.','Und du?'],35,{pr:'Ordne den Dialog. 1 → 2 → 3 → 4',sub:'Tippe der Reihe nach 👆',f1:'Hallo! Wer bist du? Ich bin Emre. Und du?'}),
       mc(R,'„Wie heißt du?“ – „Ich _____ Lena.“','heiße',['heißt','bist'],20,{f1:'Ich heiße Lena.',say:'Wie heißt du? Ich heiße Lena.'}),
       mc(R,'„Wer bist du?“ – „Ich _____ Tim.“','bin',['bist','heißt'],20,{f1:'Ich bin Tim.',say:'Wer bist du? Ich bin Tim.'}),
-      mc(R,EM('🙅','Emre: „_____! Ich bin Emre.“'),'Nein',['Ja','Hallo'],15,{f1:'Nein! Ich bin Emre.',say:'Nein! Ich bin Emre.',key:'„_____! Ich bin Emre.“ 🙅'}),
+      withPi(mc(R,'Tim: „Bist du Max?“','Nein! Mein Name ist Emre.',['Ja! Ich bin Max.','Tschüss, Tim!'],20,{say:'Nein! Mein Name ist Emre.',key:'Bild 3: Tim: „Bist du Max?“'}),'k1b-3'),
       tf(R,CH('elif','„Ich bin Tim.“'),false,'✘ → Ich bin Elif.',15,{say:'Ich bin Elif.'}),
       lsq(R,'Wer bist du?',['Wer bist du?','Wie heißt du?','Und du?','Ich bin Tim.']),
       who(R,'„Ich bin Lena.“ 👆','lena',['elif','tim','emre'],{say:'Ich bin Lena.'}),
@@ -11305,6 +11341,8 @@ function act(a,el,ev){
     case'tprev':stepPrev();break;
     case'tskip':stepSkip();break;
     case'tsay':say(d.w,+d.p||0);break;
+    case'ptr':{if(P.scr!=='teach'||!P.tch||P.tch.mola)break;const k=d.k==='ok'||d.k==='q'?d.k:null;if(sendSafe(P.conn,{t:'tr',k,n:P.tch.n})){P.tr=k;try{navigator.vibrate&&navigator.vibrate(k==='q'?[30,40,30]:20)}catch(e){}render()}else toast('Bağlantı yok, tekrar dene');break}
+    case'trclr':trClear(d.u);break;
     case'stnx':case'stpv':case'stgo':case'stall':case'sthear':stAct(a,d);break;
     case'trtog':BTR=!BTR;render();break;
     case'skip':reveal();break;
