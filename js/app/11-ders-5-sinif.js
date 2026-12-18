@@ -343,7 +343,15 @@ const N1=(()=>{
   }
   return {k1d1,k1d2};
 })();
+// Konu 1 tek ders saatinde: Ders 1 + Ders 2 art arda (çocuklar derse bir kez girer, ~40 dk).
+// Birleşirken: Ders 1'in kapanışı (Kann ich das? + Tschüss) ve Ders 2'nin başındaki aynı hikâyenin tekrarı çıkarılır.
+function n1k1Both(n){
+  const a=N1.k1d1(n).filter(s=>s.t!=='scale'&&!(s.t==='banner'&&s.title==='Tschüss!'));
+  const b=N1.k1d2(n).filter(s=>!(s.t==='story'&&s.mute));
+  return a.concat(b);
+}
 QUIZZES.push(
-  {id:'n1-k1-d1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d1},
-  {id:'n1-k1-d2',folder:'5',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d2}
+  {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 19 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:n1k1Both},
+  {id:'n1-k1-d1',folder:'',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d1},
+  {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d2}
 );
