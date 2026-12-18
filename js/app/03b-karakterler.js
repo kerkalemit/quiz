@@ -1,20 +1,20 @@
-// ===== 🎭 Canlı karakterler (Pixar tarzı kadro) =====
+// ===== 🎭 Canlı karakterler (Pixar tarzı kadro) — ders ve hikâyelerdeki karakterler; öğrenci avatarı DEĞİL =====
 // Resimler: img/karakter/<id>.png (şeffaf arka plan). İleride pozlar: img/karakter/<id>/<poz>.png (CHARS[id].poses'a eklenir).
-// Kullanım: chHTML('sincap',{a:'idle',s:'10rem'}) → hareketli karakter. Tepki: chPlay(el,'happy') (bitince 'idle'e döner).
+// Kullanım: chHTML('poldi',{a:'idle',s:'10rem'}) → hareketli karakter. Tepki: chPlay(el,'happy') (bitince 'idle'e döner).
 // Hareketler (resmin bütününe, ayak tabanından): idle (nefes + hafif sallanma), happy (çömel-zıpla-esne-in), sad (çökme + yavaş sallanma),
 // no (hızlı "hayır" titremesi), wave (selam sallanması), think (yana eğilip düşünme), talk (konuşma ritmi), enter (yandan zıplayarak giriş).
 // Gölge, karakter zıplarken küçülür/açılır. "Hareketi azalt" açık cihazlarda hareket yok.
-const CHARS={
-  sincap:{n:'Sincap',e:'🐿️'},
-  futbolcu:{n:'Futbolcu',e:'⚽'},
-  mucit:{n:'Mucit',e:'🔧'},
-  firinci:{n:'Fırıncı',e:'🥨'},
-  muzisyen:{n:'Müzisyen',e:'🎸'},
-  robot:{n:'Robot',e:'🤖'},
-  doga:{n:'Doğa',e:'🌿'},
-  dede:{n:'Dede',e:'📚'},
-  yagmur:{n:'Yağmur',e:'☔'},
-  kaykay:{n:'Kaykay',e:'🛹'}
+const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
+  poldi:{n:'Poldi',e:'🐿️',r:'Sincap'},
+  timo:{n:'Timo',e:'⚽',r:'Futbolcu'},
+  max:{n:'Max',e:'🔧',r:'Mucit'},
+  clara:{n:'Clara',e:'🥨',r:'Fırıncı'},
+  mia:{n:'Mia',e:'🎸',r:'Müzisyen'},
+  sterni:{n:'Sterni',e:'🤖',r:'Robot'},
+  flora:{n:'Flora',e:'🌿',r:'Doğa'},
+  opahans:{n:'Opa Hans',e:'📚',r:'Dede'},
+  lina:{n:'Lina',e:'☔',r:'Yağmur'},
+  benno:{n:'Benno',e:'🛹',r:'Kaykay'}
 };
 const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş']];
 const chImg=(id,pose)=>{const c=CHARS[id];return (c&&c.poses&&pose&&c.poses[pose])||'img/karakter/'+id+'.png'};
