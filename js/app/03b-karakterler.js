@@ -7,7 +7,7 @@
 const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   poldi:{n:'Poldi',e:'🐿️',r:'Sincap',poses:['bekle','selam','sevin','uzul','dusun','goster','gul','kafa','gurur','dinle','sus','alkis']},
   timo:{n:'Timo',e:'⚽',r:'Futbolcu',clips:['bekle','selam','sevin']},
-  max:{n:'Max',e:'🔧',r:'Mucit'},
+  max:{n:'Max',e:'🔧',r:'Mucit',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   clara:{n:'Clara',e:'🥨',r:'Fırıncı'},
   mia:{n:'Mia',e:'🎸',r:'Müzisyen'},
   sterni:{n:'Sterni',e:'🤖',r:'Robot'},
@@ -17,11 +17,11 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   benno:{n:'Benno',e:'🛹',r:'Kaykay'}
 };
 const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş'],
-  ['point','👉 Göster'],['laugh','😂 Gül'],['shrug','🤷 Emin değil'],['proud','👍 Aferin'],['listen','👂 Dinle'],['shh','🤫 Sus'],['clap','👏 Alkış']];
+  ['point','👉 Göster'],['laugh','😂 Gül'],['shrug','🤷 Emin değil'],['proud','👍 Aferin'],['listen','👂 Dinle'],['shh','🤫 Sus'],['clap','👏 Alkış'],['surprise','😲 Şaşır']];
 // poz resimleri: img/karakter/<id>/<poz>.png (hepsi aynı tuval, ayaklar aynı hizada). Hareket → poz:
-const CH_POSE={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',point:'goster',laugh:'gul',shrug:'kafa',proud:'gurur',listen:'dinle',shh:'sus',clap:'alkis',cheer:'alkis',talk:'bekle'};
+const CH_POSE={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',point:'goster',laugh:'gul',shrug:'kafa',proud:'gurur',listen:'dinle',shh:'sus',clap:'alkis',cheer:'alkis',surprise:'sasir',talk:'bekle'};
 // poz resmi olmayan karakterde yeni hareketlerin yerine geçen CSS hareketi
-const CH_FALL={point:'talk',laugh:'happy',shrug:'think',proud:'happy',listen:'think',shh:'no',clap:'happy',cheer:'happy'};
+const CH_FALL={point:'talk',laugh:'happy',shrug:'think',proud:'happy',listen:'think',shh:'no',clap:'happy',cheer:'happy',surprise:'think'};
 const CH_KF=['idle','happy','sad','no','wave','think','talk','enter'];   // kendi CSS hareketi olanlar
 const CH_T={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200,pose:2600};
 const chHasPose=(id,a)=>{const c=CHARS[id];return !!(c&&c.poses&&c.poses.includes(CH_POSE[a]))};
@@ -68,5 +68,5 @@ function chgAct(a,d){
   if(a==='chgall'){document.querySelectorAll('.chg .chr').forEach((el,i)=>setTimeout(()=>chPlay(el,d.k,d.k==='idle'),i*90));return}
   const el=document.querySelector(`.chg .chr[data-ch="${d.ch}"]`);
   if(a==='chgone')chPlay(el,d.k);
-  else if(a==='chgtap')chPlay(el,pickOne(['happy','wave','laugh','think','point','clap','proud']));
+  else if(a==='chgtap')chPlay(el,pickOne(['happy','wave','laugh','think','point','clap','proud','surprise']));
 }
