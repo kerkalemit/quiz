@@ -21,16 +21,16 @@
 (function(){
 var LIBS=['js/fb.js','js/lib/qrcode.js','js/lib/fflate.js'];
 var APP=["00-kelimeler", "01-temel", "02-ortak", "03-avatar", "03b-karakterler", "04-kayit-rapor", "05-tahta", "06-telefon", "07-mini-oyunlar", "08-kutuphane", "09-ders-araclari", "10-ders-6-sinif", "11-ders-5-sinif", "12-ders-7-sinif", "13-konu-sayfasi", "13b-kendi-hizinda", "14-yan-panel-davranis", "15-odev-lesezeit", "16-meine-woerter", "17-olustur", "18-ogretmen-paneli", "19-olaylar-baslangic"];
-var FILES=['css/app.css'].concat(LIBS,APP.map(function(n){return 'js/app/'+n+'.js'}));
+var FILES=['css/app.css','css/hercan-avatar.css'].concat(LIBS,APP.map(function(n){return 'js/app/'+n+'.js'}));
 function get(u,n){
   return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' ('+r.status+')');return r.text()})
     .catch(function(e){if(n>0)return new Promise(function(ok){setTimeout(ok,800)}).then(function(){return get(u,n-1)});throw e});
 }
 function run(code,name){var s=document.createElement('script');s.text=code+'\n//# sourceURL='+name;document.body.appendChild(s)}
 Promise.all(FILES.map(function(u){return get(u,3)})).then(function(t){
-  var st=document.createElement('style');st.textContent=t[0];document.head.appendChild(st);
-  for(var i=0;i<LIBS.length;i++)run(t[1+i],LIBS[i]);
-  run(t.slice(1+LIBS.length).map(function(x){return x.replace(/\n$/,'')}).join('\n'),'app.js');
+  var st=document.createElement('style');st.textContent=t[0]+'\n'+t[1];document.head.appendChild(st);
+  for(var i=0;i<LIBS.length;i++)run(t[2+i],LIBS[i]);
+  run(t.slice(2+LIBS.length).map(function(x){return x.replace(/\n$/,'')}).join('\n'),'app.js');
   var b=document.getElementById('hq-boot');if(b)b.remove();
 }).catch(function(e){
   console.warn(e);var b=document.getElementById('hq-boot');if(!b)return;

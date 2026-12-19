@@ -1,0 +1,73 @@
+
+/* Herr Hercan: new expression sheet. Use the original portrait for the logo and
+   independent, contextual poses in the dashboards. Student avatars are untouched. */
+.illustrated .dsh-wel:before,
+.lern .ln-scene:after,
+.lern .ln-scene:before {
+  --hh-sheet:url('img/hercan/pozlar-v1.webp');
+}
+.illustrated .dsh-wel:before {
+  inset:auto auto 0 5.4cqw;
+  width:10.6cqw;height:14.5cqw;
+  background-image:var(--hh-sheet);
+  background-size:727% auto;
+  background-position:21.5% 4.6%;
+  background-repeat:no-repeat;
+  border-radius:2.1cqw 2.1cqw .45cqw .45cqw;
+  border:1px solid #ffce9b80;
+  box-shadow:0 3px 18px #0b102c66;
+  clip-path:none;mask-image:none;
+}
+@media(max-width:1000px){
+  .illustrated .dsh-wel:before{left:9cqw;bottom:auto;top:1.5cqw;width:10.2cqw;height:13.9cqw;border-radius:2.1cqw}
+  .illustrated .dsh-wt{min-height:15cqw}
+}
+@media(max-width:700px){
+  .illustrated .dsh-wel:before{top:1.5cqw;left:5cqw;width:13cqw;height:17.5cqw}
+  .mobile-art.illustrated .dsh-wel {
+    background:linear-gradient(172deg,#171834 25%,#343c82 62%,#b26f91);
+  }
+  .mobile-art.illustrated .dsh-wel:after {
+    display:block;inset:0 0 auto 0;height:28.25vw;
+    background:var(--mobile-sprite) center -17.45vw/100vw auto no-repeat;
+    mask-image:linear-gradient(90deg,transparent 75%,black 87%);
+    border-radius:0;
+  }
+  .mobile-art.illustrated .dsh-wel:before {
+    display:block;left:3vw;top:.7vw;width:20.3vw;height:27.55vw;
+    border-radius:3vw 3vw .9vw .9vw;z-index:0;
+  }
+  .mobile-art.illustrated .dsh-wt {
+    position:absolute;inset:3vw 24vw auto 27vw;width:auto;height:auto;min-height:0;
+    clip-path:none;overflow:visible;display:block;padding:0;z-index:1;
+  }
+  .mobile-art.illustrated .dsh-wt h1{font-size:4.45vw;letter-spacing:-.045em}
+  .mobile-art.illustrated .dsh-wt p{display:block;font-size:2.45vw;line-height:1.25;margin-top:.65vw}
+}
+@media(min-width:951px) and (min-aspect-ratio:1/1){
+  .lern .ln-scene:before{
+    mask-image:linear-gradient(90deg,transparent 20.5%,black 26%);
+  }
+  .lern .ln-scene:after{
+    content:"";display:block;position:absolute;left:3.2vw;bottom:.8vw;
+    width:10.6vw;height:15.6vw;z-index:-1;
+    background:var(--hh-sheet) 39.5% 93.2%/613.8% auto no-repeat;
+    border-radius:2.1vw 2.1vw .6vw .6vw;border:1px solid #ffce9b80;
+    box-shadow:0 4px 20px #08081f66;
+  }
+}
+@media(max-width:950px),(max-aspect-ratio:1/1){
+  .lern .ln-scene:after{
+    background:linear-gradient(90deg,#1b1938 0 36%,transparent 41%),
+      var(--phone) center -28.1vw/100vw auto no-repeat;
+  }
+  .lern .ln-scene:before{
+    content:"";display:block;position:absolute;inset:auto auto 0 5vw;
+    width:20.7vw;height:28.3vw;z-index:0;
+    background:var(--hh-sheet) 39.5% 93.2%/613.8% auto no-repeat;
+    border-radius:3vw 3vw 1vw 1vw;border:1px solid #ffce9b80;
+    box-shadow:0 3px 14px #08081f77;
+    mask-image:none;clip-path:none;
+  }
+  .ln-speech{z-index:1}
+}
