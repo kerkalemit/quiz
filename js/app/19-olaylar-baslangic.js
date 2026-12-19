@@ -4,6 +4,10 @@ function act(a,el,ev){
   if(dshAct(a,el))return;
   if(stuView()&&/^(ozopen|oznew|ozedit|ozcopy|ozdel|ozrl|hwasg|hwasave|hwadel|hwapv|hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin|qdclose|qdhide|qdview|qdlive|qdasg|qdpv|msback|mssel|msgo)$/.test(a))return;
   switch(a){
+    case'inst':instOpen();break;
+    case'instX':instClose();break;
+    case'instGo':instGo();break;
+    case'instTab':INST.tab=d.t;instDraw();break;
     case'hoststart':MODE='host';hostStart();break;
     case'lopen':LIB.open=d.f;DSH.qs='';render();{const ap=$('#app');if(ap)ap.scrollTop=0}break;
     case'lback':{const f=folderOf(LIB.open);LIB.open=f&&f.parent||null;DSH.qs='';render();break}

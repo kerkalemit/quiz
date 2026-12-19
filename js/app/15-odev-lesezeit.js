@@ -358,13 +358,70 @@ const SLGIC={
   eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-2.7 3.4"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 6 10 6c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   chev:'<path d="M6 9l6 6 6-6"/>',
   arr:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
-  key:'<circle cx="8" cy="15" r="4"/><path d="M10.9 12.1 20 3"/><path d="M16.5 6.5l3 3"/><path d="M14 9l2.2 2.2"/>'
+  dl:'<path d="M12 3.5v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v2.8A2.2 2.2 0 0 0 6.7 20.5h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.8"/>',
+  share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M8.5 10H6.5a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10h-2"/>',
+  inst:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M12 7.5v5.5M9.5 10.5 12 13l2.5-2.5"/>',
+  dots:'<circle cx="12" cy="5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M10.9 12.1 20 3"/><path d="M16.5 6.5l3 3"/><path d="M14 9l2.2 2.2"/>'
 };
 const slgFlag=l=>l==='de'
   ?'<svg class="slg-fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#1f1f1f"/><rect y="6.67" width="30" height="6.67" fill="#dd2a2a"/><rect y="13.33" width="30" height="6.67" fill="#ffcc1f"/></svg>'
   :'<svg class="slg-fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="17.2,10 20.6,8.9 18.5,11.8 18.5,8.2 20.6,11.1"/></svg>';
 // giriş ekranı logosu: açık kitap (tasarımdaki gibi). Arka plan resmi: img/giris.webp (geniş ekran), img/giris-m.webp (telefon)
 const SLGBOOK=`<svg class="slg-book" viewBox="0 0 72 52" aria-hidden="true"><path d="M3 12 36 17 69 12V45L36 50 3 45Z" fill="#cf3530"/><path d="M3 42.5 36 47.5 69 42.5V45L36 50 3 45Z" fill="#9f2421"/><path d="M7 8C16 5 27 6 36 12V46C27 41 16 40 7 42Z" fill="#fdf1d8"/><path d="M65 8C56 5 45 6 36 12V46C45 41 56 40 65 42Z" fill="#f5e0b8"/><path d="M12 16c7-1.5 13-.8 19 2M12 22c7-1.5 13-.8 19 2M12 28c7-1.5 13-.8 19 2M12 34c7-1.5 13-.8 19 2M60 16c-7-1.5-13-.8-19 2M60 22c-7-1.5-13-.8-19 2M60 28c-7-1.5-13-.8-19 2M60 34c-7-1.5-13-.8-19 2" stroke="#e0bd85" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M36 12V46" stroke="#d6ae72" stroke-width="1.6"/></svg>`;
+// ===== Uygulamayı indir (bilgisayar · iPhone · Android) =====
+// Site "uygulama" olarak yüklenebilir (manifest.webmanifest + sw.js). Chrome/Edge (bilgisayar, Android) tek tıkla yükleme
+// teklif ederse (index.html bunu window.HQBIP içinde saklar) "Şimdi yükle" çıkar; iPhone'da tarayıcı buna izin vermediği için adımlar gösterilir.
+const INST={tab:''};
+const instDev=()=>{const u=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios';if(/Android/i.test(u))return 'android';return 'pc'};
+const instIsApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const instBtn=c=>instIsApp()?'':`<button type="button" class="slg-inst ${c}" data-a="inst">${slgI(SLGIC.dl)} ${uiText('Uygulamayı indir','App installieren')}</button>`;
+const instIc=(k,t)=>`<span class="inst-k">${slgI(SLGIC[k],'inst-ic')}${t?' '+t:''}</span>`;
+function instHTML(){
+  const dev=instDev(),t=INST.tab||dev,can=!!window.HQBIP&&t===dev&&dev!=='ios';
+  const tabs=[['pc','💻',uiText('Bilgisayar','Computer')],['ios','📱','iPhone'],['android','🤖','Android']];
+  const S={
+    pc:[uiText('Siteyi <b>Chrome</b> ya da <b>Edge</b> ile aç.','Öffne die Seite in <b>Chrome</b> oder <b>Edge</b>.'),
+        uiText(`Adres çubuğunun sağındaki ${instIc('inst')} yükle simgesine tıkla. Görmüyorsan ${instIc('dots')} menüsünde <b>Yükle</b> / <b>Uygulama olarak yükle</b> seçeneğini bul.`,`Klicke rechts in der Adressleiste auf ${instIc('inst')} (Installieren). Falls nicht sichtbar: Menü ${instIc('dots')} → <b>Installieren</b> / <b>Als App installieren</b>.`),
+        uiText('<b>Yükle</b>’ye bas. Masaüstünde ve Başlat menüsünde <b>Herr Hercan</b> simgesi çıkar.','Klicke auf <b>Installieren</b>. Auf dem Desktop erscheint <b>Herr Hercan</b>.')],
+    ios:[uiText('Siteyi <b>Safari</b>’de aç.','Öffne die Seite in <b>Safari</b>.'),
+        uiText(`${instIc('share','Paylaş')} düğmesine dokun (altta ya da üstte). Görmüyorsan önce <b>•••</b> düğmesine dokun.`,`Tippe auf ${instIc('share','Teilen')} (unten oder oben). Falls nicht sichtbar, zuerst auf <b>•••</b> tippen.`),
+        uiText('Listeyi aşağı kaydır, <b>Ana Ekrana Ekle</b>’yi seç.','Scrolle nach unten und wähle <b>Zum Home-Bildschirm</b>.'),
+        uiText('Sağ üstte <b>Ekle</b>’ye dokun. Ana ekranda <b>Herr Hercan</b> simgesi çıkar.','Tippe oben rechts auf <b>Hinzufügen</b>. <b>Herr Hercan</b> erscheint auf dem Home-Bildschirm.')],
+    android:[uiText('Siteyi <b>Chrome</b>’da aç.','Öffne die Seite in <b>Chrome</b>.'),
+        uiText(`Sağ üstteki ${instIc('dots')} menüsüne dokun.`,`Tippe oben rechts auf das Menü ${instIc('dots')}.`),
+        uiText('<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>’yi seç.','Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.'),
+        uiText('<b>Yükle</b>’ye dokun. Telefonunda <b>Herr Hercan</b> simgesi çıkar.','Tippe auf <b>Installieren</b>. <b>Herr Hercan</b> erscheint auf deinem Handy.')]
+  };
+  const url=location.origin+'/',qr=dev==='pc'&&t!=='pc'?qrSvg(url):'';
+  return `<div class="inst-d" role="dialog" aria-modal="true" aria-labelledby="inst-h">
+   <button type="button" class="inst-x" data-a="instX" aria-label="${uiText('Kapat','Schließen')}">${slgI(SLGIC.x)}</button>
+   <h2 id="inst-h">📲 ${uiText('Uygulamayı indir','App installieren')}</h2>
+   <p class="inst-s">${uiText('Herr Hercan’ı uygulama gibi ekle; simgesine dokununca hemen açılır.','Füge Herr Hercan wie eine App hinzu – ein Tipp aufs Symbol und los geht’s.')}</p>
+   <div class="inst-t" role="tablist">${tabs.map(([k,e,n])=>`<button type="button" role="tab" aria-selected="${k===t}" data-a="instTab" data-t="${k}"><span aria-hidden="true">${e}</span> ${n}</button>`).join('')}</div>
+   ${can?`<button type="button" class="inst-go" data-a="instGo">${slgI(SLGIC.dl,'inst-gi')} ${uiText('Şimdi yükle','Jetzt installieren')}</button><div class="inst-or">${uiText('ya da kendin ekle:','oder selbst hinzufügen:')}</div>`:''}
+   ${qr?`<div class="inst-qr"><div class="inst-qi">${qr}</div><div>${uiText('Telefonunun kamerasıyla bu kodu okut, site telefonunda açılsın. Sonra şu adımları izle:','Scanne den Code mit der Handykamera, damit die Seite auf dem Handy öffnet. Dann:')}<b>${esc(url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b></div></div>`:''}
+   <ol class="inst-ol">${S[t].map(x=>`<li>${x}</li>`).join('')}</ol>
+   <p class="inst-n">✨ ${uiText('Uygulama siteyle aynıdır, her açılışta kendiliğinden en yeni hâli gelir. Ayrıca güncellemen gerekmez.','Die App ist die Website selbst und ist immer automatisch aktuell.')}</p>
+  </div>`;
+}
+function instDraw(){const o=document.getElementById('inst');if(o)o.innerHTML=instHTML()}
+function instOpen(){
+  let o=document.getElementById('inst');
+  if(!o){o=document.createElement('div');o.id='inst';o.className='inst';
+    o.addEventListener('pointerdown',e=>{if(e.target===o)instClose()});
+    o.addEventListener('keydown',e=>{if(e.key==='Escape')instClose()});
+    document.body.appendChild(o)}
+  INST.tab='';instDraw();const x=o.querySelector('.inst-x');if(x)x.focus({preventScroll:true});
+}
+function instClose(){const o=document.getElementById('inst');if(o)o.remove()}
+function instGo(){
+  const e=window.HQBIP;if(!e)return;window.HQBIP=null;
+  try{e.prompt();e.userChoice.then(r=>{if(r&&r.outcome==='accepted')instClose();else instDraw()}).catch(()=>instDraw())}catch(x){instDraw()}
+}
+document.addEventListener('hq-bip',()=>{instDraw()});
+addEventListener('appinstalled',()=>{window.HQBIP=null;instClose();try{toast(uiText('✅ Uygulama yüklendi','✅ App installiert'))}catch(e){}});
 // sınıf seçici: dokununca 5–7. sınıfların hepsi tek kutuda görünür (uzun açılır liste ekranın altına taşıyordu).
 // Seçim sayfayı yeniden çizmeden yapılır; değer gizli #hc alanında durur (giriş düğmesi oradan okur).
 function slgCls(open){
@@ -840,7 +897,7 @@ function lernPage(){
 function stuHTML(){
   document.documentElement.lang=SLG.lang;
   if(HW.tok&&!AVH.on&&!lernClassic)return lernPage();
-  if(!HW.tok)return `<div class="fo-page stu slg-page"><header class="slg-top"><div class="slg-brand">${SLGBOOK}<b><span>Deutsch mit</span> <span class="b">Herr Hercan</span></b></div>${uiLanguages()}</header><div class="slg-art" role="img" aria-label="Willkommen! – Brandenburger Tor, Berlin"></div>${hwLoginHTML()}</div>`;
+  if(!HW.tok)return `<div class="fo-page stu slg-page"><header class="slg-top"><div class="slg-brand">${SLGBOOK}<b><span>Deutsch mit</span> <span class="b">Herr Hercan</span></b></div><div class="slg-tr">${instBtn('h')}${uiLanguages()}</div></header><div class="slg-art" role="img" aria-label="Willkommen! – Brandenburger Tor, Berlin"></div>${hwLoginHTML()}${instBtn('b')}</div>`;
   return `<div class="fo-page stu">${uiLanguages()}${lernClassic&&!AVH.on?`<button class="ln-switch" data-a="lernStyle">${uiText('Yeni görünümü aç','Neue Ansicht öffnen')}</button>`:''}<div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">${uiText('Öğretmen girişi','Lehrer-Login')}</button>`}</div>`;
 }
 // öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)

@@ -1663,12 +1663,55 @@ html.play .slg-cv{padding-right:1.6rem}
 .slg-tb span{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap}
 .slg-tb .slg-ic{width:1.45rem;height:1.45rem;color:inherit}
 .slg-tb:hover span{color:#f8c545}
+/* uygulamayı indir: düğme (geniş ekranda başlıkta, telefonda kartın altında) + pencere */
+.slg-tr{display:flex;align-items:center;gap:.8rem;flex:none}
+.slg-inst{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:2.95rem;padding:0 1.15rem;border-radius:.85rem;background:#12173acc;border:.1rem solid #5d6594;color:#fff;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.slg-inst:hover{border-color:#c9bffa;background:#1d2350}
+.slg-inst .slg-ic{width:1.45rem;height:1.45rem;color:#52ed9a;stroke-width:2}
+.slg-inst.b{display:none}
+.inst{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto;background:#0a0d24cc;-webkit-backdrop-filter:blur(.35rem);backdrop-filter:blur(.35rem);animation:instIn .15s ease-out}
+@keyframes instIn{from{opacity:0}}
+.inst-d{position:relative;box-sizing:border-box;width:36rem;max-width:100%;max-height:calc(100% - 1rem);overflow:auto;padding:1.6rem 1.8rem 1.4rem;border-radius:1.5rem;background:linear-gradient(180deg,#252a53,#1a2046);border:.12rem solid #8f86e6;box-shadow:0 1.5rem 4rem #000a;color:#fff;text-align:left;-webkit-user-select:none;user-select:none}
+.inst-d h2{margin:0 2.5rem .35rem 0;font-size:1.75rem;font-weight:800;line-height:1.2}
+.inst-s{margin:0 0 1.1rem;font-size:1.02rem;color:#c9cde6}
+.inst-x{position:absolute;top:1rem;right:1rem;display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;background:#ffffff12;color:#fff;cursor:pointer}
+.inst-x:hover{background:#ffffff26}.inst-x .slg-ic{width:1.3rem;height:1.3rem}
+.inst-t{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;padding:.25rem;border-radius:.85rem;background:#12173a;border:.1rem solid #5d6594}
+.inst-t button{min-width:0;padding:.6rem .3rem;border-radius:.65rem;border:.1rem solid transparent;background:none;color:#d6dcff;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inst-t button[aria-selected=true]{background:#4a2bc2;border-color:#a68ef2;color:#fff}
+.inst-go{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;height:3.4rem;margin-top:1.2rem;border:0;border-radius:.85rem;background:linear-gradient(180deg,#5cf0a4,#4ce897);color:#14284c;font:inherit;font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 .6rem 1.6rem #34d39940}
+.inst-go:hover{filter:brightness(1.06)}.inst-gi{width:1.6rem;height:1.6rem;stroke-width:2.3}
+.inst-or{margin:.9rem 0 -.3rem;font-size:.92rem;color:#a9b0cf;text-align:center}
+.inst-qr{display:flex;align-items:center;gap:1.1rem;margin-top:1.2rem;padding:.9rem;border-radius:1rem;background:#ffffff0d;border:.08rem solid #ffffff1f;font-size:.98rem;line-height:1.4;color:#e3e6f7}
+.inst-qr b{display:block;margin-top:.3rem;color:#f8c545;font-size:1.05rem}
+.inst-qi{flex:none;width:8.5rem;height:8.5rem;padding:.35rem;box-sizing:border-box;border-radius:.6rem;background:#fff}
+.inst-qi svg{display:block;width:100%;height:100%}
+.inst-ol{list-style:none;counter-reset:ist;margin:1.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+.inst-ol li{counter-increment:ist;position:relative;padding-left:2.6rem;font-size:1.08rem;line-height:1.45;color:#eef0fb}
+.inst-ol li:before{content:counter(ist);position:absolute;left:0;top:-.05rem;display:flex;align-items:center;justify-content:center;width:1.85rem;height:1.85rem;border-radius:50%;background:#323764;border:.09rem solid #a8a3ef;font-weight:800;font-size:.98rem}
+.inst-ol b{color:#fff}
+.inst-k{display:inline-flex;align-items:center;gap:.25rem;padding:.05rem .45rem;border-radius:.45rem;background:#ffffff17;border:.07rem solid #ffffff2b;font-weight:800;white-space:nowrap;vertical-align:.05rem}
+.inst-ic{width:1.15em;height:1.15em;flex:none}
+.inst-n{margin:1.2rem 0 0;padding-top:.9rem;border-top:.07rem solid #ffffff1f;font-size:.9rem;color:#a9b0cf}
 /* geniş ekran */
 html.host .slg-page{flex-direction:column;align-items:flex-end;justify-content:center;padding:4.6rem 2.2rem 2.4rem;
   background:#141a42 url(img/giris.webp) 0 50%/cover no-repeat;background-position:min(0px,calc(1.3*((100vw - 36rem)/2 - 52vh))) 50%}
 html.host .slg-top{position:absolute;left:0;right:0;top:0;padding:.85rem 2.7rem 0 3.25rem}
 /* telefon / dik ekran */
 html.play .slg-page{padding:0 0 1.8rem}
+html.play .slg-tr .slg-inst{display:none}
+html.play .slg-inst.b{display:flex;margin:1.1rem auto 0;min-height:2.6rem;padding:0 1.1rem;font-size:.98rem;border-radius:.8rem}
+html.play .slg-inst.b .slg-ic{width:1.25rem;height:1.25rem}
+html.play .inst{align-items:flex-end;padding:0}
+html.play .inst-d{width:100%;max-height:92%;border-radius:1.3rem 1.3rem 0 0;border-bottom:0;padding:1.3rem 1.15rem 1.6rem}
+html.play .inst-d h2{font-size:1.45rem}
+html.play .inst-s{font-size:.92rem;margin-bottom:.9rem}
+html.play .inst-x{top:.85rem;right:.85rem;width:2.2rem;height:2.2rem}
+html.play .inst-t button{font-size:.86rem;padding:.55rem .2rem}
+html.play .inst-ol li{font-size:.98rem;padding-left:2.3rem}
+html.play .inst-ol li:before{width:1.65rem;height:1.65rem;font-size:.88rem}
+html.play .inst-go{height:3rem;font-size:1.2rem}
+html.play .inst-n{font-size:.82rem}
 html.play .slg-top{padding:.7rem .85rem;background:#13173f;gap:.6rem}
 html.play .slg-brand{gap:.65rem}
 html.play .slg-book{width:2.85rem}
