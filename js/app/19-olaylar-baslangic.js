@@ -4,6 +4,7 @@ function act(a,el,ev){
   if(dshAct(a,el))return;
   if(stuView()&&/^(ozopen|oznew|ozedit|ozcopy|ozdel|ozrl|hwasg|hwasave|hwadel|hwapv|hoststart|lopen|lback|lgame|lquiz|pvopen|pvstart|msolo0|msolo|topic|gojoin|qdclose|qdhide|qdview|qdlive|qdasg|qdpv|msback|mssel|msgo)$/.test(a))return;
   switch(a){
+    case'serth':serThSet(d.k);break;
     case'inst':instOpen();break;
     case'instX':instClose();break;
     case'instGo':instGo();break;

@@ -165,7 +165,7 @@ function hwLogout(){
   try{if(HW.tok)localStorage.removeItem(mwCK())}catch(e){}
   STU.tab='home';try{sessionStorage.removeItem('stu.tab')}catch(e){}HW.cls=HW.no=HW.tok=HW.name=HW.msg=HW.cur='';HW.done={};HW.prog={};HW.rep=null;HW.rs=null;HW.rb=null;HW.av=null;HW.unl=null;AVH.on=false;
   try{sessionStorage.removeItem('hq.hw')}catch(e){}
-  mwReset();
+  mwReset();serThApply('agac');
 }
 const hwPath=id=>'hw/res/'+id+'/'+HW.cls+'/'+HW.no+'/'+HW.tok;
 const hwLinks=()=>LINKS.filter(l=>l.folder==='odev');
@@ -226,7 +226,7 @@ async function hwLoadStatus(){
   if(HW.tok!==tok)return;
   await Promise.all(hwMine().filter(l=>!HW.done[l.id]).concat(linksOf('lesen').filter(l=>!lsPass(HW.done[l.id]))).map(l=>hwPGet(l.id).catch(()=>{})));   // yarıda kalan ödevler ve Lesezeit denemeleri
   if(HW.tok!==tok)return;
-  await abzAvLoad();
+  await Promise.all([abzAvLoad(),serThLoad()]);
   await mp;
   if(hwVisible())render();
 }
@@ -600,7 +600,7 @@ function stuTabHTML(){
     case'hw':return `<div class="stu-h">${uiText('📚 Ödevler','📚 Aufgaben')}</div>${hwListHTML()}`;
     case'ls':return `<div class="stu-h">${uiText('📖 Okuma','📖 Lesezeit')}</div>${lsListHTML()}`;
     case'rep':return `<div class="stu-top">${serHTML()}${mwHTML()}</div><div class="stu-h">${uiText('📊 Quiz sonuçların','📊 Deine Quiz-Ergebnisse')}</div>${hwRepHTML()}`;
-    case'me':return `${hwHelloHTML()}${abzHTML()}${starHTML()}`;
+    case'me':return `${hwHelloHTML()}${abzHTML()}${serThHTML()}${starHTML()}`;
   }
   return `${stuMiniHTML()}<div class="stu-h">${uiText('📚 Ödevler','📚 Aufgaben')}</div>${hwListHTML()}${stuLsTeaser()}`;
 }

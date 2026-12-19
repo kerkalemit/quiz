@@ -143,26 +143,45 @@ function mwAddL(m){
   const h=mwHash(k),li=MW.L.findIndex(x=>x[0]===h);if(li>=0)MW.L.splice(li,1);
   MW.d.push([k,0,dayIdx(),de,tr]);mwSaveSoon();return true;
 }
-// ---- Serie: büyüyen ağaç (img/seri/agac-01…10.webp: tohumdan altın ağaca 10 aşama) ----
-// d: aşamanın başladığı seri günü · h: resmin göreli yüksekliği (merdivende büyüme görünsün) · a/b: parıltı renkleri
-const SER_LV=[
-  {d:1,  tr:'Tohum',              de:'Der Samen',        h:.68,a:'#b45309',b:'#fde68a'},
-  {d:3,  tr:'İlk Filiz',          de:'Der Keimling',     h:.65,a:'#15803d',b:'#bbf7d0'},
-  {d:7,  tr:'Küçük Bitki',        de:'Die Pflanze',      h:.71,a:'#15803d',b:'#d9f99d'},
-  {d:15, tr:'Yapraklanma',        de:'Die Blätter',      h:.75,a:'#166534',b:'#86efac'},
-  {d:30, tr:'Genç Fidan',         de:'Der Setzling',     h:.77,a:'#166534',b:'#4ade80'},
-  {d:60, tr:'Tomurcuk',           de:'Die Knospe',       h:.87,a:'#be185d',b:'#f9a8d4'},
-  {d:100,tr:'Çiçek Açma',         de:'Die Blüte',        h:.9, a:'#db2777',b:'#fbcfe8'},
-  {d:180,tr:'Meyve Verme',        de:'Die Früchte',      h:.93,a:'#b91c1c',b:'#fca5a5'},
-  {d:270,tr:'Büyük Ağaç',         de:'Der Baum',         h:1,  a:'#15803d',b:'#fde68a'},
-  {d:365,tr:'Altın Şampiyon Ağaç',de:'Der goldene Baum', h:1,  a:'#ca8a04',b:'#fef08a'}];
+// ---- Serie: büyüyen simge, 10 aşama (img/seri/<tema>-01…10.webp) ----
+// Öğrenci profilinden 3 temadan birini seçer (ağaç · şimşek · mikrofon); seçim 'seri-tema' kaydında saklanır.
+// Her aşama: tr/de adı · h: resmin göreli yüksekliği (merdivende büyüme görünsün) · a/b: parıltı renkleri
+const SER_D=[1,3,7,15,30,60,100,180,270,365];
+const SER_TH={
+  agac:{tr:'Ağaç',de:'Baum',e:'🌳',s:['Tohumdan altın ağaca','Vom Samen zum goldenen Baum'],
+    first:['Tohumun ekildi! 🌱 Yarın da gir, büyümeye başlasın.','Dein Samen ist gepflanzt! 🌱 Komm morgen wieder, damit er wächst.'],
+    go:['Harika! Ağacın büyümeye devam ediyor.','Super! Dein Baum wächst weiter.'],
+    lv:[['Tohum','Der Samen',.68,'#b45309','#fde68a'],['İlk Filiz','Der Keimling',.65,'#15803d','#bbf7d0'],['Küçük Bitki','Die Pflanze',.71,'#15803d','#d9f99d'],
+      ['Yapraklanma','Die Blätter',.75,'#166534','#86efac'],['Genç Fidan','Der Setzling',.77,'#166534','#4ade80'],['Tomurcuk','Die Knospe',.87,'#be185d','#f9a8d4'],
+      ['Çiçek Açma','Die Blüte',.9,'#db2777','#fbcfe8'],['Meyve Verme','Die Früchte',.93,'#b91c1c','#fca5a5'],['Büyük Ağaç','Der Baum',1,'#15803d','#fde68a'],
+      ['Altın Şampiyon Ağaç','Der goldene Baum',1,'#ca8a04','#fef08a']]},
+  simsek:{tr:'Şimşek',de:'Blitz',e:'⚡',s:['Kıvılcımdan altın şimşeğe','Vom Funken zum goldenen Blitz'],
+    first:['İlk kıvılcımın çaktı! ⚡ Yarın da gir, gücü artsın.','Dein erster Funke! ⚡ Komm morgen wieder, damit er stärker wird.'],
+    go:['Harika! Şimşeğin güçleniyor.','Super! Dein Blitz wird stärker.'],
+    lv:[['Kıvılcım','Der Funke',.71,'#ca8a04','#fde047'],['Elektrik','Der Strom',.71,'#ca8a04','#fef08a'],['Şimşek','Der Blitz',.74,'#0284c7','#fde047'],
+      ['Kristal Şimşek','Der Kristallblitz',.77,'#0369a1','#7dd3fc'],['Sihirli Şimşek','Der Zauberblitz',.79,'#7e22ce','#e9d5ff'],['Buz Şimşeği','Der Eisblitz',.96,'#1d4ed8','#93c5fd'],
+      ['Doğa Şimşeği','Der Naturblitz',.98,'#4d7c0f','#d9f99d'],['Ateş Şimşeği','Der Feuerblitz',.99,'#c2410c','#fdba74'],['Fırtına','Der Sturm',.98,'#1e40af','#bfdbfe'],
+      ['Altın Şampiyon Şimşek','Der goldene Blitz',1,'#ca8a04','#fef08a']]},
+  mikrofon:{tr:'Mikrofon',de:'Mikrofon',e:'🎤',s:['İlk sözden konuşma şampiyonluğuna','Vom ersten Wort zum Sprech-Champion'],
+    first:['Mikrofonun hazır! 🎤 Yarın da gir, sesin güçlensin.','Dein Mikrofon ist bereit! 🎤 Komm morgen wieder, damit deine Stimme stärker wird.'],
+    go:['Harika! Sesin güçleniyor.','Super! Deine Stimme wird stärker.'],
+    lv:[['Mikrofon','Das Mikrofon',.89,'#db2777','#fbcfe8'],['İlk Kayıt','Die Aufnahme',.86,'#7e22ce','#e9d5ff'],['Konuşmaya Başla','Das Sprechen',.86,'#a21caf','#f5d0fe'],
+      ['Sesini Geliştir','Die Stimme',.83,'#4f46e5','#c7d2fe'],['Akıcı Konuş','Das flüssige Sprechen',.9,'#db2777','#fbcfe8'],['Kendini İfade Et','Der Ausdruck',1,'#db2777','#f9a8d4'],
+      ['Özgüvenle Konuş','Das Selbstvertrauen',1,'#ca8a04','#fde68a'],['Sunum Yap','Die Präsentation',.98,'#be185d','#fbcfe8'],['Tartış ve Paylaş','Die Diskussion',.98,'#7c3aed','#ddd6fe'],
+      ['Konuşma Şampiyonu','Der Sprech-Champion',1,'#ca8a04','#fef08a']]}
+};
+const SER_THK=Object.keys(SER_TH);
+const serBuild=k=>SER_TH[k].lv.map((x,i)=>({d:SER_D[i],tr:x[0],de:x[1],h:x[2],a:x[3],b:x[4]}));
+let SER_T='agac',SER_LV=serBuild('agac');
+const serTx=k=>{const t=SER_TH[SER_T][k];return uiText(t[0],t[1])};
+function serThApply(k){SER_T=SER_TH[k]?k:'agac';SER_LV=serBuild(SER_T)}
 const serLv=n=>{let i=-1;SER_LV.forEach((l,j)=>{if(n>=l.d)i=j});return i};
 const serName=i=>{const L=SER_LV[Math.max(0,i)];return uiText(L.tr,L.de)};
 function serNow(){const t=dayIdx(),lit=SER.last===t,alive=lit||SER.last===t-1,cur=alive?SER.n:0;return{t,lit,cur,lv:serLv(cur)}}
 let SER_BUSY=null;
-const serSrc=i=>'img/seri/agac-'+String(Math.max(0,Math.min(SER_LV.length-1,i))+1).padStart(2,'0')+'.webp';
+const serSrc=(i,k)=>'img/seri/'+(k||SER_T)+'-'+String(Math.max(0,Math.min(SER_D.length-1,i))+1).padStart(2,'0')+'.webp';
 // lv: aşama (-1 = seri yok → soluk tohum) · on: bugün tamamlandı (renkli) · c: ek sınıf
-function serTree(lv,on,c){return `<img class="tr${lv<0?' none':on?'':' dim'}${c?' '+c:''}" src="${serSrc(lv)}" alt="" draggable="false" decoding="async">`}
+function serTree(lv,on,c,k){return `<img class="tr th-${k||SER_T}${lv<0?' none':on?'':' dim'}${c?' '+c:''}" src="${serSrc(lv,k)}" alt="" draggable="false" decoding="async">`}
 // yazı içinde küçük ağaç (eski 🔥 yerine)
 const serMini=n=>`<img class="ser-mi${n?'':' none'}" src="${serSrc(serLv(n))}" alt="${uiText('Seri','Serie')}" draggable="false">`;
 // bir etkinlik bitince çağrılır; o gün ilk kez ise seriyi bir artırır
@@ -184,7 +203,7 @@ function serCel(x){
   let o=document.getElementById('serc');if(o)o.remove();
   o=document.createElement('div');o.id='serc';o.className='serc';
   // yeni aşama: eski bitki küçülüp kaybolur, yenisi ışık huzmeleri arasında büyüyerek çıkar
-  o.innerHTML=`<div class="serc-b${up?' up':''}"><div class="ser-f on grow" style="--fa:${L.a};--fb:${L.b}">${up?'<i class="rays"></i>'+serTree(x.lv-1,true,'old'):''}${serTree(x.lv,true,'new')}<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div><div class="serc-t">${mwPl(x.n,'Tag','Tage')} ${uiText(' üst üste!',' in Folge!')}</div><div class="serc-s">${x.n===1?uiText('Tohumun ekildi! 🌱 Yarın da gir, büyümeye başlasın.','Dein Samen ist gepflanzt! 🌱 Komm morgen wieder, damit er wächst.'):up?`${uiText('Yeni aşama','Neue Stufe')}: <b>${serName(x.lv)}</b>! 🎉`:uiText('Harika! Ağacın büyümeye devam ediyor.','Super! Dein Baum wächst weiter.')}</div>${x.lv<SER_LV.length-1?`<div class="serc-n">${uiText('Sonraki aşama','Nächste Stufe')}: ${serTree(x.lv+1,false,'nx')} <b>${serName(x.lv+1)}</b> · ${uiText(SER_LV[x.lv+1].d+'. gün','Tag '+SER_LV[x.lv+1].d)}</div>`:''}<button class="mwo-nx" data-a="sercx">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
+  o.innerHTML=`<div class="serc-b${up?' up':''}"><div class="ser-f on grow" style="--fa:${L.a};--fb:${L.b}">${up?'<i class="rays"></i>'+serTree(x.lv-1,true,'old'):''}${serTree(x.lv,true,'new')}<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div><div class="serc-t">${mwPl(x.n,'Tag','Tage')} ${uiText(' üst üste!',' in Folge!')}</div><div class="serc-s">${x.n===1?serTx('first'):up?`${uiText('Yeni aşama','Neue Stufe')}: <b>${serName(x.lv)}</b>! 🎉`:serTx('go')}</div>${x.lv<SER_LV.length-1?`<div class="serc-n">${uiText('Sonraki aşama','Nächste Stufe')}: ${serTree(x.lv+1,false,'nx')} <b>${serName(x.lv+1)}</b> · ${uiText(SER_LV[x.lv+1].d+'. gün','Tag '+SER_LV[x.lv+1].d)}</div>`:''}<button class="mwo-nx" data-a="sercx">${uiText('Devam et ▶','Weiter ▶')}</button></div>`;
   o.addEventListener('click',e=>{if(e.target===o)o.remove()});
   document.body.appendChild(o);if(up)confetti(30);
   if(hwVisible())render();
@@ -197,6 +216,25 @@ function serHTML(){
   <div class="ser-i"><div class="ser-n"><b>${s.cur}</b><small>${uiText('gün',s.cur===1?'Tag':'Tage')}<br>${uiText('üst üste','in Folge')}</small></div><div class="ser-s">${st}</div>
   <div class="ser-st">${s.cur?`<b>${serName(s.lv)}</b>`:''}${nx?`<span>${s.cur?' · ':''}${uiText('Sonraki aşama','Nächste Stufe')}: ${uiText(nx.d+'. gün','Tag '+nx.d)}</span>`:''}</div>
   <div class="ser-lad">${SER_LV.map((l,i)=>`<i class="${i<=s.lv?'':'off'}${i===s.lv&&s.cur?' cur':''}" style="--h:${l.h}" title="${uiText(l.d+'. gün','Tag '+l.d)}: ${uiText(l.tr,l.de)}"><img src="${serSrc(i)}" alt="" loading="lazy" draggable="false"></i>`).join('')}</div></div></div>`;
+}
+// ---- seri simgesi seçimi (Profil) ----
+async function serThLoad(){
+  const tok=HW.tok;if(!tok)return;
+  try{const r=await FBX.get(hwPath('seri-tema'));const k=r&&typeof r==='object'?r.wrong:'';if(HW.tok===tok&&SER_TH[k])serThApply(k)}catch(e){}
+}
+async function serThSet(k){
+  if(!SER_TH[k]||k===SER_T||!HW.tok)return;
+  const prev=SER_T;serThApply(k);render();
+  try{const now=Date.now(),r=await FBX.put(hwPath('seri-tema'),{n:1,best:0,last:0,total:1,ts:now,first:now,wrong:k});if(!r.ok)throw new Error('http '+r.status);
+    toast(SER_TH[k].e+' '+uiText('Seri simgen: ','Dein Serien-Symbol: ')+uiText(SER_TH[k].tr,SER_TH[k].de))}
+  catch(e){serThApply(prev);render();toast(uiText('Kaydedilemedi, internetini kontrol et','Speichern fehlgeschlagen. Prüfe deine Verbindung.'))}
+}
+function serThHTML(){
+  const s=SER.loaded?serNow():{cur:0,lv:-1,lit:false},lv=Math.max(0,s.lv);
+  return `<div class="sx sth"><div class="sx-h">🎨 ${uiText('Seri simgem','Mein Serien-Symbol')}</div>
+  <div class="sth-o" role="radiogroup" aria-label="${uiText('Seri simgem','Mein Serien-Symbol')}">${SER_THK.map(k=>{const T=SER_TH[k],on=k===SER_T,L=T.lv[lv];return `<button type="button" class="sth-b${on?' on':''}" role="radio" aria-checked="${on}" data-a="serth" data-k="${k}" style="--fa:${L[3]};--fb:${L[4]}"><span class="ser-f${on?' on':''}">${serTree(s.cur?lv:0,true,'',k)}</span><b>${T.e} ${uiText(T.tr,T.de)}</b><small>${uiText(T.s[0],T.s[1])}</small>${on?`<i>✓ ${uiText('Seçili','Ausgewählt')}</i>`:''}</button>`}).join('')}</div>
+  <div class="sth-l">${SER_D.map((d,i)=>`<span class="${i<=s.lv?'':'off'}${i===s.lv&&s.cur?' cur':''}" title="${uiText(d+'. gün','Tag '+d)}: ${uiText(SER_LV[i].tr,SER_LV[i].de)}"><img src="${serSrc(i)}" alt="" loading="lazy" draggable="false"><small>${d}</small></span>`).join('')}</div>
+  <div class="abz-k">${uiText('Her gün çalıştıkça seçtiğin simge büyür: 1, 3, 7, 15, 30, 60, 100, 180, 270 ve 365. günde yeni aşamaya geçer. Simgeni istediğin zaman değiştirebilirsin; serin kaybolmaz.','Dein Symbol wächst mit jedem Lerntag und erreicht an Tag 1, 3, 7, 15, 30, 60, 100, 180, 270 und 365 eine neue Stufe. Du kannst es jederzeit wechseln, deine Serie bleibt erhalten.')}</div></div>`;
 }
 function mwHTML(){
   const h=`<div class="sx-h">⭐ ${uiText('Kelimelerim','Meine Wörter')}</div>`;
@@ -302,7 +340,7 @@ function mwEndH(){
   let ser='';
   if(R.saving)ser=uiText('<div class="mwo-sub">Kaydediliyor…</div>','<div class="mwo-sub">Wird gespeichert …</div>');
   else if(R.msg)ser=`<div class="mwo-fb bad"><span>${esc(R.msg)}</span></div>`;
-  else if(s.lit)ser=`<div class="mwo-ser" style="--fa:${L.a};--fb:${L.b}"><div class="ser-f on">${serTree(s.lv,true)}</div><div><b>${mwPl(s.cur,'Tag','Tage')} ${uiText(' üst üste!',' in Folge!')}</b>${R.ser?(s.cur===1?uiText('<div>Tohumun ekildi! Yarın da gel, büyümeye başlasın.</div>','<div>Dein Samen ist gepflanzt! Komm morgen wieder.</div>'):R.ser.up?`<div>${uiText('Yeni aşama','Neue Stufe')}: <b>${serName(s.lv)}</b>! 🎉</div>`:uiText('<div>Harika! Ağacın büyümeye devam ediyor.</div>','<div>Super! Dein Baum wächst weiter.</div>')):uiText('<div>Bugün tamamlandı ✅</div>','<div>Heute schon geschafft ✅</div>')}</div></div>`;
+  else if(s.lit)ser=`<div class="mwo-ser" style="--fa:${L.a};--fb:${L.b}"><div class="ser-f on">${serTree(s.lv,true)}</div><div><b>${mwPl(s.cur,'Tag','Tage')} ${uiText(' üst üste!',' in Folge!')}</b>${R.ser?(s.cur===1?`<div>${serTx('first')}</div>`:R.ser.up?`<div>${uiText('Yeni aşama','Neue Stufe')}: <b>${serName(s.lv)}</b>! 🎉</div>`:`<div>${serTx('go')}</div>`):uiText('<div>Bugün tamamlandı ✅</div>','<div>Heute schon geschafft ✅</div>')}</div></div>`;
   return `<div class="mwo-end"><div class="mwo-big">${pc>=.8?'🎉':pc>=.5?'👍':'💪'}</div><div class="mwo-w">${R.ok} / ${R.n0}${uiText(' doğru',' richtig')}</div>
   ${R.learned?`<div class="mwo-tag ok">✅ ${mwPl(R.learned,'Wort','Wörter')}${uiText(' öğrenildi',' gelernt')}!</div>`:''}${ser}
   <div class="mwo-btns">${!R.saving&&MW.d.length?`<button class="mwo-nx" data-a="${due?'mwgo':'mwextra'}">🔁 ${due?uiText('Çalışmaya devam et (','Weiter üben (')+due+')':uiText('Bir tur daha','Noch eine Runde')}</button>`:''}<button class="mwo-x" data-a="mwx">${uiText('Bitir ✓','Fertig ✓')}</button></div></div>`;
