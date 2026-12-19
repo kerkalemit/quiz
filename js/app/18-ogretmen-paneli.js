@@ -138,9 +138,9 @@ function dstCalc(g){
 }
 
 // ---- üst çubuk + sekmeler ----
-// Görünüm tercihi bu tarayıcıya özeldir. Görsel yüklenemezse klasik panel çalışmaya devam eder.
-const panoKey='hq.pano.classic';
-let panoClassic=false, panoImage=null, panoMobile=null;
+// Görsel yüklenemezse resimsiz panel çalışmaya devam eder.
+let panoImage=null, panoMobile=null;
+try{localStorage.removeItem('hq.pano.classic')}catch(e){}   // eski görünüm kaldırıldı
 const panoNarrow=window.matchMedia('(max-width:700px)');
 function panoMobileReady(){
   if(!panoNarrow.matches)return false;
@@ -153,14 +153,13 @@ function panoMobileReady(){
 }
 panoNarrow.addEventListener?.('change',()=>{
   const panel=document.querySelector('.dsh');
-  if(panel&&!panoClassic)panel.classList.toggle('mobile-art',panoMobileReady());
+  if(panel)panel.classList.toggle('mobile-art',panoMobileReady());
 });
-try{panoClassic=localStorage.getItem(panoKey)==='1'}catch(e){}
 function panoReady(){
-  if(panoClassic || !window.CSS || !CSS.supports('width','1cqw'))return false;
+  if(!window.CSS || !CSS.supports('width','1cqw'))return false;
   if(!panoImage){
     panoImage=new Image();
-    panoImage.onload=()=>{if(!panoClassic)document.querySelector('.dsh')?.classList.add('illustrated')};
+    panoImage.onload=()=>{document.querySelector('.dsh')?.classList.add('illustrated')};
     panoImage.src='pano.webp';
   }
   return panoImage.naturalWidth>0;
@@ -183,7 +182,7 @@ function dshShell(inner){
     <button class="dsh-tab" data-a="chg">${dshIc('mask')}Karakterler</button>
     <button class="dsh-tab" data-a="panoProfile" aria-expanded="${profile}">${dshIc('person')}Profil</button>
   </nav>`;
-  return `<div class="dsh${panoReady()?' illustrated':''}${!panoClassic&&panoMobileReady()?' mobile-art':''}${profile?' profile-open':''}"><div class="dsh-hd"><header class="dsh-top">
+  return `<div class="dsh${panoReady()?' illustrated':''}${panoMobileReady()?' mobile-art':''}${profile?' profile-open':''}"><div class="dsh-hd"><header class="dsh-top">
     <button class="dsh-id" data-a="dtab" data-t="panom" title="Panom">${logoImg('dsh-lg')}<span class="dsh-nm"><b>${APP_NAME}<span class="dsh-de"><i class="dsh-flag"></i>DE</span></b><small>Öğretmen paneli · <i>● Aktif</i></small></span></button>
     <div class="dsh-srch"><label>${dshIc('search')}<input id="dsq" type="search" autocomplete="off" spellcheck="false" placeholder="Ara… (sınıf, konu, ödev, oyun)" value="${esc(DSH.q)}"></label><div id="dsr" class="dsh-res${DSH.sOpen&&sq?' on':''}">${sq?dshSrHTML():''}</div></div>
     <div class="dsh-act">
@@ -194,7 +193,7 @@ function dshShell(inner){
       <button class="dsh-b new" data-a="lopen" aria-label="Yeni Oluştur" data-f="olustur">${dshIc('pen')}<span>Yeni Oluştur</span></button>
       ${AUTH.secure?`<button class="dsh-b out${warn?' arm':''}" data-a="hout" aria-label="${warn?'Emin misin? Tekrar bas':'Çıkış'}">${dshIc('out')}<span>${warn?'Emin misin? Tekrar bas':'Çıkış'}</span></button>`:''}
     </div></header>
-    <nav class="dsh-tabs">${tab('panom','grid','Panom')}${tab('siniflar','users','Sınıflar')}${tab('istatistik','chart','İstatistikler')}<button type="button" data-a="panoStyle" class="pano-switch">${panoClassic?'Yeni görünümü aç':'↶ Eski görünüme dön'}</button></nav></div>
+    <nav class="dsh-tabs">${tab('panom','grid','Panom')}${tab('siniflar','users','Sınıflar')}${tab('istatistik','chart','İstatistikler')}</nav></div>
     <main class="dsh-main${LIB.open&&!dshIsGrade(LIB.open)?' fo':''}">${inner}</main>${mobileNav}</div>`;
 }
 const dshAsgLi=x=>{const hot=dshDays(x.a)<=1;return `<button class="dsh-li" data-a="dhw" data-c="${x.c}"><span class="dsh-lc">${x.c}</span><span class="dsh-lt"><b>${esc(x.l.e||'📝')} ${esc(x.l.n)}</b><small>Son gün ${esc(hwDmy(x.a.due))}</small></span><span class="dsh-lb${hot?' hot':''}">${esc(hwtLeft(x.a)||'')}</span></button>`};
@@ -496,14 +495,6 @@ function dshAct(a,el){
     return true;
   }
   if(DSH.profile&&a!=='hout')DSH.profile=false;
-  if(a==='panoStyle'){
-    if(!dshOn())return true;
-    panoClassic=!panoClassic;
-    try{localStorage.setItem(panoKey,panoClassic?'1':'0')}catch(e){}
-    render();
-    document.querySelector('.pano-switch')?.focus({preventScroll:true});
-    return true;
-  }
   if(!/^d(tab|cls|clsx|bell|srq|hw|strf|sg|rep|qs|qsx|qall|gst)$/.test(a))return false;
   if(stuView())return true;
   const d=el.dataset;

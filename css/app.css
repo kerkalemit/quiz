@@ -2041,8 +2041,6 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 
 /* Öğretmen panosu. Tek WebP içinden sadece çizim alanlarını göster. */
 .dsh-tabs{position:relative}
-.pano-switch{background:#1c2545;color:#d5defe;border:1px solid #ffffff29;border-radius:12px;padding:8px 12px;font:600 clamp(12px,.83vw,16px) system-ui;position:absolute;right:2%;align-self:center}
-.pano-switch:hover{background:#394785;color:white}
 .illustrated,.illustrated .dsh-hd{background:#080f26}
 .illustrated .dsh-top{background:linear-gradient(110deg,#121c39,#0c142e);padding:.42vw 1.5vw;gap:1.6vw}
 .illustrated .dsh-nm small{display:none}
@@ -2123,7 +2121,6 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 }
 @media(max-width:850px){
  .dsh-tabs{flex-wrap:wrap;align-items:center}
- .pano-switch{position:static}
  .illustrated .dsh-tabs{padding:10px 4px}
  .illustrated .dsh-tab{font-size:14px;padding:9px 7px;gap:4px}
  .illustrated .dsh-top{gap:8px;justify-content:center}
@@ -2262,8 +2259,8 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 
 /* Giriş sonrası öğrenci ana ekranı */
 .lern{flex:1 0 auto;width:100%;background:radial-gradient(ellipse at 80% 0,#171a38,transparent 50%),#0d1024;color:#fff;padding-left:13.25vw;font:500 1.2vw/1.25 system-ui,sans-serif;--art:url(lern.webp);--phone:url(lern-m.webp)}
-.lern :where(.ln-nav,.ln-head,.ln-scene,.ln-cards,.ln-progress) button,.ln-switch{background:none;color:inherit;font:inherit;border:0;padding:0;cursor:pointer}
-.lern button:focus-visible,.ln-switch:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.lern :where(.ln-nav,.ln-head,.ln-scene,.ln-cards,.ln-progress) button{background:none;color:inherit;font:inherit;border:0;padding:0;cursor:pointer}
+.lern button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 .lern .ln-small{display:none}
 .ln-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .ln-nav{display:flex;flex-direction:column;gap:.42vw;position:fixed;inset:0 auto 0 0;width:13.25vw;border-right:1px solid #777aa2;background:#171a35;padding:1.2vw .8vw;overflow-y:auto;z-index:10}
@@ -2323,7 +2320,6 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .ln-words summary{cursor:pointer;font-weight:bold}
 .ln-words strong{display:block;color:#ffdb66;margin:.6em 0}
 .ln-words small{color:#ced6ff}
-.lern .ln-switch,.ln-switch{display:block;color:#ced4ff;padding:12px 16px;margin:1em auto;border:1px solid #ffffff29;background:#1b2042;border-radius:12px;font:600 14px system-ui}
 @media(max-width:950px),(max-aspect-ratio:1/1){
  .lern{padding:0 0 calc(74px + env(safe-area-inset-bottom));font-size:clamp(14px,3vw,19px);background:#090e26}
  .lern .ln-wide,.ln-brand,.ln-nav:after,.ln-head>div:before,.ln-head>div:after,.lern .ln-streak{display:none}

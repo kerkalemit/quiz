@@ -336,7 +336,8 @@ window.addEventListener('message',e=>{
 const hwDueT=d=>d?new Date(d+'T23:59:59+03:00').getTime():0;
 const hwFmt=t=>{if(!t)return '';const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
 // ---- öğrenci giriş ekranı (yeni tasarım) ----
-const SLG={lang:(()=>{try{return localStorage.getItem('hq.slg.lang')==='de'?'de':'tr'}catch(e){return 'tr'}})()};
+// Varsayılan dil Almanca; kişi TR seçerse bu tarayıcıda hatırlanır.
+const SLG={lang:(()=>{try{return localStorage.getItem('hq.slg.lang')==='tr'?'tr':'de'}catch(e){return 'de'}})()};
 // Öğrenci arayüzünün tek dil tercihi. Ders ve kişi adları çevrilmez.
 const uiText=(tr,de)=>SLG.lang==='de'?de:tr;
 const uiDays=n=>uiText(n+' gün',mwPl(n,'Tag','Tage'));
@@ -348,7 +349,7 @@ const SLGT={
   de:{h:'Schüler-Login',lc:'Klasse',pc:'Wähle deine Klasse',ln:'Schulnummer',pn:'z. B. 428',lp:'Passwort',pp:'Dein 4-stelliges Passwort',hp:'Nimm das Passwort von deinem Lehrer.',go:'Anmelden',busy:'Wird geprüft …',eye:'Passwort zeigen / verbergen',tb:'Lehrer-Login'}
 };
 const SLGM={'Önce sınıfını seç.':'Wähle zuerst deine Klasse.','Okul numaranı rakamla yaz (adını değil).':'Schulnummer: Schreib deine Nummer in Ziffern (nicht deinen Namen).','4 haneli şifreni yaz.':'Passwort: Schreib dein 4-stelliges Passwort.','Sınıfı ve numarayı kontrol et.':'Prüfe Klasse und Schulnummer.','Bağlanılamadı. İnternetini kontrol edip tekrar dene.':'Keine Verbindung. Prüfe dein Internet und versuch es noch einmal.','Numara ya da şifre yanlış.':'Schulnummer oder Passwort ist falsch.'};
-const slgT=()=>SLGT[SLG.lang]||SLGT.tr;
+const slgT=()=>SLGT[SLG.lang]||SLGT.de;
 const slgI=(p,c)=>`<svg class="${c||'slg-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const SLGIC={
   cls:'<path d="M3 21h18"/><path d="M5 21V9.5l7-4.5 7 4.5V21"/><path d="M10 21v-4.5h4V21"/><path d="M12 5V2.5h3"/><path d="M8.5 12h1.5M14 12h1.5"/>',
@@ -845,8 +846,7 @@ function hwHTML(){
 }
 // öğrencinin ana sayfası: giriş → ev ödevi + kendi raporu (quiz klasörleri yok)
 // Öğrenci panosu yalnızca doğrulanmış öğrenci görünümünde kullanılır.
-let lernClassic=false;
-try{lernClassic=localStorage.getItem('hq.lern.classic')==='1'}catch(e){}
+try{localStorage.removeItem('hq.lern.classic')}catch(e){}   // eski görünüm kaldırıldı
 const lernCards=[
  ['learn','📚','Öğren','Lernen','Yeni kelimeler öğren ve tekrar et.','Neue Wörter lernen und wiederholen.','Öğrenmeye Başla','Jetzt lernen'],
  ['hw','📋','Ödevler','Aufgaben','Verilen ödevleri tamamla.','Erledige deine Aufgaben.','Ödevlere Git','Zu den Aufgaben'],
@@ -856,7 +856,7 @@ const lernCards=[
 
 function lernMenu(){
  const menu=[['home','🏠','Ana sayfa','Start'],...lernCards,['me','👤','Profil','Ich']],open=stuOpenN();
- return `<nav class="ln-nav" aria-label="${uiText('Öğrenci menüsü','Schülermenü')}"><div class="ln-brand">${logoImg('lg')}Deutsch mit<br>Herr Hercan</div>${menu.map(([tab,icon,tr,de])=>`<button data-a="stab" data-t="${tab}" ${STU.tab===tab?'aria-current="page"':''}><i aria-hidden="true"><span class="ln-wide">${icon}</span><span class="ln-small">${dshIc(({home:'house',learn:'layers',hw:'file',ls:'cap',rep:'chart',me:'person'})[tab])}</span></i>${uiText(tr,de)}${tab==='hw'&&open?`<b>${open}</b>`:''}</button>`).join('')}</nav>`;
+ return `<nav class="ln-nav" aria-label="${uiText('Öğrenci menüsü','Schülermenü')}"><div class="ln-brand">Deutsch mit<br>Herr Hercan</div>${menu.map(([tab,icon,tr,de])=>`<button data-a="stab" data-t="${tab}" ${STU.tab===tab?'aria-current="page"':''}><i aria-hidden="true"><span class="ln-wide">${icon}</span><span class="ln-small">${dshIc(({home:'house',learn:'layers',hw:'file',ls:'cap',rep:'chart',me:'person'})[tab])}</span></i>${uiText(tr,de)}${tab==='hw'&&open?`<b>${open}</b>`:''}</button>`).join('')}</nav>`;
 }
 function lernWords(){
  const words=ITEMS.filter(i=>i.de&&i.tr&&Array.isArray(i.ex)&&i.ex.length>1);
@@ -888,17 +888,16 @@ function lernStart(){
 function lernPage(){
  const count=stuOpenN(),stars=(HW.rep||[]).reduce((v,g)=>v+Math.max(0,Math.min(3,Number(g.st)||0)),0);
  return `<div class="lern">${lernMenu()}<div class="ln-wrap">
- <header class="ln-head"><div>${logoImg('lg')}<b>Deutsch mit <span>Herr Hercan</span></b></div>${uiLanguages()}
+ <header class="ln-head"><div><b>Deutsch mit <span>Herr Hercan</span></b></div>${uiLanguages()}
  <button data-a="stab" data-t="hw" aria-label="${count} ${uiText('açık ödev',count===1?'offene Aufgabe':'offene Aufgaben')}">${dshIc('bell')}${count?`<i>${count}</i>`:''}</button>
  <button data-a="stab" data-t="me" title="${uiText('Kayıtlı derslerdeki yıldızlar','Sterne aus deinen Unterrichtsstunden')}">⭐ ${stars}</button></header>
- ${STU.tab==='home'?lernStart():`<div class="stu-body ln-sub">${STU.tab==='learn'?lernWords():stuTabHTML()}</div>`}
- <button class="ln-switch" data-a="lernStyle">↶ ${uiText('Eski görünüme dön','Zur alten Ansicht')}</button></div></div>`;
+ ${STU.tab==='home'?lernStart():`<div class="stu-body ln-sub">${STU.tab==='learn'?lernWords():stuTabHTML()}</div>`}</div></div>`;
 }
 function stuHTML(){
   document.documentElement.lang=SLG.lang;
-  if(HW.tok&&!AVH.on&&!lernClassic)return lernPage();
+  if(HW.tok&&!AVH.on)return lernPage();
   if(!HW.tok)return `<div class="fo-page stu slg-page"><header class="slg-top"><div class="slg-brand">${SLGBOOK}<b><span>Deutsch mit</span> <span class="b">Herr Hercan</span></b></div><div class="slg-tr">${instBtn('h')}${uiLanguages()}</div></header><div class="slg-art" role="img" aria-label="Willkommen! – Brandenburger Tor, Berlin"></div>${hwLoginHTML()}${instBtn('b')}</div>`;
-  return `<div class="fo-page stu">${uiLanguages()}${lernClassic&&!AVH.on?`<button class="ln-switch" data-a="lernStyle">${uiText('Yeni görünümü aç','Neue Ansicht öffnen')}</button>`:''}<div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">${uiText('Öğretmen girişi','Lehrer-Login')}</button>`}</div>`;
+  return `<div class="fo-page stu">${uiLanguages()}<div class="brand">${logoImg('lg')}<div class="t"><b>${APP_NAME}</b></div></div>${hwBodyHTML()}${HW.tok?'':`<button class="stu-t" data-a="tpanel">${uiText('Öğretmen girişi','Lehrer-Login')}</button>`}</div>`;
 }
 // öğretmen: bir ödevin sonuçları (kimler yaptı / yapmadı)
 async function hwFetch(id){
