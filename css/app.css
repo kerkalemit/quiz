@@ -1,7 +1,8 @@
 :root{--ink:#0f172a;--mut:#64748b;--card:#f8fafc;--ok:#16a34a;--bad:#dc2626;--der:#1d4ed8;--die:#be123c;--das:#15803d;--pl:#c2410c;--kr:#ef4444;--kb:#3b82f6;--ky:#f59e0b;--kg:#22c55e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html.host{font-size:min(1.15vw,2.05vh)}
-html.play{font-size:clamp(14px,4.3vw,19px)}
+/* --uz: sitenin kendi yakınlaştırması (Ctrl + fare tekerleği / Ctrl +/−/0), bkz. js/app/19 */
+html.host{font-size:calc(min(1.15vw,2.05vh)*var(--uz,1))}
+html.play{font-size:calc(clamp(14px,4.3vw,19px)*var(--uz,1))}
 html,body{margin:0;height:100%;background:#0b1026;color:#fff;font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.45}

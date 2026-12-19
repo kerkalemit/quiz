@@ -223,6 +223,36 @@ function act(a,el,ev){
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;e.preventDefault();act(el.dataset.a,el,e)});
 document.addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
 addEventListener('resize',()=>{if(document.activeElement&&document.activeElement.id==='dsq')return;if(MODE==='home'||(MODE==='host'&&0))render()});
+// ===== Yakınlaştırma: Ctrl + fare tekerleği, Ctrl +/−/0 =====
+// Yazılar ekran boyutuna göre ölçeklendiği için tarayıcının kendi yakınlaştırması sitede hiçbir şeyi büyütmüyordu.
+// Bu yüzden bu tuşlar sitenin kendi ölçeğini (CSS --uz) değiştirir; ayar bu cihazda saklanır, Ctrl+0 normale döndürür.
+const UZ_STEPS=[.5,.67,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5];
+const UZ={v:1,acc:0};
+function uzSet(v,show){
+  v=Math.max(UZ_STEPS[0],Math.min(UZ_STEPS[UZ_STEPS.length-1],+v||1));UZ.v=v;
+  const r=document.documentElement.style;if(v===1)r.removeProperty('--uz');else r.setProperty('--uz',v);
+  try{v===1?localStorage.removeItem('hq.uz'):localStorage.setItem('hq.uz',String(v))}catch(e){}
+  if(show)toast('🔍 %'+Math.round(v*100)+(v===1?'':'  ·  Ctrl+0 → %100'));
+}
+function uzStep(d){
+  let i=0;UZ_STEPS.forEach((x,j)=>{if(Math.abs(x-UZ.v)<Math.abs(UZ_STEPS[i]-UZ.v))i=j});
+  uzSet(UZ_STEPS[Math.max(0,Math.min(UZ_STEPS.length-1,i+d))],true);
+}
+try{const x=+localStorage.getItem('hq.uz');if(UZ_STEPS.indexOf(x)>=0)uzSet(x)}catch(e){}
+addEventListener('wheel',e=>{
+  if(!e.ctrlKey)return;   // dokunmatik yüzeyde iki parmakla büyütme de ctrl+tekerlek olarak gelir
+  e.preventDefault();
+  UZ.acc+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
+  if(Math.abs(UZ.acc)<50)return;
+  const d=UZ.acc<0?1:-1;UZ.acc=0;uzStep(d);
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  const k=e.key,c=e.code;
+  if(k==='+'||k==='='||c==='NumpadAdd'){e.preventDefault();uzStep(1)}
+  else if(k==='-'||k==='_'||c==='NumpadSubtract'){e.preventDefault();uzStep(-1)}
+  else if(k==='0'||c==='Numpad0'){e.preventDefault();uzSet(1,true)}
+});
 // ===== Adres çubuğu ↔ sayfa: herrhercan.com/#5-sinif, #ayarlar … (geri tuşu ve yenileme çalışsın) =====
 const slugTR=t=>String(t||'').toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function folderSlug(id){const f=folderOf(id);if(!f)return '';const me=slugTR(f.n)||id;return f.parent?folderSlug(f.parent)+'/'+me:me}
