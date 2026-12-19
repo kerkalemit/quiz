@@ -270,7 +270,8 @@ const N1=(()=>{
   const CH=(n,t2)=>SV('ch_'+n,t2);
   const L=(who,txt,tr,side)=>[who,txt,tr||'',side||'l'];
   // kare: [resim, satırlar] ya da [[[karakter,hareket],…], satırlar] (canlı karakter sahnesi)
-  const story=(sg,title,frames,note,o)=>Object.assign({t:'story',sg,title,frames:frames.map(f=>Array.isArray(f[0])?{cast:f[0],l:f[1]}:{img:IMG(f[0]),l:f[1]}),note},o||{});
+  // kare: [cast, satırlar] ya da [cast, satırlar, {bg:'AP05-nacht'}]; hikâyenin arka planı o.bg (Hikâyeler 5 sayfasındaki APxx)
+  const story=(sg,title,frames,note,o)=>Object.assign({t:'story',sg,title,frames:frames.map(f=>Array.isArray(f[0])?{cast:f[0],l:f[1],bg:(f[2]&&f[2].bg)||(o&&o.bg)||''}:{img:IMG(f[0]),l:f[1]}),note},o||{});
   const cxOf=st=>stLines(st).map(l=>[l[0],l[1]]);
   const withPi=(q,n)=>Object.assign(q,{pi:IMG(n)});
   // dinleme: tahta cümleyi okur, öğrenci duyduğunu seçer
@@ -313,12 +314,12 @@ const N1=(()=>{
 
   function k1d1(){
     const S=[],add=a=>a.forEach(x=>S.push(x));
-    const st1=story('📖 Geschichte','Ein neues Haus',S1(),NOTE1),cx1=cxOf(st1);
+    const st1=story('📖 Geschichte','Ein neues Haus',S1(),NOTE1,{bg:'AP01'}),cx1=cxOf(st1);
     const R='🏆 1. Runde';
     add([
       act('👋','Hallo!','Ich heiße Herr Hercan. 🙋','Sınıfa el sallayın: „Hallo!“ Öğrenciler el sallayıp „Hallo!“ desin. Sonra elinizi göğsünüze koyun: „Ich heiße Herr Hercan.“',[['Hallo! 👋'],['Ich heiße Herr Hercan.']]),
       st1,
-      story('📖 Geschichte','Tschüss!',S1b(),'Vedalaşma: el sallayarak „Tschüss!“ deyin, sınıf da el sallayıp tekrar etsin.'),
+      story('📖 Geschichte','Tschüss!',S1b(),'Vedalaşma: el sallayarak „Tschüss!“ deyin, sınıf da el sallayıp tekrar etsin.',{bg:'AP01'}),
       teach('🃏 Wörter','Hallo! Ich heiße …',W([['svg:ch_mia-selam','Hallo!','Merhaba!'],['svg:ch_timo-gurur','Ich heiße …','Benim adım …'],['svg:ch_mia-goster','Wie heißt du?','Senin adın ne?'],['svg:ch_clara-gul','Freut mich!','Memnun oldum!'],['svg:ch_opahans-selam','Willkommen!','Hoş geldin!'],['svg:ch_timo-selam','Tschüss!','Hoşça kal!']]),{trh:1,note:KORO1}),
       banner('🏆','1. Runde','10 Fragen · Hallo! Ich heiße …'),
       lsq(R,'Wie heißt du?',['Wie heißt du?','Ich heiße Mia.','Tschüss!','Hallo!']),
@@ -339,8 +340,8 @@ const N1=(()=>{
   }
   function k1d2(){
     const S=[],add=a=>a.forEach(x=>S.push(x));
-    const st1=story('🔁 Wiederholung','Ein neues Haus',S1(),'Ses kapalı 🔇: kareleri açın, sınıf balonları hep birlikte seslendirsin. Takılırlarsa 🔊 Hören.',{mute:1});
-    const st2=story('📖 Geschichte','Wer bist du?',S2(),'Kareleri tek tek açın. Sonra sorun: Max neden komik? (Timo’nun adını karıştırıyor!) Sarı kelimeler ne demek olabilir? 🇹🇷 ile kısa onay.'),cx2=cxOf(st2);
+    const st1=story('🔁 Wiederholung','Ein neues Haus',S1(),'Ses kapalı 🔇: kareleri açın, sınıf balonları hep birlikte seslendirsin. Takılırlarsa 🔊 Hören.',{mute:1,bg:'AP01'});
+    const st2=story('📖 Geschichte','Wer bist du?',S2(),'Kareleri tek tek açın. Sonra sorun: Max neden komik? (Timo’nun adını karıştırıyor!) Sarı kelimeler ne demek olabilir? 🇹🇷 ile kısa onay.',{bg:'AP04'}),cx2=cxOf(st2);
     const R='🏆 2. Runde';
     add([
       st1,st2,

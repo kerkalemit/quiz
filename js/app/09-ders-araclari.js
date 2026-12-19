@@ -188,6 +188,25 @@ const trBtn=()=>`<button class="tpp trb${BTR?' on':''}" data-a="trtog"><span>�
 const STC={timo:'#dc2626',mia:'#9333ea',max:'#ea580c',clara:'#db2777',sterni:'#2563eb',opahans:'#0d9488',emre:'#dc2626',lena:'#16a34a',tim:'#ca8a04',elif:'#db2777',anna:'#2563eb',zeynep:'#9333ea',murat:'#0d9488',meyer:'#ea580c',schmidt:'#57534e'};
 const STN={timo:'Timo',mia:'Mia',max:'Max',clara:'Clara',sterni:'Sterni',opahans:'Opa Hans',emre:'Emre',lena:'Lena',tim:'Tim',elif:'Elif',anna:'Frau Becker',zeynep:'Mama',murat:'Papa',meyer:'Frau Meyer',schmidt:'Herr Schmidt'};
 const STP={timo:1.15,mia:1.3,max:1.4,clara:1.5,sterni:1.8,opahans:.7,emre:1.1,lena:1.2,tim:1.35,elif:1.5,anna:.95,zeynep:.95,murat:.75,meyer:1,schmidt:.7};
+// ---- hikâye arka planları (img/bg/<APxx>/, tools/bg/gen.py üretir; liste "Arka planlar" sayfasıyla aynı) ----
+// Katmanlar: L sol kenara, R sağ kenara yaslanır; C ortada; F (duvar/gök + zemin) yatay tekrar eder; gece açık havada yıldız.
+// Sahne ne kadar geniş olursa olsun hiçbir şey kırpılmaz, karakterler ortadaki düz alanda durur.
+// Kullanım: story(...,{bg:'AP01'}) ya da tek kare için [[cast],[satırlar],{bg:'AP05-nacht'}] (-abend · -nacht · AP07-ayna)
+// BGL:START
+const BGL={"AP01":{"l":"LRCFS","day":["#dcebfa","#cdd6e1"],"abend":["#b3b1c7","#a9a4b7"],"nacht":["#4c5677","#485070"]},"AP02":{"l":"LRF","day":["#e3eee4","#e2d6ba"],"abend":["#b8b4b8","#b7a49d"],"nacht":["#4e5771","#4e5065"]},"AP03":{"l":"LRF","day":["#fff1c9","#f3e4c2"],"abend":["#cab6a6","#c2ada2"],"nacht":["#565869","#525467"]},"AP04":{"l":"LRCFS","day":["#ddf3d3","#b2dc9d"],"abend":["#b3b7ae","#97a78a"],"nacht":["#4c586c","#40525d"]},"AP05":{"l":"LRF","day":["#fce3cc","#e0cbb6"],"abend":["#c8aca8","#b69d9a"],"nacht":["#55546a","#4d4d64"]},"AP06":{"l":"LRCF","day":["#f1e6d6","#d2b190"],"abend":["#c1afb0","#ac8b81"],"nacht":["#52556d","#494659"]},"AP07":{"l":"LRF","day":["#fbf3e4","#e0c29f"],"abend":["#c8b7b8","#b6968b"],"nacht":["#555871","#4d4a5d"]},"AP07-ayna":{"l":"LRF","day":["#fbf3e4","#dee2e2"],"abend":["#c8b7b8","#b4acb8"],"nacht":["#555871","#4d5370"]},"AP08":{"l":"LRFS","day":["#e9ebee","#d5d8de"],"abend":["#bbb1c0","#afa5b5"],"nacht":["#505674","#4a516f"]},"AP09":{"l":"LRFS","day":["#dde4ee","#d1d6de"],"abend":["#b3adc0","#aca4b5"],"nacht":["#4c5474","#49506f"]},"AP10":{"l":"LRFS","day":["#f6e9c8","#eddaac"],"abend":["#c4b0a6","#bea694"],"nacht":["#535569","#515161"]},"AP11":{"l":"LRCFS","day":["#e6f2cf","#c3de99"],"abend":["#b9b6ab","#a2a987"],"nacht":["#4f586b","#45525c"]},"AP12":{"l":"LRCF","day":["#e9ddf7","#d0a680"],"abend":["#bba8c5","#ab8376"],"nacht":["#505276","#494355"]},"AP13":{"l":"LRCF","day":["#d9def2","#8684a5"],"abend":["#b0a9c2","#7a6d8e"],"nacht":["#4b5275","#34395f"]}};
+// BGL:END
+function bgCSS(id){
+  const m=/^(AP\d\d(?:-ayna)?)(?:-(abend|nacht))?$/.exec(id||''),k=m&&m[1],b=k&&BGL[k];if(!b)return '';
+  const md=m[2]||'day',v=m[2]?'-'+m[2]:'',u=x=>`url(img/bg/${k}/${x}${v}.svg)`,a=[];
+  if(b.l.includes('L'))a.push(u('L')+' left bottom/auto 100% no-repeat');
+  if(b.l.includes('R'))a.push(u('R')+' right bottom/auto 100% no-repeat');
+  if(b.l.includes('C'))a.push(u('C')+' center bottom/auto 100% no-repeat');
+  if(md==='nacht'&&b.l.includes('S'))a.push('url(img/bg/sterne.svg) left top/auto 100% repeat-x');
+  a.push(u('F')+' left bottom/auto 100% repeat-x');
+  a.push(`linear-gradient(${b[md][0]} 77.8%,${b[md][1]} 77.8%)`);
+  return a.join(',');
+}
+const bgAttr=id=>{const c=bgCSS(id);return c?` style="background:${c}"`:''};
 const stLines=s=>(s.frames||[]).reduce((a,f)=>a.concat(f.l),[]);
 // Konuşmalar sırayla, her karakter KENDİ sesiyle (audio/s5, sayQ). O an konuşan karakter sahnede "konuşur", balonu parlar.
 const stLineEl=(fi,li)=>{const fr=document.querySelector(`.stf[data-fi="${fi}"]`);return{fr,b:fr&&fr.querySelector(`.stl[data-li="${li}"]`)}};
@@ -196,9 +215,9 @@ const stQ=(s,fi)=>{const f=s.frames[fi];return f?f.l.map((l,li)=>({t:cxSay(l[1])
 function stSay(s,k){sayQ(stQ(s,k==null?(s._k||0):k))}
 function stSayLine(el,d){const fr=el.closest('.stf'),fi=fr?+fr.dataset.fi:0,li=+d.li;sayQ([{t:d.w,p:+d.p||1,who:d.k,fi,li,on:()=>stMark(fi,li,d.k,1),off:()=>stMark(fi,li,d.k,0)}])}
 const stNow=(fi,li)=>SPKN&&SPKN.fi===fi&&(li==null||SPKN.li===li);   // tahta yeniden çizilse de konuşan belli kalsın
-// sahne karesi: {cast:[[karakter,hareket],…] (soldan sağa), l:[…]} → canlı karakterler (03b) + altta balonlar.
+// sahne karesi: {cast:[[karakter,hareket(,efekt)],…] (soldan sağa), l:[…]} · efekt 'glow': başı karanlıkta parlar (Sterni, gece sahneleri) → canlı karakterler (03b) + altta balonlar.
 // Hareket kare ilk açıldığında bir kez oynar; tahta yeniden çizilince (telefondan gelen dokunuşlar) karakterler sadece nefes alır.
-function stStage(f,fi){const still=!!f._seen;f._seen=1;return `<div class="stg n${f.cast.length}">${f.cast.map(([id,a])=>{const h=chHTML(id,{a,s:'var(--chs)',still});return stNow(fi)&&SPKN.who===id?h.replace('class="chr ','class="chr chr-say '):h}).join('')}</div>`}
+function stStage(f,fi){const still=!!f._seen;f._seen=1;return `<div class="stg n${f.cast.length}${f.bg?' bgd':''}"${bgAttr(f.bg)}>${f.cast.map(([id,a,fx])=>{let h=chHTML(id,{a,s:'var(--chs)',still});if(fx)h=h.replace('class="chr ','class="chr chr-'+fx+' ');return stNow(fi)&&SPKN.who===id?h.replace('class="chr ','class="chr chr-say '):h}).join('')}</div>`}
 const stBub=(f,fi)=>f.l.map((l,li)=>`<button class="stl ${l[3]==='r'?'r':'l'}${stNow(fi,li)?' spk':''}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}" data-k="${esc(l[0])}" data-li="${li}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('');
 function stFrame(f,fi){
   fi=fi|0;

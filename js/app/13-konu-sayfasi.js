@@ -138,7 +138,7 @@ function qdCard(s,k,v){
 // hikâye kartı: kareler küçük karakter resimleri (ya da kare resmi) + konuşma satırları
 function qdStoryCard(s){
   const fr=(f,i)=>{
-    const pic=f.cast?`<div class="qds-p">${f.cast.map(([id,a])=>`<img src="${chImg(id,a)}" alt="">`).join('')}</div>`:(f.img?`<div class="qds-p im"><img src="${esc(f.img)}" alt=""></div>`:'');
+    const pic=f.cast?`<div class="qds-p${f.bg?' bgd':''}"${bgAttr(f.bg)}>${f.cast.map(([id,a])=>`<img src="${chImg(id,a)}" alt="">`).join('')}</div>`:(f.img?`<div class="qds-p im"><img src="${esc(f.img)}" alt=""></div>`:'');
     return `<div class="qds-f"><b>${i+1}</b>${pic}<div class="qds-l">${f.l.map(l=>`<div><em style="color:${STC[l[0]]||'#475569'}">${esc(STN[l[0]]||l[0])}</em> ${cxMark(l[1])}</div>`).join('')}</div></div>`};
   return `<div class="qd-c qd-sty"><div class="qd-ct"><b>📖</b><span>${esc(s.title||'Geschichte')}</span><em>${s.frames.length} kare</em></div><div class="qds">${s.frames.map(fr).join('')}</div></div>`;
 }

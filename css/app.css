@@ -1983,6 +1983,12 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .stf.stc{background:#1b2040;line-height:1.15;--chs:min(36vh,30rem)}
 .stg{display:flex;justify-content:center;align-items:flex-end;gap:clamp(1rem,4vw,5rem);height:calc(var(--chs) + 4.5rem);padding:3rem 2.5rem .4rem;min-width:min(70vw,60rem);line-height:0}
 .stg .chr{--s:var(--chs)!important}
+.stg.bgd{border-radius:1.4rem 1.4rem 0 0}
+/* sahne efekti 'glow': başın arkasında yumuşak, nefes alan ışık (Sterni'nin başı gece lamba gibi parlar · Resim listesi 133) */
+.chr.chr-glow::before{content:'';position:absolute;left:51%;top:12.8%;width:calc(var(--s)*.82);height:calc(var(--s)*.82);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fffbe0 0%,#fef08add 32%,#fde04766 58%,transparent 100%);animation:chGlow 2.6s ease-in-out infinite;pointer-events:none}
+.chr.chr-glow img{position:relative}
+@keyframes chGlow{0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.chr.chr-glow::before{animation:none}}.qds-p.bgd{border-radius:.6rem}   /* arka planlı sahne (img/bg) */
 .stg.n3{gap:clamp(.5rem,2.5vw,3rem)}
 .stc .stb{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.5rem;padding:.6rem .6rem .8rem}
 .stc .stl{max-width:none;animation:bpop .45s cubic-bezier(.3,1.5,.6,1) both,bfloat 3.2s ease-in-out .6s infinite}

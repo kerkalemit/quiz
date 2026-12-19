@@ -19,6 +19,13 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
   "Uygulamayı indir" düğmesi ve penceresi: `js/app/15` (`instOpen`, `instHTML`).
 - `img/kelime/NNNN.webp` — müfredat kelime resimleri (256×256). NNNN = "Almanca 1000 kelime müfredatı" tablosunun Kelime bankası sayfasındaki No.
   `img/kelime/index.json`: resmi olan numaralar. Bazı soyut kelimelerin resmi bilerek yok (tabloda "Resim notu" sütununda nedeni yazılı).
+- `img/kelime/NNNN-in.webp` — mesleklerde kadın biçiminin resmi (ör. 0046 der Lehrer · 0046-in die Lehrerin).
+- `img/bg/<APxx>/` — hikâye arka planları (tablodaki "Arka planlar" sayfası, AP01–AP13 + AP07-ayna). `tools/bg/gen.py` üretir ve
+  `js/app/09`daki `BGL` listesini günceller. Katmanlar: L (sol kenar), R (sağ kenar), C (orta), F (duvar/gök + zemin, yatay tekrar);
+  her biri gündüz / `-abend` / `-nacht`. Kullanım: `story(…,{bg:'AP01'})`, tek kare için `[cast, satırlar, {bg:'AP05-nacht'}]`.
+  Sahne efekti: cast öğesinin 3. elemanı `'glow'` → başın arkasında ışık (Sterni gece).
+- `img/sahne/*.svg` — ünite çizimleri (`tools/sahne/gen.py`): Sterni'nin pili (pil-super … pil-schlecht, pil-skala),
+  günün saatleri (zeit-morgen/tag/abend/nacht, zeit-streifen), Max'in makinesi (sortiermaschine, kiste-der/die/das), sternland-ruecken.
 - `games/` — ev ödevi ve Lesezeit uygulamaları (ayrı HTML, iframe içinde açılır; bkz. `ODEV-UYGULAMASI.md`).
 
 ## Yükleyici nasıl çalışır
