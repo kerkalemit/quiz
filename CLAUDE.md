@@ -17,6 +17,8 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — siteyi uygulama olarak yükleme (bilgisayar, iPhone, Android).
   `sw.js` hiçbir dosyayı önbelleğe almaz (güncellemeler hemen gelir); sadece internet yokken sayfa açılışında "bağlantı yok" ekranı gösterir.
   "Uygulamayı indir" düğmesi ve penceresi: `js/app/15` (`instOpen`, `instHTML`).
+- `img/kelime/NNNN.webp` — müfredat kelime resimleri (256×256). NNNN = "Almanca 1000 kelime müfredatı" tablosunun Kelime bankası sayfasındaki No.
+  `img/kelime/index.json`: resmi olan numaralar. Bazı soyut kelimelerin resmi bilerek yok (tabloda "Resim notu" sütununda nedeni yazılı).
 - `games/` — ev ödevi ve Lesezeit uygulamaları (ayrı HTML, iframe içinde açılır; bkz. `ODEV-UYGULAMASI.md`).
 
 ## Yükleyici nasıl çalışır
