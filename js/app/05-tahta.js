@@ -683,8 +683,8 @@ const RVM=[[.8,'happy',['Super! 🎉','Toll! 🎉','Prima! ⭐','Klasse! 🎉']]
 function rvChHTML(ok,ans){
   if(!ans)return '';
   const fresh=H._rvcAt!==H.revAt;H._rvcAt=H.revAt;
-  let ids=[];(H.qs||[]).forEach(s=>(s.frames||[]).forEach(f=>(f.cast||[]).forEach(([id])=>{if(CHARS[id]&&CHARS[id].poses&&!ids.includes(id))ids.push(id)})));
-  if(!ids.length)ids=Object.keys(CHARS).filter(id=>CHARS[id].poses);
+  let ids=[];(H.qs||[]).forEach(s=>(s.frames||[]).forEach(f=>(f.cast||[]).forEach(([id])=>{if(CHARS[id]&&CHARS[id].poses&&!CHARS[id].yan&&!ids.includes(id))ids.push(id)})));
+  if(!ids.length)ids=Object.keys(CHARS).filter(id=>CHARS[id].poses&&!CHARS[id].yan);
   const n=H.qi||0,id=ids[n%ids.length],m=RVM.find(x=>ok/ans>=x[0])||RVM[3];
   return `<div class="rv-ch">${chHTML(id,{a:m[1],s:'7.5rem',still:!fresh})}<div class="rv-chb${fresh?' pop':''}" style="--c:${STC[id]||'#475569'}"><b>${esc(CHARS[id].n)}</b>${m[2][n%m[2].length]}</div></div>`;
 }
@@ -730,7 +730,7 @@ function sumMine(p){
   const nq=(H.qs||[]).filter(isQ).length;if(!nq)return null;
   const rn=p.rn||p.name,seen=new Set(),rev=[];
   (H.rows||[]).forEach(r=>{if(r[1]===p.cls&&r[3]===rn&&r[7]&&!r[6]&&r[9]&&!seen.has(r[9])&&rev.length<4){seen.add(r[9]);rev.push(r[9])}});
-  const cast=[];(H.qs||[]).forEach(s=>(s.frames||[]).forEach(f=>(f.cast||[]).forEach(([id])=>{if(CHARS[id]&&CHARS[id].poses&&!cast.includes(id))cast.push(id)})));
+  const cast=[];(H.qs||[]).forEach(s=>(s.frames||[]).forEach(f=>(f.cast||[]).forEach(([id])=>{if(CHARS[id]&&CHARS[id].poses&&!CHARS[id].yan&&!cast.includes(id))cast.push(id)})));
   return{ok:p.right||0,nq,rev,ch:cast.length?cast[(p.no?+p.no:rn.length)%cast.length]:''};
 }
 // Podyum: puanlar hıza bağlı olmadığı için eşitlik sık olur; aynı puandakiler aynı madalyayı paylaşır.

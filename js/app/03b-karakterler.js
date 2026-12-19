@@ -12,17 +12,23 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   mia:{n:'Mia',e:'🎸',r:'Müzisyen',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   sterni:{n:'Sterni',e:'🤖',r:'Robot',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
   opahans:{n:'Opa Hans',e:'📚',r:'Dede',poses:['bekle','selam','sevin','uzul','dusun','goster','sasir','gul','kafa','gurur','dinle','sus','alkis']},
+  // yan karakterler (yan:1): yalnızca sahne kartlarında kullanılan pozlar (tools/pozlar_yan.py; yetişkinler çocuklardan uzun çizilir).
+  // Sonuç ekranı tepkilerinde ve telefondaki özet karakterinde kullanılmazlar.
+  fraubecker:{n:'Frau Becker',e:'🥨',r:'Fırıncı (Clara’nın annesi)',yan:1,poses:['bekle','selam','gul','goster','sasir','sevin']},   // sevin = gul
+  mama:{n:'Mama',e:'🩺',r:'Timo’nun annesi (Zeynep)',yan:1,poses:['bekle','selam','gul','goster','dusun','dinle']},             // bekle, dinle = dusun
+  papa:{n:'Papa',e:'🍳',r:'Timo’nun babası (Jonas)',yan:1,poses:['bekle','selam','gul','goster','dusun','gurur']},               // bekle = dusun, gurur = gul
 };
-const CH_ANIMS=[['idle','😌 Bekle'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş'],
+CHARS.timo.poses.push('muede');   // esneyen Timo (müde)
+const CH_ANIMS=[['idle','😌 Bekle'],['yawn','🥱 Esne'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş'],
   ['point','👉 Göster'],['laugh','😂 Gül'],['shrug','🤷 Emin değil'],['proud','👍 Aferin'],['listen','👂 Dinle'],['shh','🤫 Sus'],['clap','👏 Alkış'],['surprise','😲 Şaşır']];
 // poz resimleri: img/karakter/<id>/<poz>.png (hepsi aynı tuval, ayaklar aynı hizada). Hareket → poz:
-const CH_POSE={idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',point:'goster',laugh:'gul',shrug:'kafa',proud:'gurur',listen:'dinle',shh:'sus',clap:'alkis',cheer:'alkis',surprise:'sasir',talk:'bekle'};
+const CH_POSE={yawn:'muede',idle:'bekle',wave:'selam',enter:'selam',happy:'sevin',sad:'uzul',no:'uzul',think:'dusun',point:'goster',laugh:'gul',shrug:'kafa',proud:'gurur',listen:'dinle',shh:'sus',clap:'alkis',cheer:'alkis',surprise:'sasir',talk:'bekle'};
 // poz resmi olmayan karakterde yeni hareketlerin yerine geçen CSS hareketi
 const CH_FALL={point:'talk',laugh:'happy',shrug:'think',proud:'happy',listen:'think',shh:'no',clap:'happy',cheer:'happy',surprise:'think'};
 const CH_KF=['idle','happy','sad','no','wave','think','talk','enter'];   // kendi CSS hareketi olanlar
 // her poza özel vücut hareketi (CSS: .chr-p-<poz>) ve başın üstünde uçuşan küçük efekt
-const CH_PK={selam:'p-selam',sevin:'happy',uzul:'sad',dusun:'think',goster:'p-goster',sasir:'p-sasir',gul:'p-gul',kafa:'p-kafa',gurur:'p-gurur',dinle:'p-dinle',sus:'p-sus',alkis:'p-alkis'};
-const CH_FX={sevin:'✨',gul:'😆',sasir:'❗',kafa:'❓',gurur:'⭐',dinle:'🎵',alkis:'👏',dusun:'💭',uzul:'💧'};
+const CH_PK={muede:'sad',selam:'p-selam',sevin:'happy',uzul:'sad',dusun:'think',goster:'p-goster',sasir:'p-sasir',gul:'p-gul',kafa:'p-kafa',gurur:'p-gurur',dinle:'p-dinle',sus:'p-sus',alkis:'p-alkis'};
+const CH_FX={muede:'💤',sevin:'✨',gul:'😆',sasir:'❗',kafa:'❓',gurur:'⭐',dinle:'🎵',alkis:'👏',dusun:'💭',uzul:'💧'};
 const CH_T={happy:2200,sad:2600,no:900,wave:1800,think:2600,talk:2400,enter:1200,pose:2600};
 const chHasPose=(id,a)=>{const c=CHARS[id];return !!(c&&c.poses&&c.poses.includes(CH_POSE[a]))};
 // video klipler: vid/karakter/<id>-<klip>.mp4 (+ .webm). Hareket → klip: bekle (döngü) · selam · sevin · uzul · dusun · konus · goster · kutla.

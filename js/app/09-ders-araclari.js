@@ -185,9 +185,9 @@ const teachPlayHTML=()=>P.tch&&P.tch.mola
 // 🇹🇷 düğmesi balonların altında kısa Türkçe onayı gösterir (yalnız tahtada). Resimler img/ch/ (tools/ch/gen.js).
 let BTR=false;
 const trBtn=()=>`<button class="tpp trb${BTR?' on':''}" data-a="trtog"><span>🇹🇷 ${BTR?'Türkçeyi gizle':'Türkçe onay'}</span></button>`;
-const STC={timo:'#dc2626',mia:'#9333ea',max:'#ea580c',clara:'#db2777',sterni:'#2563eb',opahans:'#0d9488',emre:'#dc2626',lena:'#16a34a',tim:'#ca8a04',elif:'#db2777',anna:'#2563eb',zeynep:'#9333ea',murat:'#0d9488',meyer:'#ea580c',schmidt:'#57534e'};
-const STN={timo:'Timo',mia:'Mia',max:'Max',clara:'Clara',sterni:'Sterni',opahans:'Opa Hans',emre:'Emre',lena:'Lena',tim:'Tim',elif:'Elif',anna:'Frau Becker',zeynep:'Mama',murat:'Papa',meyer:'Frau Meyer',schmidt:'Herr Schmidt'};
-const STP={timo:1.15,mia:1.3,max:1.4,clara:1.5,sterni:1.8,opahans:.7,emre:1.1,lena:1.2,tim:1.35,elif:1.5,anna:.95,zeynep:.95,murat:.75,meyer:1,schmidt:.7};
+const STC={fraubecker:'#b45309',mama:'#0f766e',papa:'#15803d',timo:'#dc2626',mia:'#9333ea',max:'#ea580c',clara:'#db2777',sterni:'#2563eb',opahans:'#0d9488',emre:'#dc2626',lena:'#16a34a',tim:'#ca8a04',elif:'#db2777',anna:'#2563eb',zeynep:'#9333ea',murat:'#0d9488',meyer:'#ea580c',schmidt:'#57534e'};
+const STN={fraubecker:'Frau Becker',mama:'Mama',papa:'Papa',timo:'Timo',mia:'Mia',max:'Max',clara:'Clara',sterni:'Sterni',opahans:'Opa Hans',emre:'Emre',lena:'Lena',tim:'Tim',elif:'Elif',anna:'Frau Becker',zeynep:'Mama',murat:'Papa',meyer:'Frau Meyer',schmidt:'Herr Schmidt'};
+const STP={fraubecker:1,mama:1.05,papa:.8,timo:1.15,mia:1.3,max:1.4,clara:1.5,sterni:1.8,opahans:.7,emre:1.1,lena:1.2,tim:1.35,elif:1.5,anna:.95,zeynep:.95,murat:.75,meyer:1,schmidt:.7};
 // ---- hikâye arka planları (img/bg/<APxx>/, tools/bg/gen.py üretir; liste "Arka planlar" sayfasıyla aynı) ----
 // Katmanlar: L sol kenara, R sağ kenara yaslanır; C ortada; F (duvar/gök + zemin) yatay tekrar eder; gece açık havada yıldız.
 // Sahne ne kadar geniş olursa olsun hiçbir şey kırpılmaz, karakterler ortadaki düz alanda durur.
