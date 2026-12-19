@@ -97,7 +97,7 @@ function act(a,el,ev){
     case'mmtap':mmTap(+d.i);break;
     case'mmx':P.mm=null;render();break;
     case'chg':CHG.on=true;render();break;
-    case'chgx':case'chgall':case'chgone':case'chgtap':case'chgvid':chgAct(a,d);break;
+    case'chgx':case'chgall':case'chgone':case'chgtap':case'chgvid':case'chgsay':chgAct(a,d);break;
     case'lsf':STU.lsf=el.dataset.f;render();break;
     case'gsgo':gsResume();break;
     case'gsdel':gsClear();render();break;
@@ -117,7 +117,7 @@ function act(a,el,ev){
     case'start':if(H.mode==='solo')spStart();else startGame();break;
     case'tprev':stepPrev();break;
     case'tskip':stepSkip();break;
-    case'tsay':say(d.w,+d.p||0);break;
+    case'tsay':if(d.k&&d.li!=null)stSayLine(el,d);else say(d.w,+d.p||0);break;
     case'ptr':{if(P.scr!=='teach'||!P.tch||P.tch.mola)break;const k=d.k==='ok'||d.k==='q'?d.k:null;if(sendSafe(P.conn,{t:'tr',k,n:P.tch.n})){P.tr=k;try{navigator.vibrate&&navigator.vibrate(k==='q'?[30,40,30]:20)}catch(e){}render()}else toast('Bağlantı yok, tekrar dene');break}
     case'trclr':trClear(d.u);break;
     case'lernStyle':

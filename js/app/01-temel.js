@@ -100,6 +100,7 @@ const voiceAvail=()=>deVoices.length>0;
 const voiceOK=()=>!!ST.set.voice&&voiceAvail();
 function sayList(a){
   if(!voiceOK()||!a||!a.length)return;
+  spkStop();
   try{
     speechSynthesis.cancel();
     const v=deVoices.find(v=>v.lang==='de-DE'&&v.localService)||deVoices.find(v=>v.lang==='de-DE')||deVoices[0];
@@ -114,8 +115,7 @@ function playFile(text){
   const f=AUD[audKey(text)];
   if(!f||!ST.set.voice)return false;
   try{
-    try{speechSynthesis.cancel()}catch(e){}
-    if(audEl){audEl.onerror=null;audEl.pause()}
+    spkStop();
     const a=new Audio('audio/'+f);audEl=a;
     a.onerror=()=>{if(audEl===a){audEl=null;sayTTS(text)}};
     const p=a.play();if(p&&p.catch)p.catch(()=>{});
@@ -123,8 +123,8 @@ function playFile(text){
   }catch(e){return false}
 }
 function say(text,pitch){
-  if(pitch)return sayList([[text,pitch]]);
   text=String(text||'').replace(/\u00AD/g,'');
+  if(pitch){if(playFile(text))return;return sayList([[text,pitch]])}
   if(!text)return;
   if(playFile(text))return;
   sayTTS(text);
@@ -132,13 +132,47 @@ function say(text,pitch){
 function sayTTS(text){
   if(!voiceOK()||!text)return;
   try{
-    speechSynthesis.cancel();
+    spkStop();
     const u=new SpeechSynthesisUtterance(text.replace(/…/g,'').replace(/\s*\/\s*/g,', '));
     u.lang='de-DE';u.rate=.85;
     const v=deVoices.find(v=>v.lang==='de-DE'&&v.localService)||deVoices.find(v=>v.lang==='de-DE')||deVoices[0];
     if(v)u.voice=v;
     setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60);
   }catch(e){}
+}
+// ---- karakter sesleri: audio/s5/index.json (satır → {f: dosya, k: konuşan, t: cümle}) ----
+// Aynı cümleyi birden çok karakter söyleyebilir ("Hallo!"): hikâyede konuşanın KENDİ sesi çalar (AUDK["mia|hallo"]).
+let AUDK={},AUDL={};
+const audKeyX=t=>audKey(String(t||'').replace(/\*/g,'').replace(/[^\p{L}\p{N}\s.,!?:\-]/gu,' '));
+try{fetch('audio/s5/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{Object.values(j||{}).forEach(x=>{if(!x||!x.f||!x.k)return;const n=x.k.toLowerCase(),k=audKeyX(x.t);if(!AUDK[n+'|'+k]){AUDK[n+'|'+k]=x.f;(AUDL[n]=AUDL[n]||[]).push(x)}})}).catch(()=>{})}catch(e){}
+const spkName=who=>String((typeof STN!=='undefined'&&STN[who])||(CHARS[who]&&CHARS[who].n)||who||'').toLowerCase();
+const audFile=(t,who)=>(who&&AUDK[spkName(who)+'|'+audKeyX(t)])||AUD[audKey(t)]||null;
+// Sıralı okuma (hikâye kareleri): [{t: cümle, p: tarayıcı sesi perdesi, who: karakter, on(), off()}]
+// Önce konuşanın ses dosyası, yoksa genel dosya, o da yoksa tarayıcı sesi. Konuşurken on() → karakter "konuşur", bitince off().
+let SQ=0,SPKN=null;
+function spkStop(){SQ++;try{speechSynthesis.cancel()}catch(e){}if(audEl){audEl.onerror=null;audEl.onended=null;audEl.pause();audEl=null}spkClear()}
+function spkClear(){const n=SPKN;SPKN=null;if(n&&n.off)try{n.off()}catch(e){}document.querySelectorAll('.chr-say').forEach(e=>e.classList.remove('chr-say'));document.querySelectorAll('.stl.spk').forEach(e=>e.classList.remove('spk'))}
+function sayQ(a){
+  if(!ST.set.voice||!a||!a.length)return;
+  spkStop();const my=SQ;let i=0;
+  const next=()=>{
+    if(my!==SQ)return;const x=a[i++];if(!x){spkClear();return}
+    let fin=false;const done=()=>{if(fin)return;fin=true;clearTimeout(safe);if(my!==SQ)return;spkClear();setTimeout(next,280)};
+    const safe=setTimeout(done,2500+String(x.t).length*140);   // tarayıcı "bitti" demezse takılmasın
+    SPKN=x;if(x.on)try{x.on()}catch(e){}
+    const f=audFile(x.t,x.who);
+    if(f){const el=new Audio('audio/'+f);audEl=el;el.onended=done;el.onerror=()=>{if(audEl===el){audEl=null;ttsOne(x,done)}};const p=el.play();if(p&&p.catch)p.catch(()=>{if(audEl===el)done()})}
+    else ttsOne(x,done);
+  };
+  next();
+}
+function ttsOne(x,done){
+  if(!voiceOK()){setTimeout(done,500+String(x.t).length*60);return}
+  try{
+    const u=new SpeechSynthesisUtterance(String(x.t).replace(/…/g,''));u.lang='de-DE';u.rate=.85;u.pitch=x.p||1;
+    const v=deVoices.find(v=>v.lang==='de-DE'&&v.localService)||deVoices.find(v=>v.lang==='de-DE')||deVoices[0];if(v)u.voice=v;
+    u.onend=done;u.onerror=done;speechSynthesis.speak(u);
+  }catch(e){done()}
 }
 
 // ---------- seviyeler (kolaydan zora, 8 x 5 = 40 soru) ----------

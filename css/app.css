@@ -1883,6 +1883,24 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .pv .stf.stc{--chs:min(30vh,26rem)}
 .st-a .stf.stc{--chs:9rem}.st-a .stf.stc:has(.n3){--chs:7rem}.st-a .stg{min-width:0;padding:1.6rem .6rem .2rem;height:calc(var(--chs) + 2rem);gap:.4rem}
 @media (prefers-reduced-motion:reduce){.stc .stl{animation:none}}
+/* konuşan karakter (ses çalarken): ayak tabanından küçük konuşma sekmeleri + sıcak parıltı; konuşulan balon büyür */
+.chr.chr-say{animation:chSay .34s ease-in-out infinite;transform-origin:50% 100%}
+.chr.chr-say img{filter:drop-shadow(0 .3rem .5rem #0005) drop-shadow(0 0 1.1rem #fde047aa)}
+.chr.chr-say .chr-sh{opacity:.7}
+@keyframes chSay{0%,100%{transform:none}30%{transform:scale(1.022,.968)}65%{transform:scale(.99,1.025) translateY(-.8%)}}
+.stl.spk{transform:scale(1.06);border-color:var(--c,#1e293b);box-shadow:0 0 0 .25rem color-mix(in srgb,var(--c,#475569) 45%,transparent),0 .35rem 1rem #0005;z-index:3;transition:transform .15s}
+.stc .stl.spk,.stf .stl.spk{animation:none}
+.stl.spk b::after{content:' 🔊';animation:spkB .7s ease-in-out infinite alternate}
+@keyframes spkB{from{opacity:.35}to{opacity:1}}
+.chg-say{font-size:1rem!important;padding:.3rem .7rem!important}
+/* sonuç ekranında tepki veren karakter (sıralama sütununun üstünde) */
+.rv-ch{flex:none;display:flex;align-items:flex-end;gap:.5rem;padding:.4rem .2rem .3rem;border-bottom:1px solid #ffffff14}
+.rv-ch .chr{flex:none;width:6rem}.rv-ch .chr img{flex:none}
+.rv-chb{position:relative;z-index:1;align-self:center;background:#fff;color:#1e293b;border:.16rem solid var(--c);border-radius:1.1rem;border-bottom-left-radius:.25rem;padding:.3rem .8rem .4rem;font-size:1.4rem;font-weight:900;line-height:1.15;display:flex;flex-direction:column;white-space:nowrap}
+.rv-chb b{font-size:.8rem;color:var(--c);letter-spacing:.03em}
+.rv-chb.pop{animation:bpop .45s cubic-bezier(.3,1.5,.6,1) .35s both}
+@media (prefers-reduced-motion:reduce){.rv-chb.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.chr.chr-say{animation:none}.stl.spk b::after{animation:none}}
 
 /* konu sayfası: hikâye kartı (tüm genişlik) */
 .qd-c.qd-sty{grid-column:1/-1}

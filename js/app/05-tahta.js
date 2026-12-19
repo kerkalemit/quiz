@@ -677,13 +677,24 @@ function fastHTML(){
   const a=plist().filter(p=>p.ans&&p.last&&p.last.ok).sort((x,y)=>x.ans.el-y.ans.el)[0];
   return a?`<span class="pill fast">⚡ En hızlı: ${esc(a.name)} · ${a.ans.el.toFixed(1).replace('.',',')} sn</span>`:'';
 }
+// sonuç ekranında bir karakter sınıfın başarısına tepki verir (her soruda sıradaki karakter; dersin sahnesindekiler öncelikli).
+// Hareket bu sonuç ilk çizildiğinde bir kez oynar; tahta yeniden çizilince karakter aynı pozda sadece nefes alır.
+const RVM=[[.8,'happy',['Super! 🎉','Toll! 🎉','Prima! ⭐','Klasse! 🎉']],[.5,'proud',['Gut gemacht! 👍','Sehr gut! 👍']],[.25,'shrug',['Fast! 💪','Weiter so! 💪']],[0,'sad',['Oh nein… 😅','Nochmal! 💪']]];
+function rvChHTML(ok,ans){
+  if(!ans)return '';
+  const fresh=H._rvcAt!==H.revAt;H._rvcAt=H.revAt;
+  let ids=[];(H.qs||[]).forEach(s=>(s.frames||[]).forEach(f=>(f.cast||[]).forEach(([id])=>{if(CHARS[id]&&CHARS[id].poses&&!ids.includes(id))ids.push(id)})));
+  if(!ids.length)ids=Object.keys(CHARS).filter(id=>CHARS[id].poses);
+  const n=H.qi||0,id=ids[n%ids.length],m=RVM.find(x=>ok/ans>=x[0])||RVM[3];
+  return `<div class="rv-ch">${chHTML(id,{a:m[1],s:'7.5rem',still:!fresh})}<div class="rv-chb${fresh?' pop':''}" style="--c:${STC[id]||'#475569'}"><b>${esc(CHARS[id].n)}</b>${m[2][n%m[2].length]}</div></div>`;
+}
 function revHTML(){
   if(ACTT.has(H.q.t))return actRevHTML();
   const m=H.qm,ev=H.ev,all=plist(),ans=all.filter(p=>p.ans).length,ok=all.filter(p=>p.last&&p.last.ok).length;
   const hb=!!(m.opts&&!NEWT.has(H.q.t));
   return `<div class="bq rv${hb?' hb':''}"><div class="bq-top"><span class="pill">Soru <b>${m.k||m.n+1}</b>/${m.N}</span><span class="pill g">✔ ${ok} doğru</span><span class="pill r">✘ ${ans-ok} yanlış</span><span class="pill">⏰ ${all.length-ans} boş</span>${fastHTML()}</div>
   <div class="rv-body"><div class="rv-l">${cardHTML(m)}<div class="ansbox"><div class="a1">${esc(ev.f1)}</div>${ev.f2?`<div class="a2">${esc(ev.f2)}</div>`:''}</div>${hb?rbarsHTML(m):''}<div class="bq-mid">${NEWT.has(H.q.t)?actResultHTML(H.q):bOptsHTML(m,true)}</div></div>
-  <div class="rv-r"><div class="lb-h" id="lbh">🏆 Sıralama</div>${lbBoxHTML()}</div></div>
+  <div class="rv-r">${rvChHTML(ok,ans)}<div class="lb-h" id="lbh">🏆 Sıralama</div>${lbBoxHTML()}</div></div>
   ${revFoot(H.qi+1>=H.qs.length?'Sonuçlar 🏆':'Sonraki soru ▶')}</div>`;
 }
 function endHTML(){

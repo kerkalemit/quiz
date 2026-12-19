@@ -189,18 +189,26 @@ const STC={timo:'#dc2626',mia:'#9333ea',max:'#ea580c',clara:'#db2777',sterni:'#2
 const STN={timo:'Timo',mia:'Mia',max:'Max',clara:'Clara',sterni:'Sterni',opahans:'Opa Hans',emre:'Emre',lena:'Lena',tim:'Tim',elif:'Elif',anna:'Frau Becker',zeynep:'Mama',murat:'Papa',meyer:'Frau Meyer',schmidt:'Herr Schmidt'};
 const STP={timo:1.15,mia:1.3,max:1.4,clara:1.5,sterni:1.8,opahans:.7,emre:1.1,lena:1.2,tim:1.35,elif:1.5,anna:.95,zeynep:.95,murat:.75,meyer:1,schmidt:.7};
 const stLines=s=>(s.frames||[]).reduce((a,f)=>a.concat(f.l),[]);
-function stSay(s,k){const f=s.frames[k==null?(s._k||0):k];if(f)sayList(f.l.map(l=>[cxSay(l[1]),STP[l[0]]||1]))}
+// Konuşmalar sırayla, her karakter KENDİ sesiyle (audio/s5, sayQ). O an konuşan karakter sahnede "konuşur", balonu parlar.
+const stLineEl=(fi,li)=>{const fr=document.querySelector(`.stf[data-fi="${fi}"]`);return{fr,b:fr&&fr.querySelector(`.stl[data-li="${li}"]`)}};
+function stMark(fi,li,who,on){const{fr,b}=stLineEl(fi,li);if(b)b.classList.toggle('spk',!!on);if(fr)chSpeak(who,on,fr)}
+const stQ=(s,fi)=>{const f=s.frames[fi];return f?f.l.map((l,li)=>({t:cxSay(l[1]),p:STP[l[0]]||1,who:l[0],fi,li,on:()=>stMark(fi,li,l[0],1),off:()=>stMark(fi,li,l[0],0)})):[]};
+function stSay(s,k){sayQ(stQ(s,k==null?(s._k||0):k))}
+function stSayLine(el,d){const fr=el.closest('.stf'),fi=fr?+fr.dataset.fi:0,li=+d.li;sayQ([{t:d.w,p:+d.p||1,who:d.k,fi,li,on:()=>stMark(fi,li,d.k,1),off:()=>stMark(fi,li,d.k,0)}])}
+const stNow=(fi,li)=>SPKN&&SPKN.fi===fi&&(li==null||SPKN.li===li);   // tahta yeniden çizilse de konuşan belli kalsın
 // sahne karesi: {cast:[[karakter,hareket],…] (soldan sağa), l:[…]} → canlı karakterler (03b) + altta balonlar.
 // Hareket kare ilk açıldığında bir kez oynar; tahta yeniden çizilince (telefondan gelen dokunuşlar) karakterler sadece nefes alır.
-function stStage(f){const still=!!f._seen;f._seen=1;return `<div class="stg n${f.cast.length}">${f.cast.map(([id,a])=>chHTML(id,{a,s:'var(--chs)',still})).join('')}</div>`}
-function stFrame(f){
-  if(f.cast)return `<div class="stf stc">${stStage(f)}<div class="stb">${f.l.map(l=>`<button class="stl ${l[3]==='r'?'r':'l'}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('')}</div></div>`;
-  return `<div class="stf"><img src="${esc(f.img)}" alt=""><div class="stb">${f.l.map(l=>`<button class="stl ${l[3]==='r'?'r':'l'}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('')}</div></div>`;
+function stStage(f,fi){const still=!!f._seen;f._seen=1;return `<div class="stg n${f.cast.length}">${f.cast.map(([id,a])=>{const h=chHTML(id,{a,s:'var(--chs)',still});return stNow(fi)&&SPKN.who===id?h.replace('class="chr ','class="chr chr-say '):h}).join('')}</div>`}
+const stBub=(f,fi)=>f.l.map((l,li)=>`<button class="stl ${l[3]==='r'?'r':'l'}${stNow(fi,li)?' spk':''}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}" data-k="${esc(l[0])}" data-li="${li}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('');
+function stFrame(f,fi){
+  fi=fi|0;
+  if(f.cast)return `<div class="stf stc" data-fi="${fi}">${stStage(f,fi)}<div class="stb">${stBub(f,fi)}</div></div>`;
+  return `<div class="stf" data-fi="${fi}"><img src="${esc(f.img)}" alt=""><div class="stb">${stBub(f,fi)}</div></div>`;
 }
 function storyBody(s){
   const N=s.frames.length,k=Math.max(0,Math.min(s._k||0,N-1));
   const dots=`<div class="st-d">${s.frames.map((f,i)=>`<button class="${i===k&&!s._all?'on':''}" data-a="stgo" data-i="${i}">${i+1}</button>`).join('')}</div>`;
-  const main=s._all?`<div class="st-a n${N}">${s.frames.map(stFrame).join('')}</div>`:stFrame(s.frames[k]);
+  const main=s._all?`<div class="st-a n${N}">${s.frames.map((f,i)=>stFrame(f,i)).join('')}</div>`:stFrame(s.frames[k],k);
   const ctl=`<div class="st-c">${s._all?'':`<button class="tpp" data-a="stpv"${k?'':' disabled'}><span>◀</span></button>`}${dots}${s._all?'':(k<N-1?`<button class="tpp" data-a="stnx"><span>Weiter ▶</span></button>`:'')}<button class="tpp" data-a="sthear"><span>🔊 ${s._all?'Alles hören':'Hören'}</span></button><button class="tpp" data-a="stall"><span>${s._all?'🔍 Ein Bild':'🖼️ Alle Bilder'}</span></button>${s.ntr?'':trBtn()}</div>`;
   return `<div class="st">${s.title?`<div class="tc-t">${esc(s.title)}</div>`:''}${main}${ctl}${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}</div>`;
 }
@@ -212,7 +220,7 @@ function stAct(a,d){
   else if(a==='stpv'){s._all=0;s._k=Math.max(0,(s._k||0)-1);fresh(s._k);render()}
   else if(a==='stgo'){s._all=0;s._k=Math.max(0,Math.min(N-1,+d.i||0));fresh(s._k);render();stSay(s)}
   else if(a==='stall'){s._all=s._all?0:1;if(s._all)s.frames.forEach(f=>f._seen=0);render()}
-  else if(a==='sthear'){if(s._all)sayList(stLines(s).map(l=>[cxSay(l[1]),STP[l[0]]||1]));else stSay(s)}
+  else if(a==='sthear'){if(s._all)sayQ(s.frames.reduce((q,f,i)=>q.concat(stQ(s,i)),[]));else stSay(s)}
 }
 
 // ---- bağlam (diyalog) ekranı: kelimeler önce bir konuşmanın içinde görülür, anlamı öğrenci çıkarır ----

@@ -56,9 +56,12 @@ function chPlay(el,a,hold){   // tek seferlik tepki, sonra beklemeye döner
   el.querySelectorAll('.chr-fx').forEach(x=>x.remove());
   if(ps&&CH_FX[ps]){const n=CH_FX[ps];for(let i=0;i<3;i++){const f=document.createElement('i');f.className='chr-fx';f.textContent=n;f.style.cssText=`--x:${[-30,0,30][i]+Math.random()*6-3}%;--y:${[0,-16,0][i]}%;--r:${(i-1)*18}deg;animation-delay:${.15+i*.22}s`;el.appendChild(f);setTimeout(()=>f.remove(),2400)}}
   if(img&&CHARS[id]&&CHARS[id].poses)img.src=chImg(id,pz?a:'idle');
-  el.className='chr chr-'+b+(CHARS[id]&&CHARS[id].poses?' chr-pz':'')+(pz?' chr-sw':'');void el.offsetWidth;
-  clearTimeout(el._chT);if(t&&!hold)el._chT=setTimeout(()=>{if(img&&CHARS[id].poses)img.src=chImg(id,'idle');el.className='chr chr-idle'+(CHARS[id].poses?' chr-pz chr-sw':'')},t);
+  const sy=()=>el.classList.contains('chr-say')?' chr-say':'';   // konuşurken başlayan tepki konuşmayı kesmesin
+  el.className='chr chr-'+b+(CHARS[id]&&CHARS[id].poses?' chr-pz':'')+(pz?' chr-sw':'')+sy();void el.offsetWidth;
+  clearTimeout(el._chT);if(t&&!hold)el._chT=setTimeout(()=>{if(img&&CHARS[id].poses)img.src=chImg(id,'idle');el.className='chr chr-idle'+(CHARS[id].poses?' chr-pz chr-sw':'')+sy()},t);
 }
+// konuşan karakter: ses çalarken hafifçe "konuşur" (sekme + parıltı). scope: sadece o hikâye karesindeki karakter
+function chSpeak(id,on,scope){(scope||document).querySelectorAll('.chr[data-ch="'+id+'"]').forEach(el=>el.classList.toggle('chr-say',!!on))}
 // öğretmen için deneme sayfası (#karakterler): bütün kadro + her hareketin düğmesi
 const CHG={on:false,sel:null};
 function chGalleryHTML(){
@@ -67,6 +70,7 @@ function chGalleryHTML(){
   <div class="chg-all">${CH_ANIMS.map(([k,t])=>`<button class="btn ghost" data-a="chgall" data-k="${k}">${t}</button>`).join('')}</div>
   <div class="chg-g">${Object.keys(CHARS).map(id=>`<div class="chg-c"><button class="chg-p" data-a="chgtap" data-ch="${id}">${chHTML(id,{s:'15rem'})}</button><b>${CHARS[id].e} ${esc(CHARS[id].n)}</b>
     <div class="chg-b">${CH_ANIMS.slice(1).map(([k,t])=>`<button data-a="chgone" data-ch="${id}" data-k="${k}" title="${t}">${t.split(' ')[0]}</button>`).join('')}</div>
+    <div class="chg-b"><button class="chg-say" data-a="chgsay" data-ch="${id}">🔊 Sesini dinle</button></div>
     ${CHARS[id].clips&&CHARS[id].poses?`<div class="chg-b">${CHARS[id].clips.filter(k=>k!=='bekle').map(k=>`<button data-a="chgvid" data-ch="${id}" data-k="${k}">🎬 ${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>`:''}</div>`).join('')}</div></div>`;
 }
 function chgAct(a,d){
@@ -74,6 +78,10 @@ function chgAct(a,d){
   if(a==='chgall'){document.querySelectorAll('.chg .chr').forEach((el,i)=>setTimeout(()=>chPlay(el,d.k,d.k==='idle'),i*90));return}
   const el=document.querySelector(`.chg .chr[data-ch="${d.ch}"]`);
   if(a==='chgvid'){const k=Object.keys(CH_CLIP).find(x=>CH_CLIP[x]===d.k);el.outerHTML=chHTML(d.ch,{s:'15rem',v:1,back:1});chPlay(document.querySelector(`.chg .chr[data-ch="${d.ch}"]`),k);return}
+  if(a==='chgsay'){   // karakterin kendi sesinden rastgele bir replik (audio/s5); sesi yoksa tarayıcı sesi
+    const L=AUDL[spkName(d.ch)]||[],x=L.length?pickOne(L):{t:'Hallo! Ich bin '+CHARS[d.ch].n+'.'};
+    toast('💬 '+CHARS[d.ch].n+': „'+x.t+'“');
+    sayQ([{t:x.t,who:d.ch,p:(typeof STP!=='undefined'&&STP[d.ch])||1,on:()=>chSpeak(d.ch,1,document.querySelector('.chg')),off:()=>chSpeak(d.ch,0)}]);return}
   if(a==='chgone')chPlay(el,d.k);
   else if(a==='chgtap')chPlay(el,pickOne(['happy','wave','laugh','think','point','clap','proud','surprise']));
 }
