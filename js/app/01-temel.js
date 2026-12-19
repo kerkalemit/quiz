@@ -106,9 +106,30 @@ function sayList(a){
     setTimeout(()=>{a.forEach(x=>{try{const u=new SpeechSynthesisUtterance(String(x[0]).replace(/…/g,''));u.lang='de-DE';u.rate=.85;u.pitch=x[1]||1;if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}})},60);
   }catch(e){}
 }
+// Hazır ses dosyaları (audio/index.json: sadeleştirilmiş metin → dosya). Dosya yoksa tarayıcı sesi okur.
+let AUD={},audEl=null;
+const audKey=t=>String(t||'').replace(/\u00AD/g,'').toLowerCase().replace(/[.!?…,;:„“"'‚‘()·\/–-]+/g,' ').replace(/\s+/g,' ').trim();
+try{fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{AUD=j&&typeof j==='object'?j:{}}).catch(()=>{})}catch(e){}
+function playFile(text){
+  const f=AUD[audKey(text)];
+  if(!f||!ST.set.voice)return false;
+  try{
+    try{speechSynthesis.cancel()}catch(e){}
+    if(audEl){audEl.onerror=null;audEl.pause()}
+    const a=new Audio('audio/'+f);audEl=a;
+    a.onerror=()=>{if(audEl===a){audEl=null;sayTTS(text)}};
+    const p=a.play();if(p&&p.catch)p.catch(()=>{});
+    return true;
+  }catch(e){return false}
+}
 function say(text,pitch){
   if(pitch)return sayList([[text,pitch]]);
   text=String(text||'').replace(/\u00AD/g,'');
+  if(!text)return;
+  if(playFile(text))return;
+  sayTTS(text);
+}
+function sayTTS(text){
   if(!voiceOK()||!text)return;
   try{
     speechSynthesis.cancel();
