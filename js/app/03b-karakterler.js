@@ -18,7 +18,7 @@ const CHARS={   // ders/hikâye karakterleri (öğrenci avatarı değil)
   mama:{n:'Mama',e:'🩺',r:'Timo’nun annesi (Zeynep)',yan:1,poses:['bekle','selam','gul','goster','dusun','dinle']},             // bekle, dinle = dusun
   papa:{n:'Papa',e:'🍳',r:'Timo’nun babası (Jonas)',yan:1,poses:['bekle','selam','gul','goster','dusun','gurur']},               // bekle = dusun, gurur = gul
 };
-CHARS.timo.poses.push('muede');   // esneyen Timo (müde)
+CHARS.timo.poses.push('muede');CHARS.max.poses.push('muede');   // esneyen Timo ve Max (müde · 'yawn' hareketi)
 const CH_ANIMS=[['idle','😌 Bekle'],['yawn','🥱 Esne'],['happy','🎉 Sevin'],['sad','😢 Üzül'],['no','🙅 Hayır'],['wave','👋 Selam'],['think','🤔 Düşün'],['talk','💬 Konuş'],['enter','🚶 Giriş'],
   ['point','👉 Göster'],['laugh','😂 Gül'],['shrug','🤷 Emin değil'],['proud','👍 Aferin'],['listen','👂 Dinle'],['shh','🤫 Sus'],['clap','👏 Alkış'],['surprise','😲 Şaşır']];
 // poz resimleri: img/karakter/<id>/<poz>.png (hepsi aynı tuval, ayaklar aynı hizada). Hareket → poz:
