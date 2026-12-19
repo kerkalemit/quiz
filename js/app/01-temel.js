@@ -109,7 +109,7 @@ function sayList(a){
 }
 // Hazır ses dosyaları (audio/index.json: sadeleştirilmiş metin → dosya). Dosya yoksa tarayıcı sesi okur.
 let AUD={},audEl=null;
-const audKey=t=>String(t||'').replace(/\u00AD/g,'').toLowerCase().replace(/[.!?…,;:„“"'‚‘()·\/–-]+/g,' ').replace(/\s+/g,' ').trim();
+const audKey=t=>String(t||'').replace(/\u00AD/g,'').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]+/gu,' ').replace(/\s+/g,' ').trim();   // noktalama ve emoji sayılmaz
 try{fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{AUD=j&&typeof j==='object'?j:{}}).catch(()=>{})}catch(e){}
 function playFile(text){
   const f=AUD[audKey(text)];

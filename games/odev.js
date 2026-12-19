@@ -61,7 +61,17 @@ const SS=window.speechSynthesis;let VO=null;
 function pickVoice(){try{const v=SS.getVoices();VO=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
 if(SS){pickVoice();try{SS.onvoiceschanged=pickVoice}catch(e){}}
 const sayTxt=t=>String(t||'').replace(/\*/g,'').replace(/_{3,}/g,' … ').replace(/[^\p{L}\p{N}\s.,!?:\-…]/gu,' ').replace(/\s+/g,' ').trim();
-function say(t,force){if(!SS||(mute&&!force))return;t=sayTxt(t);if(!/\p{L}/u.test(t))return;try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VO)u.voice=VO;u.rate=.88;SS.speak(u)}catch(e){}}
+// Hazır ses dosyaları (sitedeki audio/index.json ve audio/s5/index.json — sitenin kendi sesleriyle aynı): varsa dosya çalar, yoksa tarayıcı sesi.
+const audKey=t=>String(t||'').replace(/\u00AD/g,'').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]+/gu,' ').replace(/\s+/g,' ').trim();
+let AUD={},audEl=null;
+try{fetch('../audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{Object.assign(AUD,j||{})}).catch(()=>{})}catch(e){}
+try{fetch('../audio/s5/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{Object.values(j||{}).forEach(x=>{if(x&&x.f&&x.t){const k=audKey(x.t);if(!AUD[k])AUD[k]=x.f}})}).catch(()=>{})}catch(e){}
+function sayTTS(t){if(!SS)return;try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VO)u.voice=VO;u.rate=.88;SS.speak(u)}catch(e){}}
+function say(t,force){if(mute&&!force)return;t=sayTxt(t);if(!/\p{L}/u.test(t))return;
+  try{SS&&SS.cancel()}catch(e){}if(audEl){audEl.onerror=null;audEl.pause();audEl=null}
+  const f=AUD[audKey(t)];
+  if(f){try{const a=new Audio('../audio/'+f);audEl=a;a.onerror=()=>{if(audEl===a){audEl=null;sayTTS(t)}};const p=a.play();if(p&&p.catch)p.catch(()=>{if(audEl===a){audEl=null;sayTTS(t)}});return}catch(e){}}
+  sayTTS(t)}
 let AC=null;
 function beep(ok){
   if(mute)return;
