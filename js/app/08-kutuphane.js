@@ -17,7 +17,6 @@ const QUIZZES=[];
 // Alt klasörler: parent = üst klasörün id'si. İçindeki oyunlar LINKS'ten gelir (ayrı bir HTML sayfası, uygulama içinde açılır).
 const SUBFOLDERS=[{id:'6-mini',parent:'6',n:'Mini games',e:'🎮'}];
 const LINKS=[
-  {id:'odev-5-n1-k1',folder:'odev',e:'👋',n:'Hallo! Ich heiße …',d:'5. sınıf · Ünite 1 (yeni) · Konu 1 · 4 etap · 18 soru',url:'games/odev-5-n1-k1.html'},
   {id:'odev-5-u1-d2',folder:'odev',e:'🍎',n:'Essen, Tiere, Dinge',d:'5. sınıf · 1. Ünite · Ders 2 · 20 soru',url:'games/odev-5-u1-d2.html'},
   {id:'odev-6-u3-d1',folder:'odev',e:'🌦️',n:'Jahreszeiten & Wetter',d:'6. sınıf · 3. Ünite · Ders 1 · 6 etap · 36 soru',url:'games/odev-6-u3-d1.html'},
   {id:'odev-6-u3-d2',folder:'odev',e:'🧥',n:'Kleidung & Farben',d:'6. sınıf · 3. Ünite · Ders 2 · 6 etap · 37 soru',url:'games/odev-6-u3-d2.html'},

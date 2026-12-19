@@ -377,7 +377,7 @@ function n1k1Both(n){
   return a.concat(b).map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
 }
 QUIZZES.push(
-  {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · Timo, Mia, Max, Clara ve Sterni ile · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 22 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:n1k1Both},
-  {id:'n1-k1-d1',folder:'',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d1},
-  {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,hw:'odev-5-n1-k1',topics:null,build:N1.k1d2}
+  {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · Timo, Mia, Max, Clara ve Sterni ile · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 22 soru',lesson:1,topics:null,build:n1k1Both},
+  {id:'n1-k1-d1',folder:'',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,topics:null,build:N1.k1d1},
+  {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,topics:null,build:N1.k1d2}
 );
