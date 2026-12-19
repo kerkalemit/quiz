@@ -365,12 +365,34 @@ const slgFlag=l=>l==='de'
   :'<svg class="slg-fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="17.2,10 20.6,8.9 18.5,11.8 18.5,8.2 20.6,11.1"/></svg>';
 // giriş ekranı logosu: açık kitap (tasarımdaki gibi). Arka plan resmi: img/giris.webp (geniş ekran), img/giris-m.webp (telefon)
 const SLGBOOK=`<svg class="slg-book" viewBox="0 0 72 52" aria-hidden="true"><path d="M3 12 36 17 69 12V45L36 50 3 45Z" fill="#cf3530"/><path d="M3 42.5 36 47.5 69 42.5V45L36 50 3 45Z" fill="#9f2421"/><path d="M7 8C16 5 27 6 36 12V46C27 41 16 40 7 42Z" fill="#fdf1d8"/><path d="M65 8C56 5 45 6 36 12V46C45 41 56 40 65 42Z" fill="#f5e0b8"/><path d="M12 16c7-1.5 13-.8 19 2M12 22c7-1.5 13-.8 19 2M12 28c7-1.5 13-.8 19 2M12 34c7-1.5 13-.8 19 2M60 16c-7-1.5-13-.8-19 2M60 22c-7-1.5-13-.8-19 2M60 28c-7-1.5-13-.8-19 2M60 34c-7-1.5-13-.8-19 2" stroke="#e0bd85" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M36 12V46" stroke="#d6ae72" stroke-width="1.6"/></svg>`;
+// sınıf seçici: dokununca 5–7. sınıfların hepsi tek kutuda görünür (uzun açılır liste ekranın altına taşıyordu).
+// Seçim sayfayı yeniden çizmeden yapılır; değer gizli #hc alanında durur (giriş düğmesi oradan okur).
+function slgCls(open){
+  const w=document.getElementById('slgc');if(!w)return;
+  const on=open===undefined?!w.classList.contains('open'):!!open;
+  w.classList.toggle('open',on);
+  const b=document.getElementById('slgcb');if(b)b.setAttribute('aria-expanded',on);
+  if(w._f){document.removeEventListener('pointerdown',w._f,true);w._f=null}
+  if(on){
+    const s=w.querySelector('.slg-o.on');if(s)s.focus({preventScroll:true});
+    w._f=e=>{if(!w.isConnected||!w.contains(e.target))slgCls(false)};
+    document.addEventListener('pointerdown',w._f,true);
+  }
+}
+function slgPick(c){
+  const h=document.getElementById('hc'),v=document.getElementById('slgcv'),w=document.getElementById('slgc');if(!h||!w)return;
+  h.value=c;HW.cls=c;if(v){v.textContent=c;v.classList.remove('ph')}
+  w.querySelectorAll('.slg-o').forEach(o=>{const on=o.dataset.c===c;o.classList.toggle('on',on);o.setAttribute('aria-selected',on)});
+  slgCls(false);
+  const n=document.getElementById('hn');if(n&&!n.value){n.removeAttribute('readonly');n.focus()}
+}
 function hwLoginHTML(){
   const T=slgT(),wait=HW.msg.match(/^Çok fazla yanlış deneme\. (\d+) saniye bekle\.$/);
   const msg=SLG.lang==='tr'||!HW.msg?HW.msg:wait?'Zu viele Versuche. Warte '+wait[1]+' Sekunden.':SLGM[HW.msg]||'Anmeldung fehlgeschlagen. Versuche es erneut.';
   return `<div class="slg-card"><h1 class="slg-h">${T.h}</h1>
-    <label class="slg-l" for="hc">${T.lc}</label>
-    <div class="slg-f slg-sel">${slgI(SLGIC.cls)}<select id="hc" required>${['','5A','5B','5C','5D','5E','6A','6B','6C','6D','6E','7A','7B','7C','7D','7E'].map(c=>`<option value="${c}"${c===HW.cls?' selected':''}${c?'':' disabled hidden'}>${c||esc(T.pc)}</option>`).join('')}</select>${slgI(SLGIC.chev,'slg-ch')}</div>
+    <label class="slg-l" for="slgcb">${T.lc}</label>
+    <div class="slg-cw" id="slgc" onkeydown="if(event.key==='Escape'){slgCls(false);document.getElementById('slgcb').focus()}"><button type="button" id="slgcb" class="slg-f slg-sel" aria-haspopup="listbox" aria-expanded="false" onclick="slgCls()">${slgI(SLGIC.cls)}<span class="slg-cv${HW.cls?'':' ph'}" id="slgcv">${esc(HW.cls||T.pc)}</span>${slgI(SLGIC.chev,'slg-ch')}</button><input type="hidden" id="hc" value="${esc(HW.cls)}">
+      <div class="slg-pop" role="listbox" aria-label="${esc(T.lc)}">${['5','6','7'].map(g=>`<div class="slg-gr g${g}"><span>${uiText(g+'. Sınıf',g+'. Klasse')}</span><div>${'ABCDE'.split('').map(k=>{const c=g+k,on=c===HW.cls;return `<button type="button" class="slg-o${on?' on':''}" role="option" aria-selected="${on}" data-c="${c}" onclick="slgPick('${c}')">${c}</button>`}).join('')}</div></div>`).join('')}</div></div>
     <label class="slg-l" for="hn">${T.ln}</label>
     <div class="slg-f">${slgI(SLGIC.id)}<input id="hn" name="hq_no" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="${esc(T.pn)}" value="${esc(HW.no)}" readonly onfocus="this.removeAttribute('readonly')"></div>
     <label class="slg-l" for="hp">${T.lp}</label>

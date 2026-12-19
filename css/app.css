@@ -1616,12 +1616,37 @@ button.dsh-li:hover{background:#ffffff14}
 .slg-f{position:relative;display:flex;align-items:center;gap:1rem;height:3.2rem;box-sizing:border-box;padding:0 1.25rem 0 1.4rem;border-radius:.7rem;background:#323764;border:.09rem solid #a8a3ef;transition:border-color .15s,box-shadow .15s}
 .slg-f:focus-within{border-color:#d6d2ff;box-shadow:0 0 0 .2rem #8b7cf655}
 .slg-ic{width:1.8rem;height:1.8rem;flex:none;color:#eceefb}
-.slg-f input,.slg-f select{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:1.4rem;padding:0;-webkit-user-select:text;user-select:text}
+.slg-f input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:1.4rem;padding:0;-webkit-user-select:text;user-select:text}
 .slg-f input::placeholder{color:#c3c6e6;opacity:1}
 .slg-f input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 10rem #323764 inset;caret-color:#fff}
-.slg-sel select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:2rem}
-.slg-sel select:invalid{color:#c3c6e6}
-.slg-sel option{background:#232744;color:#fff}
+/* sınıf seçici (açılır kutu: 3 satır × 5 sınıf) */
+.slg-cw{position:relative}
+.slg-sel{width:100%;margin:0;-webkit-appearance:none;appearance:none;font:inherit;color:#fff;text-align:left;cursor:pointer}
+.slg-cv{flex:1;min-width:0;padding-right:2rem;font-size:1.4rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slg-cv.ph{color:#c3c6e6}
+.slg-cw.open .slg-sel{border-color:#d6d2ff;box-shadow:0 0 0 .2rem #8b7cf655}
+.slg-ch{transition:transform .15s}.slg-cw.open .slg-ch{transform:rotate(180deg)}
+.slg-pop{display:none;position:absolute;left:0;right:0;top:calc(100% + .45rem);z-index:5;padding:.95rem 1rem 1rem;border-radius:.9rem;background:#272c57;border:.09rem solid #a8a3ef;box-shadow:0 1.1rem 2.6rem #000b}
+.slg-cw.open .slg-pop{display:block;animation:slgPop .14s ease-out}
+@keyframes slgPop{from{opacity:0;transform:translateY(-.4rem)}}
+.slg-gr{display:flex;align-items:center;gap:.85rem}
+.slg-gr+.slg-gr{margin-top:.6rem}
+.slg-gr>span{flex:none;width:5.7rem;font-size:1.05rem;font-weight:800;color:#e3e6f7;white-space:nowrap}
+.slg-gr>span:before{content:"";display:inline-block;width:.6rem;height:.6rem;margin-right:.45rem;border-radius:50%;background:var(--c);vertical-align:.08rem}
+.slg-gr>div{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.slg-gr.g5{--c:#4f86f7;--cb:#28427e}.slg-gr.g6{--c:#a078f5;--cb:#4b347f}.slg-gr.g7{--c:#f59e4b;--cb:#77451c}
+.slg-o{min-width:0;height:2.9rem;padding:0;border-radius:.65rem;border:.09rem solid color-mix(in srgb,var(--c) 55%,transparent);background:var(--cb);color:#fff;font:inherit;font-size:1.3rem;font-weight:800;cursor:pointer;transition:filter .12s,transform .08s}
+.slg-o:hover{filter:brightness(1.2)}.slg-o:active{transform:scale(.95)}
+.slg-o:focus-visible{outline:.15rem solid #fff;outline-offset:.1rem}
+.slg-o.on{background:#52ed9a;border-color:#b8ffd8;color:#14284c}
+html.play .slg-pop{padding:.75rem .7rem .8rem;border-radius:.75rem}
+html.play .slg-gr{gap:.55rem}
+html.play .slg-gr+.slg-gr{margin-top:.5rem}
+html.play .slg-gr>span{width:4.3rem;font-size:.82rem}
+html.play .slg-gr>span:before{width:.5rem;height:.5rem;margin-right:.3rem}
+html.play .slg-gr>div{gap:.35rem}
+html.play .slg-o{height:2.5rem;border-radius:.55rem;font-size:1rem}
+html.play .slg-cv{padding-right:1.6rem}
 .slg-ch{position:absolute;right:1.2rem;width:1.45rem;height:1.45rem;color:#fff;pointer-events:none;stroke-width:2.2}
 .slg-eye{flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:.3rem;margin-right:-.4rem;cursor:pointer;color:#fff;border-radius:.4rem}
 .slg-eye .slg-ic{color:inherit}
@@ -1658,7 +1683,7 @@ html.play .slg-l{font-size:.95rem;margin:.95rem 0 .45rem}
 html.play .slg-h+.slg-l{margin-top:0}
 html.play .slg-f{height:2.65rem;gap:.75rem;padding:0 .85rem 0 .95rem;border-radius:.6rem}
 html.play .slg-ic{width:1.35rem;height:1.35rem}
-html.play .slg-f input,html.play .slg-f select{font-size:1.05rem}
+html.play .slg-f input,html.play .slg-cv{font-size:1.05rem}
 html.play .slg-ch{right:.85rem;width:1.15rem;height:1.15rem}
 html.play .slg-hint{font-size:.9rem;margin-top:.5rem}
 html.play .slg-m{font-size:.88rem}
