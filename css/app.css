@@ -493,6 +493,9 @@ svg.ph{border-radius:1.1rem;overflow:hidden;box-shadow:0 .2rem .7rem #0004}
 .st-a.n4{grid-template-columns:repeat(2,minmax(0,min(42vw,30vh*1.6)))}.st-a.n5,.st-a.n6{grid-template-columns:repeat(3,minmax(0,min(30vw,29vh*1.6)))}.st-a.n3{grid-template-columns:repeat(3,minmax(0,30vw))}
 .trb{background:#be123c;box-shadow:0 .3rem 0 #881337}.trb.on{background:#f59e0b;box-shadow:0 .3rem 0 #b45309}
 .tc .tt.trh{color:#b45309;font-weight:800}
+.tc .tt.tap{visibility:hidden;color:#b45309;font-weight:800}
+.tc.shw .tt.tap{visibility:visible;animation:ttIn .35s ease-out}
+@keyframes ttIn{from{opacity:0;transform:translateY(-.3rem)}to{opacity:1;transform:none}}
 .oimg[src^="img/ch/"]{width:9rem;height:auto;background:none}.bo .oimg[src^="img/ch/"]{width:min(10rem,15vh)}.po .oimg[src^="img/ch/"]{width:4.6rem}.qd-b .oimg[src^="img/ch/"]{width:3rem}
 .qimg img[src^="img/ch/k"]{height:30vh;width:auto;max-height:none}.pv .qimg img[src^="img/ch/k"]{height:22vh}.pcard .qimg img[src^="img/ch/k"]{height:auto;width:100%;max-height:28vh}.qd-q .qimg img[src^="img/ch/k"]{height:7rem}
 .tc-b .tc-p{margin-top:.6rem}.tc-b .tpp b{font-size:1.9rem}

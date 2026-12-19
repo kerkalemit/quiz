@@ -381,8 +381,8 @@ const N1=(()=>{
   const gap=(sg,pr,ans,full)=>Object.assign(sa(sg,pr,ans,25,{sub:'Schreib das Wort ✍️'}),{c:{pr,sub:'Schreib das Wort ✍️',f1:full,say:full}});
   // ruh hali anketi (puansız): her şıkta Sterni'nin pili; telefonda seçilir, sonuç tahtada
   const MOOD=()=>({t:'poll',sg:'🔋 Wie geht’s?',q:'Wie geht’s? 🔋',g:'Tippe 👆',gs:'Tippe 👆',o:['Super!','Sehr gut!','Gut.','Es geht.','Nicht so gut.','Schlecht.'],oi:['pil-super','pil-sehrgut','pil-gut','pil-esgeht','pil-nichtsogut','pil-schlecht'].map(P),T:25});
-  // tek ders saati: Türkçe onay düğmesi ve öğretmen notları gösterilmez (Konu 1 gibi)
-  const one=a=>a.map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
+  // tek ders saati: Türkçe onay düğmesi ve öğretmen notları gösterilmez (Konu 1 gibi); kartlarda Türkçe yalnız dokununca (tap)
+  const one=a=>a.map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1;s.tap=1}return s});
 
   // ---- Hikâye 3 · Am Morgen (sabah, Timo'nun sokağı; Max bütün gece icat yapmış) ----
   const S3=()=>[
@@ -709,7 +709,7 @@ function n1k1Both(n){
   const a=N1.k1d1(n).filter(s=>s.t!=='scale'&&!(s.t==='banner'&&s.title==='Tschüss!'));
   const b=N1.k1d2(n).filter(s=>!(s.t==='story'&&s.mute)&&s.t!=='scale');
   // Türkçe onay düğmesi ve alttaki Türkçe öğretmen notları bu derste gösterilmez
-  return a.concat(b).map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
+  return a.concat(b).map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1;s.tap=1}return s});
 }
 QUIZZES.push(
   {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · Timo, Mia, Max, Clara ve Sterni ile · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 22 soru',lesson:1,topics:null,build:n1k1Both},

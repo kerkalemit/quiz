@@ -154,7 +154,7 @@ function stepBodyHTML(s){
   else if(s.t==='teach'){
     const n=s.cards.length;
     body=`<div class="tc-t">${esc(s.title)}</div>
-    <div class="tc-g${n<=4?' big':''}${s.abc?' abc':''}">${s.cards.map(c=>`<button class="tc${c[3]==='bonus'?' bn':''}" data-a="tsay" data-w="${esc(c[1])}">${c[3]==='bonus'?'<i class="tb">⭐ bonus</i>':''}${tPic(c[0])}${c[3]&&c[3]!=='bonus'?`<small class="tf">${esc(c[3])} →</small>`:''}<b class="td${c[1].replace(/^(der|die|das) /,'').length>9?' lg':''}">${deH(c[1])}</b>${s.trh&&!BTR?'':`<span class="tt${s.trh?' trh':''}">${esc(c[2])}</span>`}</button>`).join('')}</div>
+    <div class="tc-g${n<=4?' big':''}${s.abc?' abc':''}">${s.cards.map((c,ci)=>`<button class="tc${c[3]==='bonus'?' bn':''}${s.tap&&s._sh&&s._sh[ci]?' shw':''}" data-a="tsay" data-w="${esc(c[1])}"${s.tap?` data-ci="${ci}"`:''}>${c[3]==='bonus'?'<i class="tb">⭐ bonus</i>':''}${tPic(c[0])}${c[3]&&c[3]!=='bonus'?`<small class="tf">${esc(c[3])} →</small>`:''}<b class="td${c[1].replace(/^(der|die|das) /,'').length>9?' lg':''}">${deH(c[1])}</b>${s.tap?(c[2]?`<span class="tt tap">${esc(c[2])}</span>`:''):s.trh&&!BTR?'':`<span class="tt${s.trh?' trh':''}">${esc(c[2])}</span>`}</button>`).join('')}</div>
     ${s.trh?`<div class="tc-p">${trBtn()}</div>`:''}
     ${s.pat?`<div class="tc-p">${s.pat.map(p=>`<button class="tpp" data-a="tsay" data-w="${esc(p[0])}"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</button>`).join('')}</div>`:''}
     ${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}`;
@@ -179,6 +179,8 @@ const teachPlayHTML=()=>P.tch&&P.tch.mola
   :`<div class="center"><div class="em2">${P.tr==='q'?'✋':'👀'}</div><div class="big2">${P.tr==='q'?'Elin kalktı!':'Tahtaya bak!'}</div><div class="msg2">${P.tr==='q'?'Öğretmenin seni tahtada görüyor. Sırası gelince sorunu sor.':P.tr==='ok'?'Süper! Öğretmenini dinlemeye devam et. 🎧':'Öğretmenini dinle ve sesli tekrar et. Anladıysan ✅, sorun varsa ✋ bas.'}</div>
     <div class="ptr"><button class="pok${P.tr==='ok'?' on':''}" data-a="ptr" data-k="ok">✅ Anladım<small>Verstanden</small></button>${P.tr==='q'?`<button class="px" data-a="ptr" data-k="">Elimi indir</button>`:`<button class="pq" data-a="ptr" data-k="q">✋ Sorum var<small>Ich habe eine Frage</small></button>`}</div></div>`;
 
+// kelime kartı: s.tap → Türkçe gizli, karta dokununca (ses çalarken) altında açılır (yeni müfredat dersleri)
+function tcShow(el,d){const ci=d&&d.ci;if(ci==null||!el.classList.contains('tc'))return;const s=LIB.pv?LIB.pv.steps[LIB.pv.i]:H.q;if(s&&s.t==='teach'){s._sh=s._sh||{};s._sh[ci]=1}el.classList.add('shw')}
 // ---- resimli hikâye (tahtada kare kare) ----
 // {t:'story',sg,title,frames:[{img,l:[[kim,'metin *yeni*','Türkçe onay','l'|'r']]}],note,mute}
 // Kareler tek tek açılır, her yeni karede konuşmalar sesli okunur (mute: ses kendiliğinden çalmaz).
