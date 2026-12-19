@@ -26,6 +26,9 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
   Sahne efekti: cast öğesinin 3. elemanı `'glow'` → başın arkasında ışık (Sterni gece).
 - `img/sahne/*.svg` — ünite çizimleri (`tools/sahne/gen.py`): Sterni'nin pili (pil-super … pil-schlecht, pil-skala),
   günün saatleri (zeit-morgen/tag/abend/nacht, zeit-streifen), Max'in makinesi (sortiermaschine, kiste-der/die/das), sternland-ruecken.
+- `audio/` — hazır sesler; `audio/index.json`: sadeleştirilmiş metin (küçük harf, noktalama/emoji yok) → dosya. `w5/w6/w7` kelimeler,
+  `s5` sahne kartları (karakter sesleri, `s5/index.json`), `d5` ders sorularındaki cümleler (ElevenLabs, Carla Blum sesi). Dosya yoksa tarayıcı sesi okur;
+  ev ödevleri (`games/odev.js`) de aynı dosyaları kullanır.
 - `games/` — ev ödevi ve Lesezeit uygulamaları (ayrı HTML, iframe içinde açılır; bkz. `ODEV-UYGULAMASI.md`).
 
 ## Yükleyici nasıl çalışır
