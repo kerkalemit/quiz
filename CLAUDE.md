@@ -26,8 +26,10 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
   Sahne efekti: cast öğesinin 3. elemanı `'glow'` → başın arkasında ışık (Sterni gece).
 - `img/sahne/*.svg` — ünite çizimleri (`tools/sahne/gen.py`): Sterni'nin pili (pil-super … pil-schlecht, pil-skala),
   günün saatleri (zeit-morgen/tag/abend/nacht, zeit-streifen), Max'in makinesi (sortiermaschine, kiste-der/die/das), sternland-ruecken.
-  Hikâye karesinde eşya: cast'te karakterden sonra `['p:pil-schlecht']` → pil o karakterin başının yanında çıkar.
-  Ders kartlarında `svg:ph_pil-…` / `svg:ph_zeit-…` (kayıt `js/app/11`, N1 içinde).
+  Hikâye karesinde eşya: cast'te karakterden sonra `['p:pil-schlecht']` → pil o karakterin başının yanında çıkar;
+  `['p:k0057']` → kelime resmi (img/kelime/0057.webp) kart gibi. Boyanmış karakter: cast'in 3. elemanı `'gruen'` / `'rot'`.
+  Ders kartlarında `svg:ph_pil-…` / `svg:ph_zeit-…`, kelime resmi için `KC('0047')` / soruda `SV(KP('0047'),…)` (`js/app/11`, N1 içinde).
+  Harf kartları: `teach(…,{abc:1})` küçük ızgara.
 - `audio/` — hazır sesler; `audio/index.json`: sadeleştirilmiş metin (küçük harf, noktalama/emoji yok) → dosya. `w5/w6/w7` kelimeler,
   `s5` sahne kartları (karakter sesleri, `s5/index.json`), `d5` ders sorularındaki cümleler (ElevenLabs, Carla Blum sesi). Dosya yoksa tarayıcı sesi okur;
   ev ödevleri (`games/odev.js`) de aynı dosyaları kullanır.

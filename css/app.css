@@ -1986,6 +1986,22 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .stg.bgd{border-radius:1.4rem 1.4rem 0 0}
 .chr .chr-bt{position:absolute;left:74%;top:-14%;width:calc(var(--s)*.46);line-height:0;z-index:2;pointer-events:none}
 .chr .chr-bt.lf{left:auto;right:76%}
+.chr .chr-bt.kw{width:calc(var(--s)*.4);top:-8%}
+.chr .chr-bt.big,.chr .chr-bt.big.lf{width:calc(var(--s)*.92);left:50%;right:auto;margin-left:calc(var(--s)*-.46);top:30%}
+.chr .chr-bt.big img{border-radius:.7rem}
+.tc-g.abc{gap:.55rem;max-width:90rem}
+.tc-g.abc .tc{width:7.6rem;padding:.35rem .3rem .45rem;border-radius:1rem}
+.tc-g.abc .lp,.tc-g.abc .lp.tx{font-size:2.9rem;height:3.4rem;font-weight:900;color:#4338ca}
+.tc-g.abc .td{font-size:1.45rem}
+.tc-g.abc .tt{font-size:1rem}
+.chr .chr-bt.kw img{border-radius:18%;box-shadow:0 0 0 .3rem #fff,0 .35rem .8rem #0005;filter:none}
+.chr.chr-gruen img{filter:drop-shadow(0 .3rem .5rem #0005) sepia(1) saturate(3.2) hue-rotate(62deg) brightness(.92)}
+.chr.chr-rot img{filter:drop-shadow(0 .3rem .5rem #0005) sepia(1) saturate(7) hue-rotate(-48deg) brightness(.82)}
+.stf.stc:has(.stg.n4){--chs:min(30vh,25rem)}
+.stf.stc:has(.stg.n5){--chs:min(25vh,21rem)}
+.stg.n4,.stg.n5{gap:clamp(.3rem,1.6vw,2rem)}
+.st-a .stf.stc:has(.n4){--chs:6rem}
+.st-a .stf.stc:has(.n5){--chs:5rem}
 .chr .chr-bt img{width:100%!important;height:auto!important;filter:drop-shadow(0 .25rem .45rem #0004);animation:none!important;transform:none!important}
 .chr .chr-bt.in{animation:stpIn .6s cubic-bezier(.3,1.6,.5,1) both .35s}
 .stg .stp{position:relative;display:inline-flex;height:var(--chs);width:calc(var(--chs)*.5)}

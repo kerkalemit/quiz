@@ -154,7 +154,7 @@ function stepBodyHTML(s){
   else if(s.t==='teach'){
     const n=s.cards.length;
     body=`<div class="tc-t">${esc(s.title)}</div>
-    <div class="tc-g${n<=4?' big':''}">${s.cards.map(c=>`<button class="tc${c[3]==='bonus'?' bn':''}" data-a="tsay" data-w="${esc(c[1])}">${c[3]==='bonus'?'<i class="tb">⭐ bonus</i>':''}${tPic(c[0])}${c[3]&&c[3]!=='bonus'?`<small class="tf">${esc(c[3])} →</small>`:''}<b class="td${c[1].replace(/^(der|die|das) /,'').length>9?' lg':''}">${deH(c[1])}</b>${s.trh&&!BTR?'':`<span class="tt${s.trh?' trh':''}">${esc(c[2])}</span>`}</button>`).join('')}</div>
+    <div class="tc-g${n<=4?' big':''}${s.abc?' abc':''}">${s.cards.map(c=>`<button class="tc${c[3]==='bonus'?' bn':''}" data-a="tsay" data-w="${esc(c[1])}">${c[3]==='bonus'?'<i class="tb">⭐ bonus</i>':''}${tPic(c[0])}${c[3]&&c[3]!=='bonus'?`<small class="tf">${esc(c[3])} →</small>`:''}<b class="td${c[1].replace(/^(der|die|das) /,'').length>9?' lg':''}">${deH(c[1])}</b>${s.trh&&!BTR?'':`<span class="tt${s.trh?' trh':''}">${esc(c[2])}</span>`}</button>`).join('')}</div>
     ${s.trh?`<div class="tc-p">${trBtn()}</div>`:''}
     ${s.pat?`<div class="tc-p">${s.pat.map(p=>`<button class="tpp" data-a="tsay" data-w="${esc(p[0])}"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</button>`).join('')}</div>`:''}
     ${s.note?`<div class="tc-n">👩‍🏫 ${esc(s.note)}</div>`:''}`;
@@ -215,14 +215,15 @@ const stQ=(s,fi)=>{const f=s.frames[fi];return f?f.l.map((l,li)=>({t:cxSay(l[1])
 function stSay(s,k){sayQ(stQ(s,k==null?(s._k||0):k))}
 function stSayLine(el,d){const fr=el.closest('.stf'),fi=fr?+fr.dataset.fi:0,li=+d.li;sayQ([{t:d.w,p:+d.p||1,who:d.k,fi,li,on:()=>stMark(fi,li,d.k,1),off:()=>stMark(fi,li,d.k,0)}])}
 const stNow=(fi,li)=>SPKN&&SPKN.fi===fi&&(li==null||SPKN.li===li);   // tahta yeniden çizilse de konuşan belli kalsın
-// sahne karesi: {cast:[[karakter,hareket(,efekt)],…] (soldan sağa), l:[…]} · efekt 'glow': başı karanlıkta parlar (Sterni, gece sahneleri) → canlı karakterler (03b) + altta balonlar.
+// sahne karesi: {cast:[[karakter,hareket(,efekt)],…] (soldan sağa), l:[…]} · efekt 'glow': başı karanlıkta parlar (Sterni, gece sahneleri) · 'gruen' / 'rot': boyanmış karakter (Max'in boya makinesi) → canlı karakterler (03b) + altta balonlar.
 // Hareket kare ilk açıldığında bir kez oynar; tahta yeniden çizilince (telefondan gelen dokunuşlar) karakterler sadece nefes alır.
-// eşya (prop): cast öğesi 'p:<ad>' → img/sahne/<ad>.svg, soldaki karakterin başının yanında (en sağdaki karakterde başın solunda) (ör. Sterni'nin pili: ['sterni','sad'],['p:pil-schlecht'])
-const stProp=id=>/^p:/.test(id||'')?'img/sahne/'+id.slice(2)+'.svg':'';
+// eşya (prop): cast öğesi 'p:<ad>' → img/sahne/<ad>.svg, soldaki karakterin başının yanında (3+ kişilik karede en sağdaki karakterde başın solunda) (ör. Sterni'nin pili: ['sterni','sad'],['p:pil-schlecht'])
+// 'p:k0048' → kelime resmi img/kelime/0048.webp (kart gibi, beyaz çerçeveli)
+const stProp=id=>{const m=/^p:(.+)$/.exec(id||'');if(!m)return '';const k=/^k(\d{4}(?:-in)?)$/.exec(m[1]);return k?'img/kelime/'+k[1]+'.webp':'img/sahne/'+m[1]+'.svg'};
 function stStage(f,fi){
-  const still=!!f._seen;f._seen=1;const out=[];
+  const still=!!f._seen;f._seen=1;const out=[],nc=f.cast.filter(c=>!stProp(c[0])).length;
   f.cast.forEach(([id,a,fx],k)=>{
-    if(stProp(id)){const b=`<i class="chr-bt${k===f.cast.length-1?' lf':''}${still?'':' in'}"><img src="${stProp(id)}" alt="" draggable="false"></i>`;
+    if(stProp(id)){const b=`<i class="chr-bt${k===f.cast.length-1&&nc>2?' lf':''}${/^p:k\d/.test(id)?' kw':''}${/^p:sternland/.test(id)?' big':''}${still?'':' in'}"><img src="${stProp(id)}" alt="" draggable="false"></i>`;
       if(out.length)out[out.length-1]=out[out.length-1].replace(/<\/span>$/,b+'</span>');else out.push(`<span class="stp">${b}</span>`);return}
     let h=chHTML(id,{a,s:'var(--chs)',still});if(fx)h=h.replace('class="chr ','class="chr chr-'+fx+' ');
     out.push(stNow(fi)&&SPKN.who===id?h.replace('class="chr ','class="chr chr-say '):h)});

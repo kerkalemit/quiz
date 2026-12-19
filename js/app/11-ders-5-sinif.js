@@ -504,7 +504,204 @@ const N1=(()=>{
       act('👋','Tschüss! · Auf Wiedersehen!','du · Sie','Çıkarken kapıda: arkadaşına „Tschüss!“, öğretmene „Auf Wiedersehen, Herr Hercan!“',[['Tschüss!','du'],['Auf Wiedersehen, Herr Hercan!','Sie']])
     ]);
   }
-  return {k1d1,k1d2,k2,k3};
+
+  // ===================== Ünite 2 · Im Klassenzimmer =====================
+  // Plan: Konu planı 5 (4.–6. hafta) · Sahne kartları 02-1-H1 … 02-3-H2 (sesler audio/s5) · kelime resimleri img/kelime/NNNN.webp (Kelime bankası No).
+  const KP=n=>{const k='ph_k'+n;if(!PICS[k])PICS[k]=()=>`<image href="img/kelime/${n}.webp" width="100" height="100"/>`;return k};   // kart/soru resmi
+  const KC=n=>'svg:'+KP(n),KI=n=>'img/kelime/'+n+'.webp';
+  ['kiste-der','kiste-die','kiste-das','sortiermaschine','sternland-ruecken'].forEach(n=>{PICS['ph_'+n]=()=>`<image href="img/sahne/${n}.svg" width="100" height="100"/>`});
+  // der · die · das? (resim + kelime)
+  const art=(sg,n,w,ans)=>({t:'art',sg,key:'der · die · das: '+w,ans,c:{pr:SV(KP(n),w),sub:'der · die · das? 🔵🔴🟢',f1:ans+' '+w,say:ans+' '+w},T:15});
+  // resimle cümle kurma
+  const ordS=(sg,pk,parts)=>{const full=parts.join(' ');const q=ordq(sg,parts,30,{f1:full,say:full,sub:'Tippe die Wörter der Reihe nach 👆'});q.c.pr=SV(pk,'Baue den Satz.');q.key='Satz: '+full;return q};
+  // dinle ve seç: duyulan (hear) ile doğru şık farklı olabilir (ör. harfleri duyar, adı seçer; harfler okunuşuyla yazılır: Ce – El – A …)
+  const lsn=(sg,hear,ans,wrong,sub,f1)=>({t:'listen',sg,tg:'🔊 Hör zu!',key:'🔊 „'+hear+'“',c:{pr:{w:'🔊',big:1},sub:sub||'Was hörst du? 👂',f1:f1||ans,say:hear,hear},opts:shuffle([ans].concat(wrong)),ans,T:20});
+  const cloud=(sg,q,g)=>({t:'cloud',sg,q,g:g||'',gs:g||'',T:40});
+  // harfleri diz
+  const ltr=(sg,w,pr)=>{const q=ordq(sg,[...w],30,{pr:pr||'Buchstabiere!',sep:'',f1:w,say:w,sub:'Tippe die Buchstaben der Reihe nach 👆'});q.lt=1;q.key='🔠 '+w;return q};
+  const ART={pat:[['der','🫱 🔵'],['die','🫲 🔴'],['das','🙌 🟢']]};
+
+  // ---- Hikâye 7 · Max' Sortiermaschine (Max'in atölyesi, akşam → gece) ----
+  const S7=()=>[
+    [[['max','proud'],['sterni','surprise']],[L('max','Guten Abend, Sterni! Das ist meine Sortiermaschine!','İyi akşamlar, Sterni! Bu benim ayıklama makinem!','l'),L('sterni','Super! Und … was ist das?','Süper! Peki … bu ne?','r')]],
+    [[['max','point'],['p:kiste-der'],['sterni','listen']],[L('max','Das ist *ein* *Stift*. *Der* Stift – hier!','Bu bir kalem. „Der“ kalem buraya!','l')]],
+    [[['max','point'],['p:kiste-die'],['sterni','happy'],['p:kiste-das']],[L('max','Das ist *eine* *Tasche*. *Die* Tasche – hier!','Bu bir çanta. „Die“ çanta buraya!','l'),L('sterni','Und das? Das ist ein *Buch*! *Das* Buch – hier!','Ya bu? Bu bir kitap! „Das“ kitap buraya!','r')]],
+    [[['timo','wave'],['max','yawn'],['sterni','happy']],[L('timo','Hallo, Max! Hallo, Sterni! Wie geht\'s?','','l'),L('max','Es geht … Ich bin so müde.','','l'),L('sterni','Mir geht es super! Timo, was ist das?','','r')]],
+    [[['timo','point'],['p:k0048'],['sterni','think'],['p:kiste-das']],[L('timo','Das ist ein *Heft*.','Bu bir defter.','l'),L('sterni','Ein Heft? Das Heft – hier!','','r')]],
+    [[['sterni','surprise'],['p:kiste-das'],['max','surprise'],['timo','laugh']],[L('sterni','Hilfe! Ich bin nicht das Buch! Ich bin Sterni!','İmdat! Ben kitap değilim! Ben Sterni’yim!','l'),L('max','Oh! Entschuldigung, Sterni!','','r')]],
+    [[['timo','wave'],['max','yawn'],['sterni','laugh']],[L('timo','Gute Nacht, Max! Tschüss, Sterni!','','l'),L('max','Gute Nacht … bis morgen …','','r')],{bg:'AP05-nacht'}]
+  ];
+  // ---- Hikâye 8 · Unser Klassenzimmer (5b sınıfı; Sterni'nin tarayıcısı, sonra bozulur) ----
+  const S8=()=>[
+    [[['mia','wave'],['timo','wave'],['max','yawn'],['sterni','proud','glow']],[L('mia','Guten Morgen! Max, wie geht es dir?','','l'),L('max','Nicht so gut … Ich bin müde.','','r'),L('sterni','Achtung! Der Sterni-Scanner!','Dikkat! Sterni tarayıcısı!','r')]],
+    [[['sterni','point'],['p:k0057'],['timo','listen'],['p:k0059']],[L('sterni','Das ist eine *Tafel*. Das ist ein *Fenster*.','Bu bir yazı tahtası. Bu bir pencere.','l'),L('timo','Ja! Super, Sterni!','','r')]],
+    [[['sterni','point'],['p:k0058'],['mia','laugh'],['p:k0060']],[L('sterni','Das ist eine *Tür*. Und das ist ein *Bild*.','Bu bir kapı. Bu da bir resim.','l')]],
+    [[['sterni','think'],['mia','proud']],[L('sterni','Wer ist das? Ein Herr und eine Frau?','','l'),L('mia','Ja! Das sind Opa Hans und Oma Gisela.','Evet! Bunlar Hans Dede ile Gisela Nine.','r')]],
+    [[['sterni','surprise'],['p:k0055'],['max','surprise'],['timo','shrug'],['p:k0056']],[L('sterni','Und das ist *das* *Tisch*!','Bu da „das“ masa!','l'),L('max','Nein, Sterni! *Der* Tisch!','Hayır, Sterni! „Der“ masa!','r'),L('timo','Und das ist *der* *Stuhl*. Nicht das Stuhl!','Bu da „der“ sandalye. „Das“ değil!','r')]],
+    [[['sterni','sad'],['p:pil-schlecht'],['mia','laugh'],['timo','laugh'],['max','laugh']],[L('sterni','Oh … Entschuldigung! Mir geht es schlecht …','','l'),L('mia','Sterni, du bist super! Der Tisch, die Tafel, das Fenster – sehr gut!','','r')]],
+    [[['sterni','happy'],['p:pil-gut']],[L('sterni','Danke, Mia! Mir geht es gut!','','r')]]
+  ];
+  function u2k1(){
+    const R1='🏆 1. Runde',R2='🏆 2. Runde';
+    return one([
+      MOOD(),
+      story('📖 Geschichte','Max’ Sortiermaschine',S7(),'Makine eşyaları üç kutuya atar: der mavi, die kırmızı, das yeşil. Sorun: Sterni neden yeşil kutuya düşüyor?',{bg:'AP05-abend'}),
+      teach('🃏 Wörter','der · die · das',W([['svg:ph_kiste-der','der','🔵 mavi kutu'],['svg:ph_kiste-die','die','🔴 kırmızı kutu'],['svg:ph_kiste-das','das','🟢 yeşil kutu']]),Object.assign({note:'Artikel jesti: der sağ el yukarı · die sol el yukarı · das iki el yukarı. Renk kodu bütün yıl aynı.'},ART)),
+      teach('🃏 Wörter','Was ist das?',W([[KC('0049'),'der Stift','kalem'],[KC('0054'),'die Tasche','çanta'],[KC('0047'),'das Buch','kitap'],[KC('0048'),'das Heft','defter']]),{pat:[['Was ist das?'],['Das ist ein Stift.'],['Das ist eine Tasche.']],note:'der / das → ein · die → eine. Eşyayı gösterip sorun: „Was ist das?“ Sınıf koroyla: „Das ist ein …!“'}),
+      banner('🏆','1. Runde','10 Fragen · der, die, das'),
+      lsq(R1,'Was ist das?',['Was ist das?','Wer ist das?','Wie geht\'s?','Wie heißt du?']),
+      mc(R1,SV(KP('0047'),'Was ist das?'),'das Buch',['der Stift','die Tasche','das Heft'],20,{say:'Das ist ein Buch.',key:'Was ist das? (Buch)'}),
+      art(R1,'0049','Stift','der'),
+      art(R1,'0054','Tasche','die'),
+      mc(R1,SV(KP('0054'),'Das ist _____ Tasche.'),'eine',['ein','der'],20,{f1:'Das ist eine Tasche.',say:'Das ist eine Tasche.',key:'Das ist _____ Tasche.'}),
+      pq(R1,'„das Heft“ Welches Bild? 📒',[KI('0048'),KI('0047'),KI('0049'),KI('0054')],'das Heft',{say:'das Heft'}),
+      who(R1,'„Hilfe! Ich bin nicht das Buch!“ Wer sagt das? 😱','sterni',['max','timo'],{say:'Hilfe! Ich bin nicht das Buch! Ich bin Sterni!'}),
+      tf(R1,SV(KP('0049'),'das Stift'),false,'✘ → der Stift',15,{say:'der Stift'}),
+      ordS(R1,KP('0047'),['Das','ist','ein','Buch.']),
+      lsq(R1,'Das ist ein Heft.',['Das ist ein Heft.','Das ist ein Buch.','Das ist eine Tasche.','Das ist ein Stift.']),
+      act('🙋','Was ist das?','Das ist ein … · Das ist eine …','Sınıftaki bir eşyayı gösterin: „Was ist das?“ Sınıf koroyla cevaplar: „Das ist ein Stift!“ Sonra tek tek öğrencilere sorun.',[['Was ist das?'],['Das ist ein …'],['Das ist eine …']]),
+      story('📖 Geschichte','Unser Klassenzimmer',S8(),'5. karede durun: Sterni ne diyor? Doğru mu? Sınıf düzeltsin: „Nein! Der Tisch!“',{bg:'AP02'}),
+      teach('🃏 Wörter','Unser Klassenzimmer',W([[KC('0057'),'die Tafel','yazı tahtası'],[KC('0058'),'die Tür','kapı'],[KC('0059'),'das Fenster','pencere'],[KC('0060'),'das Bild','resim'],[KC('0055'),'der Tisch','masa'],[KC('0056'),'der Stuhl','sandalye']]),{note:'Her kelimede artikel jesti. Sonra sınıftaki gerçek tahtayı, kapıyı, pencereyi gösterin.'}),
+      act('🔵','der, die oder das?','Artikel jesti','Bir kelime söyleyin (Tafel, Fenster, Stuhl …). Sınıf hep birlikte jestle cevap verir: der sağ el, die sol el, das iki el.',ART.pat),
+      banner('🏆','2. Runde','12 Fragen · Ünite 1 + Ünite 2'),
+      art(R2,'0057','Tafel','die'),
+      art(R2,'0059','Fenster','das'),
+      art(R2,'0055','Tisch','der'),
+      pq(R2,'„die Tür“ Welches Bild? 🚪',[KI('0058'),KI('0059'),KI('0057'),KI('0060')],'die Tür',{say:'die Tür'}),
+      mc(R2,SV(KP('0056'),'Das ist _____ Stuhl.'),'ein',['eine','das'],20,{f1:'Das ist ein Stuhl.',say:'Das ist ein Stuhl.',key:'Das ist _____ Stuhl.'}),
+      who(R2,'„Nein, Sterni! Der Tisch!“ Wer sagt das?','max',['timo','mia'],{say:'Nein, Sterni! Der Tisch!'}),
+      tf(R2,SV(KP('0055'),'„Das ist das Tisch.“'),false,'✘ → Das ist der Tisch.',15,{say:'Das ist der Tisch.'}),
+      lsq(R2,'Das ist ein Fenster.',['Das ist ein Fenster.','Das ist eine Tür.','Das ist ein Bild.','Das ist eine Tafel.']),
+      mc(R2,'Mia: „Guten Morgen! Max, wie geht es dir?“','Nicht so gut … Ich bin müde.',['Ich bin Max.','Gute Nacht!'],20,{say:'Nicht so gut … Ich bin müde.'}),
+      pairQ(R2,[['Was ist das?','Das ist ein Buch.'],['Wer ist das?','Das ist Mia.'],['Wie geht\'s?','Gut, danke!']]),
+      ordS(R2,KP('0057'),['Das','ist','eine','Tafel.']),
+      gap(R2,SV(KP('0048'),'„Was ist das?“ – „Das ist ein _____.“'),['Heft'],'Das ist ein Heft.'),
+      {t:'miss',sg:'🔎 Fehleranalyse'},
+      act('👋','Tschüss! · Auf Wiedersehen!','du · Sie','Çıkarken kapıda: arkadaşına „Tschüss!“, öğretmene „Auf Wiedersehen, Herr Hercan!“',[['Tschüss!','du'],['Auf Wiedersehen, Herr Hercan!','Sie']])
+    ]);
+  }
+
+  // ---- Hikâye 9 · Sterni ist Lehrer! (5b sınıfı; Sterni bir gün öğretmen olur) ----
+  const S9=()=>[
+    [[['sterni','proud'],['timo','surprise'],['mia','laugh'],['max','idle'],['clara','laugh']],[L('sterni','Guten Morgen! Heute bin ich der *Lehrer*!','Günaydın! Bugün öğretmen benim!','l'),L('mia','Guten Morgen, Herr Sterni! Wie geht es Ihnen?','Günaydın, Sterni Bey! Nasılsınız?','r'),L('sterni','Sehr gut, danke!','','l')]],
+    [[['sterni','point'],['p:k0078'],['timo','idle']],[L('sterni','Timo, *öffne* die Tür, bitte!','Timo, kapıyı aç lütfen!','l'),L('timo','Ja, Herr Lehrer!','','r')]],
+    [[['sterni','surprise'],['p:k0079'],['timo','shrug']],[L('sterni','Nein, nein! *Schließ* die Tür! Öffne das Fenster!','Hayır, hayır! Kapıyı kapat! Pencereyi aç!','l'),L('timo','Öffne … schließ … Wie bitte?!','','r')]],
+    [[['sterni','point'],['mia','idle'],['p:k0075'],['max','yawn'],['p:k0074']],[L('sterni','Mia, *schreib* bitte! Max, *lies* das Buch!','Mia, yaz lütfen! Max, kitabı oku!','l'),L('max','Ich lese … ich lese …','Okuyorum … okuyorum …','r')]],
+    [[['max','sad'],['sterni','surprise'],['p:k0073'],['clara','laugh']],[L('sterni','Max! *Hör zu*!','Max! Dinle!','r'),L('max','Entschuldigung … ich bin so müde.','','l')]],
+    [[['sterni','point'],['clara','point'],['p:k0060']],[L('sterni','Clara, *zeig* das Bild!','Clara, resmi göster!','l'),L('clara','Bitte! *Sieh* mal, Sterni: das Bild!','Buyur! Bak Sterni: resim!','r')]],
+    [[['sterni','happy'],['timo','wave'],['mia','wave'],['max','idle'],['clara','wave']],[L('sterni','Super, Klasse! Auf Wiedersehen!','Süper, sınıf! Hoşça kalın!','l'),L('mia','Tschüss, Herr Lehrer!','','r'),L('max','Bis morgen …','','r')]]
+  ];
+  // ---- Hikâye 10 · Bin ich ein Schüler? (okul bahçesi) ----
+  const S10=()=>[
+    [[['sterni','think'],['timo','wave'],['mia','wave']],[L('sterni','Guten Tag, Timo! Guten Tag, Mia! Timo, bist du ein *Schüler*?','İyi günler! Timo, sen öğrenci misin?','l'),L('timo','Ja, ich bin Schüler. Und Mia ist *Schülerin*.','Evet, ben öğrenciyim. Mia da (kız) öğrenci.','r')]],
+    [[['sterni','think'],['mia','laugh']],[L('sterni','Und ich? Bin ich ein Lehrer? Oder eine *Lehrerin*?','Ya ben? Öğretmen miyim? Yoksa kadın öğretmen mi?','l'),L('mia','Nein, Sterni! Du bist nicht Lehrer.','','r')]],
+    [[['sterni','sad']],[L('sterni','Ich bin nicht Schüler. Ich bin nicht Lehrer. Wer bin ich?','','r')]],
+    [[['mia','point'],['p:k0043'],['timo','point'],['p:k0044'],['sterni','listen']],[L('mia','Sieh mal, Sterni! Das ist die *Schule*.','Bak Sterni! Burası okul.','l'),L('timo','Und das ist die *Klasse* 5b.','Bu da 5b sınıfı.','l')]],
+    [[['mia','happy'],['timo','happy'],['sterni','surprise']],[L('mia','Du bist in der Klasse 5b. Du bist ein Schüler!','','l'),L('sterni','Ich bin ein Schüler? Super! Danke, Mia! Danke, Timo!','','r')]],
+    [[['sterni','proud'],['p:k0054'],['timo','laugh']],[L('sterni','Das ist meine Tasche. Das ist mein Heft. Und das ist mein Stift!','','l'),L('timo','Sehr gut, Sterni! Bis morgen in der Schule!','','r')]]
+  ];
+  function u2k2(){
+    const R1='🏆 1. Runde',R2='🏆 2. Runde';
+    return one([
+      MOOD(),
+      story('📖 Geschichte','Sterni ist Lehrer!',S9(),'Komutlarda durun, sınıf hareketi yapsın: kapıyı aç, kapat, yaz, oku, dinle, göster.',{bg:'AP02'}),
+      teach('🃏 Wörter','Hör zu! · Lies! · Schreib! · Sieh mal!',W([[KC('0073'),'Hör zu!','dinle!'],[KC('0074'),'Lies!','oku!'],[KC('0075'),'Schreib!','yaz!'],[KC('0076'),'Sieh mal!','bak!']]),{note:'Jestler: Hör zu el kulağa · Lies iki el kitap gibi · Schreib havaya yazı · Sieh mal iki parmak gözlerden ileri.'}),
+      teach('🃏 Wörter','Zeig! · Öffne! · Schließ!',W([[KC('0077'),'Zeig!','göster!'],[KC('0078'),'Öffne!','aç!'],[KC('0079'),'Schließ!','kapat!']]),{pat:[['Öffne die Tür, bitte!'],['Schließ das Fenster!'],['Zeig das Bild!']],note:'Öffne iki el kapı gibi açılır · Schließ kapanır · Zeig işaret parmağı.'}),
+      banner('🏆','1. Runde','10 Fragen · Hör zu! Lies!'),
+      lsq(R1,'Öffne die Tür!',['Öffne die Tür!','Schließ die Tür!','Öffne das Fenster!','Zeig das Bild!']),
+      pq(R1,'„Lies!“ Welches Bild? 📖',[KI('0074'),KI('0075'),KI('0073'),KI('0077')],'Lies!',{say:'Lies!'}),
+      pq(R1,'„Hör zu!“ Welches Bild? 👂',[KI('0073'),KI('0076'),KI('0079'),KI('0074')],'Hör zu!',{say:'Hör zu!'}),
+      mc(R1,SV(KP('0079'),'Sterni: „_____ die Tür!“'),'Schließ',['Öffne','Lies'],20,{f1:'Schließ die Tür!',say:'Schließ die Tür!',key:'Sterni: „_____ die Tür!“'}),
+      who(R1,'„Max! Hör zu!“ Wer sagt das?','sterni',['mia','clara'],{say:'Max! Hör zu!'}),
+      withPi(tf(R1,'Max: „Ich bin so müde.“ 🥱',true,'✔ Max ist müde.',15,{say:'Entschuldigung … ich bin so müde.'}),'max/muede'),
+      ordW(R1,'sterni',['Timo,','öffne','die','Tür,','bitte!']),
+      pairQ(R1,[['Lies!','📖'],['Schreib!','✍️'],['Hör zu!','👂']]),
+      dlg(R1,['Sterni','Timo, öffne die Tür, bitte!'],'Timo',['Sterni','Nein, nein! Schließ die Tür!'],'Ja, Herr Lehrer!',['Wie heißt du?','Gute Nacht!']),
+      lsq(R1,'Zeig das Bild!',['Zeig das Bild!','Lies das Buch!','Öffne das Buch!','Schließ das Fenster!']),
+      act('🤖','Sterni sagt …','Hör zu! · Lies! · Schreib! · Zeig!','Komut verin. Önünde „Sterni sagt“ varsa sınıf hareketi yapar, yoksa kıpırdamaz. Yanılan ayağa kalkar, sonraki turda oturur.',[['Hör zu!'],['Lies!'],['Schreib!'],['Zeig!'],['Öffne!'],['Schließ!']]),
+      story('📖 Geschichte','Bin ich ein Schüler?',S10(),'Sorun: Sterni öğrenci mi, öğretmen mi? -in eki: der Schüler mavi, die Schülerin kırmızı.',{bg:'AP08'}),
+      teach('🃏 Wörter','Schüler oder Lehrer?',W([['svg:ch_timo-gurur','der Schüler','öğrenci (erkek)'],['svg:ch_mia-gurur','die Schülerin','öğrenci (kız)'],[KC('0046'),'der Lehrer','öğretmen (erkek)'],[KC('0046-in'),'die Lehrerin','öğretmen (kadın)'],[KC('0043'),'die Schule','okul'],[KC('0044'),'die Klasse','sınıf']]),{pat:[['Ich bin Schüler.'],['Ich bin Schülerin.']],note:'-in = kız / kadın, hep die (kırmızı). Lehrer → Lehrerin, Schüler → Schülerin.'}),
+      act('🎓','Bist du Lehrer?','Nein, ich bin Schüler.','Öğrencilere sorun: „Bist du Lehrer?“ – „Nein, ich bin Schüler / Schülerin.“ Sonra öğrenci size sorsun: „Sind Sie Lehrer?“ – „Ja!“',[['Bist du Lehrer?'],['Nein, ich bin Schüler.'],['Nein, ich bin Schülerin.']]),
+      banner('🏆','2. Runde','12 Fragen · Ünite 1 + Ünite 2'),
+      pq(R2,'„die Lehrerin“ Welches Bild? 👩‍🏫',[KI('0046-in'),KI('0046'),KI('0045'),KI('0044')],'die Lehrerin',{say:'die Lehrerin'}),
+      withPi(mc(R2,'Mia ist _____.','Schülerin',['Schüler','Lehrerin'],20,{f1:'Mia ist Schülerin.',say:'Mia ist Schülerin.',key:'Mia ist _____.'}),'mia/gurur'),
+      withPi(mc(R2,'Timo: „Ich bin _____.“','Schüler',['Schülerin','Lehrer'],20,{f1:'Ich bin Schüler.',say:'Ich bin Schüler.',key:'Timo: „Ich bin _____.“'}),'timo/gurur'),
+      pairQ(R2,[['Bist du Lehrer?','Nein, ich bin Schüler.'],['Wer ist das?','Das ist Frau Becker.'],['Was ist das?','Das ist die Schule.']]),
+      who(R2,'„Bin ich ein Lehrer? Oder eine Lehrerin?“ Wer fragt?','sterni',['timo','mia'],{say:'Und ich? Bin ich ein Lehrer? Oder eine Lehrerin?'}),
+      tf(R2,SV(KP('0043'),'„Das ist die Klasse.“'),false,'✘ → Das ist die Schule.',15,{say:'Das ist die Schule.'}),
+      lsq(R2,'Du bist ein Schüler!',['Du bist ein Schüler!','Du bist ein Lehrer!','Ich bin ein Schüler!','Du bist nicht Lehrer.']),
+      art(R2,'0047','Buch','das'),
+      mc(R2,'Mia → Sterni: „Guten Morgen, Herr Sterni! Wie geht es _____?“','Ihnen',['dir','du'],20,{f1:'Wie geht es Ihnen?',say:'Guten Morgen, Herr Sterni! Wie geht es Ihnen?',key:'Herr Sterni! Wie geht es _____?'}),
+      mc(R2,SV(KP('0078'),'Sterni: „_____ die Tür, bitte!“'),'Öffne',['Lies','Hör zu'],20,{f1:'Öffne die Tür, bitte!',say:'Öffne die Tür, bitte!',key:'Sterni: „_____ die Tür, bitte!“'}),
+      ordW(R2,'sterni',['Ich','bin','ein','Schüler!']),
+      gap(R2,SV(KP('0045'),'„Bist du Lehrer?“ – „Nein, ich bin _____.“'),['Schüler','Schülerin'],'Nein, ich bin Schüler.'),
+      {t:'miss',sg:'🔎 Fehleranalyse'},
+      act('👋','Auf Wiedersehen!','Tschüss! · Auf Wiedersehen!','Sterni gibi: „Super, Klasse! Auf Wiedersehen!“ Sınıf cevap verir: „Auf Wiedersehen, Herr Hercan!“',[['Super, Klasse! Auf Wiedersehen!'],['Auf Wiedersehen, Herr Hercan!']])
+    ]);
+  }
+
+  // ---- Hikâye 11 · Max' Farbmaschine (Max'in atölyesi; boya makinesi her şeyi boyar) ----
+  const S11=()=>[
+    [[['max','proud'],['clara','surprise'],['timo','surprise']],[L('max','Hallo! Das ist meine Farbmaschine!','Merhaba! Bu benim boya makinem!','l'),L('clara','Eine Farbmaschine? Zeig mal, Max!','Boya makinesi mi? Göster bakalım, Max!','r')]],
+    [[['max','point'],['p:k0062'],['timo','happy'],['p:k0063']],[L('max','Sieh mal: Die Tasche ist *rot*.','Bak: çanta kırmızı.','l'),L('timo','Und der Stift ist *blau*!','Kalem de mavi!','r')]],
+    [[['clara','laugh'],['p:k0064'],['timo','think'],['max','point'],['p:k0068']],[L('clara','Das Heft ist *gelb*. Das Buch ist *grün*. Super!','Defter sarı. Kitap yeşil. Süper!','l'),L('timo','Welche *Farbe* hat der Stuhl?','Sandalye ne renk?','l'),L('max','Der Stuhl ist *braun*. Und der Tisch ist *schwarz*.','Sandalye kahverengi. Masa da siyah.','r')]],
+    [[['max','surprise'],['clara','surprise'],['timo','surprise']],[L('max','Oh nein! Die Maschine …!','','l'),L('clara','Meine Brezel! Sie ist nicht braun … sie ist blau!','Simidim! Kahverengi değil … mavi!','r')]],
+    [[['timo','laugh','rot'],['max','sad','gruen'],['clara','laugh']],[L('timo','Max, du bist grün!','','l'),L('max','Und du bist rot, Timo! Oh … Entschuldigung!','','r')]],
+    [[['clara','laugh'],['max','happy','gruen'],['timo','laugh','rot']],[L('clara','Es geht, Max. Die Brezel ist blau, aber sehr gut!','Sorun değil, Max. Simit mavi ama çok güzel!','l'),L('max','Danke, Clara! Tschüss!','','r')]]
+  ];
+  // ---- Hikâye 12 · Buchstabiere bitte! (5b sınıfı; Sternland'ın 2. ipucu) ----
+  const S12=()=>[
+    [[['sterni','proud'],['timo','idle'],['mia','idle'],['max','idle'],['clara','idle']],[L('sterni','Hallo! Ich schreibe die Namen an die Tafel. Wie heißt du?','Merhaba! İsimleri tahtaya yazıyorum. Adın ne?','l')]],
+    [[['sterni','think'],['timo','idle']],[L('timo','Ich heiße Timo.','','r'),L('sterni','Wie bitte? *Buchstabiere* bitte!','Efendim? Harf harf söyle lütfen!','l'),L('timo','Hör zu: T – I – M – O.','Dinle: T – I – M – O.','r')]],
+    [[['sterni','happy'],['mia','laugh']],[L('sterni','T, I, M, O. Super! Und wie heißt du?','','l'),L('mia','Mein Name ist Mia: M – I – A.','','r')]],
+    [[['clara','think'],['max','point'],['p:k0067']],[L('clara','Welche Farbe hat die Tafel?','','l'),L('max','Die Tafel ist schwarz. Die Kreide ist *weiß* … und gelb!','Tahta siyah. Tebeşir beyaz … ve sarı!','r'),L('clara','Und Sterni ist *grau*!','Sterni de gri!','l')]],
+    [[['sterni','happy'],['timo','clap'],['mia','clap'],['max','clap'],['clara','clap']],[L('sterni','Das *Alphabet*! Wir *singen*: A, B, C …','Alfabe! Şarkı söylüyoruz: A, B, C …','l')]],
+    [[['clara','surprise'],['sterni','think'],['p:sternland-ruecken'],['timo','surprise'],['mia','surprise'],['max','surprise']],[L('clara','Sterni, da sind *Buchstaben* – grau und weiß! Was ist das?','Sterni, burada harfler var – gri ve beyaz! Bu ne?','l'),L('sterni','S – T – E – R – N – L – A – N – D!','','l'),L('mia','Sternland? Was ist Sternland?','','r')]]
+  ];
+  // Almanca harf adları (kart: harf · adı · okunuşu zor olanlar için Türkçe ipucu)
+  const ABC=[['A','A'],['B','Be'],['C','Ce','tse'],['D','De'],['E','E','e'],['F','Ef'],['G','Ge','ge'],['H','Ha','ha'],['I','I','i'],['J','Jot','yot'],['K','Ka'],['L','El'],['M','Em'],
+    ['N','En'],['O','O'],['P','Pe'],['Q','Ku','ku'],['R','Er'],['S','Es'],['T','Te'],['U','U'],['V','Fau','fau'],['W','We','ve'],['X','Ix','iks'],['Y','Ypsilon','üpsilon'],['Z','Zett','tset'],['Ä','Ä'],['Ö','Ö'],['Ü','Ü'],['ß','Eszett','es-tset']];
+  function u2k3(){
+    const R1='🏆 1. Runde',R2='🏆 2. Runde';
+    return one([
+      MOOD(),
+      story('📖 Geschichte','Max’ Farbmaschine',S11(),'Sorun: Clara’nın simidi ne renk oldu? Max ve Timo ne renk?',{bg:'AP05'}),
+      teach('🃏 Wörter','Welche Farbe?',W([[KC('0062'),'rot','kırmızı'],[KC('0063'),'blau','mavi'],[KC('0064'),'gelb','sarı'],[KC('0065'),'grün','yeşil'],[KC('0068'),'braun','kahverengi'],[KC('0066'),'schwarz','siyah']]),{pat:[['Welche Farbe hat der Stift?'],['Der Stift ist blau.']],note:'Sınıfta o renkte bir şey gösterin: „Die Tasche ist rot.“ Soru: „Welche Farbe hat …?“'}),
+      banner('🏆','1. Runde','10 Fragen · Welche Farbe?'),
+      pq(R1,'„rot“ Welche Farbe? 🎨',[KI('0062'),KI('0063'),KI('0064'),KI('0065')],'rot',{say:'rot'}),
+      mc(R1,SV(KP('0063'),'Welche Farbe ist das?'),'blau',['grün','gelb','rot'],20,{say:'blau',key:'Welche Farbe? (blau)'}),
+      lsq(R1,'Die Tasche ist rot.',['Die Tasche ist rot.','Die Tasche ist blau.','Der Stift ist rot.','Das Heft ist gelb.']),
+      mc(R1,SV(KP('0065'),'Das Buch ist _____.'),'grün',['gelb','braun'],20,{f1:'Das Buch ist grün.',say:'Das Buch ist grün.',key:'Das Buch ist _____.'}),
+      who(R1,'„Meine Brezel! … Sie ist blau!“ Wer sagt das? 🥨','clara',['max','timo'],{say:'Meine Brezel! Sie ist nicht braun … sie ist blau!'}),
+      tf(R1,SV(KP('0066'),'schwarz'),true,'✔ schwarz',15,{say:'schwarz'}),
+      ordS(R1,KP('0049'),['Welche','Farbe','hat','der','Stift?']),
+      mc(R1,'„Welche Farbe hat der Stuhl?“','Der Stuhl ist braun.',['Das ist ein Stuhl.','Ich bin braun.'],20,{say:'Der Stuhl ist braun.'}),
+      pairQ(R1,[['rot','🍅'],['gelb','🍌'],['grün','🐸']]),
+      mc(R1,'Timo: „Max, du bist grün!“ · Max: „Und du bist _____, Timo!“','rot',['grün','grau'],20,{f1:'Und du bist rot, Timo!',say:'Und du bist rot, Timo! Oh … Entschuldigung!',key:'Und du bist _____, Timo!'}),
+      act('🎨','Zeig rot!','Renk avı','„Zeig rot!“ deyin: öğrenciler sınıfta kırmızı bir şey gösterir. Bir öğrenciye sorun: „Welche Farbe hat die Tasche?“ – „Die Tasche ist rot.“',[['Zeig rot!'],['Zeig blau!'],['Zeig gelb!'],['Zeig grün!']]),
+      story('📖 Geschichte','Buchstabiere bitte!',S12(),'Son karede durun: Sterni’nin sırtında ne yazıyor? Sternland ne olabilir? Tahminler birazdan telefonlarda.',{bg:'AP02'}),
+      teach('🃏 Wörter','Das Alphabet',W([[KC('0038'),'das Alphabet','alfabe'],[KC('0039'),'der Buchstabe','harf'],[KC('0040'),'buchstabieren','harf harf söylemek'],[KC('0080'),'singen','şarkı söylemek'],[KC('0067'),'weiß','beyaz'],[KC('0069'),'grau','gri']]),{pat:[['Wie heißt du?'],['Buchstabiere bitte!']],note:'Kendi adınızı harf harf söyleyin, sınıf tekrar etsin.'}),
+      teach('🔤 ABC','Das Alphabet · A, Be, Ce …',ABC.map(x=>[x[0],x[1],x[2]||'']),{abc:1,pat:[['A – B – C … Z','🔊 das ganze Alphabet']],note:'Harflere sırayla dokunun, sınıf tekrar etsin. Sonra ABC tekerlemesi. Dikkat: J = Jot, V = Fau, W = We, Z = Zett.'}),
+      act('🔤','Buchstabiere bitte!','Wie heißt du? · Buchstabiere bitte!','Bir öğrenciye sorun: „Wie heißt du?“ Sonra: „Buchstabiere bitte!“ Öğrenci adını harf harf söyler, siz tahtaya yazarsınız.',[['Wie heißt du?'],['Buchstabiere bitte!']]),
+      cloud('🌟 Sternland','Was ist Sternland? 🌟','Schreib ein Wort 💭'),
+      banner('🏆','2. Runde','12 Fragen · Ünite 1 + Ünite 2'),
+      lsn(R2,'Ce – El – A – Er – A.','Clara',['Carla','Klara','Mia'],'Welcher Name? 👂','C – L – A – R – A → Clara'),
+      pq(R2,'„weiß“ Welche Farbe? 🎨',[KI('0067'),KI('0069'),KI('0066'),KI('0064')],'weiß',{say:'weiß'}),
+      mc(R2,SV(KP('0069'),'Sterni ist _____.'),'grau',['weiß','blau'],20,{f1:'Sterni ist grau.',say:'Und Sterni ist grau!',key:'Sterni ist _____.'}),
+      who(R2,'„Buchstabiere bitte!“ Wer sagt das?','sterni',['timo','mia'],{say:'Wie bitte? Buchstabiere bitte!'}),
+      mc(R2,EM('⬛','Max: „Die Tafel ist _____.“'),'schwarz',['weiß','rot'],20,{f1:'Die Tafel ist schwarz.',say:'Die Tafel ist schwarz.',key:'Die Tafel ist _____.'}),
+      ltr(R2,'STERNI','Buchstabiere: Sterni 🤖'),
+      lsq(R2,'Welche Farbe hat die Tasche?',['Welche Farbe hat die Tasche?','Was ist das?','Wie heißt du?','Wer ist das?']),
+      art(R2,'0056','Stuhl','der'),
+      pq(R2,'„Schreib!“ Welches Bild? ✍️',[KI('0075'),KI('0074'),KI('0073'),KI('0080')],'Schreib!',{say:'Schreib!'}),
+      lsn(R2,'Em – A – Ix.','Max',['Mia','Mai','Maxi'],'Welcher Name? 👂','M – A – X → Max'),
+      ordS(R2,KP('0054'),['Die','Tasche','ist','rot.']),
+      gap(R2,SV(KP('0063'),'Der Stift ist _____.'),['blau'],'Der Stift ist blau.'),
+      {t:'miss',sg:'🔎 Fehleranalyse'},
+      act('👋','Tschüss! · Auf Wiedersehen!','du · Sie','Çıkarken kapıda: arkadaşına „Tschüss!“, öğretmene „Auf Wiedersehen, Herr Hercan!“',[['Tschüss!','du'],['Auf Wiedersehen, Herr Hercan!','Sie']])
+    ]);
+  }
+  return {k1d1,k1d2,k2,k3,u2k1,u2k2,u2k3};
 })();
 // Konu 1 tek ders saatinde: Ders 1 + Ders 2 art arda (çocuklar derse bir kez girer, ~40 dk).
 // Birleşirken: Ders 1'in kapanışı (Kann ich das? + Tschüss) ve Ders 2'nin başındaki aynı hikâyenin tekrarı çıkarılır.
@@ -519,5 +716,8 @@ QUIZZES.push(
   {id:'n1-k1-d1',folder:'',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,topics:null,build:N1.k1d1},
   {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,topics:null,build:N1.k1d2},
   {id:'n1-k2',folder:'5',e:'🔋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 2',n:'Wie geht’s?',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Am Morgen“ ve „Sternis Batterie“ · Wie geht’s?, Gut, danke! Und dir?, super, sehr gut, es geht, nicht so gut, schlecht, müde, Mir geht es …, danke, bitte · Sterni’nin pil ölçeği · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.k2},
-  {id:'n1-k3',folder:'5',e:'🌅',u:0.5,o:3,ul:'Ünite 1 (yeni) · Konu 3',n:'Guten Tag, Herr Hansen!',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Guten Morgen, Herr Hansen!“ ve „In der Bäckerei“ · Guten Morgen / Tag / Abend, Gute Nacht, Auf Wiedersehen, Bis morgen, Herr / Frau, du / Sie, Wie heißen Sie?, Wie geht es Ihnen?, Wie bitte?, Entschuldigung! · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.k3}
+  {id:'n1-k3',folder:'5',e:'🌅',u:0.5,o:3,ul:'Ünite 1 (yeni) · Konu 3',n:'Guten Tag, Herr Hansen!',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Guten Morgen, Herr Hansen!“ ve „In der Bäckerei“ · Guten Morgen / Tag / Abend, Gute Nacht, Auf Wiedersehen, Bis morgen, Herr / Frau, du / Sie, Wie heißen Sie?, Wie geht es Ihnen?, Wie bitte?, Entschuldigung! · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.k3},
+  {id:'n2-k1',folder:'5',e:'📦',u:0.6,o:1,ul:'Ünite 2 · Im Klassenzimmer · Konu 1',n:'Was ist das? (der, die, das)',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Max’ Sortiermaschine“ ve „Unser Klassenzimmer“ · der / die / das (mavi / kırmızı / yeşil), ein / eine, Was ist das? – Das ist …, das Buch, das Heft, der Stift, die Tasche, der Tisch, der Stuhl, die Tafel, die Tür, das Fenster, das Bild · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.u2k1},
+  {id:'n2-k2',folder:'5',e:'🤖',u:0.6,o:2,ul:'Ünite 2 · Im Klassenzimmer · Konu 2',n:'Hör zu! Lies! (sınıf dili)',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Sterni ist Lehrer!“ ve „Bin ich ein Schüler?“ · Hör zu!, Lies!, Schreib!, Sieh mal!, Zeig!, Öffne!, Schließ!, der Schüler / die Schülerin, der Lehrer / die Lehrerin, die Schule, die Klasse · „Sterni sagt …“ oyunu · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.u2k2},
+  {id:'n2-k3',folder:'5',e:'🎨',u:0.6,o:3,ul:'Ünite 2 · Im Klassenzimmer · Konu 3',n:'Welche Farbe? · Das Alphabet',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Max’ Farbmaschine“ ve „Buchstabiere bitte!“ · rot, blau, gelb, grün, braun, schwarz, weiß, grau, Welche Farbe hat …?, das Alphabet, der Buchstabe, buchstabieren, singen · ABC kartları · Sternland’ın 2. ipucu (kelime bulutu) · 22 soru + anket + kelime bulutu',lesson:1,topics:null,build:N1.u2k3}
 );
