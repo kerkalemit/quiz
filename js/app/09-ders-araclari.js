@@ -217,7 +217,16 @@ function stSayLine(el,d){const fr=el.closest('.stf'),fi=fr?+fr.dataset.fi:0,li=+
 const stNow=(fi,li)=>SPKN&&SPKN.fi===fi&&(li==null||SPKN.li===li);   // tahta yeniden çizilse de konuşan belli kalsın
 // sahne karesi: {cast:[[karakter,hareket(,efekt)],…] (soldan sağa), l:[…]} · efekt 'glow': başı karanlıkta parlar (Sterni, gece sahneleri) → canlı karakterler (03b) + altta balonlar.
 // Hareket kare ilk açıldığında bir kez oynar; tahta yeniden çizilince (telefondan gelen dokunuşlar) karakterler sadece nefes alır.
-function stStage(f,fi){const still=!!f._seen;f._seen=1;return `<div class="stg n${f.cast.length}${f.bg?' bgd':''}"${bgAttr(f.bg)}>${f.cast.map(([id,a,fx])=>{let h=chHTML(id,{a,s:'var(--chs)',still});if(fx)h=h.replace('class="chr ','class="chr chr-'+fx+' ');return stNow(fi)&&SPKN.who===id?h.replace('class="chr ','class="chr chr-say '):h}).join('')}</div>`}
+// eşya (prop): cast öğesi 'p:<ad>' → img/sahne/<ad>.svg, soldaki karakterin başının yanında (en sağdaki karakterde başın solunda) (ör. Sterni'nin pili: ['sterni','sad'],['p:pil-schlecht'])
+const stProp=id=>/^p:/.test(id||'')?'img/sahne/'+id.slice(2)+'.svg':'';
+function stStage(f,fi){
+  const still=!!f._seen;f._seen=1;const out=[];
+  f.cast.forEach(([id,a,fx],k)=>{
+    if(stProp(id)){const b=`<i class="chr-bt${k===f.cast.length-1?' lf':''}${still?'':' in'}"><img src="${stProp(id)}" alt="" draggable="false"></i>`;
+      if(out.length)out[out.length-1]=out[out.length-1].replace(/<\/span>$/,b+'</span>');else out.push(`<span class="stp">${b}</span>`);return}
+    let h=chHTML(id,{a,s:'var(--chs)',still});if(fx)h=h.replace('class="chr ','class="chr chr-'+fx+' ');
+    out.push(stNow(fi)&&SPKN.who===id?h.replace('class="chr ','class="chr chr-say '):h)});
+  return `<div class="stg n${f.cast.filter(c=>!stProp(c[0])).length}${f.bg?' bgd':''}"${bgAttr(f.bg)}>${out.join('')}</div>`}
 const stBub=(f,fi)=>f.l.map((l,li)=>`<button class="stl ${l[3]==='r'?'r':'l'}${stNow(fi,li)?' spk':''}" style="--c:${STC[l[0]]||'#475569'}" data-a="tsay" data-w="${esc(cxSay(l[1]))}" data-p="${STP[l[0]]||1}" data-k="${esc(l[0])}" data-li="${li}"><b>${esc(STN[l[0]]||l[0])}</b><span>${cxMark(l[1])}</span>${BTR&&l[2]?`<small>🇹🇷 ${esc(l[2])}</small>`:''}</button>`).join('');
 function stFrame(f,fi){
   fi=fi|0;

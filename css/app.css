@@ -1866,7 +1866,7 @@ html.play .slg-tb .slg-ic{width:1.2rem;height:1.2rem}
 .tc:nth-child(3n+2) .lp:has(image[href^="img/n1/"]) svg{animation-name:cbreath;animation-duration:3s;animation-delay:-.8s}
 .tc:nth-child(3n) .lp:has(image[href^="img/n1/"]) svg{animation-delay:-1.7s}
 img[src^="img/n1/"]:not(.stf>img){animation:cbreath 3.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.stf>img,.stl,.lp svg,.qm.pic svg,.cxp svg,img[src^="img/n1/"]{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.chr .chr-bt.in,.stf>img,.stl,.lp svg,.qm.pic svg,.cxp svg,img[src^="img/n1/"]{animation:none!important}}
 /* yeni resimli hikâyeler: konuşma balonları resmin ALTINDA (yüzleri kapatmasın) */
 .stf:has(>img[src^="img/n1/"]){background:#1b2040}
 .stf:has(>img[src^="img/n1/"]) .stb{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.5rem;padding:.6rem .6rem .7rem}
@@ -1984,6 +1984,13 @@ button.sgp{cursor:pointer}button.sgp:hover{filter:brightness(1.15)}
 .stg{display:flex;justify-content:center;align-items:flex-end;gap:clamp(1rem,4vw,5rem);height:calc(var(--chs) + 4.5rem);padding:3rem 2.5rem .4rem;min-width:min(70vw,60rem);line-height:0}
 .stg .chr{--s:var(--chs)!important}
 .stg.bgd{border-radius:1.4rem 1.4rem 0 0}
+.chr .chr-bt{position:absolute;left:74%;top:-14%;width:calc(var(--s)*.46);line-height:0;z-index:2;pointer-events:none}
+.chr .chr-bt.lf{left:auto;right:76%}
+.chr .chr-bt img{width:100%!important;height:auto!important;filter:drop-shadow(0 .25rem .45rem #0004);animation:none!important;transform:none!important}
+.chr .chr-bt.in{animation:stpIn .6s cubic-bezier(.3,1.6,.5,1) both .35s}
+.stg .stp{position:relative;display:inline-flex;height:var(--chs);width:calc(var(--chs)*.5)}
+@keyframes stpIn{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.qds-p img.pp{height:45%;align-self:center}
 /* sahne efekti 'glow': başın arkasında yumuşak, nefes alan ışık (Sterni'nin başı gece lamba gibi parlar · Resim listesi 133) */
 .chr.chr-glow::before{content:'';position:absolute;left:51%;top:12.8%;width:calc(var(--s)*.82);height:calc(var(--s)*.82);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fffbe0 0%,#fef08add 32%,#fde04766 58%,transparent 100%);animation:chGlow 2.6s ease-in-out infinite;pointer-events:none}
 .chr.chr-glow img{position:relative}

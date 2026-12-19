@@ -362,11 +362,149 @@ const N1=(()=>{
       ordW(R,'clara',['Mein','Name','ist','Clara.']),
       {t:'miss',sg:'🔎 Fehleranalyse'},
       SCALE('Wer bist du? Ich bin … Kann ich das? 🙂'),
-      act('📚','Hausaufgabe','Ödev 1 · Hallo! Ich heiße …','Konu sayfasındaki 📚 Ödev ver düğmesiyle verin. Ödevde iki yeni selam var: Hi! ve Servus!',[['Tschüss! 👋']])
+      act('👋','Tschüss!','','Çıkarken kapıda her öğrenciyle vedalaşın: „Tschüss!“',[['Tschüss! 👋']])
     ]);
     return S;
   }
-  return {k1d1,k1d2};
+
+  // ===================== Konu 2 · Wie geht's? (bir ders saati) =====================
+  // Plan: Konu planı 5 (2. hafta) · Sahne kartları 01-2-H1 / 01-2-H2 (sesler audio/s5) · Ders şablonu (40 dk).
+  // Sterni'nin pili = ruh hali ölçeği (img/sahne/pil-*.svg). Bu konudan sonra her ders 🔋 ruh hali anketiyle başlar (MOOD).
+  const SH=['pil-super','pil-sehrgut','pil-gut','pil-esgeht','pil-nichtsogut','pil-schlecht','zeit-morgen','zeit-tag','zeit-abend','zeit-nacht'];
+  SH.forEach(n=>{PICS['ph_'+n]=()=>`<image href="img/sahne/${n}.svg" width="100" height="100"/>`});
+  const P=n=>'img/sahne/'+n+'.svg';
+  // resimli şıklar: imgs[0] doğru (en çok 4)
+  const pq=(sg,pr,imgs,f1,o)=>{o=o||{};const keys=imgs.map((_,i)=>ZW[i]);
+    const q=mc(sg,pr,keys[0],keys.slice(1),o.T||20,{f1,say:o.say||'',key:o.key||(typeof pr==='string'?pr:pr.w||pr.t2||'')});
+    q.oi=q.opts.map(k=>imgs[keys.indexOf(k)]);return q};
+  // boşluğu yaz (resim + cümle)
+  const gap=(sg,pr,ans,full)=>Object.assign(sa(sg,pr,ans,25,{sub:'Schreib das Wort ✍️'}),{c:{pr,sub:'Schreib das Wort ✍️',f1:full,say:full}});
+  // ruh hali anketi (puansız): her şıkta Sterni'nin pili; telefonda seçilir, sonuç tahtada
+  const MOOD=()=>({t:'poll',sg:'🔋 Wie geht’s?',q:'Wie geht’s? 🔋',g:'Tippe 👆',gs:'Tippe 👆',o:['Super!','Sehr gut!','Gut.','Es geht.','Nicht so gut.','Schlecht.'],oi:['pil-super','pil-sehrgut','pil-gut','pil-esgeht','pil-nichtsogut','pil-schlecht'].map(P),T:25});
+  // tek ders saati: Türkçe onay düğmesi ve öğretmen notları gösterilmez (Konu 1 gibi)
+  const one=a=>a.map(s=>{if(STEPT.has(s.t)){delete s.note;s.trh=0;s.ntr=1}return s});
+
+  // ---- Hikâye 3 · Am Morgen (sabah, Timo'nun sokağı; Max bütün gece icat yapmış) ----
+  const S3=()=>[
+    [[['timo','idle'],['mia','wave']],[L('mia','Hallo, Timo! *Wie geht\'s*?','Merhaba, Timo! Nasılsın?','r')]],
+    [[['timo','proud'],['mia','listen']],[L('timo','*Gut*, *danke*! *Und dir*?','İyiyim, teşekkürler! Ya sen?','l')]],
+    [[['timo','laugh'],['mia','happy']],[L('mia','*Super*!','Harika!','r')]],
+    [[['timo','idle'],['mia','listen'],['max','yawn']],[L('timo','Max! Wie geht\'s?','Max! Nasılsın?','l'),L('max','*Nicht so* gut … Ich bin *müde* …','Pek iyi değil… Yorgunum…','r')]],
+    [[['timo','laugh'],['mia','laugh'],['max','sad']],[L('mia','Max ist immer müde!','Max hep yorgun!','l'),L('max','*Es geht*!','İdare eder!','r')]]
+  ];
+  // ---- Hikâye 4 · Sternis Batterie (park; Clara'nın Brezel'i, Sterni'nin pili biter) ----
+  const S4=()=>[
+    [[['timo','sad'],['clara','surprise']],[L('clara','Timo! Wie geht\'s?','Timo! Nasılsın?','r'),L('timo','*Schlecht* …','Kötü…','l')]],
+    [[['timo','idle'],['clara','point']],[L('clara','*Bitte*!','Buyur!','r'),L('timo','Ja! Danke, Clara!','Evet! Teşekkürler, Clara!','l')]],
+    [[['timo','happy'],['clara','laugh']],[L('timo','Mmm! *Mir* geht es super!','Mmm! Harikayım!','l')]],
+    [[['timo','listen'],['clara','surprise'],['sterni','sad'],['p:pil-schlecht']],[L('sterni','Mir geht es nicht so gut … schlecht …','Pek iyi değilim… kötüyüm…','r')]],
+    [[['timo','laugh'],['clara','laugh'],['sterni','happy'],['p:pil-super']],[L('sterni','*Sehr* gut! Super!','Çok iyi! Harika!','r')]]
+  ];
+  function k2(){
+    const R1='🏆 1. Runde',R2='🏆 2. Runde';
+    return one([
+      act('👋','Hallo!','Ich heiße … · Wie heißt du?','Kapıda ve sınıfta: „Hallo!“ Birkaç öğrenciye sorun: „Wie heißt du?“ (Konu 1 tekrarı)',[['Hallo! 👋'],['Ich heiße …'],['Wie heißt du?']]),
+      story('📖 Geschichte','Am Morgen',S3(),'Kareleri tek tek açın. Sorun: Max neden yorgun? (Bütün gece icat yapmış.)',{bg:'AP01'}),
+      teach('🃏 Wörter','Wie geht’s?',W([['svg:ch_mia-selam','Wie geht\'s?','Nasılsın?'],['svg:ch_timo-gurur','Gut, danke!','İyiyim, teşekkürler!'],['svg:ch_timo-goster','Und dir?','Ya sen?'],['svg:ph_pil-super','Super!','Harika!'],['svg:ph_pil-esgeht','Es geht.','İdare eder.'],['svg:ch_max-muede','müde','yorgun']]),{note:'Jestler: Wie geht’s? başparmak yatay · super iki başparmak · gut bir başparmak · es geht el yatay sallanır · müde esneme.'}),
+      banner('🏆','1. Runde','10 Fragen · Wie geht’s?'),
+      lsq(R1,'Wie geht\'s?',['Wie geht\'s?','Wie heißt du?','Wer bist du?','Und dir?']),
+      mc(R1,'„Wie geht\'s?“','Gut, danke!',['Ich heiße Timo.','Tschüss!','Freut mich!'],20,{say:'Wie geht\'s? Gut, danke!'}),
+      withPi(mc(R1,'Was sagt Max? 🥱','Ich bin müde …',['Super!','Ich bin Max.'],20,{say:'Ich bin müde.',key:'Bild 4: Was sagt Max?'}),'max/muede'),
+      tf(R1,SV('ph_pil-super','„Es geht.“'),false,'✘ → Super!',15,{say:'Super!'}),
+      who(R1,'„Max ist immer müde!“ Wer sagt das? 😄','mia',['timo','max'],{say:'Max ist immer müde!'}),
+      lsq(R1,'Und dir?',['Und dir?','Und du?','Gut, danke!','Es geht.']),
+      ordW(R1,'timo',['Gut,','danke!','Und','dir?']),
+      pairQ(R1,[['Wie geht\'s?','Gut, danke!'],['Wie heißt du?','Ich heiße Timo.'],['Wer bist du?','Ich bin Max.']]),
+      dlg(R1,['Mia','Hallo, Timo! Wie geht\'s?'],'Timo',['Mia','Super!'],'Gut, danke! Und dir?',['Ich heiße Timo.','Tschüss, Mia!']),
+      mc(R1,EM('🙂👍','Mia: „Wie geht\'s?“ · Timo: „_____, danke!“'),'Gut',['Tschüss','Hallo'],20,{f1:'Gut, danke!',say:'Gut, danke!',key:'Timo: „_____, danke!“'}),
+      act('⚽','Wie-geht’s-Kette','Wie geht’s? · Gut, danke! Und dir?','Topu atın: „Wie geht’s?“ Topu alan jestle cevap verir, „Und dir?“ diye sorup topu sıradakine atar. Herkes en az bir kez konuşsun.',[['Wie geht\'s?'],['Gut, danke! Und dir?'],['Super!'],['Es geht.']]),
+      story('📖 Geschichte','Sternis Batterie',S4(),'Sterni’nin pili: kırmızı = schlecht, yeşil = super. Sorun: Sterni’ye ne oldu?',{bg:'AP04'}),
+      teach('🃏 Wörter','Mir geht es …',W([['svg:ph_pil-super','super','harika'],['svg:ph_pil-sehrgut','sehr gut','çok iyi'],['svg:ph_pil-gut','gut','iyi'],['svg:ph_pil-esgeht','es geht','idare eder'],['svg:ph_pil-nichtsogut','nicht so gut','pek iyi değil'],['svg:ph_pil-schlecht','schlecht','kötü']]),{note:'Pil ölçeği: yukarıdan aşağı koroyla, sonra karışık. Öğretmen bir pil gösterir, sınıf „Mir geht es …“ diye tamamlar.'}),
+      teach('🃏 Wörter','Danke! · Bitte!',W([['svg:ch_clara-goster','Bitte!','Buyur! · Rica ederim!'],['svg:ch_timo-sevin','Danke!','Teşekkürler!']]),{note:'danke: el kalbe · bitte: açık avuçla bir şey uzatılır.'}),
+      act('🥨','Danke oder bitte?','Bitte! – Danke!','Bir öğrenciye kalem/silgi uzatın: „Bitte!“ Öğrenci alır: „Danke!“ Sonra öğrenci sıradakine uzatır.',[['Bitte!'],['Danke!']]),
+      MOOD(),
+      banner('🏆','2. Runde','12 Fragen · Konu 1 + Konu 2'),
+      ordq(R2,['Timo! Wie geht\'s?','Schlecht …','Bitte!','Danke, Clara!'],35,{pr:'Ordne den Dialog. 1 → 2 → 3 → 4',sub:'Tippe der Reihe nach 👆',f1:'Timo! Wie geht\'s? – Schlecht … – Bitte! – Danke, Clara!'}),
+      pq(R2,'„Schlecht …“ Welches Bild? 🔋',[P('pil-schlecht'),P('pil-super'),P('pil-gut'),P('pil-esgeht')],'🔴 schlecht',{say:'Schlecht.'}),
+      pq(R2,'„Sehr gut!“ Welches Bild? 🔋',[P('pil-sehrgut'),P('pil-nichtsogut'),P('pil-schlecht'),P('pil-esgeht')],'🟢 sehr gut',{say:'Sehr gut!'}),
+      mc(R2,SV('ph_pil-nichtsogut','Sterni: „Mir geht es _____ …“'),'nicht so gut',['super','sehr gut'],20,{f1:'Mir geht es nicht so gut.',say:'Mir geht es nicht so gut.',key:'Sterni: „Mir geht es _____ …“'}),
+      who(R2,'„Bitte!“ Wer sagt das? 🥨','clara',['timo','sterni'],{say:'Bitte!'}),
+      mc(R2,EM('🥨🤲','Clara: „Bitte!“ · Timo: „_____“'),'Danke, Clara!',['Bitte, Clara!','Tschüss, Clara!'],20,{say:'Danke, Clara!',key:'Clara: „Bitte!“ · Timo: „_____“'}),
+      lsq(R2,'Mir geht es super!',['Mir geht es super!','Mir geht es schlecht.','Ich bin müde.','Und dir?']),
+      tf(R2,SV('ph_pil-super','Sterni: „Mir geht es schlecht.“'),false,'✘ → Mir geht es super!',15,{say:'Mir geht es super!'}),
+      mc(R2,'„Wie geht\'s?“ Was ist richtig? ✅','Mir geht es gut.',['Ich bin gut.','Ich heiße gut.'],20,{say:'Mir geht es gut.'}),
+      pairQ(R2,[['Wie heißt du?','Ich heiße Clara.'],['Wie geht\'s?','Es geht.'],['Danke!','Bitte!']]),
+      ordW(R2,'sterni',['Mir','geht','es','super!']),
+      gap(R2,SV('ph_pil-gut','„Wie geht\'s?“ – „_____, danke!“'),['Gut'],'Gut, danke!'),
+      {t:'miss',sg:'🔎 Fehleranalyse'},
+      act('👋','Tschüss!','Wie geht’s? · Tschüss!','Çıkarken kapıda: „Wie geht’s?“ – öğrenci jestle cevap verir – „Tschüss!“',[['Wie geht\'s?'],['Tschüss! 👋']])
+    ]);
+  }
+
+  // ===================== Konu 3 · Guten Tag, Herr Hansen! (bir ders saati) =====================
+  // Plan: Konu planı 5 (3. hafta) · Sahne kartları 01-3-H1 / 01-3-H2 · günün saatleri img/sahne/zeit-*.svg · du / Sie.
+  // ---- Hikâye 5 · Guten Morgen, Herr Hansen! (sabah evde → okul yolu) ----
+  const S5=()=>[
+    [[['timo','idle'],['mama','wave']],[L('mama','*Guten Morgen*, Timo!','Günaydın, Timo!','r'),L('timo','Guten Morgen, Mama!','','l')],{bg:'AP07'}],
+    [[['timo','idle'],['mia','happy'],['opahans','wave']],[L('mia','Hallo, Opa!','Merhaba, dede!','l'),L('opahans','Guten Morgen, Mia!','','r')]],
+    [[['timo','wave'],['mia','shh'],['opahans','idle']],[L('timo','Hallo!','','l'),L('mia','Nein! Guten Morgen, *Herr* Hansen!','Hayır! Günaydın, Hansen Bey!','r')]],
+    [[['timo','surprise'],['opahans','laugh']],[L('timo','Oh, *Entschuldigung*! Guten Morgen, Herr Hansen!','Ah, affedersiniz! Günaydın, Hansen Bey!','l'),L('opahans','Guten Morgen! Wie heißt du? Wie geht es dir?','','r')]],
+    [[['timo','think'],['opahans','laugh']],[L('timo','*Wie bitte*?','Efendim? Anlamadım.','l'),L('opahans','Wie – heißt – du?','','r'),L('timo','Ich heiße Timo.','','l')]],
+    [[['timo','idle'],['opahans','point']],[L('opahans','Und wie geht es dir, Timo?','Peki nasılsın, Timo?','r'),L('timo','Es geht.','','l')]],
+    [[['timo','wave'],['mia','wave'],['opahans','wave']],[L('mia','Tschüss, Opa!','','r'),L('timo','*Auf Wiedersehen*, Herr Hansen!','Hoşça kalın, Hansen Bey!','l')]]
+  ];
+  // ---- Hikâye 6 · In der Bäckerei (fırın → akşam evde → gece pencereler → Max'in atölyesi) ----
+  const S6=()=>[
+    [[['timo','surprise'],['fraubecker','surprise'],['mia','idle']],[L('timo','Oh! Entschuldigung!','Ah! Affedersiniz!','l')]],
+    [[['timo','idle'],['fraubecker','laugh']],[L('fraubecker','*Guten Tag*! Wie heißt du?','İyi günler! Adın ne?','r'),L('timo','Ich heiße Timo. Wie heißen *Sie*?','Benim adım Timo. Sizin adınız ne?','l')]],
+    [[['timo','proud'],['fraubecker','point'],['clara','wave']],[L('fraubecker','Mein Name ist Becker. Ich bin *Frau* Becker. Und das ist Clara.','Benim adım Becker. Ben Becker Hanım. Bu da Clara.','r'),L('timo','Freut mich, Frau Becker! Hallo, Clara!','Memnun oldum, Becker Hanım! Merhaba, Clara!','l')]],
+    [[['mia','wave'],['fraubecker','happy']],[L('mia','Guten Tag, Frau Becker! Wie geht es *Ihnen*?','İyi günler, Becker Hanım! Nasılsınız?','l'),L('fraubecker','Sehr gut, danke!','','r')]],
+    [[['timo','wave'],['mia','wave'],['fraubecker','wave']],[L('timo','Auf Wiedersehen, Frau Becker!','','l'),L('fraubecker','Tschüss, Timo!','','r')]],
+    [[['timo','idle'],['papa','wave']],[L('papa','*Guten Abend*, Timo!','İyi akşamlar, Timo!','r'),L('timo','Guten Abend, Papa!','','l')],{bg:'AP07-abend'}],
+    [[['timo','wave'],['mia','wave']],[L('mia','*Gute Nacht*, Timo! *Bis morgen*!','İyi geceler, Timo! Yarın görüşürüz!','r'),L('timo','Wie bitte?','','l'),L('mia','BIS MORGEN!','','r'),L('timo','Gute Nacht, Mia!','','l')],{bg:'AP01-nacht'}],
+    [[['sterni','think','glow']],[L('sterni','Gute Nacht, Sternland!','İyi geceler, Sternland!','r')],{bg:'AP05-nacht'}]
+  ];
+  function k3(){
+    const R1='🏆 1. Runde',R2='🏆 2. Runde';
+    return one([
+      MOOD(),
+      story('📖 Geschichte','Guten Morgen, Herr Hansen!',S5(),'Sorun: Timo neden „Entschuldigung!“ diyor? Mia dedesine „Hallo, Opa!“ diyor, Timo neden diyemiyor?',{bg:'AP08'}),
+      teach('🃏 Wörter','Guten Morgen, Herr Hansen!',W([['svg:ph_zeit-morgen','Guten Morgen!','Günaydın!'],['svg:ch_opahans-gurur','Herr Hansen','Hansen Bey'],['svg:ch_timo-sasir','Entschuldigung!','Affedersiniz! · Özür dilerim!'],['svg:ch_timo-dusun','Wie bitte?','Efendim? · Anlamadım.'],['svg:ch_timo-selam','Auf Wiedersehen!','Hoşça kalın!']]),{note:'Jestler: Guten Morgen kollar yukarı · Entschuldigung el kalkar · Wie bitte el kulağın arkasına · Auf Wiedersehen uzaklaşırken el sallanır.'}),
+      teach('🃏 Wörter','du oder Sie?',W([['svg:ch_mia-sevin','du','arkadaş · aile'],['svg:ch_opahans-selam','Sie','yetişkin · Herr … · Frau …']]),{pat:[['Hallo, Opa!','du'],['Guten Morgen, Herr Hansen!','Sie']],note:'du: avuçla arkadaşı gösterir · Sie: iki avuç yukarı, hafif eğilme. Öğretmene de Sie: „Guten Morgen, Herr Hercan!“'}),
+      banner('🏆','1. Runde','10 Fragen · Guten Morgen, Herr Hansen!'),
+      mc(R1,SV('ph_zeit-morgen','Was sagst du? ☀️'),'Guten Morgen!',['Tschüss!','Wie bitte?','Entschuldigung!'],20,{say:'Guten Morgen!',key:'07:00 · Was sagst du?'}),
+      lsq(R1,'Wie bitte?',['Wie bitte?','Wie geht\'s?','Wie heißt du?','Entschuldigung!']),
+      withPi(mc(R1,'Timo → Herr Hansen 👴','Guten Morgen, Herr Hansen!',['Hallo, Herr Hansen!','Hallo, Opa!'],20,{say:'Guten Morgen, Herr Hansen!',key:'Timo → Herr Hansen'}),'opahans/selam'),
+      who(R1,'„Hallo, Opa!“ Wer sagt das?','mia',['timo','opahans'],{say:'Hallo, Opa!'}),
+      withPi(mc(R1,'Timo: „Oh! _____!“ 😳','Entschuldigung',['Wie bitte','Guten Morgen'],20,{f1:'Oh! Entschuldigung!',say:'Oh! Entschuldigung!',key:'Timo: „Oh! _____!“'}),'timo/sasir'),
+      tf(R1,EM('👦 → 👴','Timo → Herr Hansen: „Tschüss!“'),false,'✘ → Auf Wiedersehen, Herr Hansen!',15,{say:'Auf Wiedersehen, Herr Hansen!'}),
+      dlg(R1,['Opa Hans','Wie heißt du?'],'Timo',['Opa Hans','Wie – heißt – du?'],'Wie bitte?',['Entschuldigung!','Tschüss!']),
+      ordW(R1,'timo',['Auf','Wiedersehen,','Herr','Hansen!']),
+      pairQ(R1,[['Hallo, Opa!','Guten Morgen, Mia!'],['Wie heißt du?','Ich heiße Timo.'],['Wie geht es dir?','Es geht.']]),
+      lsq(R1,'Auf Wiedersehen!',['Auf Wiedersehen!','Guten Morgen!','Tschüss!','Wie bitte?']),
+      act('👂','Wie bitte?','Herr Hercan spricht schnell …','Bilerek çok hızlı konuşun: „Wiegehtsdirwieheißtdu?“ Sınıf el kulağın arkasında: „Wie bitte?“ Sonra yavaşça tekrar edin, öğrenci cevaplasın.',[['Wie bitte?'],['Entschuldigung!']]),
+      story('📖 Geschichte','In der Bäckerei',S6(),'Sorun: Gün boyunca selam nasıl değişiyor? Son karede Sterni ne diyor, Sternland ne olabilir?',{bg:'AP03'}),
+      teach('🃏 Wörter','Guten Morgen! · Guten Tag! · Guten Abend! · Gute Nacht!',W([['svg:ph_zeit-morgen','Guten Morgen!','Günaydın!'],['svg:ph_zeit-tag','Guten Tag!','İyi günler!'],['svg:ph_zeit-abend','Guten Abend!','İyi akşamlar!'],['svg:ph_zeit-nacht','Gute Nacht!','İyi geceler!']]),{note:'Güneş jesti: kollar yukarı açılır · el tepede · kollar aşağı iner · el yanakta (uyku).'}),
+      teach('🃏 Wörter','Wie heißen Sie?',W([['svg:ch_fraubecker-gul','Frau Becker','Becker Hanım'],['svg:ch_timo-goster','Wie heißen Sie?','Sizin adınız ne?'],['svg:ch_mia-selam','Wie geht es Ihnen?','Nasılsınız?'],['svg:ch_mia-sevin','Bis morgen!','Yarın görüşürüz!']]),{note:'Sie ile her zaman saygı jesti. Karşılaştırın: Wie heißt du? ↔ Wie heißen Sie? · Wie geht es dir? ↔ Wie geht es Ihnen?'}),
+      act('🙋','du oder Sie?','Hallo! oder Guten Tag?','Bir ad söyleyin ya da bir resim gösterin (Mia, Frau Becker, Max, Herr Hercan …). Sınıf hep birlikte doğru selamı bağırsın: arkadaşa „Hallo!“, yetişkine „Guten Tag!“',[['Hallo!','du'],['Guten Tag!','Sie']]),
+      banner('🏆','2. Runde','12 Fragen · Konu 1 + 2 + 3'),
+      ordq(R2,['Guten Tag! Wie heißt du?','Ich heiße Timo. Wie heißen Sie?','Ich bin Frau Becker.','Freut mich, Frau Becker!'],35,{pr:'Ordne den Dialog. 1 → 2 → 3 → 4',sub:'Tippe der Reihe nach 👆',f1:'Guten Tag! Wie heißt du? – Ich heiße Timo. Wie heißen Sie? – Ich bin Frau Becker. – Freut mich, Frau Becker!'}),
+      pq(R2,'„Guten Abend!“ Welches Bild? 🕖',[P('zeit-abend'),P('zeit-morgen'),P('zeit-tag'),P('zeit-nacht')],'19:00 · Guten Abend!',{say:'Guten Abend!'}),
+      mc(R2,SV('ph_zeit-nacht','Was sagst du? 🌙'),'Gute Nacht!',['Guten Morgen!','Guten Tag!','Guten Abend!'],20,{say:'Gute Nacht!',key:'22:00 · Was sagst du?'}),
+      withPi(mc(R2,'Timo → Frau Becker: „Wie heißen _____?“','Sie',['du','dir'],20,{f1:'Wie heißen Sie?',say:'Wie heißen Sie?',key:'Wie heißen _____?'}),'fraubecker/gul'),
+      withPi(mc(R2,'Mia → Frau Becker: „Wie geht es _____?“','Ihnen',['dir','du'],20,{f1:'Wie geht es Ihnen?',say:'Wie geht es Ihnen?',key:'Wie geht es _____?'}),'fraubecker/sevin'),
+      who(R2,'Mia: „Guten Tag, _____! Wie geht es Ihnen?“ 🤔','fraubecker',['timo','clara'],{say:'Guten Tag, Frau Becker! Wie geht es Ihnen?'}),
+      lsq(R2,'Bis morgen!',['Bis morgen!','Guten Morgen!','Gute Nacht!','Wie bitte?']),
+      who(R2,'„Guten Abend, Timo!“ Wer sagt das? 🌇','papa',['mama','opahans'],{say:'Guten Abend, Timo!'}),
+      tf(R2,SV('ph_zeit-morgen','„Gute Nacht!“'),false,'✘ → Guten Morgen!',15,{say:'Guten Morgen!'}),
+      mc(R2,'„Wie geht\'s?“ – „_____, danke! Und dir?“','Gut',['Guten Tag','Gute Nacht'],20,{f1:'Gut, danke! Und dir?',say:'Gut, danke! Und dir?'}),
+      ordW(R2,'mia',['Gute','Nacht,','Timo!','Bis','morgen!']),
+      gap(R2,SV('ph_zeit-tag','„Guten _____!“'),['Tag'],'Guten Tag!'),
+      {t:'miss',sg:'🔎 Fehleranalyse'},
+      act('👋','Tschüss! · Auf Wiedersehen!','du · Sie','Çıkarken kapıda: arkadaşına „Tschüss!“, öğretmene „Auf Wiedersehen, Herr Hercan!“',[['Tschüss!','du'],['Auf Wiedersehen, Herr Hercan!','Sie']])
+    ]);
+  }
+  return {k1d1,k1d2,k2,k3};
 })();
 // Konu 1 tek ders saatinde: Ders 1 + Ders 2 art arda (çocuklar derse bir kez girer, ~40 dk).
 // Birleşirken: Ders 1'in kapanışı (Kann ich das? + Tschüss) ve Ders 2'nin başındaki aynı hikâyenin tekrarı çıkarılır.
@@ -379,5 +517,7 @@ function n1k1Both(n){
 QUIZZES.push(
   {id:'n1-k1',folder:'5',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1 + 2',n:'Hallo! Ich heiße … · Wer bist du?',d:'Yeni müfredat · bir ders saati (~40 dk) · Timo, Mia, Max, Clara ve Sterni ile · hikâyeler „Ein neues Haus“ ve „Wer bist du?“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Tschüss, Ich bin, Mein Name ist, Und du?, ja / nein · 22 soru',lesson:1,topics:null,build:n1k1Both},
   {id:'n1-k1-d1',folder:'',e:'👋',u:0.5,o:1,ul:'Ünite 1 (yeni) · Konu 1 · Ders 1',n:'Hallo! Ich heiße …',d:'Yeni müfredat · resimli hikâye „Ein neues Haus“ · Hallo, Ich heiße, Wie heißt du?, Freut mich, Willkommen, Tschüss · 8 soru',lesson:1,topics:null,build:N1.k1d1},
-  {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,topics:null,build:N1.k1d2}
+  {id:'n1-k1-d2',folder:'',e:'🙋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 1 · Ders 2',n:'Wer bist du?',d:'Yeni müfredat · resimli hikâye „Wer bist du?“ · Ich bin, Mein Name ist, Und du?, ja / nein · 10 soru',lesson:1,topics:null,build:N1.k1d2},
+  {id:'n1-k2',folder:'5',e:'🔋',u:0.5,o:2,ul:'Ünite 1 (yeni) · Konu 2',n:'Wie geht’s?',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Am Morgen“ ve „Sternis Batterie“ · Wie geht’s?, Gut, danke! Und dir?, super, sehr gut, es geht, nicht so gut, schlecht, müde, Mir geht es …, danke, bitte · Sterni’nin pil ölçeği · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.k2},
+  {id:'n1-k3',folder:'5',e:'🌅',u:0.5,o:3,ul:'Ünite 1 (yeni) · Konu 3',n:'Guten Tag, Herr Hansen!',d:'Yeni müfredat · bir ders saati (~40 dk) · hikâyeler „Guten Morgen, Herr Hansen!“ ve „In der Bäckerei“ · Guten Morgen / Tag / Abend, Gute Nacht, Auf Wiedersehen, Bis morgen, Herr / Frau, du / Sie, Wie heißen Sie?, Wie geht es Ihnen?, Wie bitte?, Entschuldigung! · 22 soru + ruh hali anketi',lesson:1,topics:null,build:N1.k3}
 );

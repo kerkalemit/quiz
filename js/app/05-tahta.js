@@ -243,7 +243,7 @@ function qMsg(q){
     case'typec':m.pr={w:it.ex[0].replace(wordRe(q.w),'_____')};m.sub=it.ex[1];break;
     case'slider':m.pr={w:q.key};m.sub=q.gl;m.min=q.min;m.max=q.max;m.step=q.step;break;
     case'pin':{const pi=ITEMS[q.id];m.pr=artSplit(pi,sd(pi));m.sub='Resimde bul ve dokun 👆';m.scene=q.scene;break}
-    case'poll':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.opts=q.o.map(w=>({w}));break;
+    case'poll':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.opts=q.o.map((w,i)=>q.oi&&q.oi[i]?{w,img:q.oi[i]}:{w});break;   // q.oi: şık resimleri (ör. pil ölçeği)
     case'cloud':case'open':case'brain':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));break;
     case'scale':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.lo=q.lo;m.hi=q.hi;break;
     case'nps':m.pr={w:q.q};m.sub=(q.gs!=null?q.gs:(/^b\d+$/.test(q.g||'')?'':q.g));m.lo=q.lo;m.hi=q.hi;break;
