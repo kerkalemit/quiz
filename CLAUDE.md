@@ -13,7 +13,7 @@ Firebase Realtime Database üzerinden haberleşir (`js/fb.js`). Derleme adımı 
   `04` sınıf listesi, kayıt, Excel raporu, kayıt önbelleği · `05` tahta (öğretmen) · `06` telefon (öğrenci) ·
   `07` mini oyunlar · `08` klasörler, `QUIZZES`, `LINKS` · `09` ders ekranı araçları · `10/11/12` 6./5./7. sınıf ders içerikleri ·
   `13` konu sayfası, oyun türü seçimi · `13b` 🏃 kendi hızında modu (telefonda kartlar+sorular, tahtada ilerleme, Memory) · `14` yan panel, ayarlar, davranış notları · `15` ev ödevi, öğrenci girişi, Lesezeit, rozetler ·
-  `16` Meine Wörter · `17` Oluştur (editör) · `18` öğretmen paneli (Panom, Sınıflar, İstatistikler) · `19` olaylar, adres çubuğu, başlangıç.
+  `16` Meine Wörter, seri ağacı (SER_LV, `img/seri/agac-01…10.webp`) · `17` Oluştur (editör) · `18` öğretmen paneli (Panom, Sınıflar, İstatistikler) · `19` olaylar, adres çubuğu, başlangıç.
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — siteyi uygulama olarak yükleme (bilgisayar, iPhone, Android).
   `sw.js` hiçbir dosyayı önbelleğe almaz (güncellemeler hemen gelir); sadece internet yokken sayfa açılışında "bağlantı yok" ekranı gösterir.
   "Uygulamayı indir" düğmesi ve penceresi: `js/app/15` (`instOpen`, `instHTML`).

@@ -459,7 +459,7 @@ function hwLoginHTML(){
     <button class="slg-go" data-a="hwlogin"${HW.busy?' disabled':''}>${HW.busy?T.busy:`${T.go} ${slgI(SLGIC.arr,'slg-ar')}`}</button>
     <button class="slg-tb" data-a="tpanel"><span>${slgI(SLGIC.key)} ${T.tb}</span></button></div>`;
 }
-const hwHelloHTML=()=>`<div class="tp-n stu-hi">${uiText('Merhaba ','Hallo ')}<b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · ${uiText("No","Nr.")} ${esc(HW.no)} · ${SER.loaded&&serNow().cur?`<span class="hi-f">🔥 ${serNow().cur}</span> · `:''}<button class="btn ghost" data-a="hwout">${uiText("Çıkış","Abmelden")}</button></div>`;
+const hwHelloHTML=()=>`<div class="tp-n stu-hi">${uiText('Merhaba ','Hallo ')}<b>${esc(HW.name)}</b> 👋 · ${esc(HW.cls)} · ${uiText("No","Nr.")} ${esc(HW.no)} · ${SER.loaded&&serNow().cur?`<span class="hi-f">${serMini(serNow().cur)} ${serNow().cur}</span> · `:''}<button class="btn ghost" data-a="hwout">${uiText("Çıkış","Abmelden")}</button></div>`;
 function hwListHTML(){
   const ls=hwMine();
   const rows=ls.map(l=>{
@@ -588,7 +588,7 @@ function stuNavHTML(){
 function stuMiniHTML(){
   let A=null;try{const games=HW.rep||[],s=HW.rs&&typeof HW.rs==='object'&&HW.rs.g!=null?HW.rs:hwRepSum(games);A=abzCalc({q:s.g,books:lsBooks(HW.done),games,s});HW.unl=A.unl}catch(e){}
   const av=avFix(HW.av||P.av,(A&&A.unl)||new Set()),sv=SER.loaded?serNow().cur:0;
-  return `<button class="stu-mini" data-a="stab" data-t="me"><span class="stu-mav">${avSVG(av)}</span><span class="stu-mt"><b>${uiText('Merhaba ','Hallo ')}${esc(HW.name)}! 👋</b><span class="stu-mc"><i>🏅 ${A?A.n:0}</i><i>🌟 ${A?A.st3:0}</i>${sv?`<i>🔥 ${sv}</i>`:''}</span></span><span class="stu-mm">${uiText("Daha fazla","Mehr")} ›</span></button>`;
+  return `<button class="stu-mini" data-a="stab" data-t="me"><span class="stu-mav">${avSVG(av)}</span><span class="stu-mt"><b>${uiText('Merhaba ','Hallo ')}${esc(HW.name)}! 👋</b><span class="stu-mc"><i>🏅 ${A?A.n:0}</i><i>🌟 ${A?A.st3:0}</i>${sv?`<i>${serMini(sv)} ${sv}</i>`:''}</span></span><span class="stu-mm">${uiText("Daha fazla","Mehr")} ›</span></button>`;
 }
 function stuLsTeaser(){
   let L=[];try{L=linksOf('lesen')}catch(e){}
@@ -876,14 +876,14 @@ function lernStart(){
  const goal=Math.min(3,done);
  return `<section class="ln-scene">
    <button class="ln-user" data-a="stab" data-t="me"><span class="ln-av">${avSVG(avatar)}</span>
-   <span class="ln-name"><strong>${uiText('Merhaba ','Hallo ')}${esc(HW.name)}! 👋</strong><span>🏆 ${badges.n}　⭐ ${badges.st3}　🔥 ${streak}</span></span>
+   <span class="ln-name"><strong>${uiText('Merhaba ','Hallo ')}${esc(HW.name)}! 👋</strong><span>🏆 ${badges.n}　⭐ ${badges.st3}　${serMini(ready?serNow().cur:0)} ${streak}</span></span>
    <b>${uiText('Profilim','Profil')} ›</b></button>
    <span class="ln-speech">${uiText('Bugün ne yapmak istersin?','Was möchtest du heute machen?')}</span></section>
    <section class="ln-cards">${lernCards.map(([tab,icon,tr,de,desc,info,action,cta])=>`<button class="ln-card ln-${tab}" data-a="stab" data-t="${tab}"><i aria-hidden="true"></i><strong>${uiText(tr,de)}</strong><span>${uiText(desc,info)}</span><b>${uiText(action,cta)} ›</b></button>`).join('')}</section>
    <section class="ln-progress">
    <div class="ln-tree" style="--growth:${days>=60?1:days>=14 ? 0.92 : days>=3 ? 0.8 : 0.66}"><strong>🌱 ${uiText('Öğrenme ağacım','Mein Lernbaum')}</strong><span>${uiText('Her gün öğren, bilgini büyüt!','Lerne jeden Tag und lass dein Wissen wachsen!')}</span><div><b>${uiText('Şu anki seviyen','Aktuelle Stufe')}</b><strong>${ready?stage:'…'}</strong><b>📅 ${ready?uiDays(days):'–'}</b><span>${uiText('Çalıştığın her gün ağacın büyür.','Dein Baum wächst mit jedem Lerntag.')}</span></div></div>
    <button class="ln-goal" data-a="stab" data-t="${stuOpenN()?'hw':'ls'}"><i>🎯</i><span><strong>${uiText('Günlük Hedefin','Tagesziel')}</strong>${uiText(goal===3?'Hedefine ulaştın!':'Bugün 3 ödev veya okuma tamamla.',goal===3?'Ziel erreicht!':'Heute 3 Aufgaben oder Texte abschließen.')}<span class="ln-track"><span><i style="width:${goal*100/3}%"></i></span>${goal} / 3</span></span></button>
-   <button class="ln-streak" data-a="stab" data-t="rep">🔥 <span>${uiText('Seri','Serie')}<b>${uiDays(streak)}</b></span></button></section>`;
+   <button class="ln-streak" data-a="stab" data-t="rep">${serTree(ready&&serNow().cur?serNow().lv:-1,ready&&serNow().lit,'ln-st')}<span>${uiText('Seri','Serie')}<b>${uiDays(streak)}</b></span></button></section>`;
 }
 function lernPage(){
  const count=stuOpenN(),stars=(HW.rep||[]).reduce((v,g)=>v+Math.max(0,Math.min(3,Number(g.st)||0)),0);
